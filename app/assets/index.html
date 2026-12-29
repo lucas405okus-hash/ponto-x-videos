@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vídeo com IA</title>
+<style>
+:root{--tinta:#0d1530;--cinza:#515b78;--cor:#1d4ed8;--claro:#f0f4ff;--linha:#d8e0f4;--ok:#17a673}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#fff;color:var(--tinta);font:16px/1.5 system-ui,Roboto,sans-serif;padding-bottom:84px}
+h1,h2,h3,p,ul,pre{margin:0}ul{padding:0;list-style:none}
+h1{font-size:28px;line-height:1.1;letter-spacing:-.02em}h2{font-size:20px;line-height:1.2}h3{font-size:17px;line-height:1.3}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+main{padding:22px 18px;display:grid;gap:20px;max-width:720px;margin:auto}
+.sub{color:var(--cinza)}
+.btn{background:var(--cor);color:#fff;font-weight:700;border-radius:12px;min-height:52px;padding:0 20px;text-align:center;width:100%}
+.barra{height:8px;border-radius:4px;background:var(--linha);overflow:hidden}.barra i{display:block;height:100%;background:var(--cor)}
+.capa{display:block;width:100%;border-radius:16px;overflow:hidden;position:relative;background:var(--tinta)}.capa img{display:block;width:100%}
+.capa span{position:absolute;left:14px;bottom:14px;background:var(--cor);color:#fff;font-weight:700;border-radius:10px;padding:10px 16px}
+.mod{border-top:1px solid var(--linha);padding-top:16px;display:grid;gap:4px}
+.aula{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;min-height:56px;width:100%}
+.aula i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--claro)}
+.aula.livre i{background:var(--cor)}.aula.feita i{background:var(--ok)}.aula small{color:var(--cinza)}.aula:disabled{color:var(--cinza)}
+video{width:100%;aspect-ratio:16/9;background:var(--tinta);border-radius:14px;display:block}
+.cx{background:var(--claro);border-radius:14px;padding:16px;display:grid;gap:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 ui-monospace,Roboto Mono,monospace}
+.gp{display:grid;grid-template-columns:62px 1fr;gap:8px}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--linha);display:grid;grid-template-columns:repeat(3,1fr);z-index:2}
+nav button{min-height:64px;display:grid;place-items:center;align-content:center;gap:4px;font-weight:600;font-size:14px;color:var(--cinza)}nav [aria-current=page]{color:var(--cor)}
+#aviso{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:10px;padding:10px 18px;opacity:0;transition:opacity .2s;pointer-events:none}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+</style></head><body>
+<main id="tela"></main>
+<div id="aviso" role="status"></div>
+<nav id="nav"></nav>
+<script src="conteudo.js"></script>
+<script>
+const $=i=>document.getElementById(i),le=()=>{try{return JSON.parse(localStorage.feitas||'[]')}catch(e){return[]}},grava=v=>{try{localStorage.feitas=JSON.stringify(v)}catch(e){}};
+const ic={play:'<svg width="12" height="14" viewBox="0 0 12 14"><path d="M1 0v14l11-7z" fill="#fff"/></svg>',ok:'<svg width="16" height="13" viewBox="0 0 16 13"><path d="M2 7l4 4 8-9" fill="none" stroke="#fff" stroke-width="3"/></svg>',cad:'<svg width="14" height="16" viewBox="0 0 14 16"><path d="M3.5 7V5a3.500 3.500 0 017 0v2" fill="none" stroke="#8a94b3" stroke-width="2"/><rect y="7" width="14" height="9" rx="2" fill="#8a94b3"/></svg>',
+aulas:'<svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="2" y="3" width="20" height="16" rx="3"/><path d="M10 7.500v7l6-3.500z" fill="currentColor" stroke="none"/></svg>',prompts:'<svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M3 3h18v12H11l-5 5v-5H3zM7 7.500h10M7 11h6"/></svg>',ferramentas:'<svg width="24" height="22" viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="2.200"><rect x="3" y="2" width="7" height="7" rx="1.500"/><rect x="14" y="2" width="7" height="7" rx="1.500"/><rect x="3" y="13" width="7" height="7" rx="1.500"/><rect x="14" y="13" width="7" height="7" rx="1.500"/></svg>'};
+let onde='aulas';const total=MODULOS.reduce((n,m)=>n+m.aulas.length,0);
+const avisa=t=>{$('aviso').textContent=t;$('aviso').style.opacity=1;clearTimeout(avisa.t);avisa.t=setTimeout(()=>$('aviso').style.opacity=0,1600)};
+const copia=i=>{const t=PROMPTS[i].texto;if(window.Aparelho)Aparelho.copiar(t);else navigator.clipboard?.writeText(t);avisa('Prompt copiado')};
+const telas={
+ aulas(){const f=le();$('tela').innerHTML=`<h1>Vídeo com IA</h1><button class="capa" onclick="abre('1.1')"><img src="capa.jpg" alt="Aula 1.1: o que cada ferramenta faz"><span>Assistir à aula 1.1</span></button><div style="display:grid;gap:8px"><p class="sub">${f.length} de ${total} aulas concluídas</p><div class="barra"><i style="width:${f.length/total*100}%"></i></div></div>`+MODULOS.map((m,i)=>`<section class="mod"><h2>${i+1}. ${m.nome}</h2>${m.aulas.map((a,k)=>{const id=`${i+1}.${k+1}`,v=VIDEOS[id],ok=f.includes(id);return`<button class="aula ${ok?'feita':v?'livre':''}" ${v?`onclick="abre('${id}')"`:'disabled'}><i>${ok?ic.ok:v?ic.play:ic.cad}</i><span>${a}</span><small>${v?v.tempo:'Em breve'}</small></button>`}).join('')}</section>`).join('')},
+ prompts(){$('tela').innerHTML='<h1>Prompts prontos</h1><p class="sub">Copie, cole na sua IA e troque o que está entre colchetes.</p>'+PROMPTS.map((p,i)=>`<section class="cx"><h3>${p.nome}</h3><pre>${p.texto}</pre><button class="btn" onclick="copia(${i})">Copiar</button></section>`).join('')},
+ ferramentas(){$('tela').innerHTML='<h1>Grátis ou paga?</h1><p class="sub">Preços vistos em dezembro de 2026. Confira no site oficial antes de assinar.</p>'+FERRAMENTAS.map(f=>`<section class="mod"><h2>${f[0]}</h2><p class="sub">${f[1]}</p><p class="gp"><b>Grátis</b><span>${f[2]}</span></p><p class="gp"><b>Pago</b><span>${f[3]}</span></p></section>`).join('')}};
+const vai=k=>{onde=k;telas[k]();scrollTo(0,0);$('nav').innerHTML=[['aulas','Aulas'],['prompts','Prompts'],['ferramentas','Ferramentas']].map(n=>`<button onclick="vai('${n[0]}')" ${n[0]===k?'aria-current="page"':''}>${ic[n[0]]}${n[1]}</button>`).join('')};
+const abre=id=>{const[i,k]=id.split('.').map(Number),v=VIDEOS[id];onde='aula';$('tela').innerHTML=`<button class="sub" onclick="vai('aulas')" style="min-height:44px">&larr; Todas as aulas</button><video id="v" src="${v.arquivo}" poster="capa.jpg" controls playsinline autoplay></video><div><p class="sub">Módulo ${i}, aula ${k}</p><h1>${MODULOS[i-1].aulas[k-1]}</h1></div><section class="cx"><h3>Sua tarefa</h3><p>${v.tarefa}</p></section><button class="btn" id="fim"></button>`;scrollTo(0,0);
+ const b=()=>{$('fim').textContent=le().includes(id)?'Aula concluída':'Marcar como concluída'};b();const m=()=>{const f=le();if(!f.includes(id)){f.push(id);grava(f)}b()};$('fim').onclick=m;$('v').onended=m;$('v').onerror=()=>avisa('Não consegui abrir o vídeo')};
+function voltar(){if(onde==='aulas')return false;vai('aulas');return true}
+vai('aulas');
+</script></body></html>
