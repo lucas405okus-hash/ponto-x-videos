@@ -1,0 +1,62 @@
+[
+ {
+  "voz": "dora",
+  "texto": "Toda noite, às onze e quarenta e sete, o mesmo homem entra no meu ônibus.",
+  "ouvido": "Toda noite, às 11h47, o mesmo homem entra no meu ônibus.",
+  "segundos": 4.18
+ },
+ {
+  "voz": "dora",
+  "texto": "Ele senta na poltrona sete. E desce num ponto que não existe mais.",
+  "ouvido": "Ele senta na poltrona 7 e desce num ponto que não existe mais.",
+  "segundos": 3.82
+ },
+ {
+  "voz": "dora",
+  "texto": "Nunca disse uma palavra. Só me olha pelo espelho, como quem espera alguma coisa.",
+  "ouvido": "Nunca disse uma palavra, só me olha pelo espelho como quem espera alguma coisa.",
+  "segundos": 4.48
+ },
+ {
+  "voz": "dora",
+  "texto": "Ontem, ele esqueceu um caderno no banco.",
+  "ouvido": "Ontem, ele esqueceu um caderno no banco.",
+  "segundos": 2.33
+ },
+ {
+  "voz": "dora",
+  "texto": "Eu abri. E o meu sangue gelou.",
+  "ouvido": "Eu abri e o meu sangue gelou.",
+  "segundos": 1.71
+ },
+ {
+  "voz": "dora",
+  "texto": "Eram desenhos meus. Sorrindo. Dormindo. Com o cabelo que eu usava há cinco anos.",
+  "ouvido": "Eram desenhos meus, sorrindo, dormindo, com o cabelo que eu usava há cinco anos.",
+  "segundos": 4.22
+ },
+ {
+  "voz": "dora",
+  "texto": "Só que eu vi esse homem pela primeira vez há três semanas.",
+  "ouvido": "Só que eu vi esse homem pela primeira vez há três semanas.",
+  "segundos": 3.09
+ },
+ {
+  "voz": "dora",
+  "texto": "Na última página, nós dois, de mãos dadas. E embaixo, uma frase.",
+  "ouvido": "Na última página, nós dois de mãos dadas e em baixo uma frase.",
+  "segundos": 3.9
+ },
+ {
+  "voz": "faber",
+  "texto": "Ela prometeu que nunca ia me esquecer.",
+  "ouvido": "Ela prometeu que nunca ia me esquecer.",
+  "segundos": 2.28
+ },
+ {
+  "voz": "dora",
+  "texto": "Foi aí que a porta do ônibus abriu. E ele estava lá.",
+  "ouvido": "Foi aí que a porta do ônibus abriu e ele estava lá.",
+  "segundos": 2.84
+ }
+]

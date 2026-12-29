@@ -1,0 +1,68 @@
+[
+ {
+  "voz": "dora",
+  "texto": "Ele entrou no ônibus e viu o caderno na minha mão.",
+  "ouvido": "Ele entrou no ônibus e viu o caderno na minha mão.",
+  "segundos": 2.86
+ },
+ {
+  "voz": "dora",
+  "texto": "Quem é você? Por que tem desenhos meus aqui?",
+  "ouvido": "Quem é você? Porque tem desenhos meus aqui.",
+  "segundos": 2.39
+ },
+ {
+  "voz": "faber",
+  "texto": "Meu nome é Davi. E você já me perguntou isso onze vezes.",
+  "ouvido": "Meu nome é Davi e você já me perguntou isso 11 vezes.",
+  "segundos": 3.95
+ },
+ {
+  "voz": "dora",
+  "texto": "Eu ri de nervoso. Ele não.",
+  "ouvido": "Eu ri de nervoso ele não.",
+  "segundos": 1.75
+ },
+ {
+  "voz": "faber",
+  "texto": "Há cinco anos, teve um acidente. Você acordou sem lembrar de mim.",
+  "ouvido": "Há cinco anos teve um acidente. Você acordou sem lembrar de mim?",
+  "segundos": 4.25
+ },
+ {
+  "voz": "faber",
+  "texto": "O médico pediu para não forçar. Então eu pego esse ônibus, e espero.",
+  "ouvido": "O médico pediu para não forçar, então eu pego esse ônibus e espero.",
+  "segundos": 4.45
+ },
+ {
+  "voz": "dora",
+  "texto": "Eu queria dizer que era mentira. Mas a minha mão já sabia o caminho até a dele.",
+  "ouvido": "Eu queria dizer que era mentira, mas a minha mão já sabia o caminho até a dele.",
+  "segundos": 4.44
+ },
+ {
+  "voz": "dora",
+  "texto": "Então eu fiz a pergunta que não devia.",
+  "ouvido": "Então eu fiz a pergunta que não devia.",
+  "segundos": 2.33
+ },
+ {
+  "voz": "dora",
+  "texto": "E quem causou o acidente?",
+  "ouvido": "e quem causou o acidente.",
+  "segundos": 1.77
+ },
+ {
+  "voz": "dora",
+  "texto": "Ele ficou em silêncio. Olhou para o volante. E depois, para mim.",
+  "ouvido": "Ele ficou em silêncio, olhou para o volante e depois para mim.",
+  "segundos": 3.52
+ },
+ {
+  "voz": "faber",
+  "texto": "Nina... era você quem estava dirigindo.",
+  "ouvido": "Nina era você quem estava dirigindo.",
+  "segundos": 2.17
+ }
+]

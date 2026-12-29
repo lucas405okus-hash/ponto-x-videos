@@ -1,0 +1,68 @@
+[
+ {
+  "voz": "dora",
+  "texto": "Era eu quem dirigia naquela noite.",
+  "ouvido": "Era o quem dirigia naquela noite.",
+  "segundos": 2.15
+ },
+ {
+  "voz": "faber",
+  "texto": "Um caminhão perdeu o freio. Você virou o volante para o seu lado, para me salvar.",
+  "ouvido": "Um caminhão perdeu o freio. Você virou o volante para o seu lado para me salvar.",
+  "segundos": 4.52
+ },
+ {
+  "voz": "dora",
+  "texto": "Ele não vinha me cobrar. Ele vinha me agradecer.",
+  "ouvido": "Ele não vinha me cobrar, ele vinha me agradecer.",
+  "segundos": 2.54
+ },
+ {
+  "voz": "faber",
+  "texto": "Mas hoje é a última vez. Amanhã eu vou embora.",
+  "ouvido": "Mas hoje é a última vez. Amanhã eu vou embora.",
+  "segundos": 3.39
+ },
+ {
+  "voz": "dora",
+  "texto": "Ele levantou para descer. E, pela primeira vez, eu não abri a porta.",
+  "ouvido": "Ele levantou para descer e pela primeira vez eu não abri a porta.",
+  "segundos": 3.65
+ },
+ {
+  "voz": "dora",
+  "texto": "Saí da rota. Dirigi até o ponto que não existe mais.",
+  "ouvido": "Saída a rota, dirigir até o ponto que não existe mais.",
+  "segundos": 3.07
+ },
+ {
+  "voz": "dora",
+  "texto": "Só tinha um poste, a chuva, e o silêncio.",
+  "ouvido": "Só tinha um poste, a chuva e o silêncio.",
+  "segundos": 2.39
+ },
+ {
+  "voz": "dora",
+  "texto": "A gente se conheceu na poltrona sete. Você derrubou café em mim.",
+  "ouvido": "A gente se conheceu na poltrona 7, você derrubou o café em mim.",
+  "segundos": 3.78
+ },
+ {
+  "voz": "faber",
+  "texto": "Nina... eu nunca te contei isso.",
+  "ouvido": "Nina, eu nunca te contei isso.",
+  "segundos": 1.86
+ },
+ {
+  "voz": "dora",
+  "texto": "Eu não lembrei de tudo. Mas lembrei do que importava.",
+  "ouvido": "Eu não lembrei de tudo, mas lembrei do que importava.",
+  "segundos": 3.11
+ },
+ {
+  "voz": "dora",
+  "texto": "Você esperaria cinco anos por alguém?",
+  "ouvido": "Você esperaria 5 anos por alguém.",
+  "segundos": 2.18
+ }
+]
