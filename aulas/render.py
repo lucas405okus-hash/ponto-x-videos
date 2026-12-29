@@ -11,6 +11,9 @@ aqui=pathlib.Path(__file__).parent; nome=sys.argv[1]; FPS=24; TITULO={"aula-01-0
 PAUSA=.12 if VERT else .35
 aud=aqui.parent/"audio"/(next((a[4:] for a in sys.argv if a.startswith("voz=")),nome)); conf=json.loads((aud/"conferencia.json").read_text())
 wavs=[ler(aud/f"{i+1:02d}.wav") for i in range(len(conf))]; SR=wavs[0][1]
+def apara(x):  # tira o silêncio das pontas
+    k=np.where(np.abs(x)>.012)[0]; return x[max(0,k[0]-int(.04*SR)):k[-1]+int(.1*SR)] if len(k) else x
+wavs=[(apara(x),SR) for x,_ in wavs]
 falas=[]
 for c,(x,_) in zip(conf,wavs): falas.append({"t":c["texto"],"dur":len(x)/SR,"pausa":PAUSA})
 t=.4 if not VERT else .05; partes=[]
