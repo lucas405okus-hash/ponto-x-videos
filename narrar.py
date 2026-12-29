@@ -1,0 +1,58 @@
+"""Lê roteiros/*.json e grava uma fala por arquivo em audio/<roteiro>/<voz>/."""
+import json, pathlib, subprocess, sys, traceback, urllib.request
+import soundfile as sf
+
+BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+modelos = pathlib.Path("modelos"); modelos.mkdir(exist_ok=True)
+
+def kokoro():
+    from kokoro_onnx import Kokoro
+    for f in ("kokoro-v1.0.onnx", "voices-v1.0.bin"):
+        if not (modelos / f).exists():
+            urllib.request.urlretrieve(BASE + f, modelos / f)
+    k = Kokoro(str(modelos / "kokoro-v1.0.onnx"), str(modelos / "voices-v1.0.bin"))
+    def falar(voz):
+        def f(texto, saida):
+            audio, taxa = k.create(texto, voice=voz, speed=1.05, lang="pt-br")
+            sf.write(saida, audio, taxa)
+        return f
+    return {"alex": falar("pm_alex"), "dora": falar("pf_dora")}
+
+def piper():
+    voz = "pt_BR-faber-medium"
+    subprocess.run([sys.executable, "-m", "piper.download_voices", voz, "--data-dir", str(modelos)], check=True)
+    def f(texto, saida):
+        subprocess.run([sys.executable, "-m", "piper", "-m", voz, "--data-dir", str(modelos), "-f", str(saida), "--", texto], check=True)
+    return {"faber": f}
+
+vozes = {}
+for motor in (kokoro, piper):
+    try:
+        vozes.update(motor())
+    except Exception:
+        traceback.print_exc()
+if not vozes:
+    sys.exit("Nenhuma voz funcionou")
+
+from faster_whisper import WhisperModel
+ouvido = WhisperModel("small", device="cpu", compute_type="int8")
+
+for r in sorted(pathlib.Path("roteiros").glob("*.json")):
+    falas = json.loads(r.read_text(encoding="utf-8"))["falas"]
+    for nome, falar in vozes.items():
+        pasta = pathlib.Path("audio") / r.stem / nome
+        marca = pasta / "conferencia.json"
+        if marca.exists() and [c["texto"] for c in json.loads(marca.read_text(encoding="utf-8"))] == falas:
+            continue
+        pasta.mkdir(parents=True, exist_ok=True)
+        conf = []
+        try:
+            for i, texto in enumerate(falas, 1):
+                wav = pasta / f"{i:02d}.wav"
+                falar(texto, wav)
+                # reconhece a fala de volta para conferir a pronúncia
+                ouvi = " ".join(s.text.strip() for s in ouvido.transcribe(str(wav), language="pt")[0])
+                conf.append({"texto": texto, "ouvido": ouvi, "segundos": round(sf.info(str(wav)).duration, 2)})
+            marca.write_text(json.dumps(conf, ensure_ascii=False, indent=1), encoding="utf-8")
+        except Exception:
+            traceback.print_exc()
