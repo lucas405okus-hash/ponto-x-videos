@@ -26,20 +26,8 @@ def piper():
         subprocess.run([sys.executable, "-m", "piper", "-m", voz, "--data-dir", str(modelos), "-f", str(saida), "--", texto], check=True)
     return {"faber": f}
 
-def edge():
-    # vozes neurais da Microsoft; uso não oficial, pode parar de funcionar
-    import asyncio, edge_tts
-    def falar(voz, ritmo):
-        def f(texto, saida):
-            mp3 = str(saida) + ".mp3"
-            asyncio.run(edge_tts.Communicate(texto, voz, rate=ritmo).save(mp3))
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ar", "24000", "-ac", "1", str(saida)], check=True)
-            pathlib.Path(mp3).unlink()
-        return f
-    return {"francisca": falar("pt-BR-FranciscaNeural", "+4%"), "thalita": falar("pt-BR-ThalitaMultilingualNeural", "+4%"), "antonio": falar("pt-BR-AntonioNeural", "+0%")}
-
 vozes = {}
-for motor in (kokoro, piper, edge):
+for motor in (kokoro, piper):
     try:
         vozes.update(motor())
     except Exception:
