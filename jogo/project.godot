@@ -1,0 +1,59 @@
+config_version=5
+
+[application]
+config/name="Núcleo Zero"
+config/description="FPS em primeira pessoa para celular"
+config/version="0.1.0"
+run/main_scene="res://fps/main.tscn"
+config/features=PackedStringArray("4.7", "Mobile")
+config/icon="res://icon.png"
+boot_splash/bg_color=Color(0.02, 0.025, 0.03, 1)
+boot_splash/show_image=false
+
+[audio]
+buses/default_bus_layout="res://default_bus_layout.tres"
+
+[autoload]
+Settings="*res://menu/settings.gd"
+Dados="*res://fps/dados.gd"
+
+[display]
+window/size/viewport_width=1600
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[input_devices]
+pointing/emulate_mouse_from_touch=true
+pointing/emulate_touch_from_mouse=false
+
+[filesystem]
+import/blender/enabled=false
+
+[layer_names]
+3d_physics/layer_1="Cenario"
+3d_physics/layer_2="Personagens"
+3d_physics/layer_3="So jogador"
+
+[physics]
+3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
+
+[rendering]
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_s3tc_bptc=true
+textures/vram_compression/import_etc2_astc=true
+textures/default_filters/anisotropic_filtering_level=2
+occlusion_culling/use_occlusion_culling=true
+lights_and_shadows/positional_shadow/atlas_size=1024
+lights_and_shadows/positional_shadow/atlas_size.mobile=1024
+reflections/sky_reflections/texture_array_reflections=false
+anti_aliasing/quality/use_debanding=true
+
+[importer_defaults]
+texture={
+"compress/mode": 2,
+"mipmaps/generate": true
+}

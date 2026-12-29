@@ -1,0 +1,93 @@
+name: Núcleo Zero (Godot)
+on:
+  push:
+    branches: [fps-godot]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nucleo-zero
+  cancel-in-progress: true
+env:
+  TPS: a82f15448e9b015440d3bbdf5e10801b260c4e9f
+  FPS: 11619794d644e7933f87caa6099f3acc1f085f5d
+jobs:
+  jogo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Godot
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+          sudo apt-get update -q && sudo apt-get install -y -q xvfb mesa-vulkan-drivers libxcursor1 libxinerama1 libxi6 libxrandr2 libxkbcommon0 python3-pil libsm6
+          mkdir -p /tmp/g
+          for v in 4.7.2 4.7.1 4.7; do
+            if curl -fsSL -o g.zip "https://github.com/godotengine/godot/releases/download/$v-stable/Godot_v$v-stable_linux.x86_64.zip"; then echo "V=$v" >> $GITHUB_ENV; break; fi
+          done
+          unzip -q g.zip -d /tmp/g && rm g.zip && mv /tmp/g/Godot_v* /tmp/g/godot && /tmp/g/godot --version
+      - name: Instalar Blender
+        run: |
+          mkdir -p /tmp/b
+          for v in 4.5.4 4.5.3 4.5.0; do
+            if curl -fsSL "https://download.blender.org/release/Blender4.5/blender-$v-linux-x64.tar.xz" | tar -xJ -C /tmp/b --strip-components=1; then break; fi
+          done
+          /tmp/b/blender --version | head -1
+      - name: Instalar glTF Transform e meshoptimizer
+        run: npm install -g @gltf-transform/cli && gltf-transform --version
+      - name: Baixar os projetos abertos
+        run: |
+          for r in "godotengine/tps-demo $TPS tps" "bukkbeek/GodotFPS-Template $FPS fps"; do set -- $r
+            git init -q /tmp/$3 && git -C /tmp/$3 fetch -q --depth 1 https://github.com/$1 $2 && git -C /tmp/$3 checkout -q FETCH_HEAD; done
+      - name: Poly Haven, Blender e otimização dos modelos
+        run: |
+          python3 ferramentas/polyhaven.py /tmp/ph
+          /tmp/b/blender -b -P ferramentas/armas_blender.py -- /tmp/fps/resources/player/fps_demo_arms.glb /tmp/armas.glb | grep -E "BLENDER|Error|error" || true
+          gltf-transform reorder /tmp/armas.glb /tmp/ph/armas_hd.glb || cp /tmp/armas.glb /tmp/ph/armas_hd.glb || true
+          for d in /tmp/ph/obj/*/; do n=$(basename $d)
+            gltf-transform optimize $d/modelo.gltf /tmp/ph/objeto_$n.glb --compress false --texture-compress false --texture-size 512 --simplify true --simplify-error 0.001 --instance false --palette false || true; done
+          ls -la /tmp/ph
+      - name: Montar o projeto
+        run: python3 ferramentas/preparar.py /tmp/tps /tmp/fps /tmp/ph jogo /tmp/obra
+      - uses: actions/cache@v4
+        with:
+          path: /tmp/obra/.godot
+          key: importado-${{ env.V }}-${{ github.run_id }}
+          restore-keys: importado-${{ env.V }}-
+      - name: Importar
+        run: |
+          cd /tmp/obra
+          timeout 4000 /tmp/g/godot --headless --import . > /tmp/importa.txt 2>&1 || true
+          timeout 1200 /tmp/g/godot --headless --import . > /tmp/importa2.txt 2>&1 || true
+          tail -5 /tmp/importa.txt; grep -E "SCRIPT ERROR|Parse Error|SHADER ERROR|ERROR" -A3 /tmp/importa2.txt | head -60 || true
+      - name: Testar e fotografar
+        run: |
+          cd /tmp/obra
+          timeout 1500 xvfb-run -a -s "-screen 0 1600x720x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 1600x720 --audio-driver Dummy --fixed-fps 20 -- --teste > /tmp/teste.txt 2>&1 || echo "saiu com erro $?" >> /tmp/teste.txt
+          grep -E "FOTO|OK  |FALHA|RESULTADO|ROTAS|saiu" /tmp/teste.txt || true
+          grep -E "ERROR" -A4 /tmp/teste.txt | head -80 || true
+      - name: Publicar as fotos
+        run: |
+          rm -rf /tmp/f && mkdir /tmp/f && cp ~/.local/share/godot/app_userdata/*/*.png /tmp/f/ 2>/dev/null || true
+          cp /tmp/teste.txt /tmp/importa2.txt /tmp/f/; tail -200 /tmp/importa.txt > /tmp/f/importa.txt; ls -la /tmp/ph > /tmp/f/modelos.txt
+          cd /tmp/f && git init -q -b fps-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -q -m "Fotos do teste"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fps-fotos
+      - name: Conferir o teste
+        run: grep -q "RESULTADO falhas=0" /tmp/teste.txt
+      - name: Gerar o APK
+        run: |
+          D=~/.local/share/godot/export_templates/$V.stable; mkdir -p $D ~/.config/godot
+          curl -fsSL -o /tmp/t.tpz "https://github.com/godotengine/godot/releases/download/$V-stable/Godot_v$V-stable_export_templates.tpz"
+          unzip -q -j /tmp/t.tpz 'templates/android_*' 'templates/version.txt' -d $D && rm /tmp/t.tpz && cat $D/version.txt
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME_17_X64" "$ANDROID_HOME" > ~/.config/godot/editor_settings-4.7.tres
+          cp ferramentas/chave_teste.p12 /tmp/chave.p12
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/tmp/chave.p12 GODOT_ANDROID_KEYSTORE_RELEASE_USER=nucleozero GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=nucleozero
+          mkdir -p /tmp/apk && cd /tmp/obra && /tmp/g/godot --headless --path . --export-release Android /tmp/apk/NucleoZero.apk 2>&1 | tail -40
+          ls -la /tmp/apk; $(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)apksigner verify --print-certs /tmp/apk/NucleoZero.apk | head -3
+          $(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)aapt dump badging /tmp/apk/NucleoZero.apk | head -8
+      - name: Publicar o APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view nucleo-zero >/dev/null 2>&1 || gh release create nucleo-zero --prerelease --target fps-godot --title "Núcleo Zero (teste)" --notes "Versão de teste para Android. Créditos completos dentro do jogo."
+          gh release upload nucleo-zero /tmp/apk/NucleoZero.apk --clobber
