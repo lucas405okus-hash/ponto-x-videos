@@ -1,5 +1,5 @@
 // Motor das aulas: desenha cada quadro a partir do tempo, sempre igual.
-const W=1280,H=720,C={tinta:'#0d1530',azul:'#1d4ed8',claro:'#f0f4ff',linha:'#cfdaf7',cinza:'#515b78',sol:'#ffc93c',coral:'#ff6b57',verde:'#17a673',rosa:'#e85d9b',roxo:'#7c5ce0'};
+const W=document.getElementById('c').width,H=document.getElementById('c').height,C={tinta:'#0d1530',azul:'#1d4ed8',claro:'#f0f4ff',linha:'#cfdaf7',cinza:'#515b78',sol:'#ffc93c',coral:'#ff6b57',verde:'#17a673',rosa:'#e85d9b',roxo:'#7c5ce0'};
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,k)=>a+(b-a)*k,sv=x=>{x=cl(x);return x*x*(3-2*x)};
 const mola=x=>x<=0?0:x>=1?1:1-Math.pow(2,-9*x)*Math.cos(x*9);          // entra com um pulinho

@@ -7,14 +7,15 @@ def ler(a):
 def gravar(a,x,sr):
     with wave.open(str(a),"wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x,-1,1)*32767).astype("<i2").tobytes())
 from playwright.sync_api import sync_playwright
-aqui=pathlib.Path(__file__).parent; nome=sys.argv[1]; FPS=24; TITULO={"aula-01-01":"O que cada ferramenta faz"}[nome]
-aud=aqui.parent/"audio"/nome; conf=json.loads((aud/"conferencia.json").read_text())
+aqui=pathlib.Path(__file__).parent; nome=sys.argv[1]; FPS=24; TITULO={"aula-01-01":"O que cada ferramenta faz"}.get(nome,""); VERT=nome.startswith("promo"); LW,LH=(720,1280) if VERT else (1280,720)
+PAUSA=.12 if VERT else .35
+aud=aqui.parent/"audio"/(next((a[4:] for a in sys.argv if a.startswith("voz=")),nome)); conf=json.loads((aud/"conferencia.json").read_text())
 wavs=[ler(aud/f"{i+1:02d}.wav") for i in range(len(conf))]; SR=wavs[0][1]
 falas=[]
-for c,(x,_) in zip(conf,wavs): falas.append({"t":c["texto"],"dur":len(x)/SR})
-t=.4; partes=[]
-for f in falas: partes.append(t); t+=f["dur"]+.35
-total=t+.8; mix=np.zeros(int(total*SR)+SR,dtype="float32")
+for c,(x,_) in zip(conf,wavs): falas.append({"t":c["texto"],"dur":len(x)/SR,"pausa":PAUSA})
+t=.4 if not VERT else .05; partes=[]
+for f in falas: partes.append(t); t+=f["dur"]+PAUSA
+total=t+(1.6 if VERT else .8); mix=np.zeros(int(total*SR)+SR,dtype="float32")
 for p,(x,_) in zip(partes,wavs): i=int(p*SR); mix[i:i+len(x)]+=x
 voz=mix[:int(total*SR)]; passo=SR//FPS
 rms=np.array([np.sqrt(np.mean(voz[i:i+passo]**2)) for i in range(0,len(voz)-passo,passo)]); boca=np.clip(rms/(np.percentile(rms,95)+1e-6),0,1).round(2).tolist()
@@ -27,15 +28,17 @@ voz=voz/np.abs(voz).max()*.9; som=voz+tr/np.abs(tr).max()*.045; fim=int(.6*SR); 
 saida=aqui.parent/"saida"; saida.mkdir(exist_ok=True); gravar(saida/"a.wav",som,SR)
 dados={"titulo":TITULO,"falas":falas,"fps":FPS,"boca":boca}
 with sync_playwright() as p:
-    b=p.chromium.launch(); pg=b.new_page(viewport={"width":1280,"height":720}); er=[]; pg.on("pageerror",lambda e:er.append(str(e)))
-    pg.set_content('<body style="margin:0"><canvas id="c" width="1280" height="720"></canvas>')
+    b=p.chromium.launch(); pg=b.new_page(viewport={"width":LW,"height":LH}); er=[]; pg.on("pageerror",lambda e:er.append(str(e)))
+    pg.set_content(f'<body style="margin:0"><canvas id="c" width="{LW}" height="{LH}"></canvas>')
     for a in ("motor.js",nome+".js"): pg.add_script_tag(content=(aqui/a).read_text())
     T=pg.evaluate("d=>carregar(d)",dados); print("dura",round(T,1),"s",er)
     pega=lambda t:base64.b64decode(pg.evaluate("t=>{quadro(t);return cv.toDataURL('image/jpeg',.93).split(',')[1]}",t))
     if "--fotos" in sys.argv:
         from PIL import Image; import io
-        q=pg.evaluate("DAD.falas.map(f=>f.ini+f.dur*.85)"); W=Image.new("RGB",(4*480,((len(q)-1)//4+1)*270))
-        for i,s in enumerate(q): W.paste(Image.open(io.BytesIO(pega(s))).resize((480,270)),(i%4*480,i//4*270))
+        q=pg.evaluate("DAD.falas.map(f=>f.ini+f.dur*.85)"); FW,FH=(300,533) if VERT else (480,270)
+        if VERT: q=[0]+[x for f in pg.evaluate("DAD.falas.map(f=>[f.ini+f.dur*.4,f.ini+f.dur*.92])") for x in f]
+        nc=8 if VERT else 4; W=Image.new("RGB",(nc*FW,((len(q)-1)//nc+1)*FH))
+        for i,s in enumerate(q): W.paste(Image.open(io.BytesIO(pega(s))).resize((FW,FH)),(i%nc*FW,i//nc*FH))
         W.save(saida/"fotos.png")
     else:
         ff=subprocess.Popen(["ffmpeg","-v","error","-y","-f","image2pipe","-framerate",str(FPS),"-c:v","mjpeg","-i","-","-i",str(saida/"a.wav"),"-c:v","libx264","-preset","medium","-crf","23","-pix_fmt","yuv420p","-c:a","aac","-b:a","112k","-movflags","+faststart","-shortest",str(saida/(nome+".mp4"))],stdin=subprocess.PIPE)
