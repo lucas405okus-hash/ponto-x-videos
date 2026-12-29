@@ -1,4 +1,4 @@
-"""Lê roteiros/*.json e grava uma fala por arquivo em audio/<roteiro>/<voz>/."""
+"""Narração do Ponto X. Lê roteiros/*.json e grava uma fala por arquivo em audio/<roteiro>/<voz>/."""
 import json, pathlib, subprocess, sys, traceback, urllib.request
 import soundfile as sf
 
