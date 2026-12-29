@@ -1,5 +1,6 @@
 """Narração do Ponto X. Lê roteiros/*.json e grava uma fala por arquivo em audio/<roteiro>/<voz>/."""
 import json, pathlib, subprocess, sys, traceback, urllib.request
+import numpy as np
 import soundfile as sf
 
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
@@ -37,6 +38,12 @@ if not vozes:
 from faster_whisper import WhisperModel
 ouvido = WhisperModel("small", device="cpu", compute_type="int8")
 
+def em16k(wav):
+    x, taxa = sf.read(str(wav), dtype="float32")
+    x = x.mean(axis=1) if x.ndim > 1 else x
+    n = int(len(x) * 16000 / taxa)
+    return np.interp(np.arange(n) * taxa / 16000, np.arange(len(x)), x).astype("float32")
+
 for r in sorted(pathlib.Path("roteiros").glob("*.json")):
     falas = json.loads(r.read_text(encoding="utf-8"))["falas"]
     for nome, falar in vozes.items():
@@ -51,7 +58,7 @@ for r in sorted(pathlib.Path("roteiros").glob("*.json")):
                 wav = pasta / f"{i:02d}.wav"
                 falar(texto, wav)
                 # reconhece a fala de volta para conferir a pronúncia
-                ouvi = " ".join(s.text.strip() for s in ouvido.transcribe(str(wav), language="pt")[0])
+                ouvi = " ".join(s.text.strip() for s in ouvido.transcribe(em16k(wav), language="pt")[0])
                 conf.append({"texto": texto, "ouvido": ouvi, "segundos": round(sf.info(str(wav)).duration, 2)})
             marca.write_text(json.dumps(conf, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception:
