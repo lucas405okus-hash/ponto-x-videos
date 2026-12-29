@@ -1,0 +1,53 @@
+{
+ "serie": "Poltrona 7",
+ "parte": 2,
+ "de": 3,
+ "clima": "drama",
+ "fim": "Parte final hoje, às 18h",
+ "falas": [
+  {
+   "voz": "dora",
+   "t": "Ele entrou no ônibus e viu o caderno na minha mão."
+  },
+  {
+   "voz": "dora",
+   "t": "Quem é você? Por que tem desenhos meus aqui?"
+  },
+  {
+   "voz": "faber",
+   "t": "Meu nome é Davi. E você já me perguntou isso onze vezes."
+  },
+  {
+   "voz": "dora",
+   "t": "Eu ri de nervoso. Ele não."
+  },
+  {
+   "voz": "faber",
+   "t": "Há cinco anos, teve um acidente. Você acordou sem lembrar de mim."
+  },
+  {
+   "voz": "faber",
+   "t": "O médico pediu para não forçar. Então eu pego esse ônibus, e espero."
+  },
+  {
+   "voz": "dora",
+   "t": "Eu queria dizer que era mentira. Mas a minha mão já sabia o caminho até a dele."
+  },
+  {
+   "voz": "dora",
+   "t": "Então eu fiz a pergunta que não devia."
+  },
+  {
+   "voz": "dora",
+   "t": "E quem causou o acidente?"
+  },
+  {
+   "voz": "dora",
+   "t": "Ele ficou em silêncio. Olhou para o volante. E depois, para mim."
+  },
+  {
+   "voz": "faber",
+   "t": "Nina... era você quem estava dirigindo."
+  }
+ ]
+}

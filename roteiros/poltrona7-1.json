@@ -1,0 +1,49 @@
+{
+ "serie": "Poltrona 7",
+ "parte": 1,
+ "de": 3,
+ "clima": "drama",
+ "fim": "Parte 2 hoje, às 14h",
+ "falas": [
+  {
+   "voz": "dora",
+   "t": "Toda noite, às onze e quarenta e sete, o mesmo homem entra no meu ônibus."
+  },
+  {
+   "voz": "dora",
+   "t": "Ele senta na poltrona sete. E desce num ponto que não existe mais."
+  },
+  {
+   "voz": "dora",
+   "t": "Nunca disse uma palavra. Só me olha pelo espelho, como quem espera alguma coisa."
+  },
+  {
+   "voz": "dora",
+   "t": "Ontem, ele esqueceu um caderno no banco."
+  },
+  {
+   "voz": "dora",
+   "t": "Eu abri. E o meu sangue gelou."
+  },
+  {
+   "voz": "dora",
+   "t": "Eram desenhos meus. Sorrindo. Dormindo. Com o cabelo que eu usava há cinco anos."
+  },
+  {
+   "voz": "dora",
+   "t": "Só que eu vi esse homem pela primeira vez há três semanas."
+  },
+  {
+   "voz": "dora",
+   "t": "Na última página, nós dois, de mãos dadas. E embaixo, uma frase."
+  },
+  {
+   "voz": "faber",
+   "t": "Ela prometeu que nunca ia me esquecer."
+  },
+  {
+   "voz": "dora",
+   "t": "Foi aí que a porta do ônibus abriu. E ele estava lá."
+  }
+ ]
+}

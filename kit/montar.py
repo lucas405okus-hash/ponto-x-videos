@@ -1,5 +1,5 @@
 """Monta um vídeo narrado.  python3 kit/montar.py <slug> [teste]
-Usa roteiros/<slug>.json, audio/<slug>/<voz>/NN.wav e videos/<slug>/cena.js.
+Usa roteiros/<slug>.json, audio/<slug>/NN.wav e videos/<slug>/cena.js.
 teste: só a folha de quadros. Sem teste: fila/<slug>.mp4 e a folha."""
 import base64, io, json, os, pathlib, subprocess, sys, zlib
 import numpy as np
@@ -10,7 +10,6 @@ R, FPS = 44100, 30
 raiz = pathlib.Path(__file__).resolve().parent.parent
 slug, teste = sys.argv[1], len(sys.argv) > 2
 rot = json.loads((raiz / f"roteiros/{slug}.json").read_text(encoding="utf-8"))
-voz = rot.get("voz", "alex")
 
 def ler(p):
     d = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(p), "-f", "f32le", "-ac", "1", "-ar", str(R), "-"], capture_output=True, check=True).stdout
@@ -19,11 +18,12 @@ def ler(p):
     return x[max(0, forte[0] - 1500):forte[-1] + 3500]
 
 falas, partes, t = [], [], .15
-for i, texto in enumerate(rot["falas"], 1):
-    x = ler(raiz / f"audio/{slug}/{voz}/{i:02d}.wav")
-    falas.append({"ini": round(t, 3), "fim": round(t + len(x) / R, 3), "texto": texto}); partes.append((t, x))
+for i, f in enumerate(rot["falas"], 1):
+    f = f if isinstance(f, dict) else {"voz": rot.get("voz", "alex"), "t": f}
+    texto = f["t"]; x = ler(raiz / f"audio/{slug}/{i:02d}.wav"); x = x / abs(x).max()
+    falas.append({"ini": round(t, 3), "fim": round(t + len(x) / R, 3), "texto": texto, "voz": f["voz"]}); partes.append((t, x))
     t += len(x) / R + (.42 if texto[-1] in ".!?" else .2)
-DUR = round(falas[-1]["fim"] + 1.4, 2); n = int(DUR * R)
+DUR = round(falas[-1]["fim"] + (2.6 if rot.get("serie") else 1.4), 2); n = int(DUR * R)
 print("duração", DUR, [f["ini"] for f in falas])
 
 def musica():
@@ -35,6 +35,20 @@ def musica():
     hz = lambda m: 440 * 2 ** ((m - 69) / 12)
     pluck = lambda f, d=.7: (np.sin(2*np.pi*f*T(d)) + .35*np.sin(4*np.pi*f*T(d))*np.exp(-T(d)*6)) * np.exp(-T(d)*6) * np.minimum(1, T(d)*200)
     bumbo = np.sin(2*np.pi*(52*T(.3) + 3*(1-np.exp(-T(.3)*30)))) * np.exp(-T(.3)*13)
+    if rot.get("clima") == "drama":               # piano lento, com baque no gancho final
+        b, tom, k = 60 / 72, int(g.integers(45, 50)), 0
+        def piano(f, d=2.4): x = T(d); return sum(a*np.sin(2*np.pi*f*h*x)*np.exp(-x*(1.6+h*.9)) for h, a in ((1, 1), (2, .45), (3, .18), (4, .08))) * np.minimum(1, x*300)
+        while k * b / 2 < DUR:
+            q = [[0, 3, 7], [-4, 0, 3], [3, 7, 10], [-2, 2, 5]][(k // 8) % 4]
+            if k % 8 == 0:
+                d = 4*b; e = np.minimum(1, T(d)) * np.minimum(1, d-T(d))
+                for s in q: add(k*b/2, e*(np.sin(2*np.pi*hz(tom+s)*T(d)) + np.sin(2*np.pi*hz(tom+s)*1.005*T(d))), .10)
+                add(k*b/2, piano(hz(tom + q[0] - 12), 3), .5)
+            add(k*b/2, piano(hz(tom + 12 + q[[0, 1, 2, 1, 2, 1, 0, 1][k % 8]] + (12 if k % 8 == 4 else 0))), .32)
+            k += 1
+        x = T(2.2); add(falas[-1]["fim"] + .1, np.sin(2*np.pi*(46*x + 4*(1-np.exp(-x*12)))) * np.exp(-x*2.2), 1.1)
+        chuva = np.convolve(g.standard_normal(n), np.ones(5)/5, "same"); o += chuva * .035
+        return o / abs(o).max()
     tom, b = int(g.integers(43, 50)), 60 / float(g.integers(96, 112))
     prog = [[0, 8, 3, 10], [0, 5, 8, 7], [0, 3, 8, 10]][int(g.integers(3))]
     k = 0
@@ -57,10 +71,10 @@ with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"]); g = b.new_page()
     erros = []; g.on("pageerror", lambda e: erros.append(str(e)))
     g.goto((raiz / "kit/pagina.html").as_uri())
-    g.evaluate(f"window.FALAS={json.dumps(falas)};window.DUR={DUR}")
+    g.evaluate(f"window.FALAS={json.dumps(falas)};window.DUR={DUR};window.ROT={json.dumps(rot)}")
     g.evaluate("document.fonts.load('900 90px Montserrat')")
     # um único script, para as duas partes dividirem as mesmas constantes
-    g.add_script_tag(content=(raiz / "kit/base.js").read_text(encoding="utf-8") + "\n" + (raiz / f"videos/{slug}/cena.js").read_text(encoding="utf-8"))
+    g.add_script_tag(content=(raiz / "kit/base.js").read_text(encoding="utf-8") + "\n" + ((raiz / "kit/dorama.js").read_text(encoding="utf-8") if rot.get("serie") else "") + "\n" + (raiz / f"videos/{slug}/cena.js").read_text(encoding="utf-8"))
     assert not erros, erros
     quadro = lambda t: base64.b64decode(g.evaluate("t=>{draw(t);return document.getElementById('c').toDataURL('image/jpeg',.93).split(',')[1]}", t))
     ts = [0] + [round(f["ini"] + (f["fim"] - f["ini"]) * .75, 2) for f in falas] + [DUR - .05]

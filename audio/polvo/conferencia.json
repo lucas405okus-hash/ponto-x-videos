@@ -1,47 +1,56 @@
 [
  {
+  "voz": "alex",
   "texto": "Você sabia que este animal tem três corações?",
   "ouvido": "Você sabia que este animal tem três corações?",
-  "segundos": 2.71
+  "segundos": 2.79
  },
  {
+  "voz": "alex",
   "texto": "Dois deles levam o sangue até as brânquias.",
   "ouvido": "Dois deles levam o sangue até as branquias.",
-  "segundos": 2.5
+  "segundos": 2.6
  },
  {
+  "voz": "alex",
   "texto": "O maior cuida do resto do corpo.",
   "ouvido": "o maior cuida do resto do corpo.",
   "segundos": 2.01
  },
  {
+  "voz": "alex",
   "texto": "E olha que estranho: esse coração para de bater quando o polvo nada!",
-  "ouvido": "E olha que estranho, esse coração pra te bater quando o polvo nada.",
-  "segundos": 3.56
+  "ouvido": "E olha que estranho, esse coração para de bater quando o povo nada.",
+  "segundos": 3.54
  },
  {
+  "voz": "alex",
   "texto": "Por isso, ele prefere rastejar.",
   "ouvido": "Por isso, ele prefere rastejar.",
-  "segundos": 1.86
+  "segundos": 1.98
  },
  {
+  "voz": "alex",
   "texto": "O sangue dele é azul,",
   "ouvido": "O sangue dele é azul.",
-  "segundos": 1.45
+  "segundos": 1.47
  },
  {
+  "voz": "alex",
   "texto": "porque tem cobre no lugar do ferro.",
   "ouvido": "porque tem cobre no lugar do ferro.",
-  "segundos": 2.07
+  "segundos": 2.09
  },
  {
+  "voz": "alex",
   "texto": "E dois em cada três neurônios ficam nos braços!",
   "ouvido": "E dois em cada três neurônios ficam nos braços.",
-  "segundos": 2.86
+  "segundos": 2.92
  },
  {
+  "voz": "alex",
   "texto": "Qual te surpreendeu mais? Comenta aí!",
-  "ouvido": "Qual te surpreendeu mais? Comenta aí!",
-  "segundos": 2.2
+  "ouvido": "Qual te surpreendeu mais, comenta aí.",
+  "segundos": 2.22
  }
 ]

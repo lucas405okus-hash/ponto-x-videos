@@ -1,0 +1,53 @@
+{
+ "serie": "Poltrona 7",
+ "parte": 3,
+ "de": 3,
+ "clima": "drama",
+ "fim": "Você esperaria por alguém? Comenta!",
+ "falas": [
+  {
+   "voz": "dora",
+   "t": "Era eu quem dirigia naquela noite."
+  },
+  {
+   "voz": "faber",
+   "t": "Um caminhão perdeu o freio. Você virou o volante para o seu lado, para me salvar."
+  },
+  {
+   "voz": "dora",
+   "t": "Ele não vinha me cobrar. Ele vinha me agradecer."
+  },
+  {
+   "voz": "faber",
+   "t": "Mas hoje é a última vez. Amanhã eu vou embora."
+  },
+  {
+   "voz": "dora",
+   "t": "Ele levantou para descer. E, pela primeira vez, eu não abri a porta."
+  },
+  {
+   "voz": "dora",
+   "t": "Saí da rota. Dirigi até o ponto que não existe mais."
+  },
+  {
+   "voz": "dora",
+   "t": "Só tinha um poste, a chuva, e o silêncio."
+  },
+  {
+   "voz": "dora",
+   "t": "A gente se conheceu na poltrona sete. Você derrubou café em mim."
+  },
+  {
+   "voz": "faber",
+   "t": "Nina... eu nunca te contei isso."
+  },
+  {
+   "voz": "dora",
+   "t": "Eu não lembrei de tudo. Mas lembrei do que importava."
+  },
+  {
+   "voz": "dora",
+   "t": "Você esperaria cinco anos por alguém?"
+  }
+ ]
+}
