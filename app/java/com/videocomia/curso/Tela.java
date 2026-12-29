@@ -30,6 +30,7 @@ public class Tela extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setTextZoom(100);
+        s.setMediaPlaybackRequiresUserGesture(false);
         web.addJavascriptInterface(new Ponte(), "Aparelho");
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
