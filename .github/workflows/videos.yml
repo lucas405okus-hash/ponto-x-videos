@@ -25,7 +25,7 @@ jobs:
     needs: lista
     if: needs.lista.outputs.ids != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 12
     strategy: { fail-fast: false, matrix: { id: "${{ fromJSON(needs.lista.outputs.ids) }}" } }
     steps:
       - uses: actions/checkout@v4
