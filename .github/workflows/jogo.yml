@@ -70,17 +70,17 @@ jobs:
           timeout 420 /tmp/g/godot --headless --path . --audio-driver Dummy --fixed-fps 60 -- --teste > /tmp/teste.txt 2>&1 || echo "saiu com erro $?" >> /tmp/teste.txt
           grep -E "OK  |FALHA|RESULTADO|ROTAS|COMECOU|saiu" /tmp/teste.txt || true
           grep -E "ERROR" -A5 /tmp/teste.txt | head -80 || true
+      - name: Publicar o registro
+        env: { TOKEN: "${{ github.token }}" }
+        run: bash ferramentas/publica.sh; grep -q "RESULTADO" /tmp/teste.txt
       - name: Fotografar
         run: |
           cd /tmp/obra
           timeout 1500 xvfb-run -a -s "-screen 0 960x432x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 960x432 --audio-driver Dummy --fixed-fps 10 -- --teste > /tmp/fotos.txt 2>&1 || echo "saiu com erro $?" >> /tmp/fotos.txt
           grep -E "FOTO|TEMPO|COMECOU|ROTAS|RESULTADO|saiu" /tmp/fotos.txt || true
       - name: Publicar as fotos
-        run: |
-          rm -rf /tmp/f && mkdir /tmp/f && cp ~/.local/share/godot/app_userdata/*/*.png /tmp/f/ 2>/dev/null || true
-          cp /tmp/teste.txt /tmp/fotos.txt /tmp/importa2.txt /tmp/f/; tail -200 /tmp/importa.txt > /tmp/f/importa.txt; ls -la /tmp/ph > /tmp/f/modelos.txt
-          cd /tmp/f && git init -q -b fps-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -q -m "Fotos do teste"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fps-fotos
+        env: { TOKEN: "${{ github.token }}" }
+        run: bash ferramentas/publica.sh
       - name: Conferir o teste
         run: grep -q "RESULTADO falhas=0" /tmp/teste.txt
       - name: Gerar o APK
