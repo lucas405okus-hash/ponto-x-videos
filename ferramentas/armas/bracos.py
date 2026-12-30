@@ -111,7 +111,7 @@ def manga(nx, na, x0=.30, x1=.952, fora=0.):
         el = 1 + .07 * np.cos(2 * A_); dob = np.zeros(na)
         for i, (a0, f, k, e_) in enumerate(ND):   # dobras oblíquas
             fz = x * 88 * e_ + k * np.sin(A_ + f) * 1.6 + f; dob += (1 - np.abs(np.sin(fz * .5))) ** 2.2 * (.5 + .5 * np.sin(A_ * k + f * 2)) * .42
-        amp = .0024 + .0040 * np.exp(-((x - .683) / .07) ** 2) + .0034 * np.exp(-((x - .905) / .035) ** 2); amp *= 1 - suave(x, .930, .940)
+        amp = .0036 + .0060 * np.exp(-((x - .683) / .07) ** 2) + .0056 * np.exp(-((x - .905) / .035) ** 2); amp *= 1 - suave(x, .930, .940)
         an.append(np.c_[np.full(na, x), c[0] + np.cos(A_) * (r * el + dob * amp - amp * .8 + fora), c[1] + np.sin(A_) * (r * el + dob * amp - amp * .8 + fora)])
     return an
 an = manga(54, 28); c = an[-1].mean(0)   # barra virada para dentro

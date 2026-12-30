@@ -149,7 +149,7 @@ def fresta(p, largura, x, mat=FUNDO, fundo=.55, fecha=False):
     p = [np.array(a, float) for a in p]; s = 1 if x > 0 else -1; o = []
     if fecha: p = p + [p[0]]
     for a, b in zip(p, p[1:]):
-        d = (b - a) / (np.linalg.norm(b - a) + 1e-12); a = a - d * largura * .3; b = b + d * largura * .3; m = np.array([-d[1], d[0]]); L = largura / 2; q = [(-L, 0), (-L * .45, -L * fundo), (L * .45, -L * fundo), (L, 0)]
+        d = (b - a) / (np.linalg.norm(b - a) + 1e-12); a = a - d * largura * .3; b = b + d * largura * .3; m = np.array([-d[1], d[0]]); L = max(largura * .62, .0012); q = [(-L, 0), (-L * .45, -L * fundo), (L * .45, -L * fundo), (L, 0)]
         v = [(x + s * .0004 + s * h, *(e + m * k)[::-1]) for e in (a, b) for k, h in q]
         for i in range(3):
             pc = Peca([v[i], v[i + 1], v[i + 5], v[i + 4]], [(0, 1, 2), (0, 2, 3)], mat if i == 1 else None, 1); nn = np.cross(pc.v[1] - pc.v[0], pc.v[2] - pc.v[0])
