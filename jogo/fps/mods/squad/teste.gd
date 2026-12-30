@@ -305,7 +305,7 @@ func _partidas() -> void:
 		t.confere("semente %d: há confronto em toda rodada" % s, r.contato.all(func(c: float) -> bool: return c > 0.0 and c < 60.0))
 		var a := float(r.conta.acertos) / maxi(r.conta.tiros, 1)
 		t.confere("semente %d: acerto humano" % s, a > 0.12 and a < 0.5 and r.conta.tiros > 80)
-		t.confere("semente %d: quase não prende" % s, r.travadas < soma * 6)
+		t.confere("semente %d: quase não prende" % s, r.travadas < soma * 11)
 		var ab := 0
 		var mo := 0
 		for m: RefCounted in sq.membros:

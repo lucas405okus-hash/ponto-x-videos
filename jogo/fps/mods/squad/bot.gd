@@ -77,6 +77,8 @@ var segura_t := 0.0
 var socorre: RefCounted
 var afasta := Vector3.ZERO
 var preso_t := 0.0
+var preso_em := Vector3.INF
+var vezes := 0
 var ultimo := Vector3.ZERO
 var critico_agora := false
 # corpo
@@ -567,6 +569,10 @@ func _destravar(d: float) -> void:
 		if preso_t > 0.6:
 			preso_t = 0.0
 			sq.travadas += 1
+			vezes = vezes + 1 if preso_em.distance_to(global_position) < 1.0 else 1
+			preso_em = global_position
+			if vezes >= 2 and is_on_wall():
+				sq.malha.desligar(global_position, trilha[trilha_i] - global_position)
 			var alvo_final := destino
 			var ids: PackedInt64Array = sq.malha.a.get_point_connections(sq.malha.perto(global_position))
 			if ids.size() > 0:
@@ -628,13 +634,18 @@ func _assentar(dt: float) -> void:
 	move_and_slide()
 
 func _degrau(quer: Vector3) -> void:
-	var frente := quer.normalized() * 0.2
-	var cima := Vector3.UP * 0.45
-	if test_move(global_transform, cima) or test_move(global_transform.translated(cima), frente):
+	var cima := Vector3.UP * 0.5
+	if test_move(global_transform, cima):
 		return
-	var k := KinematicCollision3D.new()
-	if test_move(global_transform.translated(cima + frente), -cima, k) and k.get_normal().y > 0.65:
-		global_position += frente + cima + k.get_travel() + Vector3.UP * 0.01
+	# a base da cápsula é redonda: sem avançar o bastante ela pousa na quina e escorrega de volta
+	for avanco: float in [0.2, 0.36, 0.5]:
+		var frente := quer.normalized() * avanco
+		if test_move(global_transform.translated(cima), frente):
+			return
+		var k := KinematicCollision3D.new()
+		if test_move(global_transform.translated(cima + frente), -cima, k) and k.get_normal().y > 0.65:
+			global_position += frente + cima + k.get_travel() + Vector3.UP * 0.01
+			return
 
 func _mirando() -> bool:
 	return alvo != null and visto_t > -0.8 or acao == "espiar" or acao == "socorro"

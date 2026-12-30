@@ -51,7 +51,20 @@ func _passa(de: Vector3, ate: Vector3) -> bool:
 	q.transform.origin = de + Vector3.UP * 1.1
 	q.motion = ate - de
 	q.collision_mask = 1
-	return g.mundo.get_world_3d().direct_space_state.cast_motion(q)[0] >= 0.999
+	var esp: PhysicsDirectSpaceState3D = g.mundo.get_world_3d().direct_space_state
+	if esp.cast_motion(q)[0] < 0.999:
+		return false
+	# rampa passa, degrau alto (caixa, mureta) não
+	if absf(de.y - ate.y) > 0.4:
+		var n := ceili(de.distance_to(ate) / 0.15)
+		var y := de.y
+		for i in range(1, n + 1):
+			var p := de.lerp(ate, float(i) / n)
+			var r := esp.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(p.x, maxf(de.y, ate.y) + 0.6, p.z), Vector3(p.x, minf(de.y, ate.y) - 0.6, p.z), 1))
+			if r.is_empty() or absf(r.position.y - y) > 0.45:
+				return false
+			y = r.position.y
+	return true
 
 func montar(b0: Vector3, b1: Vector3) -> void:
 	_t0 = Time.get_ticks_usec()
@@ -202,13 +215,28 @@ func perto(p: Vector3) -> int:
 
 func reto(de: Vector3, ate: Vector3) -> bool:
 	var d := de.distance_to(ate)
-	var n := ceili(d / (passo * 0.45))
-	for i in range(1, n):
+	var n := ceili(d / (passo * 0.3))
+	var antes := -1
+	for i in range(0, n + 1):
 		var p := de.lerp(ate, float(i) / n)
 		var id := vizinho(_cela(p), Vector2i.ZERO, p.y)
 		if id < 0 or a.is_point_disabled(id):
 			return false
+		# parede fina: as duas celas existem, mas não há passagem entre elas
+		if antes >= 0 and id != antes and not a.are_points_connected(antes, id):
+			return false
+		antes = id
 	return true
+
+# ligação que se mostrou bloqueada na prática sai da malha
+func desligar(p: Vector3, rumo: Vector3) -> void:
+	var id := perto(p)
+	rumo.y = 0.0
+	for k in a.get_point_connections(id):
+		var v := pos[k] - p
+		v.y = 0.0
+		if v.normalized().dot(rumo.normalized()) > 0.8 and a.get_point_connections(id).size() > 2:
+			a.disconnect_points(id, k)
 
 func caminho(de: Vector3, ate: Vector3) -> PackedVector3Array:
 	var bruto := a.get_point_path(perto(de), perto(ate), true)
