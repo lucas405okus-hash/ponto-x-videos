@@ -1,0 +1,42 @@
+ASSA pistol 0s escondidas 0 de 4030
+ASSA pistol 0s escondidas 0 de 444
+ASSA pistol 0s triangulos 2928
+ASSA pistol 0s ilhas
+ASSA pistol 35s uv ocupado 51% faixa 0.0029999537 0.9939278
+ASSA pistol 35s modelos 2928 repetidos 550
+ASSA pistol 35s materiais [0, 1, 2, 3, 4, 5, 6, 8]
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Fra:1 Mem:293.45M (Peak 293.45M) | Time:499620:21:43.67 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:293.45M (Peak 293.45M) | Time:499620:21:43.67 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:293.71M (Peak 293.71M) | Time:499620:21:43.67 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:293.70M (Peak 293.71M) | Time:499620:21:43.67 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading cor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA pistol 68s passe cor media [0.097 0.077 0.076]
+Fra:1 Mem:357.51M (Peak 838.55M) | Time:499620:22:16.41 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:357.51M (Peak 838.55M) | Time:499620:22:16.41 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:357.72M (Peak 838.55M) | Time:499620:22:16.42 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:357.72M (Peak 838.55M) | Time:499620:22:16.42 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading orm
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA pistol 144s passe orm media [0.629 0.484 0.29 ]
+Fra:1 Mem:421.51M (Peak 902.57M) | Time:499620:23:32.66 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:421.51M (Peak 902.57M) | Time:499620:23:32.66 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:421.72M (Peak 902.57M) | Time:499620:23:32.66 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:421.71M (Peak 902.57M) | Time:499620:23:32.66 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading nor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA pistol 151s passe nor media [0.5   0.5   0.998]
+Fra:1 Mem:630.18M (Peak 966.03M) | Time:499620:23:39.96 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:630.18M (Peak 966.03M) | Time:499620:23:39.96 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | detalhe
+Fra:1 Mem:630.26M (Peak 966.03M) | Time:499620:23:39.96 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:630.25M (Peak 966.03M) | Time:499620:23:39.96 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading dmask
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA pistol 152s passe dmask media [0.014 0.006 0.   ]
+Fra:1 Mem:694.18M (Peak 1174.50M) | Time:499620:23:40.70 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:694.18M (Peak 1174.50M) | Time:499620:23:40.70 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | detalhe
+Fra:1 Mem:694.26M (Peak 1174.50M) | Time:499620:23:40.70 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:694.25M (Peak 1174.50M) | Time:499620:23:40.70 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading dnor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA pistol 153s passe dnor media [0.5   0.5   0.999]
+ASSA pistol 153s detalhe cobre 1.36%
+ASSA pistol 155s PRONTO
+
+Blender quit

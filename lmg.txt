@@ -1,0 +1,42 @@
+ASSA lmg 1s escondidas 0 de 15512
+ASSA lmg 1s escondidas 0 de 1444
+ASSA lmg 1s triangulos 6968
+ASSA lmg 1s ilhas
+ASSA lmg 14s uv ocupado 42% faixa 0.002999939 0.9923149
+ASSA lmg 14s modelos 6968 repetidos 7050
+ASSA lmg 14s materiais [0, 1, 2, 3, 4, 5, 6]
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Fra:1 Mem:293.82M (Peak 293.82M) | Time:499620:20:50.44 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:293.82M (Peak 293.82M) | Time:499620:20:50.44 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:295.52M (Peak 296.70M) | Time:499620:20:50.44 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:295.52M (Peak 296.70M) | Time:499620:20:50.44 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading cor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA lmg 43s passe cor media [0.084 0.081 0.076]
+Fra:1 Mem:358.42M (Peak 841.80M) | Time:499620:21:19.59 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:358.42M (Peak 841.80M) | Time:499620:21:19.59 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:359.53M (Peak 841.80M) | Time:499620:21:19.59 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:359.53M (Peak 841.80M) | Time:499620:21:19.59 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading orm
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA lmg 111s passe orm media [0.594 0.497 0.374]
+Fra:1 Mem:422.42M (Peak 905.81M) | Time:499620:22:27.35 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:422.42M (Peak 905.81M) | Time:499620:22:27.35 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:423.53M (Peak 905.81M) | Time:499620:22:27.35 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:423.53M (Peak 905.81M) | Time:499620:22:27.35 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading nor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA lmg 118s passe nor media [0.501 0.501 0.999]
+Fra:1 Mem:631.46M (Peak 968.56M) | Time:499620:22:34.35 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:631.46M (Peak 968.56M) | Time:499620:22:34.35 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | detalhe
+Fra:1 Mem:632.23M (Peak 968.56M) | Time:499620:22:34.36 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:632.23M (Peak 968.56M) | Time:499620:22:34.36 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading dmask
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA lmg 119s passe dmask media [0.004 0.002 0.   ]
+Fra:1 Mem:695.46M (Peak 1177.01M) | Time:499620:22:34.87 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:695.46M (Peak 1177.01M) | Time:499620:22:34.87 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | detalhe
+Fra:1 Mem:696.23M (Peak 1177.01M) | Time:499620:22:34.87 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:696.23M (Peak 1177.01M) | Time:499620:22:34.87 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading dnor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA lmg 119s passe dnor media [0.5 0.5 1. ]
+ASSA lmg 119s detalhe cobre 0.39%
+ASSA lmg 121s PRONTO
+
+Blender quit

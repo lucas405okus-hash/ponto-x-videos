@@ -1,0 +1,42 @@
+ASSA shotgun 1s escondidas 0 de 12272
+ASSA shotgun 1s escondidas 0 de 312
+ASSA shotgun 1s triangulos 5467
+ASSA shotgun 1s ilhas
+ASSA shotgun 6s uv ocupado 34% faixa 0.002999953 0.9970001
+ASSA shotgun 6s modelos 5467 repetidos 4925
+ASSA shotgun 6s materiais [0, 1, 2, 3, 4, 6]
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Fra:1 Mem:292.19M (Peak 292.19M) | Time:499620:20:32.12 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:292.19M (Peak 292.19M) | Time:499620:20:32.12 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:293.39M (Peak 294.14M) | Time:499620:20:32.13 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:293.39M (Peak 294.14M) | Time:499620:20:32.13 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading cor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA shotgun 26s passe cor media [0.079 0.063 0.061]
+Fra:1 Mem:356.61M (Peak 839.15M) | Time:499620:20:52.14 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:356.62M (Peak 839.15M) | Time:499620:20:52.14 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:357.40M (Peak 839.15M) | Time:499620:20:52.14 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:357.40M (Peak 839.15M) | Time:499620:20:52.14 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading orm
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA shotgun 71s passe orm media [0.522 0.451 0.304]
+Fra:1 Mem:420.61M (Peak 903.16M) | Time:499620:21:36.81 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:420.61M (Peak 903.16M) | Time:499620:21:36.81 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:421.40M (Peak 903.16M) | Time:499620:21:36.81 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:421.40M (Peak 903.16M) | Time:499620:21:36.81 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading nor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA shotgun 75s passe nor media [0.5 0.5 1. ]
+Fra:1 Mem:629.46M (Peak 966.17M) | Time:499620:21:41.38 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:629.46M (Peak 966.17M) | Time:499620:21:41.38 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | detalhe
+Fra:1 Mem:630.00M (Peak 966.17M) | Time:499620:21:41.38 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:629.99M (Peak 966.17M) | Time:499620:21:41.38 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading dmask
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA shotgun 76s passe dmask media [0.001 0.    0.   ]
+Fra:1 Mem:693.46M (Peak 1174.56M) | Time:499620:21:41.77 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | sombra
+Fra:1 Mem:693.46M (Peak 1174.56M) | Time:499620:21:41.77 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | detalhe
+Fra:1 Mem:694.00M (Peak 1174.56M) | Time:499620:21:41.77 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:693.99M (Peak 1174.56M) | Time:499620:21:41.77 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading dnor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA shotgun 76s passe dnor media [0.5 0.5 1. ]
+ASSA shotgun 76s detalhe cobre 0.10%
+ASSA shotgun 78s PRONTO
+
+Blender quit

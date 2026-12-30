@@ -1,0 +1,23 @@
+ASSA bracos 0s triangulos 10148
+ASSA bracos 0s ilhas
+ASSA bracos 14s uv ocupado 55% faixa 0.0029999653 0.99629337
+ASSA bracos 14s materiais [2, 4, 7, 8, 10, 11, 12]
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Fra:1 Mem:295.02M (Peak 295.02M) | Time:499620:20:48.10 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:295.55M (Peak 296.15M) | Time:499620:20:48.10 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:295.54M (Peak 296.15M) | Time:499620:20:48.10 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading cor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA bracos 65s passe cor media [0.048 0.043 0.035]
+Fra:1 Mem:359.03M (Peak 842.02M) | Time:499620:21:38.28 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:359.56M (Peak 842.02M) | Time:499620:21:38.29 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:359.55M (Peak 842.02M) | Time:499620:21:38.29 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading orm
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA bracos 169s passe orm media [0.703 0.747 0.003]
+Fra:1 Mem:423.04M (Peak 906.03M) | Time:499620:23:22.25 | Mem:0.00M, Peak:0.00M | Scene | Synchronizing object | baixo
+Fra:1 Mem:423.56M (Peak 906.03M) | Time:499620:23:22.26 | Mem:0.00M, Peak:0.00M | Scene | Initializing
+Fra:1 Mem:423.56M (Peak 906.03M) | Time:499620:23:22.26 | Mem:0.00M, Peak:0.00M | Scene | Updating Images | Loading nor
+Info: Baking map saved to internal image, save it externally or pack it
+ASSA bracos 196s passe nor media [0.499 0.5   0.991]
+ASSA bracos 197s PRONTO
+
+Blender quit
