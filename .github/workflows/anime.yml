@@ -1,0 +1,34 @@
+name: Personagens anime (Cycles)
+on:
+  push: { branches: [personagens-anime], paths: [render.py, compoe.py, gente.py, qualidade.env] }
+permissions: { contents: write }
+concurrency: { group: personagens-anime, cancel-in-progress: true }
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { nome: [lince, falcao, marreta, faisca, sentinela, colosso] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: "~/pac\n~/bl", key: pac-2 }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null; pip install -q numpy scipy pillow
+          [ -x ~/bl/blender ] || { mkdir -p ~/bl; curl -fsSL --retry 5 https://download.blender.org/release/Blender4.5/blender-4.5.4-linux-x64.tar.xz | tar -xJ -C ~/bl --strip-components=1; }
+      - run: |
+          source qualidade.env; export FATOR ESCALA COSTAS; mkdir -p /tmp/s /tmp/o; N=${{ matrix.nome }}; set -o pipefail
+          python3 exporta.py $N /tmp/s 2>&1 | tee /tmp/o/$N.txt
+          ~/bl/blender -b -P render.py --python-exit-code 1 -- $N /tmp/s > /tmp/l.txt 2>&1 || true; grep -E "PRONTO|Error|error|line " /tmp/l.txt | head -20 | tee -a /tmp/o/$N.txt
+          python3 compoe.py $N /tmp/s 2>&1 | tail -5; cp /tmp/s/$N_*.jpg /tmp/s/*.jpg /tmp/o/ 2>/dev/null || true
+          if [ -f leve.py ]; then ~/bl/blender -b -P leve.py --python-exit-code 1 -- $N /tmp/s >> /tmp/l2.txt 2>&1 || true; grep -E "LEVE|Error|line " /tmp/l2.txt | tail -20 | tee -a /tmp/o/$N.txt; python3 glb.py $N /tmp/s /tmp/o 2>&1 | tail -20 | tee -a /tmp/o/$N.txt; fi; ls -la /tmp/o
+      - uses: actions/upload-artifact@v4
+        with: { name: "anime-${{ matrix.nome }}", path: /tmp/o, retention-days: 7 }
+  juntar:
+    needs: gerar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: s, merge-multiple: true }
+      - run: |
+          mkdir -p o/anime && cp s/* o/anime/; cd o && git init -q -b personagens-anime-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Personagens anime" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" personagens-anime-fotos

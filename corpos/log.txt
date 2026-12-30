@@ -1,0 +1,7 @@
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+CORPO lince (53514, 3) (53512, 4) alt 1.870 ombro 0.414
+CORPO falcao (53514, 3) (53512, 4) alt 1.843 ombro 0.410
+CORPO marreta (53514, 3) (53512, 4) alt 1.931 ombro 0.423
+CORPO faisca (53514, 3) (53512, 4) alt 1.778 ombro 0.398
+CORPO sentinela (53514, 3) (53512, 4) alt 1.921 ombro 0.420
+CORPO colosso (53514, 3) (53512, 4) alt 2.396 ombro 0.490
