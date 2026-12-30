@@ -1,6 +1,13 @@
 Info: Applied modifier was not first, result may not be as expected
 PESSOA lince 53514 altura 1.85
 JOGO     5s montado
+   pele aspereza False 0.46000000834465027
+   pele aspereza False 0.46000000834465027
+   pele aspereza False 0.46000000834465027
+   pele aspereza False 0.46000000834465027
+   pele aspereza False 0.46000000834465027
+   pele aspereza False 0.46000000834465027
+   pele aspereza False 0.46000000834465027
    item lince None 17229 ['ARMATURE']
    item lince.low-poly eyes 86 ['ARMATURE']
    item lince.elvs_french_braid_variation hair 4076 ['ARMATURE']
@@ -40,16 +47,85 @@ JOGO     5s montado
    item lince_cotovelo_r None 143 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
    item lince_lenco None 1530 ['ARMATURE', 'SOLIDIFY']
 JOGO     5s médias 137780
-JOGO     6s visível 121688
+JOGO     7s visível 128338
+   peça lince                               17229  27768 ->  3599
+   peça lince.low-poly                         86    172 ->   172
+   peça lince.elvs_french_braid_variation       0   8152 ->  2299
+   peça lince_camisa                         9933  18494 ->  1365
+   peça lince_calca                          5114  10216 ->  1525
+   peça lince_luvas                         13388  26776 ->  1900
+   peça lince_botas                          9532  18748 ->   899
+   peça lince_cano                            400    800 ->   280
+   peça lince_colete                         3748   6588 ->   742
+   peça lince_placa_frente                    372    740 ->   592
+   peça lince_placa_costas                    372    740 ->   584
+   peça lince_carregador0                     258    454 ->   211
+   peça lince_carregador1                     258    512 ->   230
+   peça lince_carregador2                     258    450 ->   210
+   peça lince_bolso1                           18     36 ->    36
+   peça lince_bolso-1                          18     36 ->    36
+   peça lince_radio                            58    196 ->   156
+   peça lince_emblema                           6     12 ->    12
+   peça lince_tras1                            18     36 ->    36
+   peça lince_tras-1                           18     36 ->    36
+   peça lince_cinto                           306    612 ->   207
+   peça lince_fivela                           12     24 ->    24
+   peça lince_cinto1-0.1                       18     36 ->    36
+   peça lince_cinto10.1                        18     36 ->    36
+   peça lince_cinto-10.11                      18     36 ->    36
+   peça lince_coldre                           18     36 ->    36
+   peça lince_cinta0                           31     62 ->    16
+   peça lince_cinta1                           25     50 ->    13
+   peça lince_cargo1                          252    502 ->   342
+   peça lince_cargo-1                         252    502 ->   342
+   peça lince_divisa                          126    252 ->    82
+   peça lince_joelho_l                        171    342 ->   152
+   peça lince_joelho2_l                        59    118 ->    52
+   peça lince_cotovelo_l                      205    410 ->   103
+   peça lince_joelho_r                        171    342 ->   152
+   peça lince_joelho2_r                        59    118 ->    52
+   peça lince_cotovelo_r                      205    410 ->   104
+   peça lince_lenco                          1744   3488 ->   275
+JOGO     8s junto 16982
+JOGO    21s UV aproveitamento 0.54
 Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-Traceback (most recent call last):
-  File "/home/runner/work/ponto-x-videos/ponto-x-videos/jogo.py", line 252, in <module>
-    faz_leve(NOME, itens, 17000, fixo, esc, rig=p.r, cabeca=0 if not robo else None, sobre=sobre)
-  File "/home/runner/work/ponto-x-videos/ponto-x-videos/jogo.py", line 135, in faz_leve
-    for i, m in viva: a = tris(m); reduz(m, alvos[i]); print("   peça %-34s %6d %6d -> %5d" % (ch(m), m["antes"], a, tris(m)))
-                                                                                                      ~^^^^^^^^^
-KeyError: 'bpy_struct[key]: key "antes" not found'
-   peça lince                               17229  26068 ->  3600
-   peça lince.low-poly                         86    140 ->   140
+JOGO    35s assou orm
+JOGO    49s assou cor
+JOGO    65s assou normal
+JOGO    65s assou alfa
+JOGO    65s cobertura 0.53
+   pintura lince.eyebrow010 215.0964813232422
+   pintura lince.eyelashes02 329.41839599609375
+JOGO    80s oclusão
+Info: 1103 vertex weights limited
+   sem peso: 0
+INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+12:15:30 | INFO: Starting glTF 2.0 export
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:15:30 | INFO: Extracting primitive: lince
+12:15:30 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:15:30 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:15:30 | INFO: Primitives created: 1
+12:15:30 | INFO: Finished glTF 2.0 export in 0.0993051528930664 s
+
+JOGO    91s PRONTO lince tris 16982 vértices 10918 MB 2.77
 
 Blender quit

@@ -64,70 +64,70 @@
    item colosso_reator2 None 24 ['BEVEL', 'ARMATURE']
    item colosso_canhao1 None 58 ['BEVEL', 'ARMATURE']
    item colosso_canhao-1 None 58 ['BEVEL', 'ARMATURE']
-JOGO     6s médias 154560
-JOGO     9s visível 104092
-   peça colosso                             21377    766 ->   766
-   peça colosso_fibra                       15852  26376 ->  2398
-   peça colosso_cranio                       2081   2896 ->   385
-   peça colosso_fronte                       1033   2060 ->   187
+JOGO     5s médias 154560
+JOGO     9s visível 108084
+   peça colosso                             21377    916 ->   916
+   peça colosso_fibra                       15852  28890 ->  2444
+   peça colosso_cranio                       2081   3268 ->   400
+   peça colosso_fronte                       1033   2066 ->   179
    peça colosso_crista1                       131    262 ->    40
    peça colosso_crista-1                      131    262 ->    40
-   peça colosso_topo                         1033   2058 ->   239
-   peça colosso_face                          667   1066 ->   118
-   peça colosso_aro0                           26     92 ->    68
-   peça colosso_lente0                         26     92 ->    46
+   peça colosso_topo                         1033   2066 ->   230
+   peça colosso_face                          667   1262 ->   122
+   peça colosso_aro0                           26     92 ->    66
+   peça colosso_lente0                         26     92 ->    44
    peça colosso_aro1                           26     92 ->    34
    peça colosso_lente1                         26     92 ->    22
    peça colosso_aro2                           26     92 ->    34
    peça colosso_lente2                         26     92 ->    22
-   peça colosso_aro3                           26     92 ->    24
-   peça colosso_lente3                         26     92 ->    16
-   peça colosso_aro4                           26     92 ->    24
-   peça colosso_lente4                         26     92 ->    16
-   peça colosso_mascara                       737   1474 ->   164
+   peça colosso_aro3                           26     92 ->    22
+   peça colosso_lente3                         26     92 ->    14
+   peça colosso_aro4                           26     92 ->    22
+   peça colosso_lente4                         26     92 ->    14
+   peça colosso_mascara                       737   1474 ->   157
    peça colosso_grelha10                       40     80 ->    15
-   peça colosso_grelha-10                      40     80 ->    16
+   peça colosso_grelha-10                      40     80 ->    14
    peça colosso_grelha11                       40     80 ->    15
-   peça colosso_grelha-11                      40     80 ->    16
-   peça colosso_grelha12                       40     80 ->    16
-   peça colosso_grelha-12                      40     80 ->    16
+   peça colosso_grelha-11                      40     80 ->    14
+   peça colosso_grelha12                       40     80 ->    15
+   peça colosso_grelha-12                      40     80 ->    14
    peça colosso_ouvido1                        58    104 ->   104
-   peça colosso_ledc1                          26     92 ->    18
-   peça colosso_pistao10.028                   52     92 ->    48
-   peça colosso_pistao1-0.004                  52     92 ->    48
+   peça colosso_ledc1                          26     92 ->    16
+   peça colosso_pistao10.028                   52    184 ->    84
+   peça colosso_pistao1-0.004                  52    184 ->    84
    peça colosso_ouvido-1                       58    104 ->   104
-   peça colosso_ledc-1                         26     92 ->    18
-   peça colosso_pistao-10.028                  52     92 ->    48
-   peça colosso_pistao-1-0.004                 52     92 ->    48
-   peça colosso_peito                        2466   4932 ->   684
-   peça colosso_dorso                        1258   1846 ->   490
-   peça colosso_abd0                          202    404 ->   159
-   peça colosso_abd1                          288    576 ->   227
-   peça colosso_abd2                          196    392 ->   161
-   peça colosso_bacia                         494    988 ->   383
-   peça colosso_gola                          316    632 ->    99
-   peça colosso_ombro_l                       328    656 ->   294
-   peça colosso_biceps_l                      344    688 ->   332
-   peça colosso_antebraco_l                   556   1112 ->   402
-   peça colosso_punho_l                       246    492 ->   132
-   peça colosso_coxa_l                        350    700 ->   462
-   peça colosso_coxa2_l                       150    300 ->   202
-   peça colosso_joelho_l                      215    430 ->   259
-   peça colosso_canela_l                      513   1026 ->   610
-   peça colosso_ledb_l                         44     88 ->    38
-   peça colosso_ombro_r                       328    656 ->   294
-   peça colosso_biceps_r                      344    688 ->   332
-   peça colosso_antebraco_r                   556   1112 ->   401
-   peça colosso_punho_r                       245    490 ->   131
-   peça colosso_coxa_r                        350    700 ->   461
-   peça colosso_coxa2_r                       150    300 ->   202
-   peça colosso_joelho_r                      215    430 ->   259
-   peça colosso_canela_r                      513   1026 ->   610
-   peça colosso_ledb_r                         44     86 ->    39
-   peça colosso_pes                          8782  17458 ->   999
-   peça colosso_maos                        12737  25276 ->  1899
+   peça colosso_ledc-1                         26     92 ->    16
+   peça colosso_pistao-10.028                  52    184 ->    84
+   peça colosso_pistao-1-0.004                 52    184 ->    84
+   peça colosso_peito                        2466   4932 ->   654
+   peça colosso_dorso                        1258   1952 ->   486
+   peça colosso_abd0                          202    404 ->   153
+   peça colosso_abd1                          288    576 ->   218
+   peça colosso_abd2                          196    392 ->   155
+   peça colosso_bacia                         494    988 ->   365
+   peça colosso_gola                          316    632 ->    94
+   peça colosso_ombro_l                       328    656 ->   280
+   peça colosso_biceps_l                      344    688 ->   318
+   peça colosso_antebraco_l                   556   1112 ->   385
+   peça colosso_punho_l                       246    492 ->   126
+   peça colosso_coxa_l                        350    700 ->   442
+   peça colosso_coxa2_l                       150    300 ->   194
+   peça colosso_joelho_l                      215    430 ->   248
+   peça colosso_canela_l                      513   1026 ->   584
+   peça colosso_ledb_l                         44     88 ->    36
+   peça colosso_ombro_r                       328    656 ->   281
+   peça colosso_biceps_r                      344    688 ->   318
+   peça colosso_antebraco_r                   556   1112 ->   385
+   peça colosso_punho_r                       245    490 ->   126
+   peça colosso_coxa_r                        350    700 ->   441
+   peça colosso_coxa2_r                       150    300 ->   194
+   peça colosso_joelho_r                      215    430 ->   249
+   peça colosso_canela_r                      513   1026 ->   584
+   peça colosso_ledb_r                         44     88 ->    36
+   peça colosso_pes                          8782  17530 ->  1000
+   peça colosso_maos                        12737  25474 ->  1900
    peça colosso_nucleo                         52    184 ->   184
-   peça colosso_nucleo2                        26     92 ->    76
+   peça colosso_nucleo2                        26     92 ->    74
    peça colosso_tubo1                          52    184 ->   184
    peça colosso_grade1                         30     60 ->    60
    peça colosso_tubo-1                         52    184 ->   184
@@ -136,65 +136,65 @@ JOGO     9s visível 104092
    peça colosso_reator2                        24     48 ->    48
    peça colosso_canhao1                        58    196 ->   196
    peça colosso_canhao-1                       58    196 ->   196
-JOGO    10s junto 16946
-JOGO    31s UV aproveitamento 0.52
+JOGO    10s junto 16947
+JOGO    34s UV aproveitamento 0.51
 Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-JOGO    78s assou orm
-JOGO   124s assou cor
-JOGO   172s assou normal
-JOGO   178s assou luz
-JOGO   179s cobertura 0.51
-JOGO   192s oclusão
-Info: 1287 vertex weights limited
+JOGO    69s assou orm
+JOGO   104s assou cor
+JOGO   140s assou normal
+JOGO   145s assou luz
+JOGO   145s cobertura 0.50
+JOGO   155s oclusão
+Info: 1250 vertex weights limited
    sem peso: 0
 INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-12:11:14 | INFO: Starting glTF 2.0 export
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:11:14 | INFO: Extracting primitive: colosso
-12:11:14 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-12:11:14 | INFO: Primitives created: 1
-12:11:14 | INFO: Finished glTF 2.0 export in 0.0925285816192627 s
+12:17:18 | INFO: Starting glTF 2.0 export
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:17:18 | INFO: Extracting primitive: colosso
+12:17:18 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:17:18 | INFO: Primitives created: 1
+12:17:18 | INFO: Finished glTF 2.0 export in 0.07980895042419434 s
 
-JOGO   210s PRONTO colosso tris 16946 vértices 10086 MB 1.93
+JOGO   170s PRONTO colosso tris 16947 vértices 9913 MB 1.92
 
 Blender quit
