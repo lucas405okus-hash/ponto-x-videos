@@ -15,7 +15,7 @@ signal deslizou
 signal escalou(altura_beirada: float)
 signal caiu(dano: float)
 
-const BRACOS: PackedScene = preload("res://fps/recursos/fps_demo_arms.glb")
+const BRACOS: PackedScene = preload("res://fps/recursos/armas/armas.glb")
 const CLARAO: Texture2D = preload("res://fps/recursos/muzzle_flash_fps_1.png")
 const FURO: Texture2D = preload("res://fps/recursos/decal_bullethole_1.png")
 const EXPLOSAO: PackedScene = preload("res://enemies/red_robot/laser/impact_effect/impact_effect.tscn")
@@ -187,21 +187,19 @@ func _ready() -> void:
 	bracos = BRACOS.instantiate()
 	suporte.add_child(bracos)
 	anim = bracos.find_child("AnimationPlayer", true, false)
-	var mb := material_arma(false)
-	mb.set_shader_parameter("corte", 0.4)
-	var mm := material_arma(true)
-	mm.set_shader_parameter("corte", 0.4)
+	var peles := {}
 	for m: MeshInstance3D in bracos.find_children("*", "MeshInstance3D", true, false):
 		m.layers = 2
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		m.extra_cull_margin = 4.0
-		if m.name.begins_with("fps_arms"):
-			m.material_override = mb
-		else:
-			m.material_override = mm
-			m.mesh = malha_hd(m.name, m.mesh)
+		m.gi_mode = GeometryInstance3D.GI_MODE_DISABLED  # a luz assada do cenário pintava o metal de laranja
+		var de := "bracos" if m.name.begins_with("fps_arms") else str(m.name).trim_suffix("_ammo")
+		if not peles.has(de):
+			peles[de] = material_arma(de != "bracos", de)
+			peles[de].set_shader_parameter("corte", 0.4)
+		m.material_override = peles[de]
 	# luzes só da arma, para ela não sumir nos cantos escuros
-	for l: Array in [[Vector3(-0.6, 0.5, 0.3), Color(1.0, 0.72, 0.45), 0.55], [Vector3(0.9, 0.35, -0.7), Color(0.45, 0.85, 1.0), 0.45]]:
+	for l: Array in [[Vector3(-0.6, 0.5, 0.3), Color(1.0, 0.88, 0.74), 0.4], [Vector3(0.9, 0.35, -0.7), Color(0.45, 0.85, 1.0), 0.4]]:
 		var o := OmniLight3D.new()
 		o.position = l[0]
 		o.light_color = l[1]
@@ -245,30 +243,25 @@ func _ready() -> void:
 		municao[k] = Dados.ARMAS[k].pente
 		reservas[k] = Dados.ARMAS[k].reserva
 
-static func material_arma(metal: bool) -> ShaderMaterial:
+const PELES := {
+	"bracos": ["res://fps/recursos/armas/bracos_cor.jpg", "res://fps/recursos/armas/bracos_normal.png", "res://fps/recursos/armas/bracos_orm.jpg"],
+	"pistol": ["res://fps/recursos/armas/pistol_cor.jpg", "res://fps/recursos/armas/pistol_normal.png", "res://fps/recursos/armas/pistol_orm.jpg"],
+	"assualt": ["res://fps/recursos/armas/assualt_cor.jpg", "res://fps/recursos/armas/assualt_normal.png", "res://fps/recursos/armas/assualt_orm.jpg"],
+	"lmg": ["res://fps/recursos/armas/lmg_cor.jpg", "res://fps/recursos/armas/lmg_normal.png", "res://fps/recursos/armas/lmg_orm.jpg"],
+	"shotgun": ["res://fps/recursos/armas/shotgun_cor.jpg", "res://fps/recursos/armas/shotgun_normal.png", "res://fps/recursos/armas/shotgun_orm.jpg"],
+	"rifle": ["res://fps/recursos/armas/rifle_cor.jpg", "res://fps/recursos/armas/rifle_normal.png", "res://fps/recursos/armas/rifle_orm.jpg"],
+}
+static func material_arma(metal: bool, nome := "assualt") -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://fps/arma.gdshader")
-	m.set_shader_parameter("paleta", preload("res://fps/recursos/fps_demo_texture.png"))
-	var base := "metal" if metal else "tecido"
-	m.set_shader_parameter("ruido", textura(base + "_rough.jpg", ruido(false)))
-	m.set_shader_parameter("relevo", textura(base + "_nor.jpg", ruido(true)))
+	for i in 3:
+		m.set_shader_parameter(["cor", "normal", "orm"][i], load(PELES[nome][i]))
+	m.set_shader_parameter("brilho", 0.62)
+	m.set_shader_parameter("detalhe", textura(("metal" if metal else "tecido") + "_nor.jpg", ruido(true)))
 	if not metal:
-		m.set_shader_parameter("metal", 0.0)
-		m.set_shader_parameter("aspereza", 0.88)
 		m.set_shader_parameter("escala", 9.0)
-		m.set_shader_parameter("gasto", 0.0)
-		m.set_shader_parameter("brilho", 0.8)
+		m.set_shader_parameter("fino", 0.45)
 	return m
-
-# malhas com cantos arredondados, feitas no Blender (se existirem)
-static var _hd: Node
-static func malha_hd(nome: String, original: Mesh) -> Mesh:
-	if _hd == null:
-		if not ResourceLoader.exists("res://fps/recursos/armas_hd.glb"):
-			return original
-		_hd = load("res://fps/recursos/armas_hd.glb").instantiate()
-	var n := _hd.find_child(nome, true, false)
-	return (n as MeshInstance3D).mesh if n is MeshInstance3D else original
 
 static func textura(nome: String, reserva: Texture2D) -> Texture2D:
 	var arq := "res://fps/recursos/" + nome

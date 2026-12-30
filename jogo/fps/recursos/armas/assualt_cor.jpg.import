@@ -1,0 +1,15 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+
+[deps]
+
+source_file="res://fps/recursos/armas/assualt_cor.jpg"
+
+[params]
+
+compress/mode=2
+compress/normal_map=2
+mipmaps/generate=true
+detect_3d/compress_to=0
