@@ -1,0 +1,21 @@
+name: Personagens (Blender)
+on:
+  push: { branches: [personagens] }
+permissions: { contents: write }
+concurrency: { group: personagens, cancel-in-progress: true }
+jobs:
+  inventario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: "~/pac", key: pac-1 }
+      - run: sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 zip >/dev/null
+      - run: bash preparar.sh 2>&1 | tee /tmp/prep.txt
+      - run: |
+          mkdir -p /tmp/s && cp /tmp/prep.txt /tmp/s/
+          D=$(grep DADOS /tmp/prep.txt | cut -d' ' -f2); (cd $D && find . -name "*.mhclo" -o -name "*.mhmat" | sort) > /tmp/s/lista.txt
+          for f in $(grep -iE "boot|glove|vest|armou?r|helmet|mask|soldier|milit|tactic|combat" /tmp/s/lista.txt | head -60); do echo $f; done > /tmp/s/uteis.txt
+          mkdir -p /tmp/s/mini; cd $D; find . -name "*.thumb" | grep -iE "boot|shoe|glove|vest|armor|helmet|mask|hair|suit|pants|hat|equip" | head -300 | while read t; do cp "$t" "/tmp/s/mini/$(basename "$t").png"; done
+          cd /tmp/s && git init -q -b personagens-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Inventário" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" personagens-fotos
