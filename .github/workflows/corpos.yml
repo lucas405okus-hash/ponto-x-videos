@@ -1,0 +1,19 @@
+name: Corpos (anime)
+on:
+  push: { branches: [personagens-anime], paths: [corpos.py] }
+permissions: { contents: write }
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: "~/pac\n~/bl", key: pac-2 }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 zip >/dev/null
+          bash preparar.sh > /tmp/prep.txt 2>&1 || (tail -20 /tmp/prep.txt; exit 1)
+      - run: |
+          mkdir -p o/corpos; ~/bl/blender -b -P corpos.py --python-exit-code 1 -- o/corpos > /tmp/l.txt 2>&1 || true
+          grep -E "CORPO|AVISO|Error|line " /tmp/l.txt | tee o/corpos/log.txt; ls -la o/corpos
+          cd o && git init -q -b personagens-anime-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Corpos" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" personagens-anime-fotos
