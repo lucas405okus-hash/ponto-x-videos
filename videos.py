@@ -116,3 +116,24 @@ v("2027-01-05",18,"coral","Quatro informações mudam tudo no seu pedido. Salva 
 ("Diz o tema, o público, a quantidade, e o horário.","lista","As 4 coisas",["Tema","Público","Quantidade","Horário"],1),
 ("Fica assim. É só trocar o que está marcado.","pedido","Tema: [receitas rápidas]\nPúblico: [quem mora sozinho]\nQuantidade: [3] vídeos por dia\nHorários: [10h, 14h e 18h], Brasília"),
 ("Qual dessas quatro você sempre esquece?","pergunta","Qual você esquece?",["Tema","Público","Horário"]))
+v("2027-01-06",10,"azul","Imagem bonita, palavra errada. Peça a cena lisa e escreva você no editor 👆"+T,
+("A inteligência artificial desenha bem, mas ainda escreve torto.","capa","Desenha bem","mas escreve torto","triste"),
+("Na placa ou na embalagem, pode sair letra trocada, acento errado, e até palavra que não existe.","lista","O que sai errado",["Letra trocada","Acento errado","Palavra inventada"],0),
+("Então, pede a cena lisa, sem nenhum texto.","pedido","Crie a imagem de [uma padaria de bairro, de manhã].\nPlacas e embalagens lisas.\nNenhuma letra, nenhum número."),
+("Depois, escreve por cima, no editor. Sai certo, e você muda quando quiser.","passos","O texto é com você",["Gere a cena lisa","Abra no editor","Escreva por cima"]),
+("E olha bem o fundo da imagem. Às vezes sobra uma letra perdida lá atrás.","frase","Olhe bem o fundo","Pode sobrar letra perdida"),
+("Qual foi a palavra mais estranha que já saiu para você?","pergunta","Qual a palavra mais estranha?"))
+v("2027-01-06",14,"coral","Avise o formato antes de criar a imagem. Você pede em pé ou deitada?"+T,
+("Mais da metade da sua imagem pode sumir no vídeo de celular.","capa","Metade sumiu","na tela do celular","triste"),
+("Se a imagem nasce deitada, os lados são cortados para caber na tela em pé.","antes","O celular corta os dois lados","Aparece inteira na tela","Deitada","Em pé"),
+("Então avisa no pedido: imagem em pé, nove por dezesseis.","pedido","Crie a imagem em pé, formato 9:16.\nCena: [uma cozinheira cortando tomate]."),
+("E pede o principal no centro, sem nada importante nas pontas.","pedido","Crie a imagem em pé, formato 9:16.\nCena: [uma cozinheira cortando tomate].\nO principal fica no centro.\nNada importante no topo, embaixo ou nos lados."),
+("Já tem uma deitada? Deixa ela inteira no meio, e põe uma cópia desfocada no fundo.","passos","Já tem uma deitada?",["Deixe inteira no meio","Ponha uma cópia atrás","Desfoque a cópia"]),
+("Você costuma pedir em pé, deitada, ou nem repara?","pergunta","Como você pede?",["Em pé","Deitada","Nem reparo"]))
+v("2027-01-06",18,"roxo","Um assunto, cinco vídeos diferentes. Salva e troca o tema 👆"+BIO+T,
+("Salva este pedido. Ele transforma um assunto em cinco vídeos.","capa","1 assunto, 5 vídeos","salva este pedido"),
+("Primeiro, escolhe um assunto bem pequeno. Quanto menor, mais claro fica o vídeo.","antes","Café","Café coado em casa","Grande demais","Bom tamanho"),
+("Depois, pede cinco jeitos de olhar para ele: erro, passo a passo, comparação, mito e dúvida.","pedido","Meu assunto: [café coado em casa].\nCrie 5 ideias de vídeo:\n1. um erro comum\n2. um passo a passo\n3. uma comparação\n4. um mito\n5. uma dúvida"),
+("E pede uma dica diferente em cada um, já com a primeira frase pronta.","pedido","Meu assunto: [café coado em casa].\nCrie 5 ideias de vídeo:\n1. um erro comum\n2. um passo a passo\n3. uma comparação\n4. um mito\n5. uma dúvida\nUse uma dica diferente em cada uma. Escreva a primeira frase de todas."),
+("Confere se as dicas são verdadeiras, e posta uma por dia.","frase","Confira e poste","Uma ideia por dia"),
+("Qual assunto você vai testar primeiro? Escreve aqui.","pergunta","Qual vai ser o seu assunto?"))
