@@ -14,6 +14,9 @@ func quadros(q: int) -> void:
 		await get_tree().process_frame
 
 func foto(nome: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	print("TEMPO ", Time.get_ticks_msec() / 1000, " s, quadro ", Engine.get_frames_drawn())
 	await quadros(4)
 	await RenderingServer.frame_post_draw
 	n += 1
@@ -26,6 +29,7 @@ func confere(nome: String, ok: bool) -> void:
 		falhas += 1
 
 func _rodar() -> void:
+	print("COMECOU ", Time.get_ticks_msec() / 1000)
 	await get_tree().create_timer(1.5).timeout
 	Dados.d.creditos = 5000
 	Dados.salvar()
