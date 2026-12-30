@@ -75,6 +75,7 @@ const AJUDA_TEMPO := 0.18
 var vida := 100.0
 var colete := 50.0
 var arma := "fuzil"
+var primaria := ""  # vazio: a do lobby; os modos com loja trocam
 var municao := {}
 var reservas := {}
 var granadas := 3
@@ -370,7 +371,9 @@ func equipar(k: String, ja := false) -> void:
 
 func alternar() -> void:
 	if trocando <= 0.0 and ativo:
-		equipar("pistola" if arma != "pistola" else String(Dados.d.primaria))
+		var outra := "pistola" if arma != "pistola" else (primaria if primaria != "" else String(Dados.d.primaria))
+		if outra != arma:
+			equipar(outra)
 
 func olhar(v: Vector2) -> void:
 	var k := 0.0042 * float(Dados.d.sens) * camera.fov / 74.0

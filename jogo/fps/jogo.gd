@@ -608,7 +608,7 @@ func pausar() -> void:
 	hud.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().paused = true
-	_janela("Pausa", [["Onda", onda], ["Pontos", pontos]], [["Continuar", continuar], ["Sair para o lobby", ir_lobby]])
+	_janela("Pausa", regra.linhas_pausa() if regra and regra.has_method("linhas_pausa") else [["Onda", onda], ["Pontos", pontos]], [["Continuar", continuar], ["Sair para o lobby", ir_lobby]])
 
 func continuar() -> void:
 	get_tree().paused = false

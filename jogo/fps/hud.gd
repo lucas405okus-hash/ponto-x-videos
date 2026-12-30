@@ -34,6 +34,10 @@ var titulo_t := 0.0
 var botoes := {}
 # desenhos dos módulos: cada um recebe (hud) e usa hud.txt, hud.barra, hud.draw_*
 var camadas: Array[Callable] = []
+# botões dos módulos: nome -> {lugar: func(hud) -> [centro, raio], acao: Callable, desenha: func(hud)}
+var extras := {}
+# só os desenhos dos módulos, sem controles (loja aberta, observador)
+var so_camadas := false
 
 var feed: Array = [] # [nome, tipo, tempo, crítico, largura]
 var seq := 0
@@ -171,9 +175,13 @@ func montar_botoes() -> void:
 		"granada": [Vector2(w - 232, h - 300), 42.0], "kit": [Vector2(w - 392, h - 96), 40.0],
 		"troca": [Vector2(size.x * 0.5, h - 62), 0.0], "pausa": [Vector2(w - 48, margem.y + 48), 30.0],
 	}
+	for k: String in extras:
+		botoes[k] = extras[k].lugar.call(self)
 
 func _input(e: InputEvent) -> void:
 	if not visible or j == null:
+		return
+	if so_camadas and not (e is InputEventKey and e.physical_keycode == KEY_ESCAPE):
 		return
 	if e is InputEventScreenTouch:
 		if e.pressed:
@@ -250,6 +258,9 @@ func _toca(i: int, p: Vector2) -> void:
 		"pausa":
 			dedos[i] = ""
 			pausar.emit()
+		_:
+			if extras.has(achou):
+				extras[achou].acao.call()
 
 func _solta(i: int) -> void:
 	if i == manche:
@@ -315,7 +326,7 @@ func _process(dt: float) -> void:
 	abertura = lerpf(abertura, _abertura_alvo(), 1.0 - exp(-dt * 14.0))
 	inimigos_vivos.clear()
 	for q: Node3D in get_tree().get_nodes_in_group("robos"):
-		if not q.dead:
+		if not q.dead and not q.get_meta("oculto", false):
 			inimigos_vivos.append(q)
 	for i in range(granadas_vivas.size() - 1, -1, -1):
 		if not is_instance_valid(granadas_vivas[i]) or granadas_vivas[i].is_queued_for_deletion():
@@ -360,6 +371,10 @@ func _faixa(a: Vector2, b: Vector2, c: Vector2, d: Vector2, fora: Color) -> void
 
 func _draw() -> void:
 	if j == null:
+		return
+	if so_camadas:
+		for f: Callable in camadas:
+			f.call(self)
 		return
 	var w := size.x
 	var h := size.y
@@ -508,7 +523,7 @@ func _granada(c: Vector2) -> void:
 
 # quando sobram poucos, aponta onde estão
 func _ultimos(c: Vector2) -> void:
-	if jogo == null or inimigos_vivos.is_empty() or inimigos_vivos.size() + int(jogo.a_nascer) > 2:
+	if jogo == null or jogo.regra != null or inimigos_vivos.is_empty() or inimigos_vivos.size() + int(jogo.a_nascer) > 2:
 		return
 	var visivel := Rect2(size * 0.12, size * 0.76)
 	for q in inimigos_vivos:
@@ -563,7 +578,7 @@ func _arma(c: Vector2) -> void:
 	txt(Vector2(c.x - 112 + FONTE.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x, y + 66), "/ " + str(j.reservas[j.arma]), 24, Color(1, 1, 1, 0.65))
 
 func _topo(c: Vector2) -> void:
-	if jogo == null:
+	if jogo == null or jogo.regra != null and "placar" in jogo.regra:
 		return
 	var t := margem.y
 	var resta: int = inimigos_vivos.size() + jogo.a_nascer
@@ -712,6 +727,9 @@ func _toques() -> void:
 	_botao("pausa")
 	draw_rect(Rect2(Vector2(-9, -11), Vector2(6, 22)), b)
 	draw_rect(Rect2(Vector2(3, -11), Vector2(6, 22)), b)
+	for k: String in extras:
+		_botao(k)
+		extras[k].desenha.call(self)
 	draw_set_transform(Vector2.ZERO)
 
 func _contador(p: Vector2, n: int) -> void:
