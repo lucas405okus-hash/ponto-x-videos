@@ -80,7 +80,7 @@ jobs:
       - name: Testar o que está dentro do APK
         run: |
           rm -rf /tmp/dentro && mkdir /tmp/dentro && cd /tmp/dentro && unzip -q /tmp/apk/NucleoZero.apk 'assets/*' && cd assets
-          for m in "" "=personagens" "=drone" "=hud" "=efeitos"; do
+          for m in "" "=personagens" "=drone" "=hud" "=efeitos" "=armas" "=squad"; do
             timeout 300 /tmp/g/godot --headless --path . --audio-driver Dummy --fixed-fps 60 -- --teste$m > /tmp/dentro.txt 2>&1 || true
             grep -E "FALHA|RESULTADO|SCRIPT ERROR|Failed to load|does not exist" -A2 /tmp/dentro.txt | head -40
             grep -q "RESULTADO falhas=0" /tmp/dentro.txt || exit 1; ! grep -qE "SCRIPT ERROR|Failed to load|does not exist" /tmp/dentro.txt || exit 1

@@ -129,7 +129,7 @@ func _preparar() -> void:
 		enfeites.add_child(s)
 		alerta.append(s)
 	var plasma: Node3D = g.cenario.get_node_or_null("Core/Plasma")
-	if plasma:
+	if plasma and plasma.is_inside_tree():
 		nucleo = OmniLight3D.new()
 		nucleo.light_color = Color(1.0, 0.62, 0.28)
 		nucleo.omni_range = 34.0
