@@ -37,14 +37,15 @@ for i in range(nm):
     mi, cont, somb = D[f"I{i}"]; mat = MT[mi][0]; o = malha(f"p{i}", D[f"V{i}"], D[f"T{i}"], D[f"U{i}"], D[f"N{i}"], mat); o.visible_shadow = bool(somb) and bool(mat["cel"]); o.visible_diffuse = False
     if cont: c = malha(f"c{i}", D[f"C{i}"], D[f"T{i}"][:, ::-1], mat=cm); c.visible_shadow = c.visible_diffuse = c.visible_glossy = False
 sc.render.engine = "CYCLES"; cy = sc.cycles; cy.device = "CPU"; cy.samples = 1; cy.use_adaptive_sampling = False; cy.use_denoising = False; cy.pixel_filter_type = "BOX"; cy.filter_width = .01; cy.max_bounces = 0; cy.diffuse_bounces = 0; cy.transparent_max_bounces = 40; cy.seed = 0
-sc.view_settings.view_transform = "Raw"; sc.render.film_transparent = True; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.compression = 10; w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[1].default_value = 0
+sc.view_settings.view_transform = "Raw"; sc.render.film_transparent = True; sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGBA"; sc.render.image_settings.compression = 10; w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[1].default_value = 0; w.cycles.sampling_method = "NONE"; cy.use_light_tree = False
 l = bpy.data.lights.new("sol", "SUN"); l.energy = math.pi * .98; l.angle = 0; so = bpy.data.objects.new("sol", l); sc.collection.objects.link(so); so.rotation_euler = SOL.to_track_quat("Z", "Y").to_euler()
 def foto(arq, alvo, de, lente, w, h):
     c = bpy.data.cameras.new("c"); c.lens = lente; o = bpy.data.objects.new("c", c); sc.collection.objects.link(o); o.location = de; o.rotation_euler = (Vector(alvo) - Vector(de)).to_track_quat("-Z", "Y").to_euler(); sc.camera = o; sc.render.resolution_x, sc.render.resolution_y = int(w * q) * K, int(h * q) * K
     for k in ("cor", "som", "luz"):
         for m, liga in MT: liga(k)
+        cy.samples = 4 if k == "luz" else 1
         sc.render.filepath = f"{P}/{nome}_{arq}_{k}.png"; bpy.ops.render.render(write_still=True)
-alt = float(D["alt"]); x = Vector(D["cab"].tolist()); f = alt / 1.82; ch = nome == "colosso"; f *= .95 if ch else 1
+alt = float(D["alt"]); x = Vector(D["cab"].tolist()); f = alt / 1.82; ch = nome == "colosso"; f *= .985 if ch else 1
 foto("corpo", (.02, 0, .845 * f), (-1.6 * f, -6 * f, 1.3 * f), 101, 900, 1350)
 foto("rosto", x + Vector((0, 0, .005)), x + Vector((-.42, -1.55, .03)) * 1.05, 112, 900, 855)
 if os.environ.get("COSTAS", "1") == "1": foto("costas", (0, 0, .845 * f), (3 * f, 5.2 * f, 1.4 * f), 101, 600, 900)

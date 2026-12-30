@@ -1,6 +1,6 @@
 name: Personagens anime (Cycles)
 on:
-  push: { branches: [personagens-anime], paths: [render.py, compoe.py, gente.py, qualidade.env] }
+  push: { branches: [personagens-anime], paths: [render.py, compoe.py, gente.py, qualidade.env, glb.py, leve.py] }
 permissions: { contents: write }
 concurrency: { group: personagens-anime, cancel-in-progress: true }
 jobs:
@@ -19,8 +19,8 @@ jobs:
           source qualidade.env; export FATOR ESCALA COSTAS; mkdir -p /tmp/s /tmp/o; N=${{ matrix.nome }}; set -o pipefail
           python3 exporta.py $N /tmp/s 2>&1 | tee /tmp/o/$N.txt
           ~/bl/blender -b -P render.py --python-exit-code 1 -- $N /tmp/s > /tmp/l.txt 2>&1 || true; grep -E "PRONTO|Error|error|line " /tmp/l.txt | head -20 | tee -a /tmp/o/$N.txt
-          python3 compoe.py $N /tmp/s 2>&1 | tail -5; cp /tmp/s/$N_*.jpg /tmp/s/*.jpg /tmp/o/ 2>/dev/null || true
-          if [ -f leve.py ]; then ~/bl/blender -b -P leve.py --python-exit-code 1 -- $N /tmp/s >> /tmp/l2.txt 2>&1 || true; grep -E "LEVE|Error|line " /tmp/l2.txt | tail -20 | tee -a /tmp/o/$N.txt; python3 glb.py $N /tmp/s /tmp/o 2>&1 | tail -20 | tee -a /tmp/o/$N.txt; fi; ls -la /tmp/o
+          python3 compoe.py $N /tmp/s 2>&1 | tail -5; cp /tmp/s/*.jpg /tmp/o/ 2>/dev/null || true
+          python3 glb.py $N /tmp/s /tmp/o prepara; ~/bl/blender -b -P leve.py --python-exit-code 1 -- $N /tmp/s >> /tmp/l2.txt 2>&1 || true; grep -E "LEVE|Error|line " /tmp/l2.txt | tail -20 | tee -a /tmp/o/$N.txt; python3 glb.py $N /tmp/s /tmp/o 2>&1 | tail -20 | tee -a /tmp/o/$N.txt; [ $N = lince ] && python3 glb.py armas /tmp/s /tmp/o; ls -la /tmp/o
       - uses: actions/upload-artifact@v4
         with: { name: "anime-${{ matrix.nome }}", path: /tmp/o, retention-days: 7 }
   juntar:
