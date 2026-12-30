@@ -1,0 +1,19 @@
+name: Armas (Blender)
+on:
+  push: { branches: [fps-armas] }
+permissions: { contents: write }
+concurrency: { group: fps-armas, cancel-in-progress: true }
+jobs:
+  corpo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/bl, key: blender-45 }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 zip >/dev/null
+          bash ferramentas/armas/blender.sh mpfb > /tmp/prep.txt 2>&1 || (tail -20 /tmp/prep.txt; exit 1)
+          mkdir -p /tmp/s; ~/bl/blender -b -P ferramentas/armas/corpo.py --python-exit-code 1 -- /tmp/s/corpo.npz > /tmp/s/corpo.txt 2>&1 || true
+          tail -20 /tmp/s/corpo.txt; ls -la /tmp/s
+          cd /tmp/s && git init -q -b fps-armas-saida && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Corpo" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fps-armas-saida
