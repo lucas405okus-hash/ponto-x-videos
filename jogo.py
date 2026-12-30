@@ -48,11 +48,11 @@ def media(o, i, rigido):
                     break
         bm.verts.layers.float_vector.remove(ln)
     bm.to_mesh(me); bm.free(); return n
-def esconde_dentro(pecas, tapam, passo=2):
+def esconde_dentro(pecas, tapam, passo=3):
     vs, fs = [], []
     for o in tapam: k = len(vs); vs += [v.co for v in o.data.vertices]; fs += [tuple(i + k for i in p.vertices) for p in o.data.polygons]
     arv = BVHTree.FromPolygons(vs, fs); D = []
-    for i in range(34): z = .12 + .88 * (((i * 13) % 34) + .5) / 34; a = i * 2.39996; q = math.sqrt(1 - z * z); D.append(Vector((q * math.cos(a), q * math.sin(a), z)))
+    for i in range(64): z = .12 + .88 * (((i * 13) % 64) + .5) / 64; a = i * 2.39996; q = math.sqrt(1 - z * z); D.append(Vector((q * math.cos(a), q * math.sin(a), z)))
     for o in pecas:
         bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table(); ve = set()
         for f in bm.faces:
@@ -132,7 +132,7 @@ def faz_leve(nome, itens, total, fixo, escala, rig=None, tam=1024, cabeca=None, 
             for i, (w, n) in livres.items(): alvos[i] = max(int(resto * w / s), 14)
             break
         for i in cheio: alvos[i] = livres[i][1]; resto -= livres[i][1]; del livres[i]
-    for i, m in viva: a = tris(m); reduz(m, alvos[i]); print("   peça %-34s %6d %6d -> %5d" % (ch(m), m["antes"], a, tris(m)))
+    for i, m in viva: a = tris(m); reduz(m, alvos[i]); print("   peça %-34s %6d %6d -> %5d" % (ch(m), m.get("antes", 0), a, tris(m)))
     for i, m in enumerate(medias):
         if not len(m.data.polygons): bpy.data.objects.remove(m)
     objs = [m for _, m in viva]; ativa(*objs); bpy.ops.object.join(); F_ = bpy.context.view_layer.objects.active; F_.name = nome; me = F_.data; me.name = nome
@@ -201,7 +201,7 @@ def faz_leve(nome, itens, total, fixo, escala, rig=None, tam=1024, cabeca=None, 
     # oclusão com o modelo inteiro
     w = sc.world or bpy.data.worlds.new("w"); sc.world = w; w.light_settings.distance = .22; F_.hide_render = False; ao = tela("ao", (1, 1, 1, 1), 1024); fica = list(me.materials); me.materials.clear(); me.materials.append(am); me.polygons.foreach_set("material_index", [0] * n if len(me.polygons) == n else [0] * len(me.polygons)); alvo_em(am, ao); ativa(F_); sc.cycles.samples = 48
     bpy.ops.object.bake(type="AO", margin=10, use_clear=False, target="IMAGE_TEXTURES", uv_layer="jogo", use_selected_to_active=False); ao = le(ao)[..., :1]; diz("oclusão")
-    ok1 = ok; cor = espalha(cor, ok1); orm = espalha(A["orm"][..., :3], ok1); nr = espalha(A["normal"][..., :3], ok1); cor, orm, nr = meio(cor), meio(orm), meio(nr)
+    ok1 = ok; cor = espalha(cor, ok1); orm = espalha(A["orm"][..., :3], ok1); nr = A["normal"][..., :3]; vira = nr[..., 2] < .5; nr = np.where(vira[..., None], 1 - nr, nr); nr = espalha(nr, ok1); cor, orm, nr = meio(cor), meio(orm), meio(nr)
     v_ = nr * 2 - 1; v_ /= np.linalg.norm(v_, axis=2, keepdims=True) + 1e-6; nr = v_ * .5 + .5
     cor = srgb(np.clip(cor * (.72 + .28 * ao), 0, 1)); orm[..., 0:1] = .15 + .85 * ao
     if tam < 1024: cor, orm, nr = meio(cor), meio(orm), meio(nr)
@@ -210,7 +210,7 @@ def faz_leve(nome, itens, total, fixo, escala, rig=None, tam=1024, cabeca=None, 
     x = {k: s.n("TexImage", image=v) for k, v in I.items()}; s.poe("Base Color", x["cor"].outputs[0]); sp = s.n("SeparateColor", {"Color": x["orm"].outputs[0]}); s.poe("Roughness", sp.outputs[1]); s.poe("Metallic", sp.outputs[2]); s.poe("Normal", s.n("NormalMap", {"Color": x["nor"].outputs[0]}).outputs[0])
     if peludo: s.poe("Alpha", x["cor"].outputs[1])
     if brilha:
-        l = meio(meio(espalha(A["luz"][..., :3], ok1, 8))); s.poe("Emission Color", s.n("TexImage", image=salva(nome + "_luz", srgb(np.clip(l, 0, 1)), True, True)).outputs[0]); s.poe("Emission Strength", 3.)
+        l = meio(meio(espalha(A["luz"][..., :3], ok1, 8))); s.poe("Emission Color", s.n("TexImage", image=salva(nome + "_luz", srgb(np.clip(l, 0, 1)), True, True)).outputs[0]); s.poe("Emission Strength", 2.)
     g = bpy.data.node_groups.get("glTF Material Output") or bpy.data.node_groups.new("glTF Material Output", "ShaderNodeTree")
     if not len(g.interface.items_tree): g.interface.new_socket("Occlusion", in_out="INPUT", socket_type="NodeSocketFloat")
     k = s.t.nodes.new("ShaderNodeGroup"); k.node_tree = g; s.t.links.new(sp.outputs[0], k.inputs[0])
@@ -240,6 +240,11 @@ else:
     for o in list(bpy.data.objects):
         if o.name == "fuzil" or (o.parent and o.parent.name == "fuzil"): o.hide_render = True
     itens, sobre = [], []; robo = bool(F.get("robo"))
+    for m in p.c.data.materials if not robo else ():   # pele fosca: sem o espalhamento de luz do Cycles ela brilha demais
+        q = princ(m)
+        if q:
+            e = q.inputs["Roughness"]; print("   pele aspereza", e.is_linked, e.default_value)
+            if not e.is_linked: e.default_value = .62
     for o in [p.c] + p.partes:
         if o.hide_render: continue
         t = next((k for k in ("eyes", "eyebrows", "eyelashes", "teeth", "hair") if getattr(p, k, None) is o), None)
