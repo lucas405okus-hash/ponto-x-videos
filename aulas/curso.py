@@ -87,9 +87,9 @@ aula("3.2","Dizer quantos por dia e em quais horários","Defina sua quantidade, 
 ("Mais importante que a quantidade é não parar. Um por dia, todo dia, vence sete num dia só.","lado","7 num dia só",["Cansa quem segue","Depois some"],"1 por dia",["Cria costume","Dá para manter"]),
 ("Comece com um por dia. Quando a primeira semana sair sem erro, suba para dois, e depois para três.","passos","Suba aos poucos",["Semana 1: um por dia","Semana 2: dois por dia","Semana 3: três por dia"]),
 ("Sobre horário, não existe hora mágica. Existe a hora em que o seu público pega no celular.","destaque","Não há hora mágica","Há a hora do seu público"),
-("Um bom ponto de partida é espalhar: dez da manhã, duas da tarde e seis da tarde.","relogio",[10,14,18]),
+("Um bom ponto de partida é espalhar os vídeos. Às dez da manhã, às duas da tarde, e às seis da tarde.","relogio",[10,14,18]),
 ("Mantenha esses horários por duas semanas. Mudar todo dia não deixa você aprender nada.","calend","2 semanas iguais",3),
-("Depois, compare os números, e troque só o horário mais fraco.","lista","Depois de 2 semanas",["Compare os três horários","Troque só o mais fraco","Espere mais 2 semanas"]),
+("Depois, compare os números. E mude somente o horário mais fraco.","lista","Depois de 2 semanas",["Compare os três horários","Troque só o mais fraco","Espere mais 2 semanas"]),
 ("No pedido, escreva o horário e o fuso. Senão, a inteligência artificial pode postar na hora errada.","alerta","Diga o fuso","Escreva: horário de Brasília"),
 ("Fica assim.","pedido","Quantidade: [3] vídeos por dia\nHorários: [10h, 14h e 18h], horário de Brasília\nRedes: [Instagram, TikTok e YouTube]\nDias: [todos os dias]"),
 ("Sua tarefa: escolha a sua quantidade e os seus horários, e escreva essas linhas.","tarefa",["Quantidade que dá para manter","Horários fixos","Fuso escrito no pedido"]),
@@ -276,10 +276,10 @@ aula("8.1","Responder comentários com a IA","Responda dez comentários usando o
 ("Resposta boa continua a conversa. Resposta ruim encerra.","lado","Encerra",["Obrigado!","Só um coração"],"Continua",["Responde a dúvida","Faz uma pergunta"]),
 ("Veja um exemplo.","coment","Marina","Dá para fazer sem forno?","Dá, sim! Na frigideira, com tampa, uns 8 minutos. Você tem tampa que veda bem?"),
 ("O prompt para isso.","pedido","Leia os comentários novos do meu último vídeo.\nPara cada um, sugira uma resposta de até 2 frases.\nTom: [simpático e direto].\nNão invente informação.\nSepare os que eu devo responder pessoalmente."),
-("Separe os delicados. Reclamação, problema de saúde, briga: esses são seus, não da máquina.","evite","Responda você mesmo",["Reclamação de cliente","Assunto de saúde","Crítica pesada"]),
+("Alguns comentários são delicados. Reclamação, problema de saúde, briga: esses são seus, não da máquina.","evite","Responda você mesmo",["Reclamação de cliente","Assunto de saúde","Crítica pesada"]),
 ("Crítica educada merece resposta. Ofensa, você oculta, e segue a vida.","lista","Crítica ou ofensa?",["Crítica: agradeça e responda","Dúvida: explique","Ofensa: oculte e siga"]),
 ("Se for usar o direct, respeite a regra. No Instagram, a resposta automática só vale até vinte e quatro horas depois que a pessoa escreveu.","alerta","Direct tem prazo","24 horas depois da mensagem dela"),
-("E não mande mensagem para quem não pediu. Isso é spam, e pode bloquear a conta.","evite","Isso é spam",["Mensagem para quem não pediu","O mesmo texto para todo mundo"]),
+("E não mande mensagem para quem não pediu. Isso se chama espã, e pode bloquear a conta.","evite","Isso é spam",["Mensagem para quem não pediu","O mesmo texto para todo mundo"]),
 ("Cada pergunta repetida é uma ideia de vídeo. Anote.","fone","Você perguntou","Novo vídeo"),
 ("Sua tarefa: responda dez comentários hoje.","tarefa",["Rodar o prompt","Ajustar com o seu jeito","Anotar 3 perguntas"]),
 ("Na próxima aula, os números que importam.","prox","Ler os números","que importam"))
@@ -331,7 +331,7 @@ Viu? Quantos, sobre o quê, onde e a que horas. São essas quatro informações 
 Sua tarefa agora: escreva num papel o tema do seu canal e quantos vídeos você quer por dia.
 Na próxima aula, a gente escolhe entre grátis e paga, ferramenta por ferramenta. Até já!""".split("\n")]}
 # A voz lê do jeito que se fala; a legenda mostra do jeito que se escreve.
-ESCRITA={"Uíndisor":"Windsor","pê tê bê érre":"PT-BR","eme pê quatro":"MP4","dois dê":"2D"}
+ESCRITA={"espã":"spam","Uíndisor":"Windsor","pê tê bê érre":"PT-BR","eme pê quatro":"MP4","dois dê":"2D"}
 def legenda(t):
     for a,b in ESCRITA.items(): t=t.replace(a,b)
     return t
