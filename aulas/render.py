@@ -37,7 +37,7 @@ dados={"titulo":TITULO,"falas":falas,"fps":FPS,"boca":boca}
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":LW,"height":LH}); er=[]; pg.on("pageerror",lambda e:er.append(str(e)))
     pg.set_content(f'<body style="margin:0"><canvas id="c" width="{LW}" height="{LH}"></canvas>')
-    for a in ("motor.js",nome+".js" if (aqui/(nome+".js")).exists() else "modelos.js"): pg.add_script_tag(content=(aqui/a).read_text())
+    for a in ("motor.js",*(["promo-01.js"] if nome.startswith("dica") else []),nome+".js" if (aqui/(nome+".js")).exists() else "modelos.js"): pg.add_script_tag(content=(aqui/a).read_text())
     T=pg.evaluate("d=>carregar(d)",dados); assert abs(T-total)<.05 or VERT,(T,total); print("dura",round(T,1),"s",er)
     pega=lambda t:base64.b64decode(pg.evaluate("t=>{quadro(t);return cv.toDataURL('image/jpeg',.93).split(',')[1]}",t))
     if "--fotos" in sys.argv:

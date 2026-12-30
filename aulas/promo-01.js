@@ -1,11 +1,11 @@
 // Vídeo de divulgação 1, na vertical
 carregar=function(d){DAD=d;let t=.05;d.falas.forEach(f=>{f.ini=t;t+=f.dur+f.pausa;f.fim=t});DAD.total=t+1.6;return DAD.total};
-const FD=[C.azul,C.claro,C.claro,C.tinta,C.claro,'#5b3fc4',C.azul];
+let FD=[C.azul,C.claro,C.claro,C.tinta,C.claro,'#5b3fc4',C.azul];
 const grande=(s,y,t,c,u,d=0)=>em(W/2,y,u===null?1:ent(u,d,.5),()=>txt(s,0,0,t,c,'center',900));
 const quad=(x,y,w,h,f)=>em(x,y,1,()=>f(w,h));
 const pedidoT='Crie 3 vídeos por dia sobre receitas rápidas. Poste às 10h, 14h e 18h.';
 function chat(y,ate,h=330){cx(50,y,620,h,30,'#fff',C.linha,3);bola(98,y+50,17,C.azul);txt('Seu pedido',128,y+60,27,C.cinza,'left',700);quebra(pedidoT,540,42,700).reduce((n,l,i)=>{txt(l.slice(0,Math.max(0,ate-n)),88,y+130+i*58,42,C.tinta,'left',700);return n+l.length+1},0)}
-const cenas=[
+let cenas=[
  (t,u,d,b)=>{const k=u;grande('3 vídeos',250,124,'#fff',null);grande('por dia',360,104,'#fff',null);[-1,0,1].forEach((c,i)=>em(360+c*205,612+Math.sin(t*3+i)*8,1,()=>{g.rotate(c*.07);celular(-82,-146,164,t+i*2)}));const e=ent(k,d*.6,.45);em(360,612,e,()=>{g.rotate(-.06);cx(-300,-62,600,124,24,C.sol);txt('0 gravações',0,29,84,C.tinta,'center',900)})},
  (t,u,d,b)=>{chat(170,Math.floor(cl((u-.25)/(d*.8))*80));robo(360,850,1.25,t,{boca:b,olho:0,be:.5,bd:-1.05-Math.sin(t*6)*.12})},
  (t,u,d)=>{[['Tema','receitas rápidas',C.coral,.05],['Quantos','3 por dia',C.verde,.36],['Horários','10h, 14h e 18h',C.roxo,.68]].forEach((q,i)=>em(360,270+i*200,ent(u,d*q[3],.5),()=>{cx(-300,-82,600,164,30,'#fff',C.linha,3);cx(-300,-82,20,164,10,q[2]);txt(q[0],-250,-22,32,C.cinza,'left',700);txt(q[1],-250,42,54,C.tinta,'left',900)}))},
