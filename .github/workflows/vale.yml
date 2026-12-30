@@ -1,0 +1,21 @@
+name: Vale (modelos do mapa)
+on:
+  push:
+    branches: [fps-vale]
+permissions:
+  contents: write
+concurrency:
+  group: vale
+  cancel-in-progress: true
+jobs:
+  vale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow numpy
+      - run: python3 ferramentas/vale/catalogo.py /tmp/saida
+      - name: Publicar
+        if: always()
+        env: { TOKEN: "${{ github.token }}" }
+        run: bash ferramentas/vale/publica.sh /tmp/saida
