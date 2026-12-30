@@ -1,36 +1,26 @@
 shader_type spatial;
-// Metal pintado com desgaste: cor da paleta, relevo e rugosidade por ruído (materiais PBR).
-uniform sampler2D paleta : source_color, filter_nearest;
-uniform sampler2D ruido : repeat_enable, filter_linear_mipmap;
-uniform sampler2D relevo : hint_normal, repeat_enable, filter_linear_mipmap;
-uniform float metal = 0.8;
-uniform float aspereza = 0.38;
-uniform float escala = 5.0;
-uniform float gasto = 0.35;
+// Armas, luvas e mangas: cor, normal e ORM assados no Blender, mais um relevo fino repetido para perto.
+uniform sampler2D cor : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D normal : hint_normal, filter_linear_mipmap_anisotropic;
+uniform sampler2D orm : hint_default_white, filter_linear_mipmap;
+uniform sampler2D detalhe : hint_normal, repeat_enable, filter_linear_mipmap;
+uniform float escala = 14.0;
+uniform float fino = 0.25;
 uniform float brilho = 1.0;
 uniform float corte = 1.0;
-varying vec3 lp;
-varying vec3 ln;
 
 void vertex() {
-	lp = VERTEX;
-	ln = NORMAL;
 	Z_CLIP_SCALE = corte;
 }
 
 void fragment() {
-	vec3 a = abs(ln);
-	vec2 uv = a.x > a.y && a.x > a.z ? lp.zy : (a.y > a.z ? lp.xz : lp.xy);
-	uv *= escala;
-	float n = texture(ruido, uv).r;
-	float fino = texture(ruido, uv * 5.0).r;
-	vec3 cor = texture(paleta, UV).rgb * brilho;
-	float risco = smoothstep(0.62, 0.78, n) * gasto;
-	cor *= mix(0.72, 1.12, fino);
-	ALBEDO = mix(cor, vec3(0.42, 0.41, 0.39), risco * metal);
-	METALLIC = metal * mix(0.8, 1.0, risco);
-	ROUGHNESS = clamp(aspereza + (fino - 0.5) * 0.35 - risco * 0.12, 0.08, 1.0);
-	NORMAL_MAP = texture(relevo, uv * 3.0).xyz;
-	NORMAL_MAP_DEPTH = 0.45;
+	vec3 o = texture(orm, UV).rgb;
+	vec2 n = texture(normal, UV).xy + (texture(detalhe, UV * escala).xy - 0.5) * fino * (1.0 - o.b * 0.7);
+	ALBEDO = texture(cor, UV).rgb * brilho;
+	AO = o.r;
+	AO_LIGHT_AFFECT = 0.35;
+	ROUGHNESS = o.g;
+	METALLIC = o.b;
 	SPECULAR = 0.5;
+	NORMAL_MAP = vec3(n, 1.0);
 }
