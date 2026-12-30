@@ -174,7 +174,7 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 {
 const $=id=>document.getElementById(id);
 // Endereço do servidor de pagamento. No GitHub Pages precisa ser escrito aqui; na Cloudflare é o próprio site.
-const SERVIDOR=location.hostname.endsWith('github.io')?'':location.origin;
+const SERVIDOR=location.hostname.endsWith('github.io')?'https://curso-video-ia.lucas405okus.workers.dev':location.origin;
 // ===== compra: o preço e a conta vêm do servidor (config.js) =====
 const zap=s=>{const n=(s.match(/\d/g)||[]).join('');const a=document.createElement('a');a.textContent=s;if(/whats/i.test(s)&&n.length>=10){a.href='https://wa.me/55'+n;a.target='_blank';a.rel='noopener'}return a};
 const venda=o=>{const b=$('comprar'),on=o&&o.aberta;
