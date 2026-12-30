@@ -73,14 +73,6 @@ jobs:
       - name: Publicar o registro
         env: { TOKEN: "${{ github.token }}" }
         run: bash ferramentas/publica.sh modelos; grep -q "RESULTADO" /tmp/teste.txt
-      - name: Fotografar
-        run: |
-          cd /tmp/obra
-          timeout 1500 xvfb-run -a -s "-screen 0 960x432x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 960x432 --audio-driver Dummy --fixed-fps 10 -- --teste > /tmp/fotos.txt 2>&1 || echo "saiu com erro $?" >> /tmp/fotos.txt
-          grep -E "FOTO|TEMPO|COMECOU|ROTAS|RESULTADO|saiu" /tmp/fotos.txt || true
-      - name: Publicar as fotos
-        env: { TOKEN: "${{ github.token }}" }
-        run: bash ferramentas/publica.sh
       - name: Conferir o teste
         run: grep -q "RESULTADO falhas=0" /tmp/teste.txt
       - name: Gerar o APK
@@ -100,3 +92,11 @@ jobs:
         run: |
           gh release view nucleo-zero >/dev/null 2>&1 || gh release create nucleo-zero --prerelease --target fps-godot --title "Núcleo Zero (teste)" --notes "Versão de teste para Android. Créditos completos dentro do jogo."
           gh release upload nucleo-zero /tmp/apk/NucleoZero.apk --clobber
+      - name: Fotografar
+        run: |
+          cd /tmp/obra
+          timeout 1200 xvfb-run -a -s "-screen 0 960x432x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 960x432 --audio-driver Dummy --fixed-fps 60 -- --teste --fotos > /tmp/fotos.txt 2>&1 || echo "saiu com erro $?" >> /tmp/fotos.txt
+          grep -E "FOTO|TEMPO|COMECOU|ROTAS|RESULTADO|saiu" /tmp/fotos.txt || true
+      - name: Publicar as fotos
+        env: { TOKEN: "${{ github.token }}" }
+        run: bash ferramentas/publica.sh
