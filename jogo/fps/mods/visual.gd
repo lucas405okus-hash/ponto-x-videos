@@ -141,6 +141,8 @@ func _preparar() -> void:
 		nucleo.global_position = plasma.global_position
 
 func _comecar(jogador: Player) -> void:
+	if g.mapa:
+		return
 	_preparar()
 	g.cenario.world_environment.environment = ambiente
 	enfeites.visible = true
@@ -225,7 +227,7 @@ func _sair() -> void:
 		enfeites.visible = false
 
 func _process(dt: float) -> void:
-	if not ambiente or not g.jogador or g.estado == "lobby":
+	if not ambiente or not g.jogador or g.mapa or g.estado == "lobby":
 		return
 	camada.visible = qualidade() == 2 and g.estado == "partida"
 	relogio += dt
@@ -275,7 +277,7 @@ func _distribuir(olho: Vector3) -> void:
 			alvos[i] = sobra.pop_front()
 
 func _alarme(_n: int) -> void:
-	if not ambiente or not g.jogador:
+	if not ambiente or not g.jogador or g.mapa:
 		return
 	alerta_t = 6.0
 	var olho: Vector3 = g.jogador.global_position
