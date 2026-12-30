@@ -2,6 +2,7 @@ name: Vale (modelos do mapa)
 on:
   push:
     branches: [fps-vale]
+    paths: ["ferramentas/vale/**", ".github/workflows/vale.yml"]
 permissions:
   contents: write
 concurrency:
@@ -10,11 +11,23 @@ concurrency:
 jobs:
   vale:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pillow numpy
-      - run: python3 ferramentas/vale/catalogo.py /tmp/saida
+      - name: Preparar
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+          sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxfixes3 libxxf86vm1
+          pip install -q pillow numpy scipy
+          mkdir -p /tmp/b /tmp/saida
+          for v in 4.5.4 4.5.3 4.5.0; do
+            if curl -fsSL "https://download.blender.org/release/Blender4.5/blender-$v-linux-x64.tar.xz" | tar -xJ -C /tmp/b --strip-components=1; then break; fi
+          done
+          /tmp/b/blender --version | head -1
+      - name: Baixar do Poly Haven
+        run: python3 ferramentas/vale/baixa.py /tmp/ph | tee /tmp/saida/registro.txt
+      - name: Processar
+        run: bash ferramentas/vale/processa.sh
       - name: Publicar
         if: always()
         env: { TOKEN: "${{ github.token }}" }
