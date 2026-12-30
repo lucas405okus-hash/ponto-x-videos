@@ -1,6 +1,6 @@
 name: Personagens (Blender)
 on:
-  push: { branches: [personagens] }
+  push: { branches: [personagens], paths: [base.py, personagens.py, qualidade.env] }
 permissions: { contents: write }
 concurrency: { group: personagens, cancel-in-progress: true }
 jobs:
