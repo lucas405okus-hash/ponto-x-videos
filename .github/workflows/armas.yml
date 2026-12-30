@@ -1,0 +1,33 @@
+name: Armas (Blender)
+on:
+  push: { branches: [fps-armas] }
+permissions: { contents: write }
+concurrency: { group: fps-armas, cancel-in-progress: true }
+jobs:
+  assar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { nome: [bracos, pistol, assualt, lmg, shotgun, rifle] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/bl, key: blender-45 }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null
+          bash ferramentas/armas/blender.sh > /tmp/prep.txt 2>&1 || (tail -20 /tmp/prep.txt; exit 1)
+          pip install -q numpy; mkdir -p /tmp/m /tmp/s; cd ferramentas/armas
+          curl -fsSL -o /tmp/orig.glb https://raw.githubusercontent.com/bukkbeek/GodotFPS-Template/11619794d644e7933f87caa6099f3acc1f085f5d/resources/player/fps_demo_arms.glb
+          if [ ${{ matrix.nome }} = bracos ]; then python3 bracos.py /tmp/orig.glb mao.npz /tmp/m; else python3 modela.py /tmp/m ${{ matrix.nome }}; fi
+          ~/bl/blender -b -P assa.py --python-exit-code 1 -- ${{ matrix.nome }} /tmp/m /tmp/s 1024 > /tmp/s/${{ matrix.nome }}.txt 2>&1 || true
+          grep -vE "^Fra:|^Saved" /tmp/s/${{ matrix.nome }}.txt | tail -60; ls -la /tmp/s
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.nome }}", path: /tmp/s, retention-days: 7 }
+  juntar:
+    needs: assar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: s, merge-multiple: true }
+      - run: |
+          cd s && git init -q -b fps-armas-saida && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Armas assadas" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fps-armas-saida

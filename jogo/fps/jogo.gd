@@ -1,7 +1,7 @@
 extends Node
 # Núcleo Zero: carregamento, lobby, partida, pausa e resultado.
 const ROBO: PackedScene = preload("res://enemies/red_robot/red_robot.tscn")
-const BRACOS: PackedScene = preload("res://fps/recursos/fps_demo_arms.glb")
+const BRACOS: PackedScene = preload("res://fps/recursos/armas/armas.glb")
 const FONTE: Font = preload("res://menu/font/PT_Sans-Web-Bold.ttf")
 const Hud := preload("res://fps/hud.gd")
 const Lobby := preload("res://fps/lobby.gd")
@@ -270,24 +270,25 @@ func mostrar(o_que: String, valor: String) -> void:
 	if o_que == "arma":
 		var b := BRACOS.instantiate()
 		var nome: String = Dados.ARMAS[valor].no
-		var mat := Player.material_arma(true)
+		var mat := Player.material_arma(true, nome)
 		var caixa := AABB()
 		for q: String in [nome, nome + "_ammo"]:
 			var o: MeshInstance3D = b.find_child(q, true, false)
-			if o == null or (q != nome and nome != "assualt" and nome != "lmg"):
+			if o == null:
 				continue
 			var m := MeshInstance3D.new()
-			m.mesh = Player.malha_hd(q, o.mesh)
+			m.mesh = o.mesh
 			m.material_override = mat
+			m.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			expo.add_child(m)
 			if q == nome:
 				caixa = m.mesh.get_aabb()
-			else:
-				m.visible = false
+			elif nome == "assualt":
+				m.position.z = 0.012
 		var f := 0.95 / maxf(caixa.size.z, 0.6)
 		expo.scale = Vector3.ONE * f
 		for m: Node3D in expo.get_children():
-			m.position = -caixa.get_center()
+			m.position -= caixa.get_center()
 		b.free()
 		expo.rotation = Vector3(0, cam_lobby.global_rotation.y + PI * 0.5 + 0.35, 0)
 

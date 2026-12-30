@@ -9,10 +9,10 @@ for a in ["main", "menu/menu.gd", "menu/menu.gd.uid", "menu/menu.tscn", "menu/ex
     shutil.rmtree(c) if os.path.isdir(c) else (os.path.exists(c) and os.remove(c))
 shutil.copytree(jogo, obra, dirs_exist_ok=True)
 rec = obra + "/fps/recursos"; os.makedirs(rec, exist_ok=True)
-for a in ["player/fps_demo_arms.glb", "textures/muzzle_flash_fps_1.png", "textures/decal_bullethole_1.png", "sfx/weapons/pistol.wav", "sfx/weapons/smg.wav", "sfx/weapons/reload.wav", "sfx/weapons/no_bullets.wav", "sfx/weapons/change_weapon.wav"]:
+for a in ["textures/muzzle_flash_fps_1.png", "textures/decal_bullethole_1.png", "sfx/weapons/pistol.wav", "sfx/weapons/smg.wav", "sfx/weapons/reload.wav", "sfx/weapons/no_bullets.wav", "sfx/weapons/change_weapon.wav"]:
     shutil.copy(f"{fps}/resources/{a}", rec)
-Image.open(f"{fps}/resources/textures/fps_demo_texture.png").convert("RGB").resize((64, 64), 0).save(rec + "/fps_demo_texture.png")
-for a in glob.glob(baixado + "/*.*"): shutil.copy(a, rec)
+for a in glob.glob(baixado + "/*.*"):
+    if "armas_hd" not in a: shutil.copy(a, rec)
 if os.path.exists(rec + "/ceu.hdr"):
     open(rec + "/ceu.hdr.import", "w").write('[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[deps]\n\nsource_file="res://fps/recursos/ceu.hdr"\n\n[params]\n\ncompress/mode=0\nmipmaps/generate=true\n')
 # cenário: tira o que é só de computador ou de rede
