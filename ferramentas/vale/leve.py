@@ -2,18 +2,21 @@
 import sys, json, numpy as np, os
 from malha import carrega
 from pacote import grava
-ent, trab = sys.argv[1:3]; P = carrega(ent); alvo = {"container2": 900, "container3": 800, "container4topbottom": 1000, "container4bare1": 1900, "carro": 9000, "empilhadeira": 1300, "reactorcylinder": 1700, "cargolift": 600, "cargobox3": 500, "cargobox3lid": 250}
+ent, trab = sys.argv[1:3]; P = carrega(ent); alvo = {"container2": 900, "container3": 800, "container4topbottom": 1000, "container4bare1": 1900, "carro": 9000, "empilhadeira": 1300, "reactorcylinder": 1700, "cargolift": 600, "cargobox3": 850, "cargobox3lid": 250}
 if len(sys.argv) == 3:
     d = {}
     for n, l in P.items():
-        tot = sum(len(x[4]) for x in l); a = alvo.get(n, max(120, int(tot * .3))); junto = {}
+        tot = sum(len(x[4]) for x in l); a = alvo.get(n, max(120, int(tot * .48))); junto = {}
         for x in l: junto.setdefault(x[0], []).append(x)
         for m, g in junto.items():
             b = np.cumsum([0] + [len(x[1]) for x in g]); k = f"{n}~{m}"; i = np.vstack([x[4] + b[j] for j, x in enumerate(g)]); d.update({k + "|p": np.vstack([x[1] for x in g]), k + "|n": np.vstack([x[2] for x in g]), k + "|uv": np.vstack([x[3] for x in g]), k + "|i": i, k + "|alvo": int(a * len(i) / tot)})
     GR = {"covered_car": 1100, "portable_generator": 900, "old_military_compressor": 900, "concrete_road": 170, "arrel_0": 210, "old_tyre": 180, "jerrycan": 180, "wooden_": 230, "old_military_crate": 220, "rock_moss": 330, "rock_face": 400, "dead_tree": 420, "tree_stump": 320}
     for f in sorted(os.listdir(trab)):
-        if "__" not in f or not f.endswith(".npz"): continue
-        q = np.load(trab + "/" + f); k = "@" + f[:-4] + "~x"; n = len(q["i"]); d.update({k + "|p": q["p"], k + "|n": q["n"], k + "|uv": q["uv"], k + "|i": q["i"], k + "|alvo": next((v for c, v in GR.items() if c in f), int(n * .5))})
+        if "__" not in f or f[:5] == "baixo" or not f.endswith(".npz"): continue
+        q = np.load(trab + "/" + f); k = "@" + f[:-4] + "~x"; n = len(q["i"]); d.update({k + "|p": q["p"], k + "|n": q["n"], k + "|uv": q["uv"], k + "|i": q["i"], k + "|alvo": next((v for c, v in GR.items() if c in f), n)})
+        if "pedra__rock" in f:
+            b = "@baixo__" + f[7:-4] + "~x"; u, w = np.unique(np.round(q["p"], 3), axis=0, return_inverse=True); t = w.ravel()[q["i"]]; t = t[(t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2])]; fn = np.cross(u[t[:, 1]] - u[t[:, 0]], u[t[:, 2]] - u[t[:, 0]]); nn = np.zeros_like(u); [np.add.at(nn, t[:, c], fn) for c in range(3)]; nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9
+            d.update({b + "|p": u, b + "|n": nn, b + "|uv": np.zeros((len(u), 2)), b + "|i": t, b + "|alvo": 150 if "face" in f else 100})
     grava(trab + "/tps_cheio", d)
     from PIL import Image
     from texturas import imp

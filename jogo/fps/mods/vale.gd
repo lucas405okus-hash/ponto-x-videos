@@ -6,12 +6,14 @@ const MASCARA := "res://fps/recursos/vale/mascara_1.png"
 const PLANTAS := "res://fps/recursos/vale/plantas.res"
 const EXPO := 4.8
 # por qualidade: Leve, Médio, Alto
-const MATO_ATE := [15.0, 23.0, 34.0]
+const MATO_ATE := [12.0, 20.0, 32.0]
 const MATO_PARTE := [0.45, 0.75, 1.0]
-const ARVORE_0 := [11.0, 21.0, 32.0]
-const ARVORE_1 := [30.0, 46.0, 66.0]
-const JOVEM_1 := [40.0, 60.0, 85.0]
-const ARBUSTO := [24.0, 38.0, 56.0]
+const ARVORE_0 := [0.0, 13.0, 22.0]
+const JOVEM_0 := [0.0, 9.0, 15.0]
+const ARVORE_1 := [22.0, 38.0, 60.0]
+const JOVEM_1 := [20.0, 36.0, 64.0]
+const ARBUSTO := [18.0, 32.0, 52.0]
+const DETALHE := [0.12, 0.25, 0.55]
 const SOMBRA := [0.0, 34.0, 46.0]
 const CLIMAS := {
 	"tarde": {ceu = "res://fps/recursos/vale/ceu_tarde.png", sol = Color(1.0, 0.70, 0.43), forca = 3.3, ceu_forca = 1.15, tinta = Vector3(1.12, 0.98, 0.90), beira = Vector3(1.0, 0.62, 0.36), ambiente = 1.7, nevoa = Color(0.72, 0.66, 0.66), densa = 0.0022, espalha = 0.2, cor = 1.08, azimute = 49.7, sombra = 1.0},
@@ -32,6 +34,7 @@ var poeira: CPUParticles3D
 var mats := {}
 var grupos := {}
 var pecas: Array[GeometryInstance3D] = []
+var fixas: Array[GeometryInstance3D] = []
 var internos: Array[GeometryInstance3D] = []
 var tempo_montar := 0
 var vez := 0
@@ -53,11 +56,12 @@ func montar() -> Node3D:
 	raiz.name = "Vale"
 	pecas.clear()
 	internos.clear()
+	fixas.clear()
 	grupos.clear()
 	_materiais()
 	_ar()
 	for m: ArrayMesh in d.get_meta("terra"):
-		_malha(m, mats.terreno)
+		fixas.append(_malha(m, mats.terreno))
 	_malha(d.get_meta("serra"), mats.terreno).ignore_occlusion_culling = true
 	_malha(d.get_meta("agua"), mats.agua)
 	for q: Dictionary in d.get_meta("malhas"):
@@ -65,7 +69,7 @@ func montar() -> Node3D:
 		var o := _malha(q.malha, mats[nome])
 		if "#dentro" in q.tag:
 			internos.append(o)
-		elif nome in ["obra", "kit", "pedra", "mid_cargo_box", "cofre"]:
+		elif nome in ["obra", "kit", "pedra", "rocha", "mid_cargo_box", "cofre"]:
 			pecas.append(o)
 	_plantas(d)
 	_colisao(d)
@@ -108,6 +112,7 @@ func _materiais() -> void:
 	t.set_shader_parameter("nor", load("res://fps/recursos/vale/terreno_nor.jpg"))
 	t.set_shader_parameter("mascara", load(MASCARA))
 	mats.terreno = t
+	mats.rocha = t
 	var o := _sombreador("res://fps/mods/vale/obra.gdshader")
 	o.set_shader_parameter("cor", load("res://fps/recursos/vale/obra_cor.jpg"))
 	o.set_shader_parameter("nor", load("res://fps/recursos/vale/obra_nor.jpg"))
@@ -115,6 +120,10 @@ func _materiais() -> void:
 	mats.obra = o
 	mats.kit = _peca(load("res://fps/recursos/vale/kit_cor.jpg"), load("res://fps/recursos/vale/kit_nor.jpg"), load("res://fps/recursos/vale/kit_orm.jpg"), 1.0)
 	mats.pedra = _peca(load("res://fps/recursos/vale/pedra_cor.jpg"), load("res://fps/recursos/vale/pedra_nor.jpg"), load("res://fps/recursos/vale/pedra_orm.jpg"), 0.0)
+	var sp := Shader.new()
+	sp.code = mats.pedra.shader.code.replace("//PEDRA", "#define PEDRA")
+	mats.pedra.shader = sp
+	mats.pedra.set_shader_parameter("chao", load("res://fps/recursos/vale/terreno_cor.jpg"))
 	mats.cofre = _peca(load("res://fps/recursos/vale/cofre_cor.jpg"), load("res://fps/recursos/vale/cofre_nor.jpg"), load("res://fps/recursos/vale/cofre_orm.jpg"), 0.25)
 	for k: String in ["res://level/geometry/models/mid_cargo_box.tres"]:
 		var b: BaseMaterial3D = load(k)
@@ -230,7 +239,7 @@ func _plantas(d: Resource) -> void:
 		o.material_override = mats[b.tipo]
 		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if longe:
-			o.extra_cull_margin = 22.0
+			o.custom_aabb = AABB(Vector3(-500, -10, -400), Vector3(1000, 160, 800))
 		raiz.add_child(o)
 		if not grupos.has(b.tipo):
 			grupos[b.tipo] = []
@@ -388,22 +397,28 @@ func _qualidade() -> void:
 	mats.terreno.set_shader_parameter("sombra_perto", 1.0 if q == 0 else 0.0)
 	mats.terreno.set_shader_parameter("sombra_longe", SOMBRA[q])
 	for o in pecas:
-		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q > 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var grande: bool = o.material_override in [mats.obra, mats.cofre, mats.pedra]
+		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if (q == 2 and o.material_override != mats.rocha) or (q == 1 and grande) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for o: GeometryInstance3D in pecas + fixas + internos:
+		o.lod_bias = DETALHE[q]
 	for o in internos:
 		o.visibility_range_end = [16.0, 24.0, 34.0][q]
-	_faixa("mato", 0.0, MATO_ATE[q], 7.0, 16.0)
+	_faixa("mato", 0.0, MATO_ATE[q], 7.0, 21.0)
 	for o: MultiMeshInstance3D in grupos.get("mato", []):
 		o.multimesh.visible_instance_count = int(o.multimesh.instance_count * MATO_PARTE[q])
-	_faixa("arbusto", 0.0, ARBUSTO[q], 6.0, 31.0)
+	_faixa("arbusto", 0.0, ARBUSTO[q], 6.0, 60.0)
 	_faixa("arvore0", 0.0, ARVORE_0[q], 3.0, 24.0)
-	_faixa("arvore1", ARVORE_0[q], ARVORE_1[q], 3.0, 43.0)
-	_faixa("jovem0", 0.0, ARVORE_0[q], 3.0, 24.0)
-	_faixa("jovem1", ARVORE_0[q], JOVEM_1[q], 3.0, 43.0)
+	_faixa("arvore1", ARVORE_0[q], ARVORE_1[q], 3.0, 33.0)
+	_faixa("jovem0", 0.0, JOVEM_0[q], 3.0, 24.0)
+	_faixa("jovem1", JOVEM_0[q], JOVEM_1[q], 3.0, 33.0)
 	mats.longe.set_shader_parameter("de", ARVORE_1[q])
 	mats.longe.set_shader_parameter("faixa", 3.0)
 	for k: String in ["arvore0", "jovem0"]:
 		for o: GeometryInstance3D in grupos.get(k, []):
-			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q > 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			o.visible = q > 0
+	for k: String in ["arvore0", "jovem0"]:
+		for o: GeometryInstance3D in grupos.get(k, []):
+			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q == 2 or (q == 1 and k == "arvore0") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func _faixa(tipo: String, de: float, ate: float, borda: float, raio: float) -> void:
 	mats[tipo].set_shader_parameter("de", de)
@@ -423,7 +438,7 @@ func _trocar_nivel(q: int) -> void:
 				break
 
 # --- teste ---
-const VISTAS := [[-46.5, -3, -30, -1], [-30, -23, -8, -27], [0, -27, 12, -8], [-14, 3, 14, 5], [8.5, 13, -20, 26], [-20, 25.5, 40, 29], [24, 1, 0, -4], [40, 12, 10, 24]]
+const VISTAS := [[-46.5, -3, -30, -1], [-30, -23, -8, -27], [0, -27, 12, -8], [-14, 3, 14, 5], [8.5, 13, -20, 26], [-20, 25.5, 40, 29], [24, 1, 0, -4], [40, 12, 10, 24], [-20, 1.5, -26.8, 5.6], [0, -4.4, 6, 1], [14.6, -8.4, 24, -8.4]]
 
 func _por(j: Player, p: Vector3, alvo: Vector3) -> void:
 	var c: Dictionary = g.chao(p, 3.0)
@@ -569,7 +584,7 @@ func _orcamento(t: Node, j: Player) -> void:
 		g.aplicar_ajustes()
 		var pior := Vector2.ZERO
 		var linha := ""
-		for v: Array in VISTAS:
+		for v: Array in VISTAS.slice(0, 8):
 			_por(j, rota[grafo.get_closest_point(Vector3(v[0], 0, v[1]))], Vector3(v[2], 1.5, v[3]))
 			await t.quadros(4)
 			var m := await _desenho(t)

@@ -7,7 +7,7 @@ from malha import Malha, giro, carrega
 from pacote import grava
 trab, sem = sys.argv[1], int(sys.argv[2]); rng = np.random.default_rng(sem * 977 + 5); S = R.S
 KIT, PED, TPS = carrega(trab + "/", mat="kit"), {}, carrega(trab + "/tps")
-PED = {k.split("__")[1]: [("pedra", *x[1:]) for x in v] for k, v in KIT.items() if k.startswith("pedra__")}; KIT = {k.split("__")[1]: v for k, v in KIT.items() if k.startswith("kit__")}
+PED = {("baixo_" if k[:5] == "baixo" else "") + k.split("__")[1]: [("pedra", *x[1:]) for x in v] for k, v in KIT.items() if k.startswith(("pedra__", "baixo"))}; KIT = {k.split("__")[1]: v for k, v in KIT.items() if k.startswith("kit__")}
 KIT["steel_frame_shelves_01_0"] = [(m, p * .09, n, uv, i) for m, p, n, uv, i in KIT["steel_frame_shelves_01_0"]]
 TROCA = {"tile_painted_gun_metal": ("obra", (.30, .32, .34)), "flat_emitter_orange": ("luz", (1, .5, .12)), "flat_emitter_powerful_white": ("luz", (1, .95, .85)), "scifi_car_glass": ("obra", (.08, .1, .12))}
 JUNTO = {"container2": "container2door1", "container3": "container3door1"}
@@ -84,10 +84,11 @@ idx = lambda x, z: (np.clip(((np.asarray(z) + HZ) * PX).astype(int), 0, GX.shape
 # ---------- pedras: cobertura escrita, paredões nas encostas e enchimento por regra
 ROCHAS = [f"rock_moss_set_01_{k}" for k in range(6)] + [f"rock_moss_set_02_{k}" for k in (3, 4, 6)]; pedras = Malha(); cascos = []; PEDR = []
 def pedra(nome, x, z, ang, esc, afunda=.22, incl_=None, esmaga=1.0):
-    l = PED[nome][0]; p = l[1].copy(); p[:, [0, 2]] -= (p[:, [0, 2]].max(0) + p[:, [0, 2]].min(0)) / 2; p[:, 1] -= p[:, 1].min(); G = giro(ang)
+    fora_ = max(abs(x) - R.JX, R.JZ0 - z, z - R.JZ1 + 2)
+    l = PED[("baixo_" if fora_ > 1.5 else "") + nome][0]; p = l[1].copy(); p[:, [0, 2]] -= (p[:, [0, 2]].max(0) + p[:, [0, 2]].min(0)) / 2; p[:, 1] -= p[:, 1].min(); G = giro(ang)
     if incl_ is not None: a, c = np.cos(incl_), np.sin(incl_); G = G @ np.array([[1, 0, 0], [0, a, -c], [0, c, a]])
     p = p * esc * [1, esmaga, 1] @ G.T; H = np.ptp(p[:, 1]); base = p[p[:, 1] < p[:, 1].min() + H * .35]; y = float(np.min(chao(x + base[:, 0], z + base[:, 2]))) - p[:, 1].min() - H * afunda
-    q = p + [x, y, z]; ch = chao(q[:, 0], q[:, 2]); ao = np.clip(.42 + .58 * (q[:, 1] - ch) / .7, .42, 1); pedras.poe("pedra", q, l[2] @ G.T, l[3], l[4], tuple(np.array([1, 1, 1]) * rng.uniform(.88, 1.08)), ao); PEDR.append((x, z, np.ptp(p[:, [0, 2]], 0).max() / 2))
+    q = p + [x, y, z]; ch = chao(q[:, 0], q[:, 2]); ao = np.clip(.42 + .58 * (q[:, 1] - ch) / .7, .42, 1); tm = rng.uniform(.88, 1.08); baixa = fora_ > 1.5; pedras.poe("rocha" if baixa else "pedra", q, l[2] @ G.T, np.stack([np.zeros(len(q)), ao], 1) if baixa else l[3], l[4], (0, 0, 0) if baixa else (tm, tm, tm), 0.0 if baixa else ao); PEDR.append((x, z, np.ptp(p[:, [0, 2]], 0).max() / 2))
     if abs(x) < HX - 1 and abs(z) < HZ - 1:
         v_ = q[ConvexHull(q[::2]).vertices * 2] if len(q) > 40 else q; cascos.append(v_.astype(np.float32)); vis = q[q[:, 1] > ch - .1]
         if len(vis) > 4 and np.ptp(vis[:, [0, 2]], 0).min() > .15:
@@ -145,10 +146,10 @@ def f_jov(x, z): d, _ = R.dist_caminho(x, z); j = idx(x, z); i = dentro(x, z); p
 JV = espalha(700, 3.0, -80, 80, -62, 62, f_jov)
 for x, z in JV: e = rng.uniform(.65, 1.15); bota(f"jovem{int(rng.random() < .5)}", x, float(chao(x, z)) - .06, z, rng.uniform(0, 6.28), e, rng.uniform(.85, 1.12))
 pd = np.array([(a, b) for a, b, _ in PEDR]); kp = cKDTree(pd)
-def f_arb(x, z): d, _ = R.dist_caminho(x, z); j = idx(x, z); pat = (np.abs(x) < 26.5) & (z > -13) & (z < 11); perto = np.minimum(kt.query(np.stack([x, z], 1))[0], kp.query(np.stack([x, z], 1))[0]); return (chao(x, z) > R.AGUA + .25) & (decl(x, z) > .76) & (d > 2.3) & (dobs[j] > .45) & ~pat & ((perto < 3.2) | (mch(x, z) > .25)) & (np.hypot(np.abs(x) - 46.5, z + 3) > 6)
+def f_arb(x, z): d, _ = R.dist_caminho(x, z); j = idx(x, z); pat = (np.abs(x) < 26.5) & (z > -13) & (z < 11); perto = np.minimum(kt.query(np.stack([x, z], 1))[0], kp.query(np.stack([x, z], 1))[0]); return (chao(x, z) > R.AGUA + .25) & (decl(x, z) > .76) & (d > 2.3) & (dobs[j] > .45) & (piso[j] - T[j] < .02) & ~pat & ((perto < 3.2) | (mch(x, z) > .25)) & (np.hypot(np.abs(x) - 46.5, z + 3) > 6)
 for x, z in espalha(2600, 1.9, -62, 62, -46, 34, f_arb):
     n = ("samambaia", "arbusto0", "arbusto1")[int(rng.choice(3, p=[.62, .16, .22]))]; bota(n, x, float(chao(x, z)) - .04, z, rng.uniform(0, 6.28), rng.uniform(.75, 1.3), rng.uniform(.8, 1.12))
-def f_mato(x, z): d, _ = R.dist_caminho(x, z); j = idx(x, z); pat = 1 - (np.abs(x) < 25.5) * (z > -13.2) * (z < 11.2); g = np.clip((d - 1.5) / 1.6, 0, 1) * (.18 + .82 * pat) * (1 - .75 * (np.hypot(np.abs(x) - 46.5, z + 3) < 6)) * np.clip(.75 + mch(x, z) * 1.1, .25, 1); return (chao(x, z) > R.AGUA + .12) & (decl(x, z) > .74) & (dobs[j] > .1) & (rng.random(len(x)) < g)
+def f_mato(x, z): d, _ = R.dist_caminho(x, z); j = idx(x, z); pat = 1 - (np.abs(x) < 25.5) * (z > -13.2) * (z < 11.2); g = np.clip((d - 1.5) / 1.6, 0, 1) * (.18 + .82 * pat) * (1 - .75 * (np.hypot(np.abs(x) - 46.5, z + 3) < 6)) * np.clip(.75 + mch(x, z) * 1.1, .25, 1); return (chao(x, z) > R.AGUA + .12) & (decl(x, z) > .74) & (dobs[j] > .1) & (piso[j] - T[j] < .02) & (rng.random(len(x)) < g)
 q = 23000; gx_, gz_ = rng.uniform(-60, 60, q * 2), rng.uniform(-44, 33, q * 2); ok = f_mato(gx_, gz_); GR = np.stack([gx_[ok], gz_[ok]], 1)
 for x, z in GR: r_ = rng.random(); m_ = float(mch(np.array([x]), np.array([z]))[0]); n = "flor" if r_ > .985 else ("mato2" if r_ > .84 else ("mato1" if r_ > .42 + m_ * .3 else "mato0")); bota(n, x, float(chao(x, z)) - .02, z, rng.uniform(0, 6.28), rng.uniform(.75, 1.3), rng.uniform(.78, 1.12))
 print("PLANTAS", {k: len(v) for k, v in Pl.items()})
@@ -244,8 +245,8 @@ for M in PRED:
         if k == "obra" and M.nome in ("laboratorio", "galpao", "bunker", "bomba", "torre"): FEITO.setdefault((k + "@" + nome, 0), []).extend(l)
         elif k.endswith("#dentro"): FEITO.setdefault((k + "@" + nome, 0), []).extend(l)
         else: quadra(l, k, *((400, 400) if k in ("luz", "vidro", "tela") else (62, 90)))
-for k, l in sol.m.items(): quadra(l, k, *((400, 400) if k in ("luz", "vidro", "tela") else (62, 90) if k == "obra" else (41, 44)))
-for k, l in pedras.m.items(): quadra(l, k, 48, 44)
+for k, l in sol.m.items(): quadra(l, k, *((400, 400) if k in ("luz", "vidro", "tela") else (62, 90) if k in ("obra", "rocha") else (62, 60)))
+for k, l in pedras.m.items(): quadra(l, k, *((48, 44) if k == "pedra" else (64, 60)))
 for (t, q_), l in FEITO.items():
     b = np.cumsum([0] + [len(x[0]) for x in l]); n = f"m{len(NOM)}"; NOM.append([n, t]); sai.update({f"{n}|{a}": np.concatenate([x[j] for x in l]).astype(np.float32) for j, a in enumerate(("p", "n", "uv", "u2", "c"))}); sai[f"{n}|i"] = np.concatenate([x[5] + b[j] for j, x in enumerate(l)])
 sai["malhas"] = NOM; cx = [c for M in PRED + [sol] for c in M.caixas]
@@ -263,9 +264,9 @@ for k, l in Pl.items():
     if k.startswith(("arvore", "longe")): r_ = int(k[-1]); IMP.append(np.concatenate([l, np.repeat([[r_, LG[r_][0], LG[r_][1], 0]], len(l), 0)], 1))
     if k.startswith("longe"): continue
     if k.startswith(("arvore", "jovem")):
-        d_ = np.maximum(np.maximum(np.abs(l[:, 0]) - 56, 0), np.maximum(np.abs(l[:, 2]) - 40, 0)); grupo(k + "_0", k[:-1] + "0", l[d_ < 12], 34); grupo(k + "_1", k[:-1] + "1", l[d_ < 40], 60)
-    else: grupo(k, "mato" if k.startswith(("mato", "flor")) else "arbusto", l, 22 if k.startswith(("mato", "flor")) else 44)
-IMP = np.concatenate(IMP); grupo("longe", "longe", IMP[:, :6], 110, IMP[:, 6:]); sai["mm"] = MM; print("MULTIMALHAS", len(MM), "impostores", len(IMP)); sai["bases"] = [[-46.5, float(chao(-46.5, -3)), -3], [46.5, float(chao(46.5, -3)), -3]]; sai["luzes"] = [[*map(float, q_)] for M in PRED for q_, f_ in M.luzes]
+        d_ = np.maximum(np.maximum(np.abs(l[:, 0]) - 56, 0), np.maximum(np.abs(l[:, 2]) - 40, 0)); grupo(k + "_0", k[:-1] + "0", l[d_ < 12], 34); grupo(k + "_1", k[:-1] + "1", l[d_ < 40], 46)
+    else: grupo(k, "mato" if k.startswith(("mato", "flor")) else "arbusto", l, 30 if k.startswith(("mato", "flor")) else 90)
+IMP = np.concatenate(IMP); grupo("longe", "longe", IMP[:, :6], 5000, IMP[:, 6:]); sai["mm"] = MM; print("MULTIMALHAS", len(MM), "impostores", len(IMP)); sai["bases"] = [[-46.5, float(chao(-46.5, -3)), -3], [46.5, float(chao(46.5, -3)), -3]]; sai["luzes"] = [[*map(float, q_)] for M in PRED for q_, f_ in M.luzes]
 grava(f"{trab}/mapa_{sem}", sai); json.dump([[x, z, a, k] for x, z, a, k in LUG], open(f"{trab}/lugares_{sem}.json", "w"))
 tri = {}; [tri.__setitem__(t.split("@")[0], tri.get(t.split("@")[0], 0) + len(sai[n + "|i"])) for n, t in NOM]; print("MALHAS", len(NOM), tri, "caixas", len(cx), "cascos", len(cascos), "troncos", len(troncos))
 cor = np.where(obst[..., None], [40, 40, 40], np.where(and_[..., None], [120, 170, 90], [150, 90, 80])); cor = np.where((T < R.AGUA)[..., None], cor * .5 + [20, 60, 110], cor); im = Image.fromarray(cor.astype(np.uint8)).resize((1440, 1104)); from PIL import ImageDraw; dr = ImageDraw.Draw(im); q_ = lambda x, z: ((x + HX) * 12, (z + HZ) * 12)
