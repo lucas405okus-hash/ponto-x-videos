@@ -283,19 +283,15 @@ func _aba_missoes() -> void:
 			abrir("missoes"), false, tem >= alvo)
 
 func _aba_operador() -> void:
-	painel.add_child(_rotulo("Pintura da armadura", 24))
-	for i in Dados.CORES.size():
-		var c: Dictionary = Dados.CORES[i]
-		var tem: bool = Dados.d.cores.any(func(v: Variant) -> bool: return int(v) == i)
-		var usa := int(Dados.d.cor) == i
-		_bot(painel, "%s%s" % [c.nome, " (em uso)" if usa else ("" if tem else "  |  %d créditos" % int(c.preco))], func() -> void:
-			if not tem:
-				if not Dados.gastar(int(c.preco)):
-					return
-				Dados.d.cores.append(i)
-			Dados.d.cor = i
-			Dados.salvar()
-			abrir("operador"), usa, tem or int(Dados.d.creditos) >= int(c.preco))
+	var usa: String = Dados.extra("personagens", "operador", "lince")
+	var lista: Dictionary = get_parent().get_parent().mods.personagens.NOMES
+	for k: String in lista:
+		if not lista[k].inimigo:
+			_bot(painel, "%s  |  %s" % [lista[k].nome, lista[k].papel], func() -> void:
+				Dados.guardar("personagens", "operador", k)
+				Dados.salvar()
+				abrir("operador"), k == usa)
+	_texto(lista[usa].texto)
 	_texto("Partidas: %d   Vitórias: %d   Robôs destruídos: %d" % [int(Dados.d.partidas), int(Dados.d.vitorias), int(Dados.d.abates)])
 
 func _opcao(nome: String, chave: String, opcoes: Array) -> void:
