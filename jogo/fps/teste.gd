@@ -88,6 +88,7 @@ func _rodar() -> void:
 	await get_tree().create_timer(0.5).timeout
 	await foto("tiro")
 	j.atirando = false
+	_diag(j, r)
 	confere("gasta municao", j.municao.fuzil < antes)
 	confere("tiro fere o robo", r.dead or r.health < vida)
 	j.recarregar()
@@ -96,7 +97,9 @@ func _rodar() -> void:
 	await get_tree().create_timer(2.0).timeout
 	confere("recarrega", j.municao.fuzil == 30)
 	var v0 := j.vida + j.colete
-	await get_tree().create_timer(9.0).timeout
+	for i in 9:
+		await get_tree().create_timer(1.0).timeout
+		_diag(j, r)
 	confere("robo ataca", j.vida + j.colete < v0 or r.dead)
 	await foto("ataque")
 	if not r.dead:
@@ -119,6 +122,12 @@ func _rodar() -> void:
 	confere("volta ao lobby", g.estado == "lobby")
 	print("RESULTADO falhas=", falhas)
 	get_tree().quit()
+
+func _diag(j: Player, r: Node3D) -> void:
+	var o := j.camera.global_position
+	var q := PhysicsRayQueryParameters3D.create(o, o - j.camera.global_basis.z * 60.0, 0xFFFFFFFF, [j.get_rid()])
+	var c := j.get_world_3d().direct_space_state.intersect_ray(q)
+	print("DIAG jogador ", j.global_position, " robo ", r.global_position, " camada ", r.collision_layer, " estado ", r.state, " ve ", r.alvo_visivel, " vida ", r.health, " bate em ", c.get("collider"), " ", c.get("position"))
 
 func mirar(j: Player, r: Node3D) -> void:
 	var v: Vector3 = r.global_position + Vector3.UP * 1.3 - j.camera.global_position

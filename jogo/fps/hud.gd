@@ -25,9 +25,11 @@ var botoes := {}
 func _ready() -> void:
 	set_anchors_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
+	montar_botoes()
 
 func ligar(p: Player) -> void:
 	j = p
+	montar_botoes()
 	j.acertou.connect(func(c: bool, m: bool, v: float, onde: Vector3) -> void:
 		marca = 0.32 if m else 0.16
 		marca_cor = Color(1, 0.25, 0.15) if m else (Color(1, 0.85, 0.25) if c else Color.WHITE)
