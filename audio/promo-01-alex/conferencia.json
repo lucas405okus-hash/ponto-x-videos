@@ -1,0 +1,44 @@
+[
+ {
+  "voz": "alex",
+  "texto": "E se você postasse três vídeos por dia, sem gravar nenhum?",
+  "ouvido": "E se você postasse três vídeos por dia sem gravar nenhum.",
+  "segundos": 3.46
+ },
+ {
+  "voz": "alex",
+  "texto": "Olha como funciona. Você escreve um pedido para a inteligência artificial.",
+  "ouvido": "Olha como funciona, você escreve um pedido para a inteligência artificial.",
+  "segundos": 4.48
+ },
+ {
+  "voz": "alex",
+  "texto": "Diz o tema, quantos vídeos quer, e os horários.",
+  "ouvido": "Diz o tema quantos vídeos quer e os horários.",
+  "segundos": 2.62
+ },
+ {
+  "voz": "alex",
+  "texto": "Aí ela escreve o roteiro, cria as cenas e grava a narração.",
+  "ouvido": "Aí ela escreve o roteiro, cria cenas e grava a narração.",
+  "segundos": 3.31
+ },
+ {
+  "voz": "alex",
+  "texto": "Depois, coloca a legenda e agenda tudo nas suas redes.",
+  "ouvido": "Depois coloca a legenda e agenda tudo nas suas redes.",
+  "segundos": 3.26
+ },
+ {
+  "voz": "alex",
+  "texto": "Este vídeo aqui foi feito assim. Ninguém gravou nada.",
+  "ouvido": "Este vídeo aqui foi feito assim, ninguém gravou nada.",
+  "segundos": 3.24
+ },
+ {
+  "voz": "alex",
+  "texto": "Quer aprender o passo a passo? Comenta a palavra robô, que eu te mando.",
+  "ouvido": "Quer aprender o passo a passo? Comenta a palavra robô que eu te mando.",
+  "segundos": 3.86
+ }
+]
