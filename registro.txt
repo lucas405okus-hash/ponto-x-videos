@@ -1,0 +1,60 @@
+12-30 02:38:26.916   498   560 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.videocomia.curso token=1 restoreSet=0
+12-30 02:38:27.748  1714  1714 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.videocomia.curso. Reason: package android.intent.action.PACKAGE_ADDED
+12-30 02:38:27.748  1750  1750 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 (has extras) }
+12-30 02:38:27.759   727   727 D AvrcpMediaPlayerList: Name of package changed: com.videocomia.curso
+12-30 02:38:28.016   498   544 I ActivityManager: Start proc 2859:com.google.android.webview:webview_service/u0a145 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-30 02:38:28.300   498  1912 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.videocomia.curso/.Tela} from uid 2000
+12-30 02:38:28.451   498   544 I ActivityManager: Start proc 2909:com.videocomia.curso/u0a167 for pre-top-activity {com.videocomia.curso/com.videocomia.curso.Tela}
+12-30 02:38:28.926  2909  2909 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.videocomia.curso/cache/WebView/Crashpad: No such file or directory (2)
+12-30 02:38:28.942  2909  2909 I TetheringManager: registerTetheringEventCallback:com.videocomia.curso
+12-30 02:38:28.953  2909  2980 W chromium: [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+12-30 02:38:28.956   498   544 I ActivityManager: Start proc 2990:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.videocomia.curso/org.chromium.content.app.SandboxedProcessService0:0}
+12-30 02:38:29.264  2909  3012 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-30 02:38:31.676  1204  2616 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-30 02:38:31.677  1204  2616 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-30 02:38:31.686  1415  3114 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-30 02:38:31.687  1415  2606 I FontsPackageChangeOp: Package com.videocomia.curso has no metadata
+12-30 02:38:31.747  1415  3114 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://zkRCjwPS_Gpfp5pb5aAgTqsrmTTwWvB0YtAhQSAGseXNBzfXafb-GtPLKfdiueC8jP9Vmc-0Co9oaXRud-vtNw==@com.videocomia.curso/ was not found. Marking affiliation data as stale...
+12-30 02:38:33.098  1204  1993 I anhw    : Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-30 02:38:33.794   498   588 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-30 02:38:33.795   498   543 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-30 02:38:33.795   498   543 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-30 02:38:33.795   498   543 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-30 02:38:33.795   498   543 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-30 02:38:33.795   498   543 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.videocomia.curso flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-30 02:38:33.856   498   540 D ArtManagerInternalImpl: /data/misc/iorapd/com.videocomia.curso/103/com.videocomia.curso.Tela/compiled_traces/compiled_trace.pb doesn't exist
+12-30 02:38:33.856   498   540 I ActivityTaskManager: Displayed com.videocomia.curso/.Tela: +1s69ms
+12-30 02:38:40.132   430  2902 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.videocomia.curso/103/com.videocomia.curso.Tela/raw_traces/1798598318596358516.perfetto_trace.pb
+12-30 02:38:43.465  4261  4261 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:38:43.474  4261  4261 I AndroidRuntime: Using default boot image
+12-30 02:38:43.474  4261  4261 I AndroidRuntime: Leaving lock profiling enabled
+12-30 02:38:43.689  4261  4261 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 02:38:43.726  4261  4261 D AndroidRuntime: Shutting down VM
+12-30 02:38:44.969   498   544 I ActivityManager: Start proc 4606:com.android.chrome/u0a131 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-30 02:38:47.716  5112  5112 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:38:47.727  5112  5112 I AndroidRuntime: Using default boot image
+12-30 02:38:47.727  5112  5112 I AndroidRuntime: Leaving lock profiling enabled
+12-30 02:38:48.047  5112  5112 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 02:38:48.060  5112  5112 D AndroidRuntime: Shutting down VM
+12-30 02:38:52.158  5431  5431 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:38:52.168  5431  5431 I AndroidRuntime: Using default boot image
+12-30 02:38:52.168  5431  5431 I AndroidRuntime: Leaving lock profiling enabled
+12-30 02:38:52.275  5431  5431 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 02:38:52.302  5431  5431 D AndroidRuntime: Shutting down VM
+12-30 02:38:55.786  5753  5753 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-30 02:38:55.793  5753  5753 I AndroidRuntime: Using default boot image
+12-30 02:38:55.793  5753  5753 I AndroidRuntime: Leaving lock profiling enabled
+12-30 02:38:55.853  5753  5753 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-30 02:38:55.860  5753  5753 D AndroidRuntime: Shutting down VM
+12-30 02:38:58.638  2909  2983 I cr_MediaCodecBridge: create MediaCodec video decoder, mime video/avc
+12-30 02:38:58.829  2909  5779 I MediaCodec: MediaCodec will operate in async mode
+12-30 02:38:58.831  2909  5779 I MediaCodec: [OMX.android.goldfish.h264.decoder] setting surface generation to 2978817
+12-30 02:38:59.297   498  1976 I MediaFocusControl: requestAudioFocus() from uid/pid 10167/2909 clientId=android.media.AudioManager@60d80e9org.chromium.content.browser.AudioFocusDelegate@e3d116e callingPack=com.videocomia.curso req=1 flags=0x0 sdk=35
+12-30 02:39:02.762   498  5789 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~SZMCAl2jr3mCro8exCQRhw==/com.videocomia.curso-0Q9Au0_UbU-NCbBk4HQLbA==/base.apk pkg=com.videocomia.curso isa=x86_64 dexoptFlags=boot_complete,public,enable_hidden_api_checks targetFilter=verify oatDir=null classLoaderContext=PCL[]{}
+12-30 02:39:02.762   429   583 V installd: DexInv: --- BEGIN '/data/app/~~SZMCAl2jr3mCro8exCQRhw==/com.videocomia.curso-0Q9Au0_UbU-NCbBk4HQLbA==/base.apk' ---
+12-30 02:39:02.778  5797  5797 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/data/app/~~SZMCAl2jr3mCro8exCQRhw==/com.videocomia.curso-0Q9Au0_UbU-NCbBk4HQLbA== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-30 02:39:02.982   429   583 V installd: DexInv: --- END '/data/app/~~SZMCAl2jr3mCro8exCQRhw==/com.videocomia.curso-0Q9Au0_UbU-NCbBk4HQLbA==/base.apk' (success) ---
+12-30 02:39:03.689   498  5789 I BackgroundDexOptService: Pinning optimized code {android, com.videocomia.curso}
+12-30 02:39:03.713   498  5789 D IorapForwardingService: onPackagesUpdated: com.videocomia.curso
+12-30 02:39:04.850  2909  3012 E chromium: [ERROR:image_reader_gl_owner.cc(263)] no buffers currently available in the reader queue
+VIVO
