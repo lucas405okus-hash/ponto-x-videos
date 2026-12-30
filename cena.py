@@ -83,8 +83,8 @@ mc=bpy.data.materials.new('cornea'); mc.use_nodes=True; t=mc.node_tree; t.nodes.
 cam=bpy.data.cameras.new('cam'); co=liga(bpy.data.objects.new('cam',cam)); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.clip_start=.02
 def mira(o,p,a): o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler()
 bpy.context.view_layer.update(); hc=cab.matrix_world.translation
-if PLANO=='close': cp=hc+Vector((E('CX',.42),-E('CY',1.02),.10)); mira(co,cp,hc+Vector((.015,-.05,-.022))); cam.lens=E('LENTE',85.); fs=2.0
-else: cp=Vector((.92,-2.05,.62)); mira(co,cp,(.13,0,.50)); cam.lens=E('LENTEP',37.); fs=1.6
+if PLANO=='close': cp=hc+Vector((E('CX',.42),-E('CY',1.02),.10)); mira(co,cp,hc+Vector((.015,-.05,-.022))); cam.lens=E('LENTE',76.); fs=2.0
+else: cp=Vector((.92,-2.0,.56)); mira(co,cp,(.17,0,.475)); cam.lens=E('LENTEP',44.); fs=1.6
 alvo=cp+Vector((-.02,0,.10)) if PLANO=='close' else cp+Vector((-.1,0,.25))
 for s in (1,-1):
     ec=D['EC']*[s,1,1]*S; g=(cab.matrix_world.inverted()@alvo-Vector(ec)).normalized(); ea=Vector(D['EA']*[s,1,1]); frente=Vector((0,-1,.03)); a=g.angle(frente); g=frente.lerp(g,min(1,math.radians(24)/max(a,1e-4))).normalized() if a>math.radians(24) else g
@@ -181,10 +181,10 @@ MF=mat_folha('folha',0,0); MB=mat_folha('flor',0,0,.75)
 def folhas(n,P,tam,c,m,sombra=True):
     N=len(P); a=rng.normal(size=(N,3)); a/=np.linalg.norm(a,axis=1)[:,None]; b_=np.cross(a,rng.normal(size=(N,3))); b_/=np.linalg.norm(b_,axis=1)[:,None]; n_=np.cross(a,b_); l=(tam*rng.uniform(.6,1.3,N))[:,None]
     V=np.stack([P,P+a*l*.45+b_*l*.32+n_*l*.08,P+a*l,P+a*l*.45-b_*l*.32+n_*l*.08],1).reshape(-1,3); C=np.repeat(np.array(c)*rng.uniform(.5,1.6,(N,1))*rng.uniform(.8,1.2,(N,3)),4,0); o=Q(n,V,np.arange(4*N).reshape(N,4),m,cor=C); o.visible_shadow=sombra; return o
-def copa(c,r,N,k=26):
-    q=rng.normal(size=(k,3)); q/=np.linalg.norm(q,axis=1)[:,None]; q=np.array(c)+q*np.array(r)*rng.uniform(.35,.95,(k,1)); i=rng.integers(0,k,N); d=rng.normal(size=(N,3)); d/=np.linalg.norm(d,axis=1)[:,None]; return q[i]+d*np.mean(r)*.36*rng.uniform(.6,1,(N,1))
+def copa(c,r,N,k=44):
+    q=rng.normal(size=(k,3)); q/=np.linalg.norm(q,axis=1)[:,None]; q=np.array(c)+q*np.array(r)*rng.uniform(.35,.95,(k,1)); i=rng.integers(0,k,N); d=rng.normal(size=(N,3)); d/=np.linalg.norm(d,axis=1)[:,None]; return q[i]+d*np.mean(r)*.36*rng.uniform(.25,1.45,(N,1))
 CAS=simples('tronco',(.10,.055,.03),.9)
-for c,r,N in (((-5.2,9,3.1),(2.0,1.8,1.7),26000),((-1.9,12.5,3.6),(1.7,1.5,1.5),22000),((-8,14,4.2),(3,2.5,2.4),24000),((5.5,10,4.4),(2.6,2.4,1.8),22000)):
+for c,r,N in (((-5.2,9,3.1),(2.0,1.8,1.7),26000),((-1.9,12.5,3.6),(1.7,1.5,1.5),22000),((-8,14,4.2),(3,2.5,2.4),24000),((5.5,10,4.4),(2.6,2.4,1.8),22000),((-1.0,8.6,1.2),(1.3,.8,1.1),16000),((-3.4,7.5,1.0),(1.4,.8,1.0),16000)):
     folhas('arv',copa(c,r,N),.15,(.10,.15,.025),MF,False); v,f=tubo([(c[0],c[1],-.1),(c[0]+.1,c[1],c[2]*.5),(c[0],c[1],c[2])],.14); Q('tr',v,f,CAS)
 for c,r,N in (((-2.6,3.6,.42),(1.0,.5,.55),12000),((-1.35,2.1,.25),(.45,.35,.36),6000),((1.75,2.6,.35),(.75,.45,.5),9000)): folhas('arb',copa(c,r,N),.055,(.075,.14,.03),MF)
 # primavera sobre o muro
@@ -195,7 +195,7 @@ def capim(N,fx,L_):
     p=np.c_[fx(N),np.zeros(N)]; d=np.c_[rng.normal(size=(N,2))*.35,np.ones(N)]; t=np.linspace(0,1,5)[None,:,None]; l=L_*rng.uniform(.3,1,(N,1,1)); X=p[:,None]+d[:,None]*t*l+np.c_[rng.normal(size=(N,2)),-.6*np.ones(N)][:,None]*l*.35*t*t; return curvas('cap',X,np.array((.20,.27,.06))*rng.uniform(.5,1.5,(N,1)),np.full(N,.0011),PELO,None,.1,1.)
 def pe(N): x=rng.uniform(-2.5,2.4,N); q=np.sin(x*9)+np.sin(x*23+1)+rng.normal(size=N)*.5; k=(q>.5)&((x<GX0-.02)|(x>GX1+.02)); x=x[k]; return np.c_[x,.585-np.abs(rng.normal(size=len(x)))*.025]
 P0=pe(9000); capim(len(P0),lambda n:P0,.11)
-folhas('caidas',np.c_[rng.uniform(-1.6,1.6,150),rng.uniform(-1.6,.55,150),rng.uniform(.004,.012,150)],.036,(.55,.06,.18),MB); folhas('caidas2',np.c_[rng.uniform(-1.6,1.6,130),rng.uniform(-1.6,.55,130),rng.uniform(.004,.012,130)],.045,(.30,.16,.04),MF)
+folhas('caidas',np.c_[-1.5+2.6*rng.random(110)**1.7,.56-1.3*rng.random(110)**1.8,rng.uniform(.004,.012,110)],.022,(.55,.06,.18),MB); folhas('caidas2',np.c_[rng.uniform(-1.6,1.6,130),rng.uniform(-1.6,.55,130),rng.uniform(.004,.012,130)],.026,(.20,.11,.03),MF)
 # vaso de barro
 def torno(pr,n=48):
     pr=np.array(pr); a=np.linspace(0,2*np.pi,n,endpoint=False); V=np.stack([np.outer(pr[:,0],np.cos(a)),np.outer(pr[:,0],np.sin(a)),np.repeat(pr[:,1:],n,1)],-1).reshape(-1,3); I=np.arange(len(V)).reshape(-1,n); return V,np.stack([I[:-1],np.roll(I,-1,1)[:-1],np.roll(I,-1,1)[1:],I[1:]],-1).reshape(-1,4)
@@ -213,17 +213,23 @@ LP+=[tubo([(-.36,0,.825),(-.28,0,.835),(-.18,0,.83),(-.08,0,.82)],.035,10),tubo(
 for L_,m in ((LP,PN),(LC,CR),(LQ,AR)): v,f=junta(L_); Q('bk',v,f,m,pai=bk)
 # ================= LUZ =================
 AZ,EL=math.radians(E('AZ',-25.)),math.radians(E('EL',15.)); ds=Vector((math.sin(AZ)*math.cos(EL),math.cos(AZ)*math.cos(EL),math.sin(EL)))
-s=bpy.data.lights.new('sol','SUN'); s.energy=E('SOL',9.); s.color=(1.,.60,.30); s.angle=math.radians(1.8); o=liga(bpy.data.objects.new('sol',s)); o.rotation_euler=ds.to_track_quat('Z','Y').to_euler()
+s=bpy.data.lights.new('sol','SUN'); s.energy=E('SOL',24.); s.color=(1.,.60,.30); s.angle=math.radians(1.8); o=liga(bpy.data.objects.new('sol',s)); o.rotation_euler=ds.to_track_quat('Z','Y').to_euler()
 def area(p,alvo,tam,en,c,spec=1.): l=bpy.data.lights.new('a','AREA'); l.shape='RECTANGLE'; l.size,l.size_y=tam; l.energy=en; l.color=c; l.specular_factor=spec; o=liga(bpy.data.objects.new('a',l)); mira(o,p,alvo); return o
 K=E('ENCH',1.); alv=(ZX,0,.45)
-area((-1.1,-2.2,1.7),alv,(1.5,1.5),26*K,(1.,.80,.60)); area((2.6,-1.8,1.4),alv,(1.6,1.6),9*K,(.72,.80,1.))
+area((-1.1,-2.2,1.7),alv,(1.5,1.5),24*K,(1.,.78,.56)); area((2.6,-1.8,1.4),alv,(1.6,1.6),5*K,(.95,.88,.85))
+# contraluz de reforco e brilho dos olhos
+area((ZX-.75,1.0,1.15),(ZX,-.05,.5),(.5,.7),E('REC',34.),(1.,.62,.30)); area((ZX+.95,.75,.95),(ZX,-.05,.45),(.4,.6),E('REC',34.)*.55,(1.,.66,.36))
+bm=bpy.data.materials.new('br'); bm.use_nodes=True; t=bm.node_tree; t.nodes.clear(); e=no(t,'ShaderNodeEmission',_Strength=E('BRILHO',70.)); e.inputs[0].default_value=(1,.90,.76,1); t.links.new(e.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
+q_=co.matrix_world.to_quaternion(); 
+for dx,dy,r in ((-.34,.46,.115),(.30,.10,.035)):
+    a=np.linspace(0,2*np.pi,24,endpoint=False); ctr=cp+q_@Vector((dx,dy,.05)); o=Q('br',np.stack([r*np.cos(a),r*np.sin(a),0*a],-1),[list(range(24))],bm); o.location=ctr; o.rotation_euler=(ctr-hc).to_track_quat('Z','Y').to_euler(); o.visible_camera=False; o.visible_diffuse=False; o.visible_shadow=False; o.visible_transmission=False
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; e=no(t,'ShaderNodeTexEnvironment'); hs=E('CEU',.55); bg.inputs[1].default_value=hs
 if os.path.exists(PH+'/ceu.hdr'):
     e.image=bpy.data.images.load(PH+'/ceu.hdr'); W_,H_=e.image.size; px=np.empty(W_*H_*4,np.float32); e.image.pixels.foreach_get(px); lu=px.reshape(H_,W_,4)[...,:3].sum(-1); iy,ix=np.unravel_index(np.argmax(lu),lu.shape); print('SOL do ceu elev',90-180*(1-(iy+.5)/H_),'max',lu.max(),'med',lu.mean())
     # no Blender u=.5 aponta para -Y... direcao: phi=(u)*2pi -> (-cos? ) resolvido abaixo
     u_=(ix+.5)/W_; ph_=math.pi-2*math.pi*u_  # direction_to_equirect: u=-atan2(y,x)/(2pi)+.5
     alvoph=math.atan2(ds.y,ds.x); mp_=no(t,'ShaderNodeMapping'); mp_.inputs['Rotation'].default_value=(0,0,ph_-alvoph); tc=no(t,'ShaderNodeTexCoord'); t.links.new(tc.outputs['Generated'],mp_.inputs[0]); t.links.new(mp_.outputs[0],e.inputs[0])
-    qt=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); qt.inputs[0].default_value=1; qt.inputs[7].default_value=(1.12,.92,.72,1); cl=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='DARKEN'); cl.inputs[0].default_value=1; cl.inputs[7].default_value=(30,30,30,1); t.links.new(e.outputs[0],cl.inputs[6]); t.links.new(cl.outputs[2],qt.inputs[6]); t.links.new(qt.outputs[2],bg.inputs[0])
+    qt=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); qt.inputs[0].default_value=1; qt.inputs[7].default_value=(1.12,.92,.72,1); cl=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='DARKEN'); cl.inputs[0].default_value=1; cl.inputs[7].default_value=(30,30,30,1); t.links.new(e.outputs[0],cl.inputs[6]); t.links.new(cl.outputs[2],qt.inputs[6]); t.links.new(qt.outputs[2],bg.inputs[0]); b2=no(t,'ShaderNodeBackground',_Strength=E('CEUCAM',.17)); q2=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); q2.inputs[0].default_value=1; q2.inputs[7].default_value=(1.25,.74,.40,1); t.links.new(cl.outputs[2],q2.inputs[6]); t.links.new(q2.outputs[2],b2.inputs[0]); lp=no(t,'ShaderNodeLightPath'); ms=no(t,'ShaderNodeMixShader'); t.links.new(lp.outputs[0],ms.inputs[0]); t.links.new(bg.outputs[0],ms.inputs[1]); t.links.new(b2.outputs[0],ms.inputs[2]); t.links.new(ms.outputs[0],t.nodes['World Output'].inputs[0])
 else: bg.inputs[0].default_value=(1,.6,.35,1)
 # ================= RENDER =================
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=E('AMOSTRAS',64); c.use_adaptive_sampling=True; c.adaptive_threshold=E('RUIDO',.03); c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=10; c.diffuse_bounces=3; c.glossy_bounces=3; c.transmission_bounces=8; c.transparent_max_bounces=16; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False

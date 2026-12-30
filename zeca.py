@@ -67,17 +67,17 @@ def cranio(q):
     h=smax(h,-cap(q,(0,-.82,.34),(0,-.30,.86),.10,.10),.22)     # sulco da testa
     return h
 def boca_z(q): # altura da linha da boca (sorriso leve, comissura sobe um pouco)
-    y=q[...,1]; x=np.abs(q[...,0]); return -.580+.15*ss(-1.15,-.66,y)-.035*np.sin(np.clip(x/.4,0,1)*np.pi)
+    y=q[...,1]; x=np.abs(q[...,0]); return -.580+.15*ss(-1.15,-.70,y)-.035*np.sin(np.clip(x/.4,0,1)*np.pi)
 def boca(q):
     dz=q[...,2]-boca_z(q); y=q[...,1]
-    return np.sqrt(dz**2+.0)*1.0+2.*np.clip(y+.70,0,None)
+    return np.sqrt(dz**2+.0)*1.0+2.*np.clip(y+.78,0,None)
 def sdf_cabeca(p):
     q=lado(p); h=cranio(q)
     h=smin(h,np.linalg.norm(q-EC,axis=-1)-(ER+.062),.10)
     # palpebra superior com dobra
     h=smin(h,cap(q,EC+EA*.17+EV*.285-EU*.17,EC+EA*.11+EV*.165+EU*.27,.055,.055),.07)
     h=smin(h,cap(q,EC+EA*.19-EV*.25-EU*.12,EC+EA*.14-EV*.235+EU*.17,.045,.04),.09)  # bolsa
-    h=smax(h,-(boca(q)-.006),.05)
+    h=smax(h,-(boca(q)-.002),.045)
     h=smax(h,-cap(q,(0,-1.72,-.33),(0,-1.66,-.56),.012,.012),.06)  # filtro
     for s in (1,-1): h=smin(h,orelha(p,s),.13)
     o,w=abertura(q); h=smax(h,-np.maximum(o,-w),.035)
@@ -140,8 +140,10 @@ def fios(p,n,d,L,lev,curva,grav,tufo,ptufo,K=7,frizz=.05):
     f=np.broadcast_to(ptufo,N)[:,None,None]*rng.uniform(.35,1,(N,1,1)).astype(F); w=f*t**1.4
     off=p-p[g[i]]; X=X*(1-w)+(G+off[:,None]*.25)*w
     fr=rng.normal(size=(N,K,3)).astype(F); fr=np.cumsum(fr,1)*frizz/K**.5; X+=fr*L*t
+    sol=rng.random(N)<.035; X[sol]=p[sol][:,None]+(X[sol]-p[sol][:,None])*1.25+n[sol][:,None]*(L[sol]*.38*t)   # fios soltos
+    global TUFO; TUFO=np.random.default_rng(5).normal(size=len(g)).astype(F)[i]
     return X.astype(F)
-CAR=V(.50,.215,.062); CLA=V(.70,.40,.165); ESC=V(.21,.078,.024); BRA=V(.82,.75,.65); CIN=V(.50,.44,.38)
+CAR=V(.40,.150,.036); CLA=V(.60,.31,.105); ESC=V(.13,.043,.013); BRA=V(.80,.71,.58); CIN=V(.50,.44,.38)
 def mix(a,b,f): return a+(b-a)*np.asarray(f)[...,None]
 r1,r2,r3=Ruido(1.3,1),Ruido(3.5,2),Ruido(9,3)
 def zona_cabeca(p):
@@ -152,19 +154,19 @@ def zona_cabeca(p):
     return q,olho,nariz,lab,ore,qual
 def comp_cabeca(p,z):
     q,olho,nariz,lab,ore,_=z; y=q[:,1]; zz=q[:,2]
-    L=.055+.10*ss(-1.35,-.55,y)+.09*ss(-.6,.3,y)                      # focinho -> nuca
+    L=.065+.125*ss(-1.35,-.55,y)+.09*ss(-.6,.3,y)                      # focinho -> nuca
     L+=.16*gau(q,(.75,-.05,-.45),(.4,.45,.45))                         # bochecha
     L+=.10*gau(q,(0,-.1,.85),(.25,.5,.3))                              # topete
     L+=.09*sobr(q,.22,.075)                         # sobrancelha
     L+=.05*gau(q,(0,-1.2,-.85),(.25,.4,.15))
     L+=.25*ss(.2,.9,y)*ss(.3,-.5,zz)
-    L=np.where(ore<.09,.10,L)
-    L*=.22+.78*ss(.03,.26,olho); L*=.35+.65*ss(.0,.16,nariz); L*=.45+.55*ss(.0,.07,lab)
+    L=np.where(ore<.09,.15,L)
+    L*=.22+.78*ss(.012,.24,olho); L*=.35+.65*ss(.0,.16,nariz); L*=.45+.55*ss(.0,.07,lab)
     return L*(1+.18*r2(p)).clip(.6,1.4)
 def cabeca_pelo(v,t,n,N):
     def peso(c):
         z=zona_cabeca(c); L=comp_cabeca(c,z); q=z[0]
-        w=1/(L+.035); w[(z[1]<.030)|(z[2]<.012)|(z[3]<.020)]=0
+        w=1/(L+.035); w[(z[1]<.017)|(z[2]<.012)|(z[3]<.010)]=0
         w[(np.linalg.norm(q-EC,axis=-1)<ER+.012)]=0
         w[(c[:,2]<-.55)&(c[:,1]>.35)]*=.6
         return w
@@ -187,21 +189,24 @@ def cabeca_pelo(v,t,n,N):
     # ---- cor
     c=mix(CAR,CLA,np.clip(.30+.30*r2(p)+.25*r1(p),0,1)); c=mix(c,ESC,.55*gau(q,(0,.15,.8),(.45,.8,.35)))
     c=mix(c,CLA,.7*gau(q,(.8,-.2,-.5),(.4,.5,.35)))
-    c=mix(c,ESC,np.where(eo,.55+.3*to,0)); c=mix(c,CLA,np.where(eo&dentro,.6,0))
-    c=mix(c,ESC*.55,.85*np.exp(-(np.clip(olho,0,3)/.075)**2))
-    g=ss(-.62,-1.18,q[:,1]+.25*r2(p)*.4+.10*np.abs(q[:,0]))                               # focinho grisalho
-    g=np.maximum(g,ss(-.25,-.62,q[:,2])*ss(.1,-.6,q[:,1])*.95)
-    g=np.maximum(g,.85*sobr(q,.24,.08)); g=np.maximum(g,.55*gau(q,(.44,-.9,-.26),(.3,.3,.10)))
+    c=mix(c,ESC,np.where(eo,.45+.45*to,0).clip(0,1)); c=mix(c,CLA,np.where(eo&dentro,.6,0))
+    c=mix(c,ESC*.55,.8*np.exp(-(np.clip(olho,0,3)/.045)**2))
+    g=.93*ss(-.70,-1.36,q[:,1]+.10*r2(p)+.30*np.abs(q[:,0]))                               # focinho grisalho
+    g=np.maximum(g,ss(-.35,-.70,q[:,2])*ss(.0,-.7,q[:,1])*.88)
+    g=np.maximum(g,.62*sobr(q,.22,.065)); g=np.maximum(g,.55*gau(q,(.44,-.9,-.26),(.3,.3,.10)))
     g=np.maximum(g,.75*gau(q,(0,-.75,.30),(.085,.5,.45)))
     g=np.maximum(g,.10*ss(.3,-.5,q[:,1]))
     u=rng.random(len(p)); br=u<g; c=np.where(br[:,None],mix(BRA,CIN,rng.random(len(p))**2.2*.75),c)
-    c=c*rng.uniform(.78,1.2,(len(p),1)).astype(F); return X,c.clip(.01,.92).astype(F),np.where(L<.1,.00085,.00115).astype(F)
+    pin=np.zeros(len(p)); 
+    for a in PINTAS: pin=np.maximum(pin,np.exp(-(((q-a)**2).sum(-1))/.024**2))
+    c=mix(c,ESC,.75*pin)
+    c=c*(rng.uniform(.70,1.25,len(p))*np.exp(.20*TUFO))[:,None].astype(F); return X,c.clip(.01,.92).astype(F),np.where(L<.1,.00075,.00100).astype(F)
 def corpo_pelo(v,t,n,N,passos=None):
     K=cKDTree(np.concatenate([np.linspace(RABO[i],RABO[i+1],30) for i in range(4)])); TR=np.repeat([np.subtract(RABO[i+1],RABO[i]) for i in range(4)],30,0)
     def comp(p):
         q=lado(p); z=q[:,2]; y=q[:,1]
-        L=.22+.05*ss(1.,3.,z)+.24*gau(q,(0,-1.0,3.2),(.7,.7,1.0))+.20*ss(3.6,4.6,z)
-        L=np.where((z<2.2)&(y<.1),.10+.10*ss(.9,2.2,z)+.10*ss(-.25,.0,y),L); L=np.where(z<.42,np.minimum(L,.05),L)
+        L=.29+.07*ss(1.,3.,z)+.24*gau(q,(0,-1.0,3.2),(.7,.7,1.0))+.20*ss(3.6,4.6,z)
+        L=np.where((z<2.2)&(y<.1),.10+.10*ss(.9,2.2,z)+.10*ss(-.25,.0,y),L); L=np.where(z<.42,np.minimum(L,.075),L)
         L=np.where(K.query(p)[0]<.34,.50,L); return (L*(1+.15*r2(p)).clip(.6,1.4)).astype(F)
     def peso(c): w=1/(comp(c)+.05); w[c[:,2]<.03]=0; w[c[:,2]>5.0]=0; return w
     p,no=raizes(v,t,n,peso,N); q=lado(p); L=comp(p)*rng.uniform(.6,1.12,N).astype(F); z=q[:,2]; y=q[:,1]
@@ -215,8 +220,9 @@ def corpo_pelo(v,t,n,N,passos=None):
     c=mix(CAR,CLA,np.clip(.25+.35*r2(p)+.3*r1(p),0,1)); c=mix(c,ESC,.6*ss(.1,1.,y)*ss(1.5,3.2,z+y*.6))
     g=ss(.95,.45,np.abs(p[:,0])*1.25+.12*r2(p))*ss(-.35,-.75,y)*ss(1.7,2.1,z)*ss(4.9,4.3,z*.98)
     g=np.maximum(g,ss(.95,.45,z+.15*r2(p))*(y<1.2)*(~ra)); g=np.maximum(g,.9*ra*ss(1.2,.8,y)*(p[:,0]>1.6))
-    g=np.maximum(g,.05); br=rng.random(N)<g; c=np.where(br[:,None],mix(BRA,CIN,rng.random(N)**2.5*.5),c)*rng.uniform(.78,1.2,(N,1))
+    g=np.maximum(g,.05); br=rng.random(N)<g; c=np.where(br[:,None],mix(BRA,CIN,rng.random(N)**2.5*.5),c)*(rng.uniform(.70,1.25,N)*np.exp(.22*TUFO))[:,None]
     return X,c.clip(.01,.92).astype(F),np.where(L<.12,.0011,.0016).astype(F)
+PINTAS=[V(.33+.02*k-.02*l,-1.42+.085*k,-.31-.055*l) for l in range(4) for k in range(4)]
 def bigodes():
     P=[];q=[]
     for s in (1,-1):
@@ -274,7 +280,7 @@ def lagrima():
 def pele(p,z=None):
     """cor da pele por vertice (cabeca)"""
     q,olho,nariz,lab,ore,_=zona_cabeca(p); c=np.tile(CAR*.55,(len(p),1)); c=mix(c,V(.38,.27,.21),ss(-.7,-1.2,q[:,1]))
-    esc=np.maximum(np.exp(-(np.clip(olho,0,3)/.055)**2),np.maximum(np.exp(-(np.clip(nariz,0,3)/.035)**2),np.exp(-(lab/.028)**2)))
+    esc=np.maximum(np.exp(-(np.clip(olho,0,3)/.036)**2),np.maximum(np.exp(-(np.clip(nariz,0,3)/.035)**2),np.exp(-(lab/.028)**2)))
     c=mix(c,V(.028,.018,.015),np.clip(esc*1.15,0,1)); c=mix(c,V(.42,.17,.13),np.where(ore<.05,.45,0)*(1-esc)); return c.astype(F)
 def tudo(q=1.,nc=420000,nb=420000):
     D={}
