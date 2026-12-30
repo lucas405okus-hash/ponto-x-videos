@@ -72,7 +72,7 @@ def carrega(pasta, prefixo="", mat=None):
     # npz -> {nome: [(material, p, n, uv, i)]}
     r = {}
     for f in sorted(os.listdir(pasta)):
-        if not f.endswith(".npz"): continue
+        if not f.endswith(".npz") or f == "plantas.npz": continue
         d = np.load(pasta + "/" + f); nome = f[:-4]
         r[nome] = [(mat, d["p"], d["n"], d["uv"], d["i"])] if "p" in d else [(prefixo + str(d[f"m{k}"]), d[f"p{k}"], d[f"n{k}"], d[f"uv{k}"], d[f"i{k}"]) for k in range(int(d["q"]))]
     return r

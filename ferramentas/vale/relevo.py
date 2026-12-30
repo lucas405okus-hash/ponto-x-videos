@@ -57,7 +57,7 @@ def relevo(semente, planos=()):
     h = np.where((d > 3) & (ax < 50) & (Z > -36), h, h)
     return h.astype(np.float32), dict(d=d, patio=patio, rio=rio, margem=margem, norte=norte, lado=lado, base=base, g=g, m=m, f=f)
 def altura(h, x, z):
-    return map_coordinates(h, [np.asarray(z, np.float32) + MZ, np.asarray(x, np.float32) + MX], order=1, mode="nearest")
+    x, z = np.broadcast_arrays(np.asarray(x, np.float32), np.asarray(z, np.float32)); r = map_coordinates(h, [np.atleast_1d(z) + MZ, np.atleast_1d(x) + MX], order=1, mode="nearest"); return r if x.ndim else r[0]
 def normais(h):
     dz, dx = np.gradient(h); n = np.dstack([-dx, np.ones_like(h), -dz]); return n / np.linalg.norm(n, axis=2, keepdims=True)
 def oclusao(h):

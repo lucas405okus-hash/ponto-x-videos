@@ -96,8 +96,8 @@ def galpao(K, rng, cor, lado):
         for t in (.35, .75): M.viga((-x, h + (c - h) * t - .12, s * z * (1 - t)), (x, h + (c - h) * t - .12, s * z * (1 - t)), .06, .1, METAL, GRAFITE)
         M.tubo([(s * 1.8, c + .1, 0), (s * 1.8, c + .55, 0)], .2, METAL, ACO, 10, raios=[.2, .2]); M.tubo([(s * 1.8, c + .55, 0), (s * 1.8, c + .75, 0)], .34, METAL, ACO, 10, raios=[.36, .04])
     for px in (-2.6, 2.6): M.caixa((px - .5, h + .15, -.08), (px + .5, h + .22, .08), mat="luz", cor=(1, .86, .62)); M.luzes.append((np.array([px, h - .2, 0]), 1.7))
-    K(M, "cargobox5a", (-2.9, f, -2.2), np.pi / 2 + .05); K(M, "cargobox3", (2.3, f, -2.5), np.pi / 2); K(M, "cargobox1_a", (2.2, f, 2.3), np.pi / 2 - .08); K(M, "worn_metal_rack_0", (-.2, f, -3.05), 0); K(M, "metal_tool_chest_0", (-.2, f, 2.95), np.pi); K(M, "barrel3", (-3.9, f, 2.6), 0); K(M, "barrel2", (-3.3, f, 2.8), 1); K(M, "pellet", (-.3, f, .4) if lado else (.4, f, -.3), .3)
-    K(M, "wooden_crate_01_0", (-.4, f + .17, .4) if lado else (.2, f + .17, -.3), .5); K(M, "exterior_aircon_unit_1", (-3.9, 2.55, z + .24), 0); K(M, "utility_box_02_0", (3.9, f - .1, z + .45), 0)
+    K(M, "cargobox5a", (-2.9, f, -2.2), np.pi / 2 + .05); K(M, "cargobox3", (2.3, f, -2.5), np.pi / 2); K(M, "cargobox1_a", (2.2, f, 2.3), np.pi / 2 - .08); K(M, "worn_metal_rack_0", (-.2, f, -3.05), 0); K(M, "metal_tool_chest_0", (-.2, f, 2.95), np.pi); K(M, "barrel3", (-3.9, f, 2.6), 0); K(M, "barrel2", (-3.3, f, 2.8), 1)
+    K(M, "exterior_aircon_unit_1", (-3.9, 2.55, z + .24), 0); K(M, "utility_box_02_0", (3.9, f - .1, z + .45), 0)
     M.oclusores += [(np.array([0, 1.0, s * z]), np.array([1.3 if s > 0 else 1.6, .75, .04]), np.eye(3)) for s in ()] + [(np.array([0, h + .2, 0]), np.array([x, .1, z]), np.eye(3))]
     return M
 def abrigo(K, rng, cor):
