@@ -13,5 +13,5 @@ compress/mode=2
 mipmaps/generate=true
 compress/normal_map=2
 detect_3d/compress_to=0
-process/size_limit=0
+process/size_limit=4096
 process/fix_alpha_border=false

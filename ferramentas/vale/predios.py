@@ -67,7 +67,7 @@ def laboratorio(K, rng):
     for k in range(4): M.viga((4.75, h + 2.2 + k * .5, -3.2), (5.65, h + 2.2 + k * .5, -3.2), .02, .02, METAL, ACO)
     for cx in (-4.3, .3, 4.5): M.caixa((cx - .6, h - .34, -.09), (cx + .6, h - .27, .09), mat="luz", cor=(.92, .97, 1.0)); M.luzes.append((np.array([cx, h - .7, 0]), 1.6))
     for (nome, p, a) in (("metal_office_desk_0", (-4.6, f, -3.1), 0), ("vintage_radio_transceiver_0", (-4.7, f + .77, -3.1), 0), ("worn_metal_rack_0", (-2.35, f, -2.9), -np.pi / 2), ("industrial_storage_cart_0", (.3, f, -3.4), .2), ("worn_metal_rack_0", (4.6, f, -3.75), 0), ("steel_frame_shelves_01_0", (3.2, f, -3.75), 0), ("tool_cart_0", (5.2, f, .2), 1.4), ("metal_office_desk_0", (-5.2, f, 2.9), np.pi / 2), ("korean_fire_extinguisher_01_0", (2.75, f, -.8), 0)): K(M, nome, p, a)
-    K(M, "cargobox3", (3.6, f, 2.7), .1); K(M, "smallbox1", (3.4, f + .92, 2.7), .4); K(M, "exterior_aircon_unit_0", (-3.1, 2.75, -z - .3), np.pi); K(M, "utility_box_01_0", (-5.4, f, z + .42), 0); K(M, "power_box_01_0", (x + .16, 1.3, -.2), np.pi / 2)
+    K(M, "cargobox5b", (3.6, f, 2.7), .1); K(M, "smallbox1", (3.4, f + 1.07, 2.7), .4); K(M, "exterior_aircon_unit_0", (-3.1, 2.75, -z - .3), np.pi); K(M, "utility_box_01_0", (-5.4, f, z + .42), 0); K(M, "power_box_01_0", (x + .16, 1.3, -.2), np.pi / 2)
     M.oclusores += [(np.array([sx * x, 1.9, sz * z / 1.0 * .0 + sz * 2.6]), np.array([.05, 1.7, 1.5]), np.eye(3)) for sx in (-1, 1) for sz in (-1,)] + [(np.array([0, h, 0]), np.array([x, .1, z]), np.eye(3))]
     return M
 def galpao(K, rng, cor, lado):
@@ -96,7 +96,7 @@ def galpao(K, rng, cor, lado):
         for t in (.35, .75): M.viga((-x, h + (c - h) * t - .12, s * z * (1 - t)), (x, h + (c - h) * t - .12, s * z * (1 - t)), .06, .1, METAL, GRAFITE)
         M.tubo([(s * 1.8, c + .1, 0), (s * 1.8, c + .55, 0)], .2, METAL, ACO, 10, raios=[.2, .2]); M.tubo([(s * 1.8, c + .55, 0), (s * 1.8, c + .75, 0)], .34, METAL, ACO, 10, raios=[.36, .04])
     for px in (-2.6, 2.6): M.caixa((px - .5, h + .15, -.08), (px + .5, h + .22, .08), mat="luz", cor=(1, .86, .62)); M.luzes.append((np.array([px, h - .2, 0]), 1.7))
-    K(M, "cargobox5a", (-2.9, f, -2.2), np.pi / 2 + .05); K(M, "cargobox3", (2.3, f, -2.5), np.pi / 2); K(M, "cargobox1_a", (2.2, f, 2.3), np.pi / 2 - .08); K(M, "worn_metal_rack_0", (-.2, f, -3.05), 0); K(M, "metal_tool_chest_0", (-.2, f, 2.95), np.pi); K(M, "barrel3", (-3.9, f, 2.6), 0); K(M, "barrel2", (-3.3, f, 2.8), 1)
+    K(M, "cargobox5a", (-2.9, f, -2.2), np.pi / 2 + .05); K(M, "cargobox5b", (2.3, f, -2.5), np.pi / 2); K(M, "cargobox2", (2.2, f, 2.3), np.pi / 2 - .08); K(M, "worn_metal_rack_0", (-.2, f, -3.05), 0); K(M, "metal_tool_chest_0", (-.2, f, 2.95), np.pi); K(M, "barrel3", (-3.9, f, 2.6), 0); K(M, "barrel2", (-3.3, f, 2.8), 1)
     K(M, "exterior_aircon_unit_1", (-3.9, 2.55, z + .24), 0); K(M, "utility_box_02_0", (3.9, f - .1, z + .45), 0)
     M.oclusores += [(np.array([0, 1.0, s * z]), np.array([1.3 if s > 0 else 1.6, .75, .04]), np.eye(3)) for s in ()] + [(np.array([0, h + .2, 0]), np.array([x, .1, z]), np.eye(3))]
     return M

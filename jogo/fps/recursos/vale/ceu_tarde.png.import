@@ -13,4 +13,4 @@ compress/mode=0
 mipmaps/generate=false
 compress/normal_map=2
 detect_3d/compress_to=0
-process/size_limit=0
+process/size_limit=4096

@@ -4,7 +4,7 @@ import sys, os, numpy as np
 from PIL import Image, ImageFilter
 bruto, sai = sys.argv[1:3]; os.makedirs(sai, exist_ok=True); T = bruto + "/texturas/"
 def imp(arq, tipo="texture", **k):
-    p = {"compress/mode": 2, "mipmaps/generate": "true", "compress/normal_map": 2, "detect_3d/compress_to": 0, "process/size_limit": 0} | k
+    p = {"compress/mode": 2, "mipmaps/generate": "true", "compress/normal_map": 2, "detect_3d/compress_to": 0, "process/size_limit": 4096} | k
     if tipo != "texture": p.pop("compress/normal_map"); p.pop("detect_3d/compress_to"); p.pop("process/size_limit")
     t = {"texture": "CompressedTexture2D", "2d_array_texture": "CompressedTexture2DArray"}[tipo]
     open(f"{sai}/{arq}.import", "w").write(f'[remap]\n\nimporter="{tipo}"\ntype="{t}"\n\n[deps]\n\nsource_file="res://fps/recursos/vale/{arq}"\n\n[params]\n\n' + "\n".join(f"{a}={b}" for a, b in p.items()) + "\n")

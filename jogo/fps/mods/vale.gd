@@ -513,7 +513,7 @@ func testar(t) -> void:
 					continue
 				var c: Dictionary = g.chao(p, 0.6)
 				tot += 1
-				if c.is_empty() or c.position.distance_to(p) > 0.5:
+				if c.is_empty() or c.position.y < p.y - 0.3:
 					voa += 1
 	t.confere("nada flutua (%d de %d)" % [voa, tot], voa == 0)
 	var ruins := 0
