@@ -1,0 +1,438 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+OBJ import of 'base.obj' took 21.95 ms
+OBJ import of 'high-poly.obj' took 2.00 ms
+OBJ import of 'eyelashes02.obj' took 0.37 ms
+OBJ import of 'teeth_base.obj' took 3.34 ms
+Fra:1 Mem:98.00M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso
+Fra:1 Mem:100.44M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:100.44M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:100.44M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:100.44M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:100.44M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:100.44M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:100.44M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:102.44M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:102.85M (Peak 107.74M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:102.88M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:102.88M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_fibra
+Fra:1 Mem:103.61M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:103.62M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:103.63M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:103.66M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_coronha
+Fra:1 Mem:105.69M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:105.70M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:105.70M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:105.72M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:106.50M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:106.51M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:106.52M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:106.55M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canhao-1
+Fra:1 Mem:107.12M (Peak 107.74M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_cranio
+Fra:1 Mem:107.81M (Peak 107.81M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canhao1
+Fra:1 Mem:108.69M (Peak 108.69M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_fronte
+Fra:1 Mem:108.84M (Peak 108.84M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_reator2
+Fra:1 Mem:109.06M (Peak 109.06M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_reator
+Fra:1 Mem:109.14M (Peak 109.14M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grade-1
+Fra:1 Mem:109.26M (Peak 109.26M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_tubo-1
+Fra:1 Mem:109.21M (Peak 109.26M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grade1
+Fra:1 Mem:109.23M (Peak 109.26M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_tubo1
+Fra:1 Mem:109.28M (Peak 109.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_crista1
+Fra:1 Mem:109.24M (Peak 109.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_nucleo2
+Fra:1 Mem:109.28M (Peak 109.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_nucleo
+Fra:1 Mem:109.16M (Peak 109.28M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_maos
+Fra:1 Mem:111.34M (Peak 111.34M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_crista-1
+Fra:1 Mem:111.41M (Peak 111.41M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_topo
+Fra:1 Mem:112.80M (Peak 112.80M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_face
+Fra:1 Mem:113.34M (Peak 113.34M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro0
+Fra:1 Mem:114.04M (Peak 114.04M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente0
+Fra:1 Mem:114.06M (Peak 114.06M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro1
+Fra:1 Mem:114.10M (Peak 114.10M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente1
+Fra:1 Mem:114.12M (Peak 114.12M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro2
+Fra:1 Mem:114.04M (Peak 114.12M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente2
+Fra:1 Mem:114.02M (Peak 114.12M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro3
+Fra:1 Mem:113.98M (Peak 114.12M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente3
+Fra:1 Mem:114.07M (Peak 114.12M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro4
+Fra:1 Mem:114.03M (Peak 114.12M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente4
+Fra:1 Mem:114.10M (Peak 114.12M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_mascara
+Fra:1 Mem:114.27M (Peak 114.27M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha10
+Fra:1 Mem:114.33M (Peak 114.33M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha-10
+Fra:1 Mem:114.39M (Peak 114.39M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha11
+Fra:1 Mem:114.43M (Peak 114.43M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha-11
+Fra:1 Mem:114.53M (Peak 114.53M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha12
+Fra:1 Mem:114.55M (Peak 114.55M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha-12
+Fra:1 Mem:115.06M (Peak 115.06M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ouvido1
+Fra:1 Mem:115.21M (Peak 115.21M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledc1
+Fra:1 Mem:115.09M (Peak 115.21M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao10.028
+Fra:1 Mem:115.10M (Peak 115.21M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao1-0.004
+Fra:1 Mem:114.77M (Peak 115.21M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ouvido-1
+Fra:1 Mem:115.21M (Peak 115.21M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledc-1
+Fra:1 Mem:115.21M (Peak 115.21M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao-10.028
+Fra:1 Mem:115.27M (Peak 115.27M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao-1-0.004
+Fra:1 Mem:115.70M (Peak 115.70M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_peito
+Fra:1 Mem:115.97M (Peak 115.97M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_dorso
+Fra:1 Mem:116.82M (Peak 116.82M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd0
+Fra:1 Mem:117.44M (Peak 117.44M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd1
+Fra:1 Mem:118.38M (Peak 118.38M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd2
+Fra:1 Mem:118.52M (Peak 118.52M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_bacia
+Fra:1 Mem:118.84M (Peak 118.84M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_gola
+Fra:1 Mem:118.92M (Peak 118.92M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ombro_l
+Fra:1 Mem:118.85M (Peak 118.92M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_biceps_l
+Fra:1 Mem:119.06M (Peak 119.06M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_antebraco_l
+Fra:1 Mem:119.20M (Peak 119.20M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_punho_l
+Fra:1 Mem:119.46M (Peak 119.46M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa_l
+Fra:1 Mem:119.59M (Peak 119.59M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa2_l
+Fra:1 Mem:119.70M (Peak 119.70M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_joelho_l
+Fra:1 Mem:119.73M (Peak 119.73M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canela_l
+Fra:1 Mem:119.82M (Peak 119.82M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledb_l
+Fra:1 Mem:119.93M (Peak 119.93M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ombro_r
+Fra:1 Mem:120.12M (Peak 120.12M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_biceps_r
+Fra:1 Mem:120.31M (Peak 120.31M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_antebraco_r
+Fra:1 Mem:120.41M (Peak 120.41M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_punho_r
+Fra:1 Mem:120.44M (Peak 120.44M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa_r
+Fra:1 Mem:120.60M (Peak 120.60M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa2_r
+Fra:1 Mem:120.64M (Peak 120.64M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_joelho_r
+Fra:1 Mem:120.87M (Peak 120.87M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canela_r
+Fra:1 Mem:121.02M (Peak 121.02M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledb_r
+Fra:1 Mem:121.08M (Peak 121.08M) | Time:00:00.16 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pes
+Fra:1 Mem:121.33M (Peak 122.32M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:86.57M (Peak 122.32M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:86.57M (Peak 122.32M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:86.57M (Peak 122.32M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:86.57M (Peak 122.32M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:86.79M (Peak 122.32M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:86.79M (Peak 122.32M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:86.79M (Peak 122.32M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:86.79M (Peak 122.32M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:86.79M (Peak 122.32M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:86.79M (Peak 122.32M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:86.82M (Peak 122.32M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:86.82M (Peak 122.32M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:86.82M (Peak 122.32M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:86.82M (Peak 122.32M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:86.82M (Peak 122.32M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:88.84M (Peak 122.32M) | Time:00:00.18 | Mem:0.18M, Peak:0.18M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:88.83M (Peak 122.32M) | Time:00:00.18 | Mem:2.18M, Peak:2.18M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:88.83M (Peak 122.32M) | Time:00:00.18 | Mem:2.18M, Peak:2.18M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:88.83M (Peak 122.32M) | Time:00:00.18 | Mem:10.75M, Peak:10.75M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:88.83M (Peak 122.32M) | Time:00:00.22 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:88.83M (Peak 122.32M) | Time:00:00.22 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:96.45M (Peak 122.32M) | Time:00:00.22 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:96.45M (Peak 122.32M) | Time:00:00.22 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:96.45M (Peak 122.32M) | Time:00:00.22 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:96.45M (Peak 122.32M) | Time:00:00.22 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:96.45M (Peak 122.32M) | Time:00:00.22 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:96.45M (Peak 122.32M) | Time:00:00.22 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:96.45M (Peak 122.32M) | Time:00:00.22 | Mem:27.77M, Peak:28.63M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:96.45M (Peak 122.32M) | Time:00:00.22 | Mem:27.77M, Peak:28.63M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:97.07M (Peak 122.32M) | Time:00:00.23 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:97.07M (Peak 122.32M) | Time:00:00.23 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:97.08M (Peak 122.32M) | Time:00:00.23 | Mem:28.30M, Peak:28.63M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:97.08M (Peak 122.32M) | Time:00:00.23 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:97.08M (Peak 122.32M) | Time:00:00.23 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:97.08M (Peak 122.32M) | Time:00:00.23 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:97.08M (Peak 122.32M) | Time:00:00.23 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:185.18M (Peak 185.18M) | Time:00:02.41 | Remaining:03:13.68 | Mem:116.45M, Peak:116.45M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:185.18M (Peak 185.18M) | Time:00:37.14 | Remaining:02:38.48 | Mem:116.45M, Peak:116.45M | Scene, ViewLayer | Sample 17/90
+Fra:1 Mem:185.18M (Peak 185.18M) | Time:01:11.76 | Remaining:02:03.53 | Mem:116.45M, Peak:116.45M | Scene, ViewLayer | Sample 33/90
+Fra:1 Mem:185.18M (Peak 185.18M) | Time:01:46.04 | Remaining:01:28.52 | Mem:116.45M, Peak:116.45M | Scene, ViewLayer | Sample 49/90
+Fra:1 Mem:185.18M (Peak 185.18M) | Time:02:20.74 | Remaining:00:54.04 | Mem:116.45M, Peak:116.45M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:185.18M (Peak 185.18M) | Time:02:52.90 | Remaining:00:21.58 | Mem:116.45M, Peak:116.45M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:222.27M (Peak 277.89M) | Time:03:15.83 | Mem:116.45M, Peak:116.45M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:222.27M (Peak 277.89M) | Time:03:15.83 | Mem:116.45M, Peak:116.45M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/colosso_corpo.png'
+Time: 03:16.08 (Saving: 00:00.24)
+
+Fra:1 Mem:100.68M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso
+Fra:1 Mem:101.17M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:101.18M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:101.18M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_fibra
+Fra:1 Mem:102.21M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_cranio
+Fra:1 Mem:104.32M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:105.82M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:105.82M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:105.82M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:105.82M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:105.82M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:106.30M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:107.12M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:107.15M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:107.16M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:107.17M (Peak 110.30M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:107.36M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_coronha
+Fra:1 Mem:108.14M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:108.14M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:108.15M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:108.16M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:108.13M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:108.86M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_fronte
+Fra:1 Mem:108.74M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_crista1
+Fra:1 Mem:108.72M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:108.81M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:108.90M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_crista-1
+Fra:1 Mem:108.94M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canhao-1
+Fra:1 Mem:109.15M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_topo
+Fra:1 Mem:109.48M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canhao1
+Fra:1 Mem:109.70M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_face
+Fra:1 Mem:110.20M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_reator2
+Fra:1 Mem:110.29M (Peak 110.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_reator
+Fra:1 Mem:110.41M (Peak 110.41M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro0
+Fra:1 Mem:110.39M (Peak 110.41M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grade-1
+Fra:1 Mem:111.16M (Peak 111.16M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente0
+Fra:1 Mem:111.10M (Peak 111.16M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_tubo-1
+Fra:1 Mem:111.09M (Peak 111.16M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro1
+Fra:1 Mem:111.19M (Peak 111.19M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente1
+Fra:1 Mem:111.26M (Peak 111.26M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro2
+Fra:1 Mem:111.28M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente2
+Fra:1 Mem:110.86M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro3
+Fra:1 Mem:110.85M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente3
+Fra:1 Mem:110.80M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grade1
+Fra:1 Mem:110.79M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro4
+Fra:1 Mem:110.88M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente4
+Fra:1 Mem:110.92M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_mascara
+Fra:1 Mem:110.88M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_tubo1
+Fra:1 Mem:110.88M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha10
+Fra:1 Mem:111.12M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha-10
+Fra:1 Mem:111.19M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha11
+Fra:1 Mem:111.27M (Peak 111.28M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha-11
+Fra:1 Mem:111.34M (Peak 111.34M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha12
+Fra:1 Mem:111.36M (Peak 111.36M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha-12
+Fra:1 Mem:111.38M (Peak 111.38M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_nucleo2
+Fra:1 Mem:111.38M (Peak 111.38M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ouvido1
+Fra:1 Mem:111.38M (Peak 111.38M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledc1
+Fra:1 Mem:111.58M (Peak 111.58M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_nucleo
+Fra:1 Mem:111.54M (Peak 111.58M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao10.028
+Fra:1 Mem:111.81M (Peak 111.81M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_maos
+Fra:1 Mem:112.30M (Peak 112.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao1-0.004
+Fra:1 Mem:112.23M (Peak 112.30M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ouvido-1
+Fra:1 Mem:112.25M (Peak 112.30M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledc-1
+Fra:1 Mem:112.37M (Peak 112.37M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao-10.028
+Fra:1 Mem:112.39M (Peak 112.39M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao-1-0.004
+Fra:1 Mem:114.01M (Peak 114.01M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_peito
+Fra:1 Mem:114.01M (Peak 114.01M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_dorso
+Fra:1 Mem:114.12M (Peak 114.12M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd0
+Fra:1 Mem:115.81M (Peak 115.81M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd1
+Fra:1 Mem:116.77M (Peak 116.77M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd2
+Fra:1 Mem:117.03M (Peak 117.03M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_bacia
+Fra:1 Mem:117.26M (Peak 117.26M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_gola
+Fra:1 Mem:117.43M (Peak 117.43M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ombro_l
+Fra:1 Mem:117.43M (Peak 117.43M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_biceps_l
+Fra:1 Mem:118.14M (Peak 118.14M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_antebraco_l
+Fra:1 Mem:118.22M (Peak 118.22M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_punho_l
+Fra:1 Mem:118.61M (Peak 118.61M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa_l
+Fra:1 Mem:118.76M (Peak 118.76M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa2_l
+Fra:1 Mem:118.80M (Peak 118.80M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_joelho_l
+Fra:1 Mem:118.86M (Peak 118.86M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canela_l
+Fra:1 Mem:118.97M (Peak 118.97M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledb_l
+Fra:1 Mem:119.06M (Peak 119.06M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ombro_r
+Fra:1 Mem:119.24M (Peak 119.24M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_biceps_r
+Fra:1 Mem:119.44M (Peak 119.44M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_antebraco_r
+Fra:1 Mem:119.43M (Peak 119.44M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_punho_r
+Fra:1 Mem:119.65M (Peak 119.65M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa_r
+Fra:1 Mem:120.89M (Peak 120.89M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa2_r
+Fra:1 Mem:120.95M (Peak 120.95M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_joelho_r
+Fra:1 Mem:121.05M (Peak 121.05M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canela_r
+Fra:1 Mem:121.14M (Peak 121.14M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledb_r
+Fra:1 Mem:121.20M (Peak 121.20M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pes
+Fra:1 Mem:121.36M (Peak 122.34M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:86.58M (Peak 122.34M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:86.58M (Peak 122.34M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:86.58M (Peak 122.34M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:86.58M (Peak 122.34M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:86.81M (Peak 122.34M) | Time:00:00.17 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:86.81M (Peak 122.34M) | Time:00:00.17 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:86.81M (Peak 122.34M) | Time:00:00.17 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:86.81M (Peak 122.34M) | Time:00:00.17 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:86.81M (Peak 122.34M) | Time:00:00.17 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:86.81M (Peak 122.34M) | Time:00:00.17 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:86.83M (Peak 122.34M) | Time:00:00.17 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:86.83M (Peak 122.34M) | Time:00:00.17 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:86.83M (Peak 122.34M) | Time:00:00.17 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:86.83M (Peak 122.34M) | Time:00:00.17 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:86.83M (Peak 122.34M) | Time:00:00.17 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:88.86M (Peak 122.34M) | Time:00:00.17 | Mem:0.18M, Peak:0.18M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:88.85M (Peak 122.34M) | Time:00:00.17 | Mem:2.18M, Peak:2.18M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:88.85M (Peak 122.34M) | Time:00:00.17 | Mem:2.18M, Peak:2.18M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:88.85M (Peak 122.34M) | Time:00:00.17 | Mem:10.75M, Peak:10.75M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:88.85M (Peak 122.34M) | Time:00:00.21 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:88.85M (Peak 122.34M) | Time:00:00.21 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:96.47M (Peak 122.34M) | Time:00:00.21 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:96.47M (Peak 122.34M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:96.47M (Peak 122.34M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:96.47M (Peak 122.34M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:96.47M (Peak 122.34M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:96.47M (Peak 122.34M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:96.47M (Peak 122.34M) | Time:00:00.21 | Mem:27.77M, Peak:28.63M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:96.47M (Peak 122.34M) | Time:00:00.21 | Mem:27.77M, Peak:28.63M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:97.09M (Peak 122.34M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:97.09M (Peak 122.34M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:97.09M (Peak 122.34M) | Time:00:00.22 | Mem:28.30M, Peak:28.63M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:97.09M (Peak 122.34M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:97.09M (Peak 122.34M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:97.10M (Peak 122.34M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:97.10M (Peak 122.34M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:152.91M (Peak 152.91M) | Time:00:01.82 | Remaining:02:22.97 | Mem:84.16M, Peak:84.16M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:152.91M (Peak 152.91M) | Time:00:26.96 | Remaining:01:54.85 | Mem:84.16M, Peak:84.16M | Scene, ViewLayer | Sample 17/90
+Fra:1 Mem:152.91M (Peak 152.91M) | Time:00:52.55 | Remaining:01:30.38 | Mem:84.16M, Peak:84.16M | Scene, ViewLayer | Sample 33/90
+Fra:1 Mem:152.91M (Peak 152.91M) | Time:01:17.84 | Remaining:01:04.95 | Mem:84.16M, Peak:84.16M | Scene, ViewLayer | Sample 49/90
+Fra:1 Mem:152.91M (Peak 152.91M) | Time:01:43.03 | Remaining:00:39.54 | Mem:84.16M, Peak:84.16M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:152.91M (Peak 152.91M) | Time:02:07.08 | Remaining:00:15.85 | Mem:84.16M, Peak:84.16M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:176.40M (Peak 211.63M) | Time:02:21.47 | Mem:84.16M, Peak:84.16M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:176.40M (Peak 211.63M) | Time:02:21.47 | Mem:84.16M, Peak:84.16M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/colosso_rosto.png'
+Time: 02:21.57 (Saving: 00:00.09)
+
+Fra:1 Mem:100.72M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso
+Fra:1 Mem:100.73M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:101.22M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_fibra
+Fra:1 Mem:103.29M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_cranio
+Fra:1 Mem:105.79M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:105.88M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:105.88M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:105.88M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:105.88M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:105.88M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:105.88M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:107.09M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:107.17M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:107.20M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:107.21M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:107.40M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_coronha
+Fra:1 Mem:107.58M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:108.18M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:108.19M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:108.22M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:108.17M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:108.57M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_fronte
+Fra:1 Mem:108.71M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:108.77M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:108.84M (Peak 111.20M) | Time:00:00.13 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canhao-1
+Fra:1 Mem:109.12M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_crista1
+Fra:1 Mem:109.58M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canhao1
+Fra:1 Mem:109.58M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_crista-1
+Fra:1 Mem:109.75M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_topo
+Fra:1 Mem:110.04M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_face
+Fra:1 Mem:110.01M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_reator2
+Fra:1 Mem:110.46M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_reator
+Fra:1 Mem:111.16M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro0
+Fra:1 Mem:111.16M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grade-1
+Fra:1 Mem:111.20M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente0
+Fra:1 Mem:111.19M (Peak 111.20M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_tubo-1
+Fra:1 Mem:111.23M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro1
+Fra:1 Mem:110.77M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente1
+Fra:1 Mem:110.90M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro2
+Fra:1 Mem:110.91M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente2
+Fra:1 Mem:110.89M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grade1
+Fra:1 Mem:110.86M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro3
+Fra:1 Mem:110.92M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_tubo1
+Fra:1 Mem:110.93M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_aro4
+Fra:1 Mem:111.01M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_lente4
+Fra:1 Mem:111.09M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_mascara
+Fra:1 Mem:111.04M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_nucleo2
+Fra:1 Mem:111.18M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha10
+Fra:1 Mem:111.20M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha-10
+Fra:1 Mem:111.23M (Peak 111.23M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_nucleo
+Fra:1 Mem:111.30M (Peak 111.30M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha11
+Fra:1 Mem:111.42M (Peak 111.42M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha12
+Fra:1 Mem:111.43M (Peak 111.43M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_grelha-12
+Fra:1 Mem:111.57M (Peak 111.57M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ouvido1
+Fra:1 Mem:111.57M (Peak 111.57M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledc1
+Fra:1 Mem:111.62M (Peak 111.62M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_maos
+Fra:1 Mem:112.19M (Peak 112.19M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao10.028
+Fra:1 Mem:113.94M (Peak 113.94M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao1-0.004
+Fra:1 Mem:113.87M (Peak 113.94M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ouvido-1
+Fra:1 Mem:113.90M (Peak 113.94M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledc-1
+Fra:1 Mem:114.59M (Peak 114.59M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao-10.028
+Fra:1 Mem:114.61M (Peak 114.61M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pistao-1-0.004
+Fra:1 Mem:114.74M (Peak 114.74M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_peito
+Fra:1 Mem:114.63M (Peak 114.74M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_dorso
+Fra:1 Mem:115.15M (Peak 115.15M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd0
+Fra:1 Mem:116.43M (Peak 116.43M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd1
+Fra:1 Mem:116.71M (Peak 116.71M) | Time:00:00.14 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_abd2
+Fra:1 Mem:117.07M (Peak 117.07M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_bacia
+Fra:1 Mem:117.23M (Peak 117.23M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_gola
+Fra:1 Mem:117.51M (Peak 117.51M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ombro_l
+Fra:1 Mem:117.97M (Peak 117.97M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_biceps_l
+Fra:1 Mem:118.43M (Peak 118.43M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_antebraco_l
+Fra:1 Mem:118.44M (Peak 118.44M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_punho_l
+Fra:1 Mem:118.66M (Peak 118.66M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa_l
+Fra:1 Mem:118.80M (Peak 118.80M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa2_l
+Fra:1 Mem:118.84M (Peak 118.84M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_joelho_l
+Fra:1 Mem:118.88M (Peak 118.88M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canela_l
+Fra:1 Mem:118.96M (Peak 118.96M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledb_l
+Fra:1 Mem:119.10M (Peak 119.10M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ombro_r
+Fra:1 Mem:119.29M (Peak 119.29M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_biceps_r
+Fra:1 Mem:119.87M (Peak 119.87M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_antebraco_r
+Fra:1 Mem:119.98M (Peak 119.98M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_punho_r
+Fra:1 Mem:120.66M (Peak 120.66M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa_r
+Fra:1 Mem:120.94M (Peak 120.94M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_coxa2_r
+Fra:1 Mem:120.99M (Peak 120.99M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_joelho_r
+Fra:1 Mem:121.03M (Peak 121.03M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_canela_r
+Fra:1 Mem:121.05M (Peak 121.05M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_ledb_r
+Fra:1 Mem:121.24M (Peak 121.24M) | Time:00:00.15 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | colosso_pes
+Fra:1 Mem:121.40M (Peak 122.38M) | Time:00:00.17 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:86.61M (Peak 122.38M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:86.61M (Peak 122.38M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:86.61M (Peak 122.38M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:86.61M (Peak 122.38M) | Time:00:00.18 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:86.83M (Peak 122.38M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:86.83M (Peak 122.38M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:86.83M (Peak 122.38M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:86.83M (Peak 122.38M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:86.83M (Peak 122.38M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:86.83M (Peak 122.38M) | Time:00:00.18 | Mem:0.15M, Peak:0.15M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:86.86M (Peak 122.38M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:86.86M (Peak 122.38M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:86.86M (Peak 122.38M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:86.86M (Peak 122.38M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:86.86M (Peak 122.38M) | Time:00:00.18 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:88.88M (Peak 122.38M) | Time:00:00.18 | Mem:0.18M, Peak:0.18M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:88.87M (Peak 122.38M) | Time:00:00.18 | Mem:2.18M, Peak:2.18M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:88.87M (Peak 122.38M) | Time:00:00.18 | Mem:2.18M, Peak:2.18M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:88.87M (Peak 122.38M) | Time:00:00.18 | Mem:10.75M, Peak:10.75M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:88.87M (Peak 122.38M) | Time:00:00.21 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:88.87M (Peak 122.38M) | Time:00:00.21 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:96.49M (Peak 122.38M) | Time:00:00.21 | Mem:20.06M, Peak:28.63M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:96.49M (Peak 122.38M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:96.49M (Peak 122.38M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:96.49M (Peak 122.38M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:96.49M (Peak 122.38M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:96.49M (Peak 122.38M) | Time:00:00.21 | Mem:27.69M, Peak:28.63M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:96.49M (Peak 122.38M) | Time:00:00.21 | Mem:27.77M, Peak:28.63M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:96.50M (Peak 122.38M) | Time:00:00.21 | Mem:27.77M, Peak:28.63M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:97.11M (Peak 122.38M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:97.11M (Peak 122.38M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:97.12M (Peak 122.38M) | Time:00:00.22 | Mem:28.30M, Peak:28.63M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:97.12M (Peak 122.38M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:97.12M (Peak 122.38M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:97.12M (Peak 122.38M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:97.12M (Peak 122.38M) | Time:00:00.22 | Mem:28.39M, Peak:28.63M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:140.27M (Peak 140.27M) | Time:00:00.97 | Remaining:01:06.81 | Mem:71.49M, Peak:71.49M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:140.27M (Peak 140.27M) | Time:00:24.52 | Remaining:00:41.97 | Mem:71.49M, Peak:71.49M | Scene, ViewLayer | Sample 33/90
+Fra:1 Mem:140.27M (Peak 140.27M) | Time:00:48.57 | Remaining:00:18.59 | Mem:71.49M, Peak:71.49M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:140.27M (Peak 140.27M) | Time:00:59.67 | Remaining:00:07.43 | Mem:71.49M, Peak:71.49M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:158.42M (Peak 185.65M) | Time:01:10.42 | Mem:71.49M, Peak:71.49M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:158.42M (Peak 185.65M) | Time:01:10.42 | Mem:71.49M, Peak:71.49M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/colosso_costas.png'
+Time: 01:10.50 (Saving: 00:00.07)
+
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset young_caucasian_male
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset young_caucasian_male.mhclo
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset high-poly
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset eyelashes02
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset teeth_base
+Info: Applied modifier was not first, result may not be as expected
+PESSOA colosso 53514 altura 2.37
+AVISO casca vazia led_l
+AVISO casca vazia led_r
+PECAS 69 faces base 72996
+Info: Saved as "colosso_t.blend"
+FOTO /tmp/s/colosso_corpo.png
+FOTO /tmp/s/colosso_rosto.png
+FOTO /tmp/s/colosso_costas.png
+PRONTO colosso
+
+Blender quit

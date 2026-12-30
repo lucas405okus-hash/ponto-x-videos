@@ -1,0 +1,391 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+OBJ import of 'base.obj' took 12.21 ms
+OBJ import of 'high-poly.obj' took 1.43 ms
+OBJ import of 'eyebrow010.obj' took 0.22 ms
+OBJ import of 'eyelashes02.obj' took 0.28 ms
+OBJ import of 'teeth_base.obj' took 2.41 ms
+OBJ import of 'hair_bun_brown.obj' took 1.47 ms
+Fra:1 Mem:74.88M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca
+Fra:1 Mem:76.77M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:76.77M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:76.77M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:76.77M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:76.77M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:76.77M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:76.77M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:79.20M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:79.22M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.eyebrow010
+Fra:1 Mem:79.26M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.eyelashes02
+Fra:1 Mem:79.26M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:79.29M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.teeth_base
+Fra:1 Mem:79.54M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:79.69M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:79.79M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_coronha
+Fra:1 Mem:80.33M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.rehmanpolanski_hair_bun_brown
+Fra:1 Mem:80.59M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:80.60M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:80.60M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_camisa
+Fra:1 Mem:82.29M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:82.30M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:82.31M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:82.33M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:82.33M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:82.71M (Peak 89.22M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_calca
+Fra:1 Mem:84.10M (Peak 89.22M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_luvas
+Fra:1 Mem:85.15M (Peak 89.22M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:85.96M (Peak 89.22M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:85.98M (Peak 89.22M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_elastico
+Fra:1 Mem:86.17M (Peak 89.22M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_botas
+Fra:1 Mem:87.07M (Peak 89.22M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_aro_baixo
+Fra:1 Mem:87.19M (Peak 89.22M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_aro_cima
+Fra:1 Mem:89.81M (Peak 89.81M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cano
+Fra:1 Mem:89.93M (Peak 89.93M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_colete
+Fra:1 Mem:91.55M (Peak 91.55M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_placa_frente
+Fra:1 Mem:92.31M (Peak 92.31M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_lente
+Fra:1 Mem:92.34M (Peak 92.34M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_placa_costas
+Fra:1 Mem:92.45M (Peak 92.45M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_arco
+Fra:1 Mem:92.82M (Peak 92.82M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_mic
+Fra:1 Mem:93.03M (Peak 93.03M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fone-1
+Fra:1 Mem:92.75M (Peak 93.03M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador0
+Fra:1 Mem:93.00M (Peak 93.03M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador1
+Fra:1 Mem:93.03M (Peak 93.03M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fone1
+Fra:1 Mem:92.92M (Peak 93.03M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador2
+Fra:1 Mem:93.12M (Peak 93.12M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_bolso1
+Fra:1 Mem:93.24M (Peak 93.24M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_bolso-1
+Fra:1 Mem:93.10M (Peak 93.24M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_radio
+Fra:1 Mem:93.20M (Peak 93.24M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_emblema
+Fra:1 Mem:93.24M (Peak 93.24M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_mochila
+Fra:1 Mem:93.42M (Peak 93.42M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cilindro1
+Fra:1 Mem:93.72M (Peak 93.72M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cilindro-1
+Fra:1 Mem:93.78M (Peak 93.78M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto
+Fra:1 Mem:93.99M (Peak 93.99M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fivela
+Fra:1 Mem:94.21M (Peak 94.21M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto1-0.1
+Fra:1 Mem:94.65M (Peak 94.65M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto10.1
+Fra:1 Mem:94.31M (Peak 94.65M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto-10.11
+Fra:1 Mem:94.36M (Peak 94.65M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_coldre
+Fra:1 Mem:94.40M (Peak 94.65M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinta0
+Fra:1 Mem:94.42M (Peak 94.65M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinta1
+Fra:1 Mem:94.46M (Peak 94.65M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cargo1
+Fra:1 Mem:94.61M (Peak 94.65M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cargo-1
+Fra:1 Mem:94.69M (Peak 94.69M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_divisa
+Fra:1 Mem:94.69M (Peak 94.69M) | Time:00:00.11 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho_l
+Fra:1 Mem:94.76M (Peak 94.76M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho2_l
+Fra:1 Mem:94.82M (Peak 94.82M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cotovelo_l
+Fra:1 Mem:94.85M (Peak 94.85M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cotovelo_r
+Fra:1 Mem:94.95M (Peak 94.95M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho_r
+Fra:1 Mem:95.03M (Peak 95.03M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho2_r
+Fra:1 Mem:95.20M (Peak 95.20M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:64.72M (Peak 95.20M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:64.72M (Peak 95.20M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:64.72M (Peak 95.20M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:64.72M (Peak 95.20M) | Time:00:00.12 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:64.98M (Peak 95.20M) | Time:00:00.12 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:64.98M (Peak 95.20M) | Time:00:00.12 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:64.98M (Peak 95.20M) | Time:00:00.12 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:64.98M (Peak 95.20M) | Time:00:00.12 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:64.98M (Peak 95.20M) | Time:00:00.12 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:64.98M (Peak 95.20M) | Time:00:00.12 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:65.00M (Peak 95.20M) | Time:00:00.12 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:65.00M (Peak 95.20M) | Time:00:00.12 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:65.00M (Peak 95.20M) | Time:00:00.12 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:65.00M (Peak 95.20M) | Time:00:00.12 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:65.00M (Peak 95.20M) | Time:00:00.13 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:67.71M (Peak 95.20M) | Time:00:00.13 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:67.70M (Peak 95.20M) | Time:00:00.13 | Mem:2.90M, Peak:2.90M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH
+Fra:1 Mem:67.70M (Peak 95.20M) | Time:00:00.13 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH 0%
+Fra:1 Mem:67.70M (Peak 95.20M) | Time:00:00.13 | Mem:5.21M, Peak:6.26M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:67.71M (Peak 95.20M) | Time:00:00.13 | Mem:5.21M, Peak:6.26M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:67.71M (Peak 95.20M) | Time:00:00.17 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:67.71M (Peak 95.20M) | Time:00:00.17 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:74.47M (Peak 95.20M) | Time:00:00.17 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:74.47M (Peak 95.20M) | Time:00:00.17 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:74.47M (Peak 95.20M) | Time:00:00.17 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:74.47M (Peak 95.20M) | Time:00:00.17 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:74.47M (Peak 95.20M) | Time:00:00.17 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images | Loading brown_eye.png
+Fra:1 Mem:74.47M (Peak 95.20M) | Time:00:00.17 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images | Loading Hair_bun_brown.png
+Fra:1 Mem:110.47M (Peak 110.47M) | Time:00:00.17 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images | Loading teeth.png
+Fra:1 Mem:126.48M (Peak 126.48M) | Time:00:00.21 | Mem:29.52M, Peak:29.52M | Scene, ViewLayer | Updating Images | Loading eyebrow010.png
+Fra:1 Mem:127.48M (Peak 127.48M) | Time:00:00.22 | Mem:30.52M, Peak:30.52M | Scene, ViewLayer | Updating Images | Loading eyelashes02.png
+Fra:1 Mem:128.48M (Peak 128.48M) | Time:00:00.27 | Mem:79.52M, Peak:79.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:128.48M (Peak 128.48M) | Time:00:00.27 | Mem:79.52M, Peak:79.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.48M (Peak 128.48M) | Time:00:00.27 | Mem:79.60M, Peak:79.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:128.48M (Peak 128.48M) | Time:00:00.27 | Mem:79.60M, Peak:79.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:128.48M (Peak 128.48M) | Time:00:00.28 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:128.48M (Peak 128.48M) | Time:00:00.28 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:128.49M (Peak 128.49M) | Time:00:00.28 | Mem:79.52M, Peak:79.61M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.49M (Peak 128.49M) | Time:00:00.28 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:128.49M (Peak 128.49M) | Time:00:00.28 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:128.49M (Peak 128.49M) | Time:00:00.28 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:128.49M (Peak 128.49M) | Time:00:00.28 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:216.59M (Peak 216.59M) | Time:00:01.95 | Remaining:02:28.65 | Mem:167.68M, Peak:167.68M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:216.59M (Peak 216.59M) | Time:00:23.50 | Remaining:01:39.73 | Mem:167.68M, Peak:167.68M | Scene, ViewLayer | Sample 17/90
+Fra:1 Mem:216.59M (Peak 216.59M) | Time:00:44.84 | Remaining:01:16.97 | Mem:167.68M, Peak:167.68M | Scene, ViewLayer | Sample 33/90
+Fra:1 Mem:216.59M (Peak 216.59M) | Time:01:06.21 | Remaining:00:55.17 | Mem:167.68M, Peak:167.68M | Scene, ViewLayer | Sample 49/90
+Fra:1 Mem:216.59M (Peak 216.59M) | Time:01:27.67 | Remaining:00:33.61 | Mem:167.68M, Peak:167.68M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:216.59M (Peak 216.59M) | Time:01:47.77 | Remaining:00:13.43 | Mem:167.68M, Peak:167.68M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:253.68M (Peak 309.30M) | Time:02:01.87 | Mem:167.68M, Peak:167.68M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:253.68M (Peak 309.30M) | Time:02:01.87 | Mem:167.68M, Peak:167.68M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/faisca_corpo.png'
+Time: 02:02.05 (Saving: 00:00.18)
+
+Fra:1 Mem:77.64M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca
+Fra:1 Mem:77.64M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.eyebrow010
+Fra:1 Mem:78.14M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.eyelashes02
+Fra:1 Mem:78.18M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.teeth_base
+Fra:1 Mem:80.19M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.rehmanpolanski_hair_bun_brown
+Fra:1 Mem:80.24M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:80.24M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:80.24M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:80.28M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:80.35M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:80.39M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:80.39M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:80.71M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:81.02M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:80.86M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:80.87M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:80.94M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:80.89M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_coronha
+Fra:1 Mem:80.97M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:80.98M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_camisa
+Fra:1 Mem:80.98M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_calca
+Fra:1 Mem:84.56M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:84.57M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:84.85M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:85.38M (Peak 92.27M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:84.68M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_luvas
+Fra:1 Mem:87.19M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:87.91M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_botas
+Fra:1 Mem:88.91M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:89.23M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:89.76M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_elastico
+Fra:1 Mem:90.16M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cano
+Fra:1 Mem:90.23M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_aro_baixo
+Fra:1 Mem:90.70M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_aro_cima
+Fra:1 Mem:90.83M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_lente
+Fra:1 Mem:91.01M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_colete
+Fra:1 Mem:91.02M (Peak 92.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_arco
+Fra:1 Mem:92.60M (Peak 92.60M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_mic
+Fra:1 Mem:92.94M (Peak 92.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_placa_frente
+Fra:1 Mem:92.86M (Peak 92.94M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fone-1
+Fra:1 Mem:93.33M (Peak 93.33M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fone1
+Fra:1 Mem:93.46M (Peak 93.46M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_placa_costas
+Fra:1 Mem:93.77M (Peak 93.77M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador0
+Fra:1 Mem:94.02M (Peak 94.02M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cotovelo_r
+Fra:1 Mem:94.05M (Peak 94.05M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador1
+Fra:1 Mem:94.07M (Peak 94.07M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador2
+Fra:1 Mem:94.20M (Peak 94.20M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho2_r
+Fra:1 Mem:94.19M (Peak 94.20M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_bolso1
+Fra:1 Mem:94.23M (Peak 94.23M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho_r
+Fra:1 Mem:94.29M (Peak 94.29M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_bolso-1
+Fra:1 Mem:94.28M (Peak 94.29M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_radio
+Fra:1 Mem:94.34M (Peak 94.34M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_emblema
+Fra:1 Mem:94.37M (Peak 94.37M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_mochila
+Fra:1 Mem:94.54M (Peak 94.54M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cotovelo_l
+Fra:1 Mem:94.64M (Peak 94.64M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cilindro1
+Fra:1 Mem:94.72M (Peak 94.72M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cilindro-1
+Fra:1 Mem:94.73M (Peak 94.73M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto
+Fra:1 Mem:94.95M (Peak 94.95M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho2_l
+Fra:1 Mem:94.93M (Peak 94.95M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fivela
+Fra:1 Mem:95.02M (Peak 95.02M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho_l
+Fra:1 Mem:95.07M (Peak 95.07M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto1-0.1
+Fra:1 Mem:95.33M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto10.1
+Fra:1 Mem:94.97M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto-10.11
+Fra:1 Mem:95.01M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_coldre
+Fra:1 Mem:95.03M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinta0
+Fra:1 Mem:95.05M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_divisa
+Fra:1 Mem:95.09M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinta1
+Fra:1 Mem:95.11M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cargo1
+Fra:1 Mem:95.19M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cargo-1
+Fra:1 Mem:95.23M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:64.74M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:64.74M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:64.74M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:64.74M (Peak 95.33M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:65.00M (Peak 95.33M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:65.00M (Peak 95.33M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:65.00M (Peak 95.33M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:65.00M (Peak 95.33M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:65.00M (Peak 95.33M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:65.00M (Peak 95.33M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:65.01M (Peak 95.33M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:65.01M (Peak 95.33M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:65.01M (Peak 95.33M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:65.01M (Peak 95.33M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:65.01M (Peak 95.33M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:67.73M (Peak 95.33M) | Time:00:00.08 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:67.72M (Peak 95.33M) | Time:00:00.08 | Mem:2.90M, Peak:2.90M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH
+Fra:1 Mem:67.72M (Peak 95.33M) | Time:00:00.08 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH 0%
+Fra:1 Mem:67.72M (Peak 95.33M) | Time:00:00.09 | Mem:5.21M, Peak:6.26M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:67.72M (Peak 95.33M) | Time:00:00.09 | Mem:5.21M, Peak:6.26M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:67.72M (Peak 95.33M) | Time:00:00.11 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:67.72M (Peak 95.33M) | Time:00:00.11 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:74.49M (Peak 95.33M) | Time:00:00.11 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:74.49M (Peak 95.33M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:74.49M (Peak 95.33M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:74.49M (Peak 95.33M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:74.49M (Peak 95.33M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images | Loading Hair_bun_brown.png
+Fra:1 Mem:74.49M (Peak 95.33M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images | Loading young_lightskinned_female_diffuse3.png
+Fra:1 Mem:74.49M (Peak 95.33M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images | Loading brown_eye.png
+Fra:1 Mem:111.50M (Peak 111.50M) | Time:00:00.11 | Mem:26.52M, Peak:26.52M | Scene, ViewLayer | Updating Images | Loading eyelashes02.png
+Fra:1 Mem:112.50M (Peak 112.50M) | Time:00:00.12 | Mem:27.52M, Peak:27.52M | Scene, ViewLayer | Updating Images | Loading teeth.png
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.52M, Peak:79.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.52M, Peak:79.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.60M, Peak:79.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.60M, Peak:79.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.52M, Peak:79.61M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:128.50M (Peak 128.50M) | Time:00:00.21 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:128.51M (Peak 128.51M) | Time:00:00.21 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:128.51M (Peak 128.51M) | Time:00:00.21 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:184.32M (Peak 184.32M) | Time:00:01.06 | Remaining:01:15.65 | Mem:135.39M, Peak:135.39M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:184.32M (Peak 184.32M) | Time:00:27.44 | Remaining:00:47.03 | Mem:135.39M, Peak:135.39M | Scene, ViewLayer | Sample 33/90
+Fra:1 Mem:184.32M (Peak 184.32M) | Time:00:53.84 | Remaining:00:20.62 | Mem:135.39M, Peak:135.39M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:184.32M (Peak 184.32M) | Time:01:06.29 | Remaining:00:08.26 | Mem:135.39M, Peak:135.39M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:207.81M (Peak 243.04M) | Time:01:13.57 | Mem:135.39M, Peak:135.39M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:207.81M (Peak 243.04M) | Time:01:13.57 | Mem:135.39M, Peak:135.39M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/faisca_rosto.png'
+Time: 01:13.64 (Saving: 00:00.07)
+
+Fra:1 Mem:77.68M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca
+Fra:1 Mem:77.68M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.eyebrow010
+Fra:1 Mem:78.18M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.eyelashes02
+Fra:1 Mem:79.04M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.teeth_base
+Fra:1 Mem:80.28M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:80.23M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca.rehmanpolanski_hair_bun_brown
+Fra:1 Mem:80.23M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:80.28M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:80.28M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:80.28M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:80.28M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:80.28M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:80.88M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:80.89M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:80.90M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:80.91M (Peak 91.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:80.98M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:80.93M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:80.94M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_camisa
+Fra:1 Mem:80.95M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_calca
+Fra:1 Mem:83.82M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:84.61M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:84.62M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:84.64M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:85.04M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_luvas
+Fra:1 Mem:85.54M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:87.41M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_botas
+Fra:1 Mem:89.60M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:89.32M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:89.57M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_elastico
+Fra:1 Mem:89.74M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cano
+Fra:1 Mem:90.42M (Peak 91.10M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_colete
+Fra:1 Mem:91.49M (Peak 91.49M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_aro_baixo
+Fra:1 Mem:91.84M (Peak 91.84M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_aro_cima
+Fra:1 Mem:91.97M (Peak 91.97M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_lente
+Fra:1 Mem:92.35M (Peak 92.35M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_arco
+Fra:1 Mem:92.40M (Peak 92.40M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_mic
+Fra:1 Mem:92.53M (Peak 92.53M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_placa_frente
+Fra:1 Mem:92.90M (Peak 92.90M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fone-1
+Fra:1 Mem:93.97M (Peak 93.97M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fone1
+Fra:1 Mem:93.91M (Peak 93.97M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_placa_costas
+Fra:1 Mem:93.65M (Peak 93.97M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador0
+Fra:1 Mem:94.06M (Peak 94.06M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cotovelo_r
+Fra:1 Mem:94.07M (Peak 94.07M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador1
+Fra:1 Mem:94.11M (Peak 94.11M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_carregador2
+Fra:1 Mem:94.27M (Peak 94.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho2_r
+Fra:1 Mem:94.16M (Peak 94.27M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_bolso1
+Fra:1 Mem:94.33M (Peak 94.33M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho_r
+Fra:1 Mem:94.28M (Peak 94.33M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_bolso-1
+Fra:1 Mem:94.33M (Peak 94.33M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_radio
+Fra:1 Mem:94.40M (Peak 94.40M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_emblema
+Fra:1 Mem:94.42M (Peak 94.42M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_mochila
+Fra:1 Mem:94.58M (Peak 94.58M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cotovelo_l
+Fra:1 Mem:94.88M (Peak 94.88M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cilindro1
+Fra:1 Mem:94.79M (Peak 94.88M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cilindro-1
+Fra:1 Mem:94.82M (Peak 94.88M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto
+Fra:1 Mem:95.00M (Peak 95.00M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho2_l
+Fra:1 Mem:94.95M (Peak 95.00M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_fivela
+Fra:1 Mem:95.00M (Peak 95.00M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_joelho_l
+Fra:1 Mem:95.31M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto1-0.1
+Fra:1 Mem:94.97M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto10.1
+Fra:1 Mem:95.00M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinto-10.11
+Fra:1 Mem:95.04M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_coldre
+Fra:1 Mem:95.09M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinta0
+Fra:1 Mem:95.13M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_divisa
+Fra:1 Mem:95.17M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cinta1
+Fra:1 Mem:95.22M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cargo1
+Fra:1 Mem:95.28M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | faisca_cargo-1
+Fra:1 Mem:95.27M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:64.77M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:64.77M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:64.77M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:64.77M (Peak 95.31M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:65.02M (Peak 95.31M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:65.02M (Peak 95.31M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:65.02M (Peak 95.31M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:65.02M (Peak 95.31M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:65.02M (Peak 95.31M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:65.02M (Peak 95.31M) | Time:00:00.08 | Mem:0.17M, Peak:0.17M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:65.04M (Peak 95.31M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:65.04M (Peak 95.31M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:65.04M (Peak 95.31M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:65.04M (Peak 95.31M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:65.04M (Peak 95.31M) | Time:00:00.08 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:67.75M (Peak 95.31M) | Time:00:00.08 | Mem:0.20M, Peak:0.20M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:67.74M (Peak 95.31M) | Time:00:00.08 | Mem:2.90M, Peak:2.90M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH
+Fra:1 Mem:67.74M (Peak 95.31M) | Time:00:00.08 | Mem:3.95M, Peak:3.95M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH 0%
+Fra:1 Mem:67.74M (Peak 95.31M) | Time:00:00.09 | Mem:5.21M, Peak:6.26M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:67.75M (Peak 95.31M) | Time:00:00.09 | Mem:5.21M, Peak:6.26M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:67.75M (Peak 95.31M) | Time:00:00.11 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:67.75M (Peak 95.31M) | Time:00:00.11 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:74.51M (Peak 95.31M) | Time:00:00.11 | Mem:18.76M, Peak:25.25M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:74.51M (Peak 95.31M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:74.51M (Peak 95.31M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:74.51M (Peak 95.31M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:74.51M (Peak 95.31M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images | Loading Hair_bun_brown.png
+Fra:1 Mem:74.51M (Peak 95.31M) | Time:00:00.11 | Mem:25.52M, Peak:25.52M | Scene, ViewLayer | Updating Images | Loading young_lightskinned_female_diffuse3.png
+Fra:1 Mem:111.52M (Peak 111.52M) | Time:00:00.11 | Mem:26.52M, Peak:26.52M | Scene, ViewLayer | Updating Images | Loading eyelashes02.png
+Fra:1 Mem:112.52M (Peak 112.52M) | Time:00:00.12 | Mem:27.52M, Peak:27.52M | Scene, ViewLayer | Updating Images | Loading teeth.png
+Fra:1 Mem:128.52M (Peak 128.52M) | Time:00:00.19 | Mem:79.52M, Peak:79.52M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:128.52M (Peak 128.52M) | Time:00:00.19 | Mem:79.52M, Peak:79.52M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.52M (Peak 128.52M) | Time:00:00.19 | Mem:79.60M, Peak:79.60M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:128.52M (Peak 128.52M) | Time:00:00.19 | Mem:79.60M, Peak:79.60M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:128.52M (Peak 128.52M) | Time:00:00.19 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:128.52M (Peak 128.52M) | Time:00:00.19 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:128.53M (Peak 128.53M) | Time:00:00.19 | Mem:79.52M, Peak:79.61M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.53M (Peak 128.53M) | Time:00:00.19 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:128.53M (Peak 128.53M) | Time:00:00.19 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:128.53M (Peak 128.53M) | Time:00:00.19 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:128.53M (Peak 128.53M) | Time:00:00.19 | Mem:79.61M, Peak:79.61M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:171.68M (Peak 171.68M) | Time:00:00.65 | Remaining:00:40.67 | Mem:122.73M, Peak:122.73M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:171.68M (Peak 171.68M) | Time:00:29.33 | Remaining:00:11.20 | Mem:122.73M, Peak:122.73M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:171.68M (Peak 171.68M) | Time:00:36.12 | Remaining:00:04.49 | Mem:122.73M, Peak:122.73M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:189.83M (Peak 217.06M) | Time:00:42.50 | Mem:122.73M, Peak:122.73M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:189.83M (Peak 217.06M) | Time:00:42.50 | Mem:122.73M, Peak:122.73M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/faisca_costas.png'
+Time: 00:42.56 (Saving: 00:00.05)
+
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset young_asian_female
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset young_asian_female.mhclo
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset high-poly
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset eyebrow010
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset eyelashes02
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset teeth_base
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset rehmanpolanski_hair_bun_brown
+Info: Applied modifier was not first, result may not be as expected
+PESSOA faisca 53514 altura 1.68
+PECAS 48 faces base 69961
+Info: Saved as "faisca_t.blend"
+FOTO /tmp/s/faisca_corpo.png
+FOTO /tmp/s/faisca_rosto.png
+FOTO /tmp/s/faisca_costas.png
+PRONTO faisca
+
+Blender quit

@@ -1,0 +1,371 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+OBJ import of 'base.obj' took 12.97 ms
+OBJ import of 'high-poly.obj' took 1.47 ms
+OBJ import of 'eyebrow010.obj' took 0.29 ms
+OBJ import of 'eyelashes02.obj' took 0.30 ms
+OBJ import of 'teeth_base.obj' took 2.43 ms
+OBJ import of 'frenchbraid1mh01.obj' took 2.87 ms
+Fra:1 Mem:74.77M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince
+Fra:1 Mem:76.66M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:76.66M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:76.66M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:76.66M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:76.66M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:76.66M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:76.66M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:79.09M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:79.10M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:79.11M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:79.12M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:79.13M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.high-poly
+Fra:1 Mem:79.26M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_coronha
+Fra:1 Mem:79.38M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:79.40M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.eyebrow010
+Fra:1 Mem:79.42M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.eyelashes02
+Fra:1 Mem:79.44M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.teeth_base
+Fra:1 Mem:79.54M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.elvs_french_braid_variation
+Fra:1 Mem:82.31M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:82.41M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:82.41M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_camisa
+Fra:1 Mem:83.02M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_calca
+Fra:1 Mem:84.99M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:85.24M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:85.12M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_luvas
+Fra:1 Mem:85.71M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:87.45M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:88.14M (Peak 88.75M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_botas
+Fra:1 Mem:89.80M (Peak 89.80M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:89.81M (Peak 89.81M) | Time:00:00.08 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:90.85M (Peak 90.85M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cano
+Fra:1 Mem:90.94M (Peak 90.94M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_colete
+Fra:1 Mem:92.47M (Peak 92.47M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_lenco
+Fra:1 Mem:92.89M (Peak 92.89M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_placa_frente
+Fra:1 Mem:93.35M (Peak 93.35M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cotovelo_r
+Fra:1 Mem:93.30M (Peak 93.35M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_placa_costas
+Fra:1 Mem:93.36M (Peak 93.36M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho2_r
+Fra:1 Mem:93.56M (Peak 93.56M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho_r
+Fra:1 Mem:93.93M (Peak 93.93M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cotovelo_l
+Fra:1 Mem:93.73M (Peak 93.93M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador0
+Fra:1 Mem:94.01M (Peak 94.01M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador1
+Fra:1 Mem:94.41M (Peak 94.41M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador2
+Fra:1 Mem:94.53M (Peak 94.53M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_bolso1
+Fra:1 Mem:94.56M (Peak 94.56M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_bolso-1
+Fra:1 Mem:94.54M (Peak 94.56M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_radio
+Fra:1 Mem:94.62M (Peak 94.62M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_emblema
+Fra:1 Mem:94.67M (Peak 94.67M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_tras1
+Fra:1 Mem:94.64M (Peak 94.67M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_tras-1
+Fra:1 Mem:94.67M (Peak 94.67M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto
+Fra:1 Mem:94.78M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_fivela
+Fra:1 Mem:94.57M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto1-0.1
+Fra:1 Mem:94.52M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto10.1
+Fra:1 Mem:94.59M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho2_l
+Fra:1 Mem:94.54M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto-10.11
+Fra:1 Mem:94.61M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_coldre
+Fra:1 Mem:94.57M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho_l
+Fra:1 Mem:94.70M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinta1
+Fra:1 Mem:94.70M (Peak 94.78M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_divisa
+Fra:1 Mem:94.83M (Peak 94.83M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cargo1
+Fra:1 Mem:94.91M (Peak 94.91M) | Time:00:00.09 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cargo-1
+Fra:1 Mem:94.96M (Peak 94.96M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:64.88M (Peak 94.96M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:64.88M (Peak 94.96M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:64.88M (Peak 94.96M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:64.88M (Peak 94.96M) | Time:00:00.10 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:65.16M (Peak 94.96M) | Time:00:00.10 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:65.16M (Peak 94.96M) | Time:00:00.10 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:65.16M (Peak 94.96M) | Time:00:00.10 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:65.16M (Peak 94.96M) | Time:00:00.10 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:65.16M (Peak 94.96M) | Time:00:00.10 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:65.16M (Peak 94.96M) | Time:00:00.10 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:65.18M (Peak 94.96M) | Time:00:00.10 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:65.18M (Peak 94.96M) | Time:00:00.10 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:65.18M (Peak 94.96M) | Time:00:00.10 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:65.18M (Peak 94.96M) | Time:00:00.10 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:65.18M (Peak 94.96M) | Time:00:00.10 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:67.94M (Peak 94.96M) | Time:00:00.10 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:67.93M (Peak 94.96M) | Time:00:00.10 | Mem:2.96M, Peak:2.96M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH
+Fra:1 Mem:67.93M (Peak 94.96M) | Time:00:00.10 | Mem:4.01M, Peak:4.01M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH 0%
+Fra:1 Mem:67.93M (Peak 94.96M) | Time:00:00.11 | Mem:5.27M, Peak:6.32M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:67.93M (Peak 94.96M) | Time:00:00.11 | Mem:5.27M, Peak:6.32M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:67.93M (Peak 94.96M) | Time:00:00.14 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:67.93M (Peak 94.96M) | Time:00:00.14 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:74.58M (Peak 94.96M) | Time:00:00.14 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:74.58M (Peak 94.96M) | Time:00:00.14 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:74.58M (Peak 94.96M) | Time:00:00.14 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:74.58M (Peak 94.96M) | Time:00:00.14 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:74.58M (Peak 94.96M) | Time:00:00.14 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading eyebrow010.png
+Fra:1 Mem:75.58M (Peak 94.96M) | Time:00:00.14 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading harvey_midtoned_female_diffuse.png
+Fra:1 Mem:75.58M (Peak 94.96M) | Time:00:00.14 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading braid01_diffuse_mahogany.png
+Fra:1 Mem:107.58M (Peak 107.58M) | Time:00:00.15 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading teeth.png
+Fra:1 Mem:123.59M (Peak 123.59M) | Time:00:00.15 | Mem:26.16M, Peak:26.16M | Scene, ViewLayer | Updating Images | Loading brown_eye.png
+Fra:1 Mem:127.59M (Peak 127.59M) | Time:00:00.17 | Mem:30.16M, Peak:30.16M | Scene, ViewLayer | Updating Images | Loading eyelashes02.png
+Fra:1 Mem:128.59M (Peak 128.59M) | Time:00:00.28 | Mem:79.16M, Peak:79.16M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:128.59M (Peak 128.59M) | Time:00:00.28 | Mem:79.16M, Peak:79.16M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.59M (Peak 128.59M) | Time:00:00.28 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:128.59M (Peak 128.59M) | Time:00:00.28 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:128.59M (Peak 128.59M) | Time:00:00.28 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:128.59M (Peak 128.59M) | Time:00:00.28 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:128.60M (Peak 128.60M) | Time:00:00.28 | Mem:79.17M, Peak:79.25M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.60M (Peak 128.60M) | Time:00:00.28 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:128.60M (Peak 128.60M) | Time:00:00.28 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:128.60M (Peak 128.60M) | Time:00:00.28 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:128.60M (Peak 128.60M) | Time:00:00.28 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:216.70M (Peak 216.70M) | Time:00:02.06 | Remaining:02:37.98 | Mem:167.33M, Peak:167.33M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:216.70M (Peak 216.70M) | Time:00:23.75 | Remaining:01:40.74 | Mem:167.33M, Peak:167.33M | Scene, ViewLayer | Sample 17/90
+Fra:1 Mem:216.70M (Peak 216.70M) | Time:00:44.85 | Remaining:01:16.98 | Mem:167.33M, Peak:167.33M | Scene, ViewLayer | Sample 33/90
+Fra:1 Mem:216.70M (Peak 216.70M) | Time:01:05.98 | Remaining:00:54.97 | Mem:167.33M, Peak:167.33M | Scene, ViewLayer | Sample 49/90
+Fra:1 Mem:216.70M (Peak 216.70M) | Time:01:26.99 | Remaining:00:33.34 | Mem:167.33M, Peak:167.33M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:216.70M (Peak 216.70M) | Time:01:46.71 | Remaining:00:13.30 | Mem:167.33M, Peak:167.33M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:253.79M (Peak 309.41M) | Time:01:59.39 | Mem:167.33M, Peak:167.33M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:253.79M (Peak 309.41M) | Time:01:59.39 | Mem:167.33M, Peak:167.33M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/lince_corpo.png'
+Time: 01:59.57 (Saving: 00:00.17)
+
+Fra:1 Mem:77.60M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince
+Fra:1 Mem:77.60M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.eyebrow010
+Fra:1 Mem:78.11M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.eyelashes02
+Fra:1 Mem:79.23M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.teeth_base
+Fra:1 Mem:79.64M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:79.64M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:79.64M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:79.64M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:79.64M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:79.65M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:79.70M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:80.30M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.elvs_french_braid_variation
+Fra:1 Mem:80.50M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:80.99M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:80.97M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:80.97M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:80.97M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:80.98M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:81.01M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_coronha
+Fra:1 Mem:81.62M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_camisa
+Fra:1 Mem:81.44M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_calca
+Fra:1 Mem:82.92M (Peak 92.15M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:84.16M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:84.19M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:84.98M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:85.46M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:86.25M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_luvas
+Fra:1 Mem:86.99M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:87.00M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_botas
+Fra:1 Mem:88.79M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:90.09M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_lenco
+Fra:1 Mem:90.32M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cano
+Fra:1 Mem:90.59M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_colete
+Fra:1 Mem:92.10M (Peak 92.15M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cotovelo_r
+Fra:1 Mem:92.63M (Peak 92.63M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho2_r
+Fra:1 Mem:92.66M (Peak 92.66M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho_r
+Fra:1 Mem:92.94M (Peak 92.94M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_placa_frente
+Fra:1 Mem:92.95M (Peak 92.95M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cotovelo_l
+Fra:1 Mem:93.44M (Peak 93.44M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho2_l
+Fra:1 Mem:93.31M (Peak 93.44M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_placa_costas
+Fra:1 Mem:93.34M (Peak 93.44M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho_l
+Fra:1 Mem:93.75M (Peak 93.75M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_divisa
+Fra:1 Mem:94.35M (Peak 94.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador0
+Fra:1 Mem:94.39M (Peak 94.39M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cargo-1
+Fra:1 Mem:94.65M (Peak 94.65M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador1
+Fra:1 Mem:94.78M (Peak 94.78M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador2
+Fra:1 Mem:94.71M (Peak 94.78M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cargo1
+Fra:1 Mem:94.97M (Peak 94.97M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_bolso1
+Fra:1 Mem:95.02M (Peak 95.02M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_bolso-1
+Fra:1 Mem:94.88M (Peak 95.02M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinta1
+Fra:1 Mem:94.93M (Peak 95.02M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_radio
+Fra:1 Mem:94.96M (Peak 95.02M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_emblema
+Fra:1 Mem:95.01M (Peak 95.02M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinta0
+Fra:1 Mem:95.02M (Peak 95.02M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_tras1
+Fra:1 Mem:95.13M (Peak 95.13M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_tras-1
+Fra:1 Mem:95.12M (Peak 95.13M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_coldre
+Fra:1 Mem:95.17M (Peak 95.17M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto
+Fra:1 Mem:95.18M (Peak 95.18M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_fivela
+Fra:1 Mem:95.26M (Peak 95.26M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto-10.11
+Fra:1 Mem:95.28M (Peak 95.28M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto1-0.1
+Fra:1 Mem:95.46M (Peak 95.46M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto10.1
+Fra:1 Mem:95.00M (Peak 95.46M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:64.91M (Peak 95.46M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:64.91M (Peak 95.46M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:64.91M (Peak 95.46M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:64.91M (Peak 95.46M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:65.18M (Peak 95.46M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:65.18M (Peak 95.46M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:65.18M (Peak 95.46M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:65.18M (Peak 95.46M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:65.18M (Peak 95.46M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:65.18M (Peak 95.46M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:65.20M (Peak 95.46M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:65.20M (Peak 95.46M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:65.20M (Peak 95.46M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:65.20M (Peak 95.46M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:65.20M (Peak 95.46M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:67.96M (Peak 95.46M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:67.95M (Peak 95.46M) | Time:00:00.07 | Mem:2.96M, Peak:2.96M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH
+Fra:1 Mem:67.95M (Peak 95.46M) | Time:00:00.07 | Mem:4.01M, Peak:4.01M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH 0%
+Fra:1 Mem:67.95M (Peak 95.46M) | Time:00:00.07 | Mem:5.27M, Peak:6.32M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:67.95M (Peak 95.46M) | Time:00:00.07 | Mem:5.27M, Peak:6.32M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:67.95M (Peak 95.46M) | Time:00:00.09 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:67.95M (Peak 95.46M) | Time:00:00.09 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:74.60M (Peak 95.46M) | Time:00:00.10 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:74.60M (Peak 95.46M) | Time:00:00.10 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:74.60M (Peak 95.46M) | Time:00:00.10 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:74.60M (Peak 95.46M) | Time:00:00.10 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:74.60M (Peak 95.46M) | Time:00:00.10 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading teeth.png
+Fra:1 Mem:74.60M (Peak 95.46M) | Time:00:00.10 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading harvey_midtoned_female_diffuse.png
+Fra:1 Mem:74.60M (Peak 95.46M) | Time:00:00.10 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading brown_eye.png
+Fra:1 Mem:74.60M (Peak 95.46M) | Time:00:00.10 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading eyebrow010.png
+Fra:1 Mem:111.61M (Peak 111.61M) | Time:00:00.10 | Mem:26.16M, Peak:26.16M | Scene, ViewLayer | Updating Images | Loading eyelashes02.png
+Fra:1 Mem:112.61M (Peak 112.61M) | Time:00:00.11 | Mem:27.16M, Peak:27.16M | Scene, ViewLayer | Updating Images | Loading braid01_diffuse_mahogany.png
+Fra:1 Mem:128.61M (Peak 128.61M) | Time:00:00.19 | Mem:79.16M, Peak:79.16M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:128.61M (Peak 128.61M) | Time:00:00.19 | Mem:79.16M, Peak:79.16M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.61M (Peak 128.61M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:128.61M (Peak 128.61M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:128.61M (Peak 128.61M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:128.61M (Peak 128.61M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:128.62M (Peak 128.62M) | Time:00:00.19 | Mem:79.17M, Peak:79.25M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.62M (Peak 128.62M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:128.62M (Peak 128.62M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:128.62M (Peak 128.62M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:128.62M (Peak 128.62M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:184.44M (Peak 184.44M) | Time:00:01.01 | Remaining:01:12.94 | Mem:135.04M, Peak:135.04M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:184.44M (Peak 184.44M) | Time:00:26.71 | Remaining:00:45.80 | Mem:135.04M, Peak:135.04M | Scene, ViewLayer | Sample 33/90
+Fra:1 Mem:184.44M (Peak 184.44M) | Time:00:52.63 | Remaining:00:20.16 | Mem:135.04M, Peak:135.04M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:184.44M (Peak 184.44M) | Time:01:04.89 | Remaining:00:08.08 | Mem:135.04M, Peak:135.04M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:207.92M (Peak 243.15M) | Time:01:11.87 | Mem:135.04M, Peak:135.04M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:207.92M (Peak 243.15M) | Time:01:11.87 | Mem:135.04M, Peak:135.04M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/lince_rosto.png'
+Time: 01:11.94 (Saving: 00:00.07)
+
+Fra:1 Mem:77.64M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince
+Fra:1 Mem:77.66M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.eyebrow010
+Fra:1 Mem:78.14M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.eyelashes02
+Fra:1 Mem:78.18M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.teeth_base
+Fra:1 Mem:80.13M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.005
+Fra:1 Mem:80.15M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.004
+Fra:1 Mem:80.15M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.003
+Fra:1 Mem:80.15M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.002
+Fra:1 Mem:80.15M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l.001
+Fra:1 Mem:80.19M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | l
+Fra:1 Mem:80.19M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lanterna
+Fra:1 Mem:80.23M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince.elvs_french_braid_variation
+Fra:1 Mem:80.76M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_frente
+Fra:1 Mem:81.00M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_acento
+Fra:1 Mem:81.07M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_lente
+Fra:1 Mem:81.07M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_mira
+Fra:1 Mem:81.15M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane
+Fra:1 Mem:81.17M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Plane.001
+Fra:1 Mem:81.36M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_camisa
+Fra:1 Mem:81.87M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_coronha
+Fra:1 Mem:81.85M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_calca
+Fra:1 Mem:83.92M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_gatilho
+Fra:1 Mem:83.93M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_pente
+Fra:1 Mem:83.95M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_punho
+Fra:1 Mem:83.96M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_cano
+Fra:1 Mem:85.31M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_trilho
+Fra:1 Mem:85.50M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_luvas
+Fra:1 Mem:85.56M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_botas
+Fra:1 Mem:88.77M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_guarda
+Fra:1 Mem:90.10M (Peak 91.79M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | a_corpo
+Fra:1 Mem:89.82M (Peak 91.79M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_lenco
+Fra:1 Mem:90.00M (Peak 91.79M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cano
+Fra:1 Mem:90.62M (Peak 91.79M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_colete
+Fra:1 Mem:91.94M (Peak 91.94M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cotovelo_r
+Fra:1 Mem:92.80M (Peak 92.80M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho2_r
+Fra:1 Mem:92.70M (Peak 92.80M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho_r
+Fra:1 Mem:92.78M (Peak 92.80M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cotovelo_l
+Fra:1 Mem:93.10M (Peak 93.10M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho2_l
+Fra:1 Mem:93.13M (Peak 93.13M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_joelho_l
+Fra:1 Mem:93.23M (Peak 93.23M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_placa_frente
+Fra:1 Mem:93.83M (Peak 93.83M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_divisa
+Fra:1 Mem:94.67M (Peak 94.67M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cargo-1
+Fra:1 Mem:94.29M (Peak 94.67M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_placa_costas
+Fra:1 Mem:94.62M (Peak 94.67M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador0
+Fra:1 Mem:94.68M (Peak 94.68M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cargo1
+Fra:1 Mem:95.07M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador1
+Fra:1 Mem:94.64M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_carregador2
+Fra:1 Mem:94.63M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinta1
+Fra:1 Mem:95.04M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinta0
+Fra:1 Mem:95.07M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_coldre
+Fra:1 Mem:94.90M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_bolso1
+Fra:1 Mem:94.89M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_bolso-1
+Fra:1 Mem:95.06M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_radio
+Fra:1 Mem:95.06M (Peak 95.07M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_emblema
+Fra:1 Mem:95.16M (Peak 95.16M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_tras1
+Fra:1 Mem:95.17M (Peak 95.17M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto-10.11
+Fra:1 Mem:95.25M (Peak 95.25M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_tras-1
+Fra:1 Mem:95.31M (Peak 95.31M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto10.1
+Fra:1 Mem:95.35M (Peak 95.35M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto
+Fra:1 Mem:95.38M (Peak 95.38M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_fivela
+Fra:1 Mem:95.38M (Peak 95.38M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | lince_cinto1-0.1
+Fra:1 Mem:95.03M (Peak 95.38M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:64.93M (Peak 95.38M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:64.93M (Peak 95.38M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:64.93M (Peak 95.38M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:64.93M (Peak 95.38M) | Time:00:00.07 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:65.20M (Peak 95.38M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:65.20M (Peak 95.38M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:65.20M (Peak 95.38M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:65.20M (Peak 95.38M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:65.20M (Peak 95.38M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:65.20M (Peak 95.38M) | Time:00:00.07 | Mem:0.19M, Peak:0.19M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:65.22M (Peak 95.38M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:65.22M (Peak 95.38M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:65.22M (Peak 95.38M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:65.22M (Peak 95.38M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:65.22M (Peak 95.38M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:67.98M (Peak 95.38M) | Time:00:00.07 | Mem:0.21M, Peak:0.21M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:67.97M (Peak 95.38M) | Time:00:00.07 | Mem:2.96M, Peak:2.96M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH
+Fra:1 Mem:67.97M (Peak 95.38M) | Time:00:00.07 | Mem:4.01M, Peak:4.01M | Scene, ViewLayer | Updating Geometry BVH base 2/1 | Building BVH 0%
+Fra:1 Mem:67.97M (Peak 95.38M) | Time:00:00.07 | Mem:5.27M, Peak:6.32M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:67.97M (Peak 95.38M) | Time:00:00.07 | Mem:5.27M, Peak:6.32M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:67.97M (Peak 95.38M) | Time:00:00.09 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:67.97M (Peak 95.38M) | Time:00:00.09 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:74.62M (Peak 95.38M) | Time:00:00.09 | Mem:18.51M, Peak:24.86M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:74.62M (Peak 95.38M) | Time:00:00.09 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:74.62M (Peak 95.38M) | Time:00:00.09 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:74.62M (Peak 95.38M) | Time:00:00.09 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:74.62M (Peak 95.38M) | Time:00:00.09 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading teeth.png
+Fra:1 Mem:74.62M (Peak 95.38M) | Time:00:00.09 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading brown_eye.png
+Fra:1 Mem:74.62M (Peak 95.38M) | Time:00:00.09 | Mem:25.16M, Peak:25.16M | Scene, ViewLayer | Updating Images | Loading eyebrow010.png
+Fra:1 Mem:111.63M (Peak 111.63M) | Time:00:00.10 | Mem:26.16M, Peak:26.16M | Scene, ViewLayer | Updating Images | Loading eyelashes02.png
+Fra:1 Mem:112.63M (Peak 112.63M) | Time:00:00.10 | Mem:27.16M, Peak:27.16M | Scene, ViewLayer | Updating Images | Loading braid01_diffuse_mahogany.png
+Fra:1 Mem:128.63M (Peak 128.63M) | Time:00:00.19 | Mem:79.16M, Peak:79.16M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:128.63M (Peak 128.63M) | Time:00:00.19 | Mem:79.16M, Peak:79.16M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.63M (Peak 128.63M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:128.63M (Peak 128.63M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:128.63M (Peak 128.63M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:128.63M (Peak 128.63M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:128.64M (Peak 128.64M) | Time:00:00.19 | Mem:79.17M, Peak:79.25M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:128.64M (Peak 128.64M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:128.64M (Peak 128.64M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:128.64M (Peak 128.64M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:128.64M (Peak 128.64M) | Time:00:00.19 | Mem:79.25M, Peak:79.25M | Scene, ViewLayer | Sample 0/90
+Fra:1 Mem:171.79M (Peak 171.79M) | Time:00:00.63 | Remaining:00:38.97 | Mem:122.37M, Peak:122.37M | Scene, ViewLayer | Sample 1/90
+Fra:1 Mem:171.79M (Peak 171.79M) | Time:00:28.05 | Remaining:00:10.71 | Mem:122.37M, Peak:122.37M | Scene, ViewLayer | Sample 65/90
+Fra:1 Mem:171.79M (Peak 171.79M) | Time:00:34.48 | Remaining:00:04.28 | Mem:122.37M, Peak:122.37M | Scene, ViewLayer | Sample 80/90
+Fra:1 Mem:189.94M (Peak 217.17M) | Time:00:40.42 | Mem:122.37M, Peak:122.37M | Scene, ViewLayer | Sample 90/90
+Fra:1 Mem:189.94M (Peak 217.17M) | Time:00:40.42 | Mem:122.37M, Peak:122.37M | Scene, ViewLayer | Finished
+Saved: '/tmp/s/lince_costas.png'
+Time: 00:40.48 (Saving: 00:00.05)
+
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info FROM_SOURCE
+[INFO ] mpfb.init ..............................: Online access preference is not enabled. Not checking if MakeHuman is online.
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset callharvey3d_midtoned_female
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset callharvey3d_midtoned_female.mhclo
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset high-poly
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset eyebrow010
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset eyelashes02
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset teeth_base
+[WARN ] services.assetservice ..................: Tried to locate non-existing asset elvs_french_braid_variation
+Info: Applied modifier was not first, result may not be as expected
+PESSOA lince 53514 altura 1.85
+PECAS 40 faces base 71898
+Info: Saved as "lince_t.blend"
+FOTO /tmp/s/lince_corpo.png
+FOTO /tmp/s/lince_rosto.png
+FOTO /tmp/s/lince_costas.png
+PRONTO lince
+
+Blender quit
