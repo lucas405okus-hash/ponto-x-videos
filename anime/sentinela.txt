@@ -1,0 +1,18 @@
+   braço falta 0.000 0.021 torção 5 -86
+EXPORTA sentinela 122 peças 151527 tris alt 1.87
+PRONTO sentinela
+LEVE sentinela 14006
+GLB sentinela tris 14006 + contorno 11255 vértices 8474
+sentinela altura 1.88
+  parado       93 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -53..-53 8..8  maior giro por quadro 0°
+  andar        32 quadros  perna falta 2.3 cm  braço falta 0.0/0.0 cm  torção -57..-48 8..8  maior giro por quadro 13°
+  correr       22 quadros  perna falta 5.5 cm  braço falta 0.0/0.0 cm  torção -26..-19 8..10  maior giro por quadro 36°
+  mirar        80 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -26..-26 10..10  maior giro por quadro 0°
+  andar_mira   32 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -28..-26 10..10  maior giro por quadro 9°
+  atirar        9 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -26..-24 10..10  maior giro por quadro 9°
+  ferido       18 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -59..-53 6..8  maior giro por quadro 14°
+  morrer       52 quadros  perna falta 0.0 cm  braço falta 7.3/0.0 cm  torção -66..-16 9..86  maior giro por quadro 41°
+  exibir      210 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -53..-51 9..9  maior giro por quadro 1°
+  passo: andar 1.07 s 1.28 m/s, correr 0.73 s 3.89 m/s, 1.33 MB
+
+MB 1.46

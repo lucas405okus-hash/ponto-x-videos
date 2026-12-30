@@ -1,0 +1,18 @@
+   braço falta 0.000 0.039 torção 4 -97
+EXPORTA falcao 251 peças 170479 tris alt 1.81
+PRONTO falcao
+LEVE falcao 13945
+GLB falcao tris 13945 + contorno 10488 vértices 9480
+falcao altura 1.82
+  parado       90 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -55..-55 8..8  maior giro por quadro 0°
+  andar        30 quadros  perna falta 1.9 cm  braço falta 1.3/0.0 cm  torção -60..-49 8..8  maior giro por quadro 17°
+  correr       20 quadros  perna falta 5.1 cm  braço falta 0.0/0.0 cm  torção -26..-19 8..10  maior giro por quadro 33°
+  mirar        78 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -28..-28 10..10  maior giro por quadro 0°
+  andar_mira   30 quadros  perna falta 0.0 cm  braço falta 0.6/0.0 cm  torção -31..-28 10..10  maior giro por quadro 11°
+  atirar        9 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -28..-25 9..10  maior giro por quadro 14°
+  ferido       18 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -60..-55 6..8  maior giro por quadro 15°
+  morrer       51 quadros  perna falta 0.0 cm  braço falta 7.4/0.0 cm  torção -66..-15 9..77  maior giro por quadro 36°
+  exibir      210 quadros  perna falta 0.0 cm  braço falta 0.3/0.0 cm  torção -75..-71 9..9  maior giro por quadro 0°
+  passo: andar 1.00 s 1.29 m/s, correr 0.67 s 4.05 m/s, 1.35 MB
+
+MB 1.48

@@ -1,0 +1,18 @@
+   braço falta 0.033 0.000 torção 45 0
+EXPORTA lince 208 peças 171623 tris alt 1.84
+PRONTO lince
+LEVE lince 14204
+GLB lince tris 14204 + contorno 10652 vértices 15558
+lince altura 1.84
+  parado       87 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -54..-54 8..8  maior giro por quadro 0°
+  andar        30 quadros  perna falta 2.0 cm  braço falta 1.1/0.0 cm  torção -60..-50 8..8  maior giro por quadro 16°
+  correr       20 quadros  perna falta 5.3 cm  braço falta 0.0/0.0 cm  torção -26..-19 8..10  maior giro por quadro 34°
+  mirar        76 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -28..-28 10..10  maior giro por quadro 0°
+  andar_mira   30 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -31..-28 10..10  maior giro por quadro 11°
+  atirar        9 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -28..-25 10..10  maior giro por quadro 13°
+  ferido       18 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -59..-54 6..8  maior giro por quadro 14°
+  morrer       50 quadros  perna falta 0.0 cm  braço falta 7.5/0.0 cm  torção -66..-15 9..78  maior giro por quadro 35°
+  exibir      210 quadros  perna falta 0.0 cm  braço falta 2.5/0.0 cm  torção -78..-76 10..10  maior giro por quadro 0°
+  passo: andar 1.00 s 1.31 m/s, correr 0.67 s 4.11 m/s, 1.68 MB
+
+MB 1.80

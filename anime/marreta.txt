@@ -1,0 +1,18 @@
+   braço falta 0.000 0.071 torção -6 -110
+EXPORTA marreta 215 peças 160288 tris alt 1.85
+PRONTO marreta
+LEVE marreta 14017
+GLB marreta tris 14017 + contorno 10428 vértices 9804
+marreta altura 1.86
+  parado       99 quadros  perna falta 0.0 cm  braço falta 1.0/0.0 cm  torção -60..-58 8..8  maior giro por quadro 0°
+  andar        34 quadros  perna falta 1.9 cm  braço falta 3.0/0.0 cm  torção -61..-50 8..8  maior giro por quadro 13°
+  correr       22 quadros  perna falta 5.3 cm  braço falta 0.0/0.0 cm  torção -29..-22 8..10  maior giro por quadro 36°
+  mirar        86 quadros  perna falta 0.0 cm  braço falta 4.6/0.0 cm  torção -33..-33 10..10  maior giro por quadro 0°
+  andar_mira   34 quadros  perna falta 0.0 cm  braço falta 6.3/0.0 cm  torção -33..-32 10..10  maior giro por quadro 9°
+  atirar        9 quadros  perna falta 0.0 cm  braço falta 4.5/0.0 cm  torção -33..-32 10..10  maior giro por quadro 6°
+  ferido       18 quadros  perna falta 0.0 cm  braço falta 0.8/0.0 cm  torção -63..-59 6..8  maior giro por quadro 24°
+  morrer       53 quadros  perna falta 0.0 cm  braço falta 6.5/0.0 cm  torção -73..-16 9..90  maior giro por quadro 34°
+  exibir      210 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -67..-64 9..9  maior giro por quadro 0°
+  passo: andar 1.13 s 1.18 m/s, correr 0.73 s 3.81 m/s, 1.38 MB
+
+MB 1.50

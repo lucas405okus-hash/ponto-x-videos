@@ -1,0 +1,17 @@
+EXPORTA colosso 108 peças 152852 tris alt 2.22
+PRONTO colosso
+LEVE colosso 13973
+GLB colosso tris 13973 + contorno 11133 vértices 8584
+colosso altura 2.24
+  parado      122 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -57..-56 9..10  maior giro por quadro 0°
+  andar        46 quadros  perna falta 2.6 cm  braço falta 0.0/0.0 cm  torção -60..-51 9..10  maior giro por quadro 11°
+  correr       32 quadros  perna falta 7.3 cm  braço falta 0.0/0.0 cm  torção -25..-18 10..12  maior giro por quadro 36°
+  mirar       105 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -28..-28 11..11  maior giro por quadro 0°
+  andar_mira   46 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -30..-28 11..11  maior giro por quadro 7°
+  atirar        9 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -28..-26 11..11  maior giro por quadro 6°
+  ferido       18 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -62..-56 8..9  maior giro por quadro 14°
+  morrer       59 quadros  perna falta 0.0 cm  braço falta 6.7/0.0 cm  torção -71..-20 10..96  maior giro por quadro 39°
+  exibir      210 quadros  perna falta 0.0 cm  braço falta 0.0/0.0 cm  torção -61..-58 11..11  maior giro por quadro 1°
+  passo: andar 1.53 s 1.11 m/s, correr 1.07 s 3.35 m/s, 1.37 MB
+
+MB 1.49
