@@ -4,18 +4,29 @@ on:
 permissions: { contents: write }
 concurrency: { group: personagens, cancel-in-progress: true }
 jobs:
-  inventario:
+  gerar:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { nome: [lince, falcao, marreta, faisca, sentinela, colosso] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with: { path: "~/pac", key: pac-1 }
-      - run: sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 zip >/dev/null
-      - run: bash preparar.sh 2>&1 | tee /tmp/prep.txt
       - run: |
-          mkdir -p /tmp/s && cp /tmp/prep.txt /tmp/s/
-          D=$(grep DADOS /tmp/prep.txt | cut -d' ' -f2); (cd $D && find . -name "*.mhclo" -o -name "*.mhmat" | sort) > /tmp/s/lista.txt
-          for f in $(grep -iE "boot|glove|vest|armou?r|helmet|mask|soldier|milit|tactic|combat" /tmp/s/lista.txt | head -60); do echo $f; done > /tmp/s/uteis.txt
-          mkdir -p /tmp/s/mini; cd $D; find . -name "*.thumb" | grep -iE "boot|shoe|glove|vest|armor|helmet|mask|hair|suit|pants|hat|equip" | head -300 | while read t; do cp "$t" "/tmp/s/mini/$(basename "$t").png"; done
-          cd /tmp/s && git init -q -b personagens-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Inventário" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" personagens-fotos
+          sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 zip >/dev/null
+          bash preparar.sh > /tmp/prep.txt 2>&1 || (tail -20 /tmp/prep.txt; exit 1)
+      - run: |
+          source qualidade.env; export AMOSTRAS ESCALA COSTAS; mkdir -p /tmp/s
+          ~/bl/blender -b -P personagens.py --python-exit-code 1 -- ${{ matrix.nome }} /tmp/s > /tmp/s/${{ matrix.nome }}.txt 2>&1 || true
+          grep -vE "^Fra:|^\[INFO|^Saved|^ Time" /tmp/s/${{ matrix.nome }}.txt | tail -60; rm -f /tmp/s/*.blend1; ls -la /tmp/s
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.nome }}", path: /tmp/s, retention-days: 7 }
+  juntar:
+    needs: gerar
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: s, merge-multiple: true }
+      - run: |
+          cd s && mkdir -p ../o && cp *.png *.txt ../o/ ; cp *.glb ../o/ 2>/dev/null || true; cd ../o && git init -q -b personagens-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Personagens" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" personagens-fotos
