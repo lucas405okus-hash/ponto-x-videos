@@ -1,0 +1,15 @@
+[remap]
+
+importer="2d_array_texture"
+type="CompressedTexture2DArray"
+
+[deps]
+
+source_file="res://fps/recursos/vale/terreno_nor.jpg"
+
+[params]
+
+compress/mode=2
+mipmaps/generate=true
+slices/horizontal=3
+slices/vertical=2
