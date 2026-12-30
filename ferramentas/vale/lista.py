@@ -9,7 +9,7 @@ MODELOS = [
     ("portable_generator", 2400, 512, 0), ("utility_box_01", 500, 512, 0), ("utility_box_02", 600, 512, 0), ("exterior_aircon_unit", 700, 512, 2),
     ("metal_jerrycan", 450, 256, 0), ("metal_jerrycan_green", 450, 256, 0), ("propane_tank", 450, 256, 0), ("old_tyre", 500, 256, 0),
     ("worn_metal_rack", 700, 512, 0), ("metal_office_desk", 700, 512, 0), ("metal_tool_chest", 900, 512, 0), ("industrial_storage_cart", 900, 512, 0),
-    ("rollershutter_door", 500, 512, 2), ("modular_airduct_rectangular", 400, 256, 8), ("modular_industrial_pipes_01", 500, 256, 10),
+    ("rollershutter_door", 500, 512, 2), ("modular_airduct_rectangular_01", 400, 256, 8), ("modular_industrial_pipes_01", 500, 256, 10),
     ("modular_fire_escape", 2400, 512, 6), ("power_box_01", 500, 256, 0), ("cardboard_box_01", 300, 256, 0), ("cement_bag", 300, 256, 0),
     ("security_light", 450, 256, 0), ("industrial_wall_lamp", 450, 256, 0), ("modular_electricity_poles", 700, 512, 10),
     ("vintage_radio_transceiver", 1400, 512, 0), ("korean_fire_extinguisher_01", 450, 256, 0), ("metal_trash_can", 500, 256, 2),

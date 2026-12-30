@@ -33,6 +33,19 @@ def modo(m, normal):
         b = p.inputs["Base Color"]
         if b.links: nt.links.new(b.links[0].from_socket, e.inputs[0])
         else: e.inputs[0].default_value = b.default_value
+# alguns modelos trazem o recorte num arquivo separado
+alfas = os.listdir(f"{ent}/{nome}/alfa") if os.path.isdir(f"{ent}/{nome}/alfa") else []
+for m in bpy.data.materials:
+    p = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if m.use_nodes else None
+    if not p or p.inputs["Alpha"].links or not p.inputs["Base Color"].links or not alfas: continue
+    no = p.inputs["Base Color"].links[0].from_node
+    if no.type != "TEX_IMAGE": continue
+    base = os.path.basename(no.image.filepath or no.image.name).split("_diff")[0].split("_col")[0]
+    a = [x for x in alfas if x.startswith(base + "_alpha")] or (alfas if len(alfas) == 1 and "bark" not in base else [])
+    if not a: print("AVISO sem alfa", nome, base, alfas); continue
+    t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f"{ent}/{nome}/alfa/{a[0]}"); t.image.colorspace_settings.name = "Non-Color"
+    if no.inputs[0].links: m.node_tree.links.new(no.inputs[0].links[0].from_socket, t.inputs[0])
+    m.node_tree.links.new(t.outputs[0], p.inputs["Alpha"]); print("CAPTUROU alfa", nome, base, a[0])
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera = cam; cam.data.type = "ORTHO"; cam.data.clip_end = 500
 info = {}
 for k, r in enumerate(sorted(raizes)[:8]):

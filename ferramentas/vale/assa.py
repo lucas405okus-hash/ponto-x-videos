@@ -43,6 +43,7 @@ def troca(o, modo):
         nt.links.new((p if modo == "" else e).outputs[0], out.inputs[0])
 for k, alto in enumerate(malhas):
     try:
+        alto.hide_render = False
         so(alto); bpy.ops.object.duplicate(); b = C.view_layer.objects.active
         bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.remove_doubles(threshold=0.0002); bpy.ops.object.mode_set(mode="OBJECT")
         n0 = sum(len(p.vertices) - 2 for p in b.data.polygons)
@@ -64,10 +65,11 @@ for k, alto in enumerate(malhas):
             img = bpy.data.images.new(modo, lado, lado, alpha=False); img.colorspace_settings.name = "sRGB" if modo == "cor" else "Non-Color"
             no.image = img; S.cycles.samples = am; troca(alto, modo if tipo == "EMIT" else "")
             if modo == "ao":  # a própria peça, com chão embaixo não: só reentrâncias
-                S.render.bake.use_selected_to_active = False; alto.hide_render = True
+                S.render.bake.use_selected_to_active = False; so(b); alto.hide_render = True
             bpy.ops.object.bake(type=tipo)
             img.filepath_raw = f"{sai}/{nome}_{k}_{modo}.png"; img.file_format = "PNG"; img.save()
         alto.hide_render = True
+        for x in malhas[k + 1:]: x.hide_render = False
         me = b.data; me.calc_loop_triangles(); L = len(me.loops)
         vi = np.empty(L, np.int32); me.loops.foreach_get("vertex_index", vi); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", co)
         nn = np.empty(L * 3, np.float32); me.corner_normals.foreach_get("vector", nn); uv = np.empty(L * 2, np.float32); me.uv_layers[0].data.foreach_get("uv", uv)

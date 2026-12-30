@@ -13,6 +13,8 @@ def modelo(i):
         f = api("files/" + i)["gltf"]; g = f.get("1k", f[sorted(f)[0]])["gltf"]; d = f"{dst}/modelos/{i}"
         salva(g["url"], d + "/modelo.gltf")
         for c, v in g["include"].items(): salva(v["url"], f"{d}/{c}")
+        for c, v in api("files/" + i).items():
+            if "alpha" in c.lower() and "1k" in v: e = "png" if "png" in v["1k"] else "jpg"; salva(v["1k"][e]["url"], f"{d}/alfa/{os.path.basename(v['1k'][e]['url'])}"); print("ALFA", i, c, os.path.basename(v["1k"][e]["url"]))
         return i, "ok"
     except Exception as e: return i, repr(e)[:150]
 def textura(i):
@@ -27,5 +29,6 @@ def ceu(i):
     try: salva(api("files/" + i)["hdri"]["2k"]["hdr"]["url"], f"{dst}/ceus/{i}.hdr"); return i, "ok"
     except Exception as e: return i, repr(e)[:150]
 with ThreadPoolExecutor(8) as ex:
-    for f, l in [(modelo, [m[0] for m in MODELOS] + CAPTURAS + ARVORES), (textura, TEXTURAS), (ceu, CEUS)]:
+    et = open(os.path.dirname(os.path.abspath(__file__)) + "/etapas.txt").read().split()
+    for f, l in [(modelo, [m[0] for m in MODELOS] * ("pecas" in et) + CAPTURAS * ("capturas" in et) + ARVORES * ("arvores" in et or "galhos" in et)), (textura, TEXTURAS * ("texturas" in et)), (ceu, CEUS * ("texturas" in et))]:
         for i, r in ex.map(f, l): print("BAIXOU" if len(r) < 25 else "AVISO", i, r, flush=True)
