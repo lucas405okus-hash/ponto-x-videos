@@ -48,7 +48,7 @@ PILHA = {"cont2": [("container3", 0, 0, 0, 0), ("container2", .35, 3.12, .1, .12
 lugar(20.8, 8.4, np.pi / 2, ["cont2"]); lugar(26.8, 5.6, .25, ["caixas", "caixas2"]); lugar(8.4, 1.6, 1.45, ["muro", "transito"]); lugar(6.6, 9.4, .15, ["caixas2", "caixas"]); lugar(25.6, -2.2, 1.5, ["muro3", "transito"]); lugar(10.2, -12.4, .4, ["caixote", "madeira"]); lugar(15.8, 8.2, 1.3, ["tambores", "gas"]); lugar(33.0, -3.6, .3, ["cont1b", "cont1"])
 lugar(44.6, -11.6, 1.35, ["cont3", "cont1"]); lugar(40.6, -5.6, 1.45, ["muro3", "muro3"]); lugar(40.8, 1.8, 1.7, ["muro3", "muro3"]); lugar(47.6, 5.4, .4, ["caixas", "caixas2"]); lugar(51.4, 1.8, .15, ["carro", "carro"]); lugar(51.8, -10.6, .8, ["farol"]); lugar(43.0, 6.8, .5, ["gerador", "sacos"]); lugar(41.8, -8.8, 2.2, ["farol"])
 lugar(8.6, -29.6, .35, ["caixas", "caixas2"]); lugar(21.4, -25.4, 1.2, ["muro", "caixote"]); lugar(24.0, -31.6, .9, ["reator", "canos"]); lugar(13.4, 27.6, 1.35, ["caixote", "caixote"]); lugar(5.6, 25.2, 1.5, ["muro", "muro"]); lugar(29.0, 23.4, 1.1, ["caixas2", "madeira"]); lugar(33.8, 11.6, .8, ["muro", "transito"]); lugar(24.4, 11.6, .1, ["canos", "sacos"])
-LUG += [(-1.6, 9.7, 1.45, "empilhadeira"), (2.4, -11.6, .1, "gas"), (-3.0, -11.4, .3, "sucata"), (13.6, -30.2, .7, "gerador"), (-13.2, -4.8, .2, "elevador"), (13.6, -4.6, -.1, "sacos"), (3.4, 23.8, .5, "tambores"), (0.4, -27.9, 1.5, "muro")]
+LUG += [(-1.6, 9.7, 1.45, "empilhadeira"), (2.4, -11.6, .1, "gas"), (-3.0, -11.4, .3, "sucata"), (13.6, -30.2, .7, "gerador"), (-13.2, -4.8, .2, "elevador"), (13.6, -4.6, -.1, "sacos"), (3.4, 23.8, .5, "tambores"), (0.2, -23.6, .1, "muro")]
 h0, _ = R.relevo(sem)
 for x, z, a, k in LUG:
     big = k.startswith(("cont", "carro", "empil", "reator")); 
@@ -170,7 +170,10 @@ for t in np.concatenate([np.arange(.35, 6, .35), np.arange(6, 46, .8)]):
     k = map_coordinates(copa, c, order=0, mode="constant"); b = map_coordinates(cb, c, order=0, mode="constant"); hb = map_coordinates(hm, c, order=1, mode="nearest"); luz = np.where((k > 0) & (y > hb + b) & (y < hb + k), np.minimum(luz, .25 + 0 * k), luz)
 luz = gaussian_filter(luz, 1.1); mac = zoom(R.ruido(np.random.default_rng(sem + 9), 9, oit=3), (mx.shape[0] / h.shape[0], mx.shape[1] / h.shape[1]), order=1)[:mx.shape[0], :mx.shape[1]] * .5 + .5
 from PIL import Image
-masc = (np.dstack([ao.clip(0, 1), luz.clip(0, 1), mac.clip(0, 1)]) * 255).astype(np.uint8); Image.fromarray(masc).save(f"{trab}/mascara_{sem}.png")
+masc = (np.dstack([ao.clip(0, 1), luz.clip(0, 1), mac.clip(0, 1)]) * 255).astype(np.uint8); yy, xx = np.mgrid[0:256, 0:256] / 256 * 2 * np.pi; ro = np.random.default_rng(3); ag = np.zeros((256, 256)); 
+for _ in range(70): kx, ky = ro.integers(-14, 15, 2); ag += np.sin(kx * xx + ky * yy + ro.uniform(0, 6.28)) / (3 + np.hypot(kx, ky)) ** 1.15
+gy_, gx2 = np.gradient(np.pad(ag, 1, "wrap")); g3 = np.dstack([-gx2[1:-1, 1:-1], gy_[1:-1, 1:-1], np.full(ag.shape, .16)]); g3 /= np.linalg.norm(g3, axis=2, keepdims=True); Image.fromarray(((g3 * .5 + .5) * 255).astype(np.uint8)).save(f"{trab}/onda.png")
+Image.fromarray(masc).save(f"{trab}/mascara_{sem}.png")
 # ---------- rotas: pontos com folga, ligados quando o corpo passa em linha reta
 and_ = anda(); lb, nq = label(and_); prin = np.bincount(lb.ravel())[1:].argmax() + 1; and_ = lb == prin; folga = distance_transform_edt(and_) / PX; cand = [(x, z) for x, z in R.PT[::9, :2]] + [(x + rng.uniform(-1, 1), z + rng.uniform(-1, 1)) for x in np.arange(-52, 53, 5.2) for z in np.arange(-36, 35, 5.2)] + [(s * 46.5, -3 + d) for s in (1, -1) for d in (0, 4, -4)] + [(0, -4.4), (-4.3, -5.2), (4.6, -2.6), (0, -32.6), (0, 20.6), (19.4, -8.4), (-19.4, -8.4), (15.0, -8.4), (-15.0, -8.4), (23.8, -8.4), (-23.8, -8.4), (-3.4, .6), (-4.6, 2.6), (2.0, -30.4), (-2.0, -34.8)]
 PTS = []
@@ -248,8 +251,21 @@ for (t, q_), l in FEITO.items():
 sai["malhas"] = NOM; cx = [c for M in PRED + [sol] for c in M.caixas]
 sai["caixas"] = np.array([np.concatenate([c, h_, r.ravel()]) for c, h_, r in cx], np.float32); sai["oclusores"] = np.array([np.concatenate([c, h_, r.ravel()]) for M in PRED for c, h_, r in M.oclusores] + [np.concatenate([[x, 1.5 + float(chao(x, z)), z], [1.4, 1.4, 2.9], giro(a).ravel()]) for x, z, a, k in LUG if k.startswith("cont")], np.float32)
 sai["cascos"] = np.vstack(cascos); sai["cascos_n"] = np.array([len(c) for c in cascos]); sai["troncos"] = np.array(troncos, np.float32)
-for k, l in Pl.items(): sai["planta_" + k] = np.array(l, np.float32)
-sai["plantas"] = list(Pl); sai["bases"] = [[-46.5, float(chao(-46.5, -3)), -3], [46.5, float(chao(46.5, -3)), -3]]; sai["luzes"] = [[*map(float, q_)] for M in PRED for q_, f_ in M.luzes]
+LONGE = json.load(open(trab + "/longe.json")); LG = [LONGE[k] for k in ("fir_tree_01_0", "fir_tree_01_1", "fir_tree_01_2", "pine_tree_01_0")]; MM = []; IMP = []
+def blocos(l, lado):
+    q = np.floor((l[:, 0] + 200) / lado).astype(int) * 1000 + np.floor((l[:, 2] + 200) / lado).astype(int); return [l[q == u] for u in np.unique(q)]
+def buffer(l, custom=None):
+    c, s_, e = np.cos(l[:, 3]), np.sin(l[:, 3]), l[:, 4]; z0 = np.zeros(len(l)); k = l[:, 5]; q = np.random.default_rng(len(l)).uniform(-.05, .05, len(l)); return np.stack([c * e, z0, s_ * e, l[:, 0], z0, e, z0, l[:, 1], -s_ * e, z0, c * e, l[:, 2], k * (1 + q), k, k * (1 - q), np.ones(len(l))] + ([custom[:, a] for a in range(4)] if custom is not None else []), 1).astype(np.float32)
+def grupo(malha, tipo, l, lado, custom=None):
+    for b_ in blocos(np.concatenate([l, custom], 1) if custom is not None else l, lado): n = f"mm{len(MM)}"; MM.append([malha, tipo, n]); sai[n] = buffer(b_[:, :6], b_[:, 6:] if custom is not None else None).ravel()
+for k, l in Pl.items():
+    l = np.array(l, float)
+    if k.startswith(("arvore", "longe")): r_ = int(k[-1]); IMP.append(np.concatenate([l, np.repeat([[r_, LG[r_][0], LG[r_][1], 0]], len(l), 0)], 1))
+    if k.startswith("longe"): continue
+    if k.startswith(("arvore", "jovem")):
+        d_ = np.maximum(np.maximum(np.abs(l[:, 0]) - 56, 0), np.maximum(np.abs(l[:, 2]) - 40, 0)); grupo(k + "_0", k[:-1] + "0", l[d_ < 12], 26); grupo(k + "_1", k[:-1] + "1", l[d_ < 50], 44)
+    else: grupo(k, "mato" if k.startswith(("mato", "flor")) else "arbusto", l, 15 if k.startswith(("mato", "flor")) else 30)
+IMP = np.concatenate(IMP); grupo("longe", "longe", IMP[:, :6], 110, IMP[:, 6:]); sai["mm"] = MM; print("MULTIMALHAS", len(MM), "impostores", len(IMP)); sai["bases"] = [[-46.5, float(chao(-46.5, -3)), -3], [46.5, float(chao(46.5, -3)), -3]]; sai["luzes"] = [[*map(float, q_)] for M in PRED for q_, f_ in M.luzes]
 grava(f"{trab}/mapa_{sem}", sai); json.dump([[x, z, a, k] for x, z, a, k in LUG], open(f"{trab}/lugares_{sem}.json", "w"))
 tri = {}; [tri.__setitem__(t.split("@")[0], tri.get(t.split("@")[0], 0) + len(sai[n + "|i"])) for n, t in NOM]; print("MALHAS", len(NOM), tri, "caixas", len(cx), "cascos", len(cascos), "troncos", len(troncos))
 cor = np.where(obst[..., None], [40, 40, 40], np.where(and_[..., None], [120, 170, 90], [150, 90, 80])); cor = np.where((T < R.AGUA)[..., None], cor * .5 + [20, 60, 110], cor); im = Image.fromarray(cor.astype(np.uint8)).resize((1440, 1104)); from PIL import ImageDraw; dr = ImageDraw.Draw(im); q_ = lambda x, z: ((x + HX) * 12, (z + HZ) * 12)

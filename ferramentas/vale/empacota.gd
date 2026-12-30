@@ -35,10 +35,10 @@ func _init() -> void:
 	r.set_meta("agua_y", float(d.agua))
 	r.set_meta("luzes", d.luzes)
 	r.set_meta("bases", d.bases)
-	var pl := {}
-	for k: String in d.plantas:
-		pl[k] = d["planta_" + k]
-	r.set_meta("plantas", pl)
+	var mm := []
+	for m: Array in d.mm:
+		mm.append({malha = m[0], tipo = m[1], dados = d[m[2]]})
+	r.set_meta("mm", mm)
 	print("MAPA ", ResourceSaver.save(r, DESTINO + "mapa_%s.res" % arg[1], ResourceSaver.FLAG_COMPRESS))
 	d = L.le(arg[0] + "/plantas")
 	var p := Resource.new()
