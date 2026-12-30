@@ -14,6 +14,7 @@ def cam_int(me, nome):
     return me.attributes.get(nome) or me.attributes.new(nome, "INT", "FACE")
 
 # ---------- malha média de cada peça: sem chanfro, só a face de fora e uma borda virada para dentro ----------
+CORTE = {}
 def media(o, i, rigido):
     esp = 0
     for m in o.modifiers:
@@ -31,6 +32,9 @@ def media(o, i, rigido):
     for k in [k.name for k in me.color_attributes]: me.color_attributes.remove(me.color_attributes[k])
     cam_int(me, "peca"); cam_int(me, "proj"); bm = bmesh.new(); bm.from_mesh(me); lp, lb = bm.faces.layers.int["peca"], bm.faces.layers.int["proj"]
     for f in bm.faces: f[lp] = i; f[lb] = 0 if tem else 1
+    for k, z in CORTE.items():
+        if o.name.endswith(k): bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, z), plane_no=(0, 0, 1), clear_inner=True)
+    n["grosso"] = not tem and len(bm.faces) < 700
     if esp:
         bm.normal_update(); ln = bm.verts.layers.float_vector.new("nn"); bd = [e for e in bm.edges if e.is_boundary]
         for v in bm.verts: v[ln] = v.normal
@@ -58,10 +62,25 @@ def esconde_dentro(pecas, tapam, passo=3):
         for f in bm.faces:
             n = f.normal
             if n.length < .5: continue
-            Q = n.to_track_quat("Z", "X"); c = f.calc_center_median() + n * .0012
-            if any(arv.ray_cast(c, Q @ d, .6)[0] is None for d in D): ve.add(f)
-        for _ in range(passo): ve |= {g for f in list(ve) for v in f.verts for g in v.link_faces}
-        a = len(bm.faces); bmesh.ops.delete(bm, geom=[f for f in bm.faces if f not in ve], context="FACES"); bm.to_mesh(o.data); o["antes"] = a; bm.free()
+            Q = [n.to_track_quat("Z", "X") @ d for d in D]; q = [v.co for v in f.verts]; pts = [f.calc_center_median()]
+            if f.calc_area() > 1e-4 or o["grosso"]:   # face grande: olha vários pontos, não só o meio
+                for a, b in zip(q[1:], q[2:]):
+                    k = min(max(int(max((a - q[0]).length, (b - q[0]).length, (a - b).length) / .012), 2), 14); pts += [q[0] + (a - q[0]) * ((i + .3) / (k + .9)) + (b - q[0]) * ((j + .3) / (k + .9)) for i in range(k) for j in range(k - i)]
+            if any(arv.ray_cast(c + n * .0012, d, .6)[0] is None for c in pts for d in Q): ve.add(f)
+        for _ in range(0 if o["grosso"] else passo): ve |= {g for f in list(ve) for v in f.verts for g in v.link_faces}
+        a = len(bm.faces); bmesh.ops.delete(bm, geom=[f for f in bm.faces if f not in ve], context="FACES"); bm.to_mesh(o.data); o["antes"] = a
+        if not o["grosso"]:   # tira lascas soltas
+            vis = set()
+            for f in list(bm.faces):
+                if f in vis: continue
+                fila, il = [f], [f]; vis.add(f)
+                while fila:
+                    for e in fila.pop().edges:
+                        for g in e.link_faces:
+                            if g not in vis: vis.add(g); fila.append(g); il.append(g)
+                if sum(g.calc_area() for g in il) < 6e-4: bmesh.ops.delete(bm, geom=il, context="FACES")
+            bm.to_mesh(o.data)
+        bm.free()
 def tris(o): return sum(len(p.vertices) - 2 for p in o.data.polygons)
 def area(o): return sum(p.area for p in o.data.polygons)
 def reduz(o, alvo):
@@ -249,9 +268,13 @@ else:
         if o.hide_render: continue
         t = next((k for k in ("eyes", "eyebrows", "eyelashes", "teeth", "hair") if getattr(p, k, None) is o), None)
         if o is not p.c and t is None and o.data.shape_keys: o.shape_key_clear()
-        if t == "teeth": continue
+        if t == "teeth" or "_cinta" in o.name: continue
         if t in ("eyebrows", "eyelashes"): sobre.append((o, 1.25 if t == "eyebrows" else .8)); continue
         itens.append((o, "pele" if o is p.c else (t or "casca"))); print("   item", o.name, t, len(o.data.polygons), [m.type for m in o.modifiers])
-    fixo = {"pele": 3600 if not F.get("capacete") else 2400, "eyes": 260, "hair": 2300, "_luvas": 1900, "_maos": 1900, "_botas": 900, "_pes": 1000}
+    if robo:   # ranhura fina demais cintila na tela do celular
+        for n_ in bor.node_tree.nodes:
+            if n_.type == "BUMP" and n_.inputs["Distance"].default_value > .003: n_.inputs["Strength"].default_value = .4
+    else: CORTE["_calca"] = tornozelo[2] + .150
+    fixo = {"pele": 3600 if not F.get("capacete") else 2400, "eyes": 260, "hair": 2300, "_joelho2": 110, "_joelho_": 220, "_luvas": 1900, "_maos": 1900, "_botas": 900, "_pes": 1000}
     esc = {"pele": 2.1, "eyes": 2.6, "hair": .85, "_luvas": .95, "_botas": .8, "_pes": .8, "_solado": .6} if not robo else {"_cranio": 1.2, "_fronte": 1.5, "_mascara": 1.6, "_face": 1.5, "_aro": 1.6, "_lente": 1.6, "_fibra": .8, "_pes": .8}
     faz_leve(NOME, itens, 17000, fixo, esc, rig=p.r, cabeca=0 if not robo else None, sobre=sobre)
