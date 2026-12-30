@@ -6,7 +6,7 @@ nome, P, SAI = sys.argv[1:4]
 def pecas_():
     c, M, ms = gente.monta(nome, False); r = []
     for m in ms:
-        if m.nome in ("risco", "arma", "dobra", "cordao", "ponteira"): continue
+        if m.mat == "risco" or m.nome in ("risco", "arma", "dobra", "cordao", "ponteira"): continue
         r.append(m)
     return c, M, r
 def orca(ms, total):

@@ -105,7 +105,7 @@ def cab_lince():
     for s in (1, -1):   # mechas compridas ao lado do rosto
         ms.append(mecha([(s * 30, 76, .02), (s * 68, 46, .08), (s * 74, 8, .10), ("v", s * 66, .34, .06), ("v", s * 58, .14, -.02), ("v", s * 52, -.02, -.10)], .066, .32)); ms.append(mecha([(s * 40, 72, .02), (s * 82, 40, .07), (s * 86, 4, .09), ("v", s * 80, .34, .06), ("v", s * 74, .20, .0)], .072, .30))
     c = [mecha([("x", x0, .37, .17), ("x", .17 + x0, .46, .06), ("x", .36 + x1, .30, -.12), ("x", .44 + x1, -.02, -.20), ("x", .42 + x1, -.44, -.34), ("x", .37 + x1, -.68, -.66), ("x", .33 + x1 + dx, -.70, z)], w, .5, n=34, raiz=.7) for x0, x1, dx, z, w in ((0, .0, .0, -1.42, .145), (.05, .05, .05, -1.22, .105), (-.04, -.05, -.05, -1.30, .110), (.02, .02, .10, -1.06, .07))]
-    a = np.linspace(0, 1, 6); ms += c; ms.append(tubo("elastico", [A(.02, .385, .165) + A(.10, .06, -.07) * t for t in a], .060, "led", 14, osso="head")); return ms
+    a = np.linspace(0, 1, 6); [(setattr(m, 'nome', 'rabo'), [setattr(r_, 'nome', 'rabo') for r_ in m.risco]) for m in c]; ms += c; ms.append(tubo("elastico", [A(.02, .385, .165) + A(.10, .06, -.07) * t for t in a], .060, "led", 14, osso="head")); return ms
 def cab_falcao():
     ms = [touca(lambda a: 40 - 30 * S(abs(a), 42, 72) - 38 * S(abs(a), 80, 130))]
     k = 0
