@@ -72,7 +72,7 @@ jobs:
           grep -E "ERROR" -A5 /tmp/teste.txt | head -80 || true
       - name: Publicar o registro
         env: { TOKEN: "${{ github.token }}" }
-        run: bash ferramentas/publica.sh; grep -q "RESULTADO" /tmp/teste.txt
+        run: bash ferramentas/publica.sh modelos; grep -q "RESULTADO" /tmp/teste.txt
       - name: Fotografar
         run: |
           cd /tmp/obra
