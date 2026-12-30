@@ -27,6 +27,12 @@ const ITENS := {
 	"granada": {nome = "Granada", preco = 300, texto = "até 2"},
 	"parede": {nome = "Parede", preco = 250, texto = "cobertura na hora, até 3"},
 }
+const ARMAS_3D := {
+	"arma_curta": "res://fps/recursos/personagens/arma_curta.glb",
+	"arma_fuzil": "res://fps/recursos/personagens/arma_fuzil.glb",
+	"arma_pesada": "res://fps/recursos/personagens/arma_pesada.glb",
+	"arma_longa": "res://fps/recursos/personagens/arma_longa.glb",
+}
 const NIVEL_ALIADO := [0.6, 1.0, 1.75]
 const TIME := ["lince", "falcao", "marreta", "faisca"]
 const AZUL := Color(0.3, 0.72, 1.0)
@@ -341,7 +347,7 @@ func _expor() -> void:
 		(q.mesh as CylinderMesh).material.set_shader_parameter("expo", k)
 
 func fazer_arma(qual: String, time: int) -> Node3D:
-	var a: Node3D = load(g.mods.personagens.PASTA + qual + ".glb").instantiate()
+	var a: Node3D = load(ARMAS_3D[qual]).instantiate()
 	g.mods.personagens._anime(a)
 	vestir(a, time)
 	if not pontas.has(qual):

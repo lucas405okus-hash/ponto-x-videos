@@ -316,7 +316,7 @@ func _partidas() -> void:
 	await t.quadros(3)
 
 func _equilibrio() -> void:
-	var n := 12
+	var n := 36  # com 12 o acaso sozinho passa de 75% em cerca de 4% das vezes
 	var qtd := OS.get_environment("SQUAD_RODADAS")
 	if qtd != "":
 		n = int(qtd)
