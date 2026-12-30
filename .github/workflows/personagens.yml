@@ -11,7 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
-        with: { path: "~/pac", key: pac-1 }
+        with:
+          path: |
+            ~/pac
+            ~/bl
+          key: pac-2
       - run: |
           sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 zip >/dev/null
           bash preparar.sh > /tmp/prep.txt 2>&1 || (tail -20 /tmp/prep.txt; exit 1)

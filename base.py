@@ -59,9 +59,9 @@ def tecido(nome, cores, esc=9, rug=.88, trama=900, vinco=1.0):
     s.poe("Roughness", rug); s.poe("Sheen Weight", .25); s.poe("Specular IOR Level", .25)
     v = s.relevo(s.ruido(26, 3, .5), .55 * vinco, .010); w = s.relevo(s.ruido(9, 2, .45), .5 * vinco, .02, v)
     s.poe("Normal", s.relevo(s.ruido(trama, 1, .5), .35, .0008, w)); _mat[nome] = s.m; return s.m
-def pintura(nome, cor, metal=.0, rug=.5, gasto=.5, base="#6d6f70", mancha=.5):
+def pintura(nome, cor, metal=.0, rug=.5, gasto=.5, base="#6d6f70", mancha=.28):
     if nome in _mat: return _mat[nome]
-    s = Nos(nome); g = s.n("NewGeometry"); q = s.rampa(g.outputs["Pointiness"], [(.515, (0, 0, 0)), (.56, (1, 1, 1))])
+    s = Nos(nome); g = s.n("NewGeometry"); q = s.rampa(g.outputs["Pointiness"], [(.525, (0, 0, 0)), (.60, (1, 1, 1))])
     r = s.rampa(s.ruido(60, 6, .75), [(.42, (0, 0, 0)), (.58, (1, 1, 1))]); f = s.mist(1.0, q, r, "MULTIPLY"); f2 = s.mist(1.0, f, (gasto,) * 3 + (1,), "MULTIPLY")
     suj = s.rampa(s.ruido(7, 8, .72), [(.32, (.55, .53, .5)), (.66, (1, 1, 1))]); c = s.mist(mancha, hexa(cor), suj, "MULTIPLY")
     s.poe("Base Color", s.mist(f2, c, hexa(base))); s.poe("Metallic", s.mist(f2, (metal,) * 3 + (1,), (.9,) * 3 + (1,)))
@@ -130,7 +130,7 @@ class Pessoa:
     def osso(s, n): return np.array(s.r.data.bones[n].head_local)
     def de(s, *pref): return np.array([any(d.startswith(p) for p in pref) for d in s.dom])
     # casca: copia uma região do corpo, alisa, afasta e engrossa. Sai do tamanho certo e já presa aos ossos.
-    def casca(s, nome, sel, longe, esp, mat, suave=0, sub=0, quina=.0025, duro=True, fonte=None):
+    def casca(s, nome, sel, longe, esp, mat, suave=0, sub=0, quina=.0025, duro=True, elipse=0, fecha=False):
         o = s.c.copy(); o.data = s.c.data.copy(); bpy.context.scene.collection.objects.link(o); o.name = s.nome + "_" + nome
         for m in list(o.modifiers): o.modifiers.remove(m)
         longe = np.broadcast_to(np.asarray(longe, float), (len(s.v),)); bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table()
@@ -138,6 +138,21 @@ class Pessoa:
         for i, v in enumerate(bm.verts): v[ly] = longe[i]
         bmesh.ops.delete(bm, geom=[v for i, v in enumerate(bm.verts) if not sel[i]], context="VERTS")
         bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+        for _ in range(4):   # tira pontas soltas que viram espetos
+            f = [v for v in bm.verts if len(v.link_faces) < 2]
+            if not f: break
+            bmesh.ops.delete(bm, geom=f, context="VERTS"); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+        vis_, ilhas = set(), []
+        for v in bm.verts:
+            if v in vis_: continue
+            fila, il = [v], []; vis_.add(v)
+            while fila:
+                a = fila.pop(); il.append(a)
+                for e in a.link_edges:
+                    b = e.other_vert(a)
+                    if b not in vis_: vis_.add(b); fila.append(b)
+            ilhas.append(il)
+        if ilhas: M_ = max(map(len, ilhas)); bmesh.ops.delete(bm, geom=[v for il in ilhas if len(il) < max(M_ * .2, 6) for v in il], context="VERTS")
         if not bm.verts: print("AVISO casca vazia", nome); bm.free(); bpy.data.objects.remove(o); return None
         bm.verts.ensure_lookup_table(); bm.verts.index_update()
         co = np.array([v.co for v in bm.verts]); viz = []
@@ -155,7 +170,10 @@ class Pessoa:
         for v, c in zip(bm.verts, co): v.co = c
         bm.normal_update(); nn = lapl(np.array([v.normal for v in bm.verts]), 3 + suave // 3); nn /= np.linalg.norm(nn, axis=1)[:, None] + 1e-9
         enc = np.maximum(0, ((co0 - co) * nn).sum(1)); enc = lapl(enc[:, None], 4)[:, 0]; co = co + nn * (lf + enc)[:, None]
+        if elipse:   # aproxima de um ovo liso: cabeça de máquina
+            cc, rr = elipse[1], elipse[2]; d = (co - cc) / rr; L = np.linalg.norm(d, axis=1)[:, None]; alvo_ = cc + d / L * rr * (1 + (lf[:, None]) / rr.mean()); co = co * (1 - elipse[0]) + alvo_ * elipse[0]
         for v, c in zip(bm.verts, co): v.co = c
+        if fecha: bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
         bm.normal_update(); bm.to_mesh(o.data); bm.free(); o.data.materials.clear(); o.data.materials.append(mat)
         for p in o.data.polygons: p.use_smooth = True; p.material_index = 0
         a = o.modifiers.new("Armature", "ARMATURE"); a.object = s.r
@@ -165,6 +183,23 @@ class Pessoa:
         if duro and quina:
             x = o.modifiers.new("quina", "BEVEL"); x.width = quina; x.segments = 2; x.limit_method = "ANGLE"; x.angle_limit = math.radians(40)
         s.partes.append(o); return o
+    def funde(s, o, voxel, alisa=6):
+        a = o.modifiers["Armature"]; o.modifiers.remove(a); r = o.modifiers.new("r", "REMESH"); r.mode = "VOXEL"; r.voxel_size = voxel; r.use_smooth_shade = True; q = o.modifiers.new("s", "SMOOTH"); q.iterations = alisa; q.factor = .5
+        dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); m = o.data.materials[0]; o.modifiers.clear(); o.data = me; me.materials.clear(); me.materials.append(m); o.vertex_groups.clear()
+        from mathutils.kdtree import KDTree
+        k = KDTree(len(s.v))
+        for i, c in enumerate(s.v): k.insert(c, i)
+        k.balance(); nm = [g.name for g in s.c.vertex_groups]; gr = {b: o.vertex_groups.new(name=b) for b in s.pe}
+        for v in me.vertices:
+            soma = {}
+            for _, i, d in k.find_n(v.co, 4):
+                for b in ("foot_l", "foot_r", "ball_l", "ball_r", "calf_l", "calf_r", "thigh_l", "thigh_r"):
+                    w = s.pe[b][i] / (d + .004)
+                    if w: soma[b] = soma.get(b, 0) + w
+            t = sum(soma.values()) or 1
+            for b, w in soma.items(): gr[b].add([v.index], w / t, "REPLACE")
+        for p in me.polygons: p.use_smooth = True
+        x = o.modifiers.new("Armature", "ARMATURE"); x.object = s.r; return o
     def esconde(s, sel):   # tira a pele que ficou embaixo da roupa
         bm = bmesh.new(); bm.from_mesh(s.c.data); bm.verts.ensure_lookup_table()
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(sel[v.index] for v in f.verts)], context="FACES"); bm.to_mesh(s.c.data); bm.free()
@@ -174,20 +209,32 @@ class Pessoa:
             e = o.evaluated_get(dg); m = e.to_mesh(); k = len(vs); vs += [e.matrix_world @ v.co for v in m.vertices]; fs += [tuple(i + k for i in p.vertices) for p in m.polygons]; e.to_mesh_clear()
         return BVHTree.FromPolygons(vs, fs)
     # peça dura encostada na superfície: solta um raio de fora para dentro e assenta
-    def peca(s, nome, forma, onde, dire, osso, mat, arv, fundo=0., gira=0., seg=2, quina=.004):
+    def peca(s, nome, forma, onde, dire, osso, mat, arv, fundo=0., gira=0., seg=2, quina=.004, curva=0):
         d = Vector(dire).normalized(); o0 = Vector(onde) - d * .6; h = arv.ray_cast(o0, d, 1.5)
         if h[0] is None: print("AVISO peca", nome); return None
         n = h[1] if h[1].dot(d) < 0 else -h[1]; n = (n * .6 - d * .4).normalized(); cima = Vector((0, 0, 1)); y = (cima - n * cima.dot(n)).normalized() if abs(n.z) < .95 else Vector((0, -1, 0)); x = y.cross(n)
         M = Matrix((x, y, n)).transposed().to_4x4(); M.translation = h[0] - n * fundo; M = M @ Matrix.Rotation(gira, 4, "Z")
-        o = solido(s.nome + "_" + nome, forma, mat, quina, seg); o.matrix_world = M; s.prende(o, osso); return o
+        o = solido(s.nome + "_" + nome, forma, mat, quina, seg, corta=6 if curva else 0); o.matrix_world = M
+        if curva:
+            V = np.array([v.co for v in o.data.vertices]); lx, ly_ = np.abs(V[:, 0]).max(), np.abs(V[:, 1]).max(); G = []
+            for a in np.linspace(-lx, lx, 9):
+                for b in np.linspace(-ly_, ly_, 9):
+                    h2 = arv.ray_cast(M @ Vector((a, b, .25)), -(M.to_3x3() @ Vector((0, 0, 1))), .5)
+                    if h2[0] is not None: G.append((a, b, (M.inverted() @ h2[0]).z))
+            if len(G) > 20:
+                G = np.array(G); A = lambda a, b: np.c_[np.ones_like(a), a, b, a * a, a * b, b * b]; w = np.ones(len(G))
+                for _ in range(3): k_, *_r = np.linalg.lstsq(A(G[:, 0], G[:, 1]) * w[:, None], G[:, 2] * w, rcond=None); e_ = np.abs(G[:, 2] - A(G[:, 0], G[:, 1]) @ k_); w = 1 / (1 + (e_ / .015) ** 2)
+                z = A(V[:, 0], V[:, 1]) @ k_
+                for v, dz in zip(o.data.vertices, z): v.co.z += float(np.clip(dz * curva, -.09, .05)) - fundo * .3
+        s.prende(o, osso); return o
     def prende(s, o, osso):
         bpy.context.view_layer.update(); o.data.transform(o.matrix_world); o.matrix_world = Matrix(); g = o.vertex_groups.new(name=osso); g.add(range(len(o.data.vertices)), 1, "REPLACE")
         a = o.modifiers.new("Armature", "ARMATURE"); a.object = s.r; s.partes.append(o)
 # formas: lista de ("cx", centro, medidas) ou ("cil", centro, raio, altura, eixo)
-def solido(nome, formas, mat, quina=.004, seg=2):
+def solido(nome, formas, mat, quina=.004, seg=2, corta=0):
     bm = bmesh.new()
     for f in formas:
-        if f[0] == "cx": M = Matrix.Translation(f[1]) @ (f[3] if len(f) > 3 else Matrix()) @ Matrix.Diagonal((*f[2], 1)); r = bmesh.ops.create_cube(bm, size=1, matrix=M)
+        if f[0] == "cx": M = Matrix.Translation(f[1]) @ (f[3] if len(f) > 3 else Matrix()) @ Matrix.Diagonal((*f[2], 1)); r = bmesh.ops.create_cube(bm, size=1, matrix=M); corta and bmesh.ops.subdivide_edges(bm, edges=list({e for v in r['verts'] for e in v.link_edges if e.calc_length() > .035}), cuts=corta, use_grid_fill=True)
         else:
             R = {"z": Matrix(), "x": Matrix.Rotation(math.pi / 2, 4, "Y"), "y": Matrix.Rotation(math.pi / 2, 4, "X")}[f[4]]
             r = bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=f[2], radius2=f[5] if len(f) > 5 else f[2], depth=f[3], matrix=Matrix.Translation(f[1]) @ R)
@@ -253,11 +300,11 @@ def estudio(alt, frio="#7fb4ff", quente="#ffb27a"):
     sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"; sc.cycles.samples = int(os.environ.get("AMOSTRAS", 72)); sc.cycles.use_denoising = True; sc.cycles.max_bounces = 6; sc.cycles.use_adaptive_sampling = True
     sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = .25
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.012, .015, .02, 1)
-    m = pintura("piso", "#2a2d31", 0, .42, 0); bpy.ops.mesh.primitive_plane_add(size=30); bpy.context.object.data.materials.append(m)
+    m_ = Nos("piso"); m_.poe("Base Color", hexa("#22262b")); m_.poe("Roughness", m_.rampa(m_.ruido(2.2, 5), [(.35, (.28,) * 3), (.7, (.55,) * 3)])); m = m_.m; bpy.ops.mesh.primitive_plane_add(size=30); bpy.context.object.data.materials.append(m)
     f = Nos("fundo"); f.poe("Base Color", hexa("#1a1e24")); f.poe("Roughness", 1.); bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 5, 0), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(f.m)
     def area(pos, alvo, tam, forca, cor):
         l = bpy.data.lights.new("l", "AREA"); l.size = tam; l.energy = forca; l.color = hexa(cor)[:3]; o = bpy.data.objects.new("l", l); sc.collection.objects.link(o); o.location = pos; o.rotation_euler = (Vector(alvo) - Vector(pos)).to_track_quat("-Z", "Y").to_euler(); return o
-    c = (0, 0, alt * .62); area((-2.2, -3.0, alt * 1.35), c, 1.5, 190, "#fff1e2"); area((2.8, -1.8, alt * .9), c, 2.2, 55, frio); area((1.7, 2.3, alt * 1.4), c, .9, 260, frio); area((-2.1, 2.0, alt * 1.1), c, .9, 170, quente); area((0, 4.2, .3), (0, 5, 1.4), 2.5, 60, frio)
+    c = (0, 0, alt * .62); area((-2.2, -3.0, alt * 1.35), c, 1.7, 330, "#fff1e2"); area((2.8, -1.8, alt * .9), c, 2.4, 130, frio); area((1.7, 2.3, alt * 1.4), c, .9, 330, frio); area((-2.1, 2.0, alt * 1.1), c, .9, 170, quente); area((0, 4.2, .3), (0, 5, 1.4), 2.5, 120, frio)
 def foto(arq, alvo, de, lente, w, h, abre=0):
     sc = bpy.context.scene; c = bpy.data.cameras.new("c"); c.lens = lente; o = bpy.data.objects.new("c", c); sc.collection.objects.link(o); o.location = de; o.rotation_euler = (Vector(alvo) - Vector(de)).to_track_quat("-Z", "Y").to_euler()
     if abre: c.dof.use_dof = True; c.dof.focus_distance = (Vector(alvo) - Vector(de)).length; c.dof.aperture_fstop = abre
