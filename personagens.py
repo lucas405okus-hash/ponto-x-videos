@@ -30,6 +30,7 @@ olho = p.eyes if hasattr(p, "eyes") else None
 if olho: ec = np.array([olho.matrix_world @ q.co for q in olho.data.vertices]); zo, yo = ec[:, 2].mean(), ec[:, 1].min()
 else: zo, yo = alt - .115, Y[cabeca].min() + .03
 arma = None
+cr = v[cabeca & (Z > zo + .03)]; CC = np.array([0, (cr[:, 1].min() + cr[:, 1].max()) / 2, zo + .012]); RR = np.array([np.ptp(cr[:, 0]) / 2, np.ptp(cr[:, 1]) / 2, alt - zo - .012])   # crânio
 
 if not F.get("robo"):
     uni = tecido("uniforme", F["uni"], vinco=1.15); esc_ = tecido("luva", ("#1c1d1f",), rug=.7, vinco=.5); lona = tecido("lona", (F["col"],), rug=.92, trama=600, vinco=.35); dura = pintura("dura", F["dur"], 0, .55, .45, "#8a8576"); borr = pintura("borracha", "#141516", 0, .75, .1); metal = pintura("ferragem", "#2b2d30", .8, .38, .6); ac = pintura("destaque", F["ac"], 0, .5, .4)
@@ -39,8 +40,8 @@ if not F.get("robo"):
     calca = (p.de("pelvis", "thigh") | mcn & (Z > tornozelo[2] + .10) | p.de("spine_01")) & (Z < zp + .09)
     f = .007 + .007 * S(antebraco, .1, .8) * mab + .004 * mb; o1 = p.casca("camisa", camisa, f, .003, uni, suave=5, sub=1, duro=False)
     f = .008 + .012 * mcx * S(coxa, .2, .9) + .016 * mcn * S(1 - np.abs(canela - .45) * 2, 0, 1); o2 = p.casca("calca", calca, f, .003, uni, suave=6, sub=1, duro=False)
-    for o, k in ((o1, .010), (o2, .013)):   # dobras do pano
-        t = bpy.data.textures.new("dobra", "CLOUDS"); t.noise_scale = .055; t.noise_depth = 1; m = o.modifiers.new("dobra", "DISPLACE"); m.texture = t; m.strength = k; m.mid_level = .5; o.modifiers.move(len(o.modifiers) - 1, 2)
+    for o, k in ((o1, .017), (o2, .022)):   # dobras do pano
+        t = bpy.data.textures.new("dobra", "CLOUDS"); t.noise_scale = .06; t.noise_depth = 2; m = o.modifiers.new("dobra", "DISPLACE"); m.texture = t; m.strength = k; m.mid_level = .5; o.modifiers.move(len(o.modifiers) - 1, 2)
     luva = maos | mab & (antebraco > .84); p.casca("luvas", luva, .0028, .0015, esc_, suave=1, sub=1, duro=False)
     # botas: juntam os dedos do pé num volume só
     sb = pes | mcn & (Z < tornozelo[2] + .16)
@@ -75,6 +76,8 @@ if not F.get("robo"):
     for s, y, k in ((1, -.10, .085), (1, .10, .10), (-1, .11, .09)): p.peca(f"cinto{s}{y}", carr(k, .10, .045), (s * .4, y * .5, zp + .02), (-s, -y * 3, 0), "pelvis", lona, arv, fundo=.004, quina=.007, seg=3)
     p.peca("coldre", [("cx", (0, -.02, .020), (.070, .17, .038)), ("cx", (0, .09, .022), (.036, .08, .030)), ("cx", (.006, .125, .024), (.032, .05, .028))], (-.4, -.01, O("thigh_r")[2] - .17), (1, 0, 0), "thigh_r", dura, arv, fundo=.002, quina=.008, seg=3)
     for k, zz in enumerate((.12, .22)): p.casca(f"cinta{k}", mcx & (v[:, 0] < 0) & (np.abs(Z - (O("thigh_r")[2] - zz)) < .018), .026, .003, borr, suave=4, quina=.001)
+    for s in (1, -1): p.peca(f"cargo{s}", [("cx", (0, 0, .012), (.135, .165, .024)), ("cx", (0, .058, .026), (.140, .050, .010))], (s * .45, O("thigh_l")[1] + .01, O("thigh_l")[2] - .235 * alt / 1.8), (-s, 0, 0), "thigh_l" if s > 0 else "thigh_r", uni, p.bvh(o2), fundo=.003, quina=.007, seg=3, curva=.9)
+    M_ = (O("upperarm_l") * .62 + cot * .38); p.peca("divisa", [("cx", (0, 0, .002), (.055, .070, .003))], (M_[0], M_[1], M_[2]), (-.8, 0, -.6), "upperarm_l", ac, p.bvh(o1), quina=.001, curva=1.0)
     # joelheiras e cotoveleiras
     for l, s in (("l", 1), ("r", -1)):
         lad = np.sign(v[:, 0]) == s
@@ -88,13 +91,13 @@ if not F.get("robo"):
     if pesado:
         for l, s in (("l", 1), ("r", -1)):
             lad = np.sign(v[:, 0]) == s; p.casca("coxa_" + l, mcx & lad & (coxa > .24) & (coxa < .70) & (p.nv[:, 1] < -.15), .030, .012, dura, suave=12, sub=1, quina=.004); p.casca("canela_" + l, mcn & lad & (canela > .2) & (canela < .72) & (p.nv[:, 1] < .05), .030, .010, dura, suave=12, sub=1, quina=.004); p.casca("braco_" + l, mab & lad & (antebraco > .22) & (antebraco < .8), .018, .008, dura, suave=8, sub=1, quina=.004)
-        p.casca("gola", (neck | clav | p.de("spine_03")) & (Z > zn - .02) & (Z < zn + .055) & (X < .13), .030, .014, dura, suave=14, sub=1, quina=.004)
     # cabeça
     nariz = yo - .02
     if F.get("capuz"): p.casca("lenco", (neck | cabeca | p.de("spine_03", "clavicle")) & (Z > zn - .045) & (Z < zo - .098 + .03 * S(Y, yo + .05, yo + .16)) & (X < .115), .013 + .008 * S(-Y, -yo - .1, -yo + .05), .004, tecido("lenco", ("#5b5647", "#46412f", "#6d6753"), 14, vinco=2.0), suave=8, sub=1, duro=False)
     if F.get("capacete"):
-        borda = zo + .040 - .060 * S(Y, yo + .05, yo + .13)
-        cap = p.casca("capacete", cabeca & (Z > borda), .026, .008, dura, suave=34, sub=1, quina=.003); av = p.bvh(cap)
+        g = lambda a: zo + .036 - .040 * min(max((abs(a) - 48) / 25, 0), 1) + .016 * math.exp(-((abs(a) - 92) / 16) ** 2) - .030 * min(max((abs(a) - 115) / 30, 0), 1)
+        cap = p.faixa("capacete", CC + (0, .004, -.004), RR + (.017, .019, .024), -180, 180, g, CC[2] + (RR[2] + .02), .010, dura, n=96, m=22, quina=.003); p.faixa("aba", CC + (0, .004, -.004), RR + (.0285, .0305, .034), -180, 180, g, lambda a: g(a) + .010, .003, borr, n=96, m=4); av = p.bvh(cap)
+        for q in (-1, 1): p.faixa(f"nervura{q}", CC + (0, .004, -.004), RR + (.027, .029, .034), 90 + q * 78, 90 + q * 78 + 24, zo + .075, zo + .092, .004, dura, n=12, m=4, quina=.0015)
         p.peca("suporte", [("cx", (0, 0, .004), (.050, .052, .012)), ("cx", (0, -.006, .014), (.030, .034, .014))], (0, -.4, zo + .092), (0, 1, 0), "head", metal, av, quina=.003)
         for s in (1, -1): p.peca(f"trilho{s}", [("cx", (0, 0, .004), (.115, .020, .010))] + [("cx", (-.045 + i * .018, 0, .010), (.008, .022, .006)) for i in range(6)], (s * .4, yo + .115, zo + .052), (-s, 0, 0), "head", metal, av, quina=.0015)
         p.peca("bateria", [("cx", (0, 0, .012), (.078, .046, .026))], (0, .4, zo + .045), (0, -1, 0), "head", lona, av, quina=.007, seg=3)
@@ -106,29 +109,38 @@ if not F.get("robo"):
         o = solido(nome + "_mic", [("cil", (0, 0, 0), .003, .085, "y"), ("cil", (0, -.045, 0), .0065, .014, "y")], borr, .001, 2); o.location = (c[:, 0].max() - .002, yo + .055, zo - .060); o.rotation_euler = (.25, 0, -.35); p.prende(o, "head")
     if F.get("fone") and not F.get("capacete"): p.casca("arco", cabeca & (np.abs(Y - (yo + .098)) < .014) & (Z > zo + .01), .012, .005, borr, suave=6, sub=1, quina=.002)
     if F.get("oculos") or F.get("testa"):
-        zc = zo + (.066 if F.get("testa") else .002); f_ = cabeca & (np.abs(Z - zc) < .026) & (Y < yo + .055)
-        p.casca("aro", f_, .017 + .016 * bool(F.get("testa")), .004, borr, suave=60, sub=1, quina=.002); p.casca("lente", cabeca & (np.abs(Z - zc) < .021) & (Y < yo + .048), .022 + .016 * bool(F.get("testa")), .0018, vidro("viseira", F.get("oculos") or "#0f6a7a", .04), suave=60, sub=1, quina=.0006)
-        p.casca("elastico", cabeca & (np.abs(Z - zc) < .011) & (Y > yo + .035), .028 if not F.get("capacete") else .034, .003, borr, suave=30, sub=1, quina=.001)
+        te = bool(F.get("testa")); zc = zo + (.070 if te else -.001); yf = v[cabeca & (np.abs(Z - zc) < .012) & (X < .02)][:, 1].min(); xs = np.abs(v[cabeca & (np.abs(Z - zc) < .02) & (np.abs(Y - (yf + .06)) < .02)][:, 0]).max(); fo = .020 if te else .006
+        C2 = np.array([0, yf + .088, zc]); R2 = np.array([xs + .010 + fo, .088 + .014 + fo, 1]); L = lambda a: zc - .024 + .013 * math.exp(-(a / 9) ** 2) * (not te); H = lambda a: zc + .021 - .004 * (abs(a) / 70) ** 2
+        p.faixa("lente", C2, R2 + (.002, .002, 0), -66, 66, L, H, .0022, vidro("viseira", F.get("oculos") or "#0f6a7a", .05), n=48, m=8, cil=True, quina=.0008)
+        p.faixa("aro_cima", C2, R2 + (.0005, .0005, 0), -70, 70, lambda a: H(a) - .001, lambda a: H(a) + .006, .006, borr, n=48, m=4, cil=True); p.faixa("aro_baixo", C2, R2 + (.0005, .0005, 0), -70, 70, lambda a: L(a) - .006, lambda a: L(a) + .001, .006, borr, n=48, m=4, cil=True)
+        e_ = .030 if F.get("capacete") else (.022 if te else .008); p.faixa("elastico", np.array([0, CC[1], zc]), np.array([RR[0] + e_, RR[1] + e_, 1]), 62, 298, zc - .010, zc + .010, .003, borr, n=60, m=4, cil=True, quina=.0008)
     p.esconde((camisa | calca | luva | sb) & ~cabeca & ~(neck & (Z > zn)))
     arma = fuzil(cor={"lince": "#3b3f36", "falcao": "#6b6049", "marreta": "#2a2c2e", "faisca": "#34383d"}[nome], acento=F["ac"], pesado=bool(pesado))
 else:
     # androide: malha de borracha por baixo, placas de metal por cima, sem rosto
-    ch = F.get("chefe"); bor = pintura("malha", "#17181b", .1, .62, .0); pl = pintura("placa", F["dur"], .55 if not ch else .3, .36, .75, "#a7abae"); es = pintura("placa2", F["dur2"], .7, .34, .6); ac = luz("led", F["ac"], 9); vis = luz("visor", F["visor"], 16); me = pintura("pistao", "#8f9498", 1., .22, .1); k = 1.7 if ch else 1.
+    ch = F.get("chefe"); bor = pintura("malha", "#17181b", .1, .62, .0, nervura=38); pl = pintura("placa", F["dur"], .55 if not ch else .3, .38, .8, "#a7abae", linhas=7 if not ch else 4.5); es = pintura("placa2", F["dur2"], .7, .36, .6, linhas=11); ac = luz("led", F["ac"], 9); vis = luz("visor", F["visor"], 16); me = pintura("pistao", "#8f9498", 1., .22, .1); k = 1.7 if ch else 1.
     for i in range(len(p.c.data.materials)): p.c.data.materials[i] = bor
     for a in ("eyes", "eyebrows", "eyelashes", "teeth"):
         if hasattr(p, a): p.partes.remove(getattr(p, a)); bpy.data.objects.remove(getattr(p, a))
     lado = lambda s: np.sign(v[:, 0]) == s
     cb = v[cabeca & (Z > zo - .11)]; ce = np.array([0, (cb[:, 1].min() + cb[:, 1].max()) / 2 + .004, (cb[:, 2].min() + cb[:, 2].max()) / 2]); er = np.array([np.ptp(cb[:, 0]) * .47, np.ptp(cb[:, 1]) * .46, np.ptp(cb[:, 2]) * .56]); ov = lambda q=.95: (q, ce, er)
     base = p.casca("fibra", (tronco | mb | mab | mcx | mcn | neck | clav) & (Z > .12), .004, .002, bor, suave=4, sub=1, duro=False)
-    p.casca("cranio", cabeca & (Z > zo - .125), .012, .005, pl, suave=30, sub=1, quina=.002, elipse=ov()); p.casca("nuca", cabeca & (Y > yo + .085), .021, .006, es, suave=30, sub=1, quina=.003, elipse=ov())
-    p.casca("visor", cabeca & (np.abs(Z - zo - .004) < .014) & (Y < yo + .085), .0185, .003, vis, suave=30, sub=1, quina=.0008, elipse=ov()); p.casca("testa", cabeca & (Z > zo + .026) & (Z < zo + .062) & (Y < yo + .07), .023, .005, es, suave=24, sub=1, quina=.002, elipse=ov()); p.casca("queixo", cabeca & (Z < zo - .045) & (Y < yo + .075), .020, .006, es, suave=24, sub=1, quina=.002, elipse=ov(.88))
-    peit = (tronco | clav) & (Z > zs3 - .035) & (Z < zn - .012) & (X < ombro * .90) & ~mb
+    c0 = np.array([0, CC[1] + .002, zo + .004]); r0 = np.array([RR[0] + .006, RR[1] + .004, alt - zo + .006]); r1 = r0 + .007; zb = zo - .115 * alt / 1.9; q_ = np.array([r1[0], r1[1], .20])
+    p.faixa("cranio", c0, r0, -180, 180, zb, c0[2] + r0[2], .004, es, n=80, m=26); p.faixa("fronte", c0, r1, -76, 76, lambda a: zo + .017 + .010 * (abs(a) / 76) ** 2, lambda a: c0[2] + r1[2] * (.93 - .25 * (abs(a) / 76) ** 2), .006, pl, n=60, m=16, quina=.003)
+    p.faixa("crista", c0, r1 + .006, -9, 9, zo + .040, c0[2] + r1[2] * .985, .005, es, n=10, m=16, quina=.002); p.faixa("topo", c0, r1, 100, 260, zo - .02, c0[2] + r1[2] * .90, .006, pl, n=60, m=16, quina=.003)
+    p.faixa("visor", c0, r0 + .003, -70, 70, lambda a: zo - .010 + .006 * (abs(a) / 70), lambda a: zo + .012 + .008 * (abs(a) / 70) ** 2, .003, vis, n=60, m=6, quina=.0006)
+    p.faixa("mascara", c0, q_, -66, 66, lambda a: zb - .004 + .055 * (abs(a) / 66) ** 2.2, lambda a: zo - .017 + .006 * (abs(a) / 66), .008, pl, n=56, m=12, quina=.003); [p.faixa(f"grelha{i}", c0, q_ + .008, -17, 17, zb + .022 + i * .012, zb + .028 + i * .012, .003, es, n=12, m=3, quina=.0008) for i in range(4)]
+    for s in (1, -1):
+        o = solido(nome + f"_ouvido{s}", [("cil", (0, 0, 0), .034, .030, "x"), ("cil", (s * .014, 0, 0), .022, .016, "x"), ("cx", (0, .018, .035), (.012, .016, .075))], es, .004, 3); o.location = (s * (r1[0] + .008), c0[1] + .008, zo - .008); p.prende(o, "head")
+        o = solido(nome + f"_ledc{s}", [("cil", (0, 0, 0), .010, .006, "x")], ac, .001, 2); o.location = (s * (r1[0] + .031), c0[1] + .008, zo - .008); p.prende(o, "head")
+        for q in (.028, -.004): o = solido(nome + f"_pistao{s}{q}", [("cil", (0, 0, 0), .0075, .13 * alt / 1.9, "z"), ("cil", (0, 0, -.02), .012, .05, "z")], me, .001, 2); o.location = (s * .050, c0[1] + .01 + q, zb + .005); o.rotation_euler = (.12, s * -.15, 0); p.prende(o, "neck_01")
+    peit = (tronco | clav) & (Z > zs3 - .035) & (Z < zn - .012) & (X < ombro * 1.02) & ~mb
     p.casca("peito", peit & (Y < .03), .020 * k, .012 * k, pl, suave=16, sub=1, quina=.004); p.casca("dorso", peit & (Y > -.01), .017 * k, .010 * k, es, suave=18, sub=1, quina=.004)
-    for i in range(3): p.casca(f"abd{i}", tronco & (np.abs(Z - (zp + (.10 + i * .058) * alt / 1.8)) < .027 * alt / 1.8) & (X < .125) & (Y < .02), .014 * k, .007 * k, es if i % 2 else pl, suave=8, sub=1, quina=.003)
+    for i in range(3): p.casca(f"abd{i}", tronco & (np.abs(Z - (zp + (.10 + i * .058) * alt / 1.8)) < .027 * alt / 1.8) & (X < .15 * alt / 1.8) & (Y < .03), .014 * k, .007 * k, es if i % 2 else pl, suave=8, sub=1, quina=.003)
     p.casca("bacia", (p.de("pelvis") | mcx) & (Z > zp - .075) & (Z < zp + .055) & ((X < .055) | (Z > zp - .01)), .017 * k, .008 * k, pl, suave=10, sub=1, quina=.003); p.casca("gola", (neck | p.de("spine_03")) & (Z > zn - .02) & (Z < zn + .035) & (X < .1), .018 * k, .008, es, suave=10, sub=1, quina=.003)
     for l, s in (("l", 1), ("r", -1)):
         L = lado(s); C = lambda n, sel, d, e, m, su=12: p.casca(n + "_" + l, sel & L, d * k, e * k, m, suave=su, sub=1, quina=.003)
-        C("ombro", mb & (braco > -.15) & (braco < .42) & (np.einsum("ij,j->i", np.c_[X, Y, Z] - O("upperarm_l"), np.array([.75, 0, .66])) > -.022), .026, .012, pl); C("biceps", mb & (braco > .46) & (braco < .84), .012, .007, es); C("antebraco", mab & (antebraco > .16) & (antebraco < .86), .016, .008, pl); C("punho", mab & (antebraco > .87), .012, .006, es, 5)
+        C("ombro", mb & (braco > -.15) & (braco < .42) & (np.einsum("ij,j->i", np.c_[X, Y, Z] - O("upperarm_l"), np.array([.75, 0, .66])) > -.030), .026, .012, pl); C("biceps", mb & (braco > .46) & (braco < .84), .012, .007, es); C("antebraco", mab & (antebraco > .16) & (antebraco < .86), .016, .008, pl); C("punho", mab & (antebraco > .87), .012, .006, es, 5)
         C("coxa", mcx & (coxa > .24) & (coxa < .80) & (p.nv[:, 1] < .25), .018, .010, pl); C("coxa2", mcx & (coxa > .34) & (coxa < .78) & (p.nv[:, 1] > .45), .014, .007, es); C("joelho", (mcx | mcn) & (np.abs(Z - joelho[2]) < .058) & (Y < joelho[1] - .012), .026, .012, es, 8)
         C("canela", mcn & (canela > .17) & (canela < .84), .018, .009, pl); C("led", mcn & (np.abs(canela - .40) < .034), .028, .002, ac, 10); C("ledb", mab & (np.abs(antebraco - .45) < .045), .0245, .002, ac, 10)
     b = p.casca("pes", pes | mcn & (Z < tornozelo[2] + .07), .014 * k, 0, es, suave=5, duro=False, fecha=True); p.funde(b, .008, 7)
@@ -143,8 +155,7 @@ else:
     p.peca("reator", [("cx", (0, 0, .05), (.17 * k, .26 * k, .09 * k)), ("cx", (0, .02, .10 * k), (.10 * k, .16 * k, .03))], (0, .5, zs3 + .01), (0, -1, 0), "spine_03", pl, arv, quina=.012, seg=3); p.peca("reator2", [("cx", (0, i * .03 * k, .125 * k), (.07 * k, .010, .008)) for i in range(-1, 3)], (0, .5, zs3 + .01), (0, -1, 0), "spine_03", ac, arv, quina=.001, seg=1)
     if ch:
         for s in (1, -1):
-            p.peca(f"chifre{s}", [("cx", (0, 0, .02), (.05, .15, .05)), ("cx", (0, .09, .03), (.03, .09, .03))], (s * .4, yo + .09, zo + .04), (-s, 0, 0), "head", pl, p.bvh(*[o for o in p.partes if "cranio" in o.name]), gira=-.5 * s, quina=.01, seg=3)
-            p.peca(f"canhao{s}", [("cx", (0, 0, .07), (.13, .13, .14)), ("cil", (0, 0, .20), .035, .16, "z"), ("cil", (0, 0, .285), .046, .03, "z")], (s * ombro * .95, 0, alt + .3), (-s * .05, .75, -1), "clavicle_" + ("l" if s > 0 else "r"), es, p.bvh(*[o for o in p.partes if "ombro" in o.name or "fibra" in o.name]), quina=.008, seg=3)
+            p.peca(f"canhao{s}", [("cx", (0, 0, .07), (.13, .13, .14)), ("cil", (0, 0, .20), .035, .16, "z"), ("cil", (0, 0, .285), .046, .03, "z")], (s * ombro * .92, O("upperarm_l")[1], O("upperarm_l")[2] + .02), (0, .55, -1), "clavicle_" + ("l" if s > 0 else "r"), es, p.bvh(*[o for o in p.partes if "ombro" in o.name or "fibra" in o.name]), quina=.008, seg=3)
     arma = fuzil(cor="#3a3d41" if not ch else "#2a1614", acento="#ff3b1f" if not ch else "#ffb01f", pesado=bool(ch)); p.esconde(~cabeca & ~maos & ~pes | cabeca)
 
 tri = sum(len(o.data.polygons) for o in p.partes) + len(p.c.data.polygons); print("PECAS", len(p.partes), "faces base", tri)

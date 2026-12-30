@@ -59,14 +59,19 @@ def tecido(nome, cores, esc=9, rug=.88, trama=900, vinco=1.0):
     s.poe("Roughness", rug); s.poe("Sheen Weight", .25); s.poe("Specular IOR Level", .25)
     v = s.relevo(s.ruido(26, 3, .5), .55 * vinco, .010); w = s.relevo(s.ruido(9, 2, .45), .5 * vinco, .02, v)
     s.poe("Normal", s.relevo(s.ruido(trama, 1, .5), .35, .0008, w)); _mat[nome] = s.m; return s.m
-def pintura(nome, cor, metal=.0, rug=.5, gasto=.5, base="#6d6f70", mancha=.28):
+def pintura(nome, cor, metal=.0, rug=.5, gasto=.5, base="#6d6f70", mancha=.28, linhas=0, nervura=0):
     if nome in _mat: return _mat[nome]
     s = Nos(nome); g = s.n("NewGeometry"); q = s.rampa(g.outputs["Pointiness"], [(.525, (0, 0, 0)), (.60, (1, 1, 1))])
     r = s.rampa(s.ruido(60, 6, .75), [(.42, (0, 0, 0)), (.58, (1, 1, 1))]); f = s.mist(1.0, q, r, "MULTIPLY"); f2 = s.mist(1.0, f, (gasto,) * 3 + (1,), "MULTIPLY")
     suj = s.rampa(s.ruido(7, 8, .72), [(.32, (.55, .53, .5)), (.66, (1, 1, 1))]); c = s.mist(mancha, hexa(cor), suj, "MULTIPLY")
     s.poe("Base Color", s.mist(f2, c, hexa(base))); s.poe("Metallic", s.mist(f2, (metal,) * 3 + (1,), (.9,) * 3 + (1,)))
     s.poe("Roughness", s.rampa(s.ruido(22, 6, .7), [(.3, (max(rug - .13, .05),) * 3), (.7, (min(rug + .14, 1),) * 3)]))
-    s.poe("Normal", s.relevo(s.ruido(420, 2, .6), .12, .0006)); _mat[nome] = s.m; return s.m
+    n0 = None
+    if linhas:   # frestas entre chapas
+        mp_ = s.n("Mapping", {"Vector": s.co.outputs["Object"], "Rotation": (math.pi / 2, .12, 0)}); br = s.n("TexBrick", {"Vector": mp_.outputs["Vector"], "Scale": linhas, "Mortar Size": .012, "Mortar Smooth": .1, "Brick Width": .9, "Row Height": .55}); n0 = s.relevo(s.rampa(br.outputs["Fac"], [(0, (1, 1, 1)), (1, (0, 0, 0))]), .9, .003)
+    if nervura:
+        w_ = s.n("TexWave", {"Vector": s.co.outputs["Object"], "Scale": nervura, "Distortion": .6, "Detail": 1.}, bands_direction="Z"); n0 = s.relevo(w_.outputs["Fac"], .9, .004, n0)
+    s.poe("Normal", s.relevo(s.ruido(420, 2, .6), .12, .0006, n0)); _mat[nome] = s.m; return s.m
 def luz(nome, cor, forca):
     if nome in _mat: return _mat[nome]
     s = Nos(nome); s.poe("Base Color", (0, 0, 0, 1)); s.poe("Emission Color", hexa(cor)); s.poe("Emission Strength", forca); _mat[nome] = s.m; return s.m
@@ -105,12 +110,15 @@ class Pessoa:
         for m in list(c.modifiers):
             if m.type == "MASK":
                 with bpy.context.temp_override(object=c, active_object=c, selected_objects=[c]): bpy.ops.object.modifier_apply(modifier=m.name)
+        if c.data.shape_keys: c.shape_key_clear()
+        x = c.modifiers.new('fino', 'SUBSURF'); x.levels = x.render_levels = 1
+        with bpy.context.temp_override(object=c, active_object=c, selected_objects=[c]): bpy.ops.object.modifier_move_to_index(modifier='fino', index=0); bpy.ops.object.modifier_apply(modifier='fino')
         s.le()
         for m in c.data.materials:   # pele viva
             if m and m.use_nodes:
                 for n in m.node_tree.nodes:
                     if n.type == "BSDF_PRINCIPLED":
-                        n.inputs["Subsurface Weight"].default_value = .12; n.inputs["Subsurface Radius"].default_value = (.012, .004, .002); n.inputs["Subsurface Scale"].default_value = 1
+                        n.inputs["Subsurface Weight"].default_value = .12; n.inputs["Subsurface Radius"].default_value = (.012, .004, .002); n.inputs["Subsurface Scale"].default_value = 1; n.inputs["Specular IOR Level"].default_value = .38
                         if not n.inputs["Roughness"].is_linked: n.inputs["Roughness"].default_value = .46
                         t = m.node_tree; no = t.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 900; tc = t.nodes.new("ShaderNodeTexCoord"); t.links.new(tc.outputs["Object"], no.inputs["Vector"])
                         b = t.nodes.new("ShaderNodeBump"); b.inputs["Strength"].default_value = .12; b.inputs["Distance"].default_value = .0006; t.links.new(no.outputs["Fac"], b.inputs["Height"]); t.links.new(b.outputs["Normal"], n.inputs["Normal"])
@@ -133,6 +141,7 @@ class Pessoa:
     def casca(s, nome, sel, longe, esp, mat, suave=0, sub=0, quina=.0025, duro=True, elipse=0, fecha=False):
         o = s.c.copy(); o.data = s.c.data.copy(); bpy.context.scene.collection.objects.link(o); o.name = s.nome + "_" + nome
         for m in list(o.modifiers): o.modifiers.remove(m)
+        suave *= 3; sub = 0
         longe = np.broadcast_to(np.asarray(longe, float), (len(s.v),)); bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table()
         ly = bm.verts.layers.float.new("longe")
         for i, v in enumerate(bm.verts): v[ly] = longe[i]
@@ -230,6 +239,25 @@ class Pessoa:
     def prende(s, o, osso):
         bpy.context.view_layer.update(); o.data.transform(o.matrix_world); o.matrix_world = Matrix(); g = o.vertex_groups.new(name=osso); g.add(range(len(o.data.vertices)), 1, "REPLACE")
         a = o.modifiers.new("Armature", "ARMATURE"); a.object = s.r; s.partes.append(o)
+    # superfície limpa em volta da cabeça: capacete, óculos, viseira e rosto de máquina
+    def faixa(s, nome, c, rr, az0, az1, lo, hi, esp, mat, osso="head", n=56, m=14, cil=False, quina=.0015):
+        inteiro = abs(az1 - az0) >= 359.9; A = np.radians(np.linspace(az0, az1, n, endpoint=not inteiro)); f = lambda q, a: q(math.degrees((a + math.pi) % (2 * math.pi) - math.pi)) if callable(q) else q; V, Fc = [], []
+        for a in A:
+            z0, z1 = f(lo, a), f(hi, a)
+            for j in range(m):
+                z = z0 + (z1 - z0) * j / (m - 1); t = max(min((z - c[2]) / rr[2], .9995), -.9995); q = 1 if cil else math.sqrt(1 - t * t); V.append((c[0] + rr[0] * q * math.sin(a), c[1] - rr[1] * q * math.cos(a), z))
+        k = len(A)
+        for i in range(k if inteiro else k - 1):
+            for j in range(m - 1): a, b = i * m + j, ((i + 1) % k) * m + j; Fc.append((a, b, b + 1, a + 1))
+        me = bpy.data.meshes.new(nome); me.from_pydata(V, [], Fc); me.materials.append(mat); o = bpy.data.objects.new(s.nome + "_" + nome, me); bpy.context.scene.collection.objects.link(o)
+        if inteiro:
+            bm = bmesh.new(); bm.from_mesh(me); topo = [e for e in bm.edges if e.is_boundary and min(v.co.z for v in e.verts) > c[2] + rr[2] * .97]
+            if topo: bmesh.ops.holes_fill(bm, edges=topo, sides=0)
+            bm.to_mesh(me); bm.free()
+        for p in me.polygons: p.use_smooth = True
+        x = o.modifiers.new("esp", "SOLIDIFY"); x.thickness = esp; x.offset = 1; x.use_even_offset = True
+        if quina: x = o.modifiers.new("quina", "BEVEL"); x.width = quina; x.segments = 2; x.limit_method = "ANGLE"; x.angle_limit = math.radians(40)
+        s.prende(o, osso); return o
 # formas: lista de ("cx", centro, medidas) ou ("cil", centro, raio, altura, eixo)
 def solido(nome, formas, mat, quina=.004, seg=2, corta=0):
     bm = bmesh.new()
@@ -304,7 +332,7 @@ def estudio(alt, frio="#7fb4ff", quente="#ffb27a"):
     f = Nos("fundo"); f.poe("Base Color", hexa("#1a1e24")); f.poe("Roughness", 1.); bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 5, 0), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(f.m)
     def area(pos, alvo, tam, forca, cor):
         l = bpy.data.lights.new("l", "AREA"); l.size = tam; l.energy = forca; l.color = hexa(cor)[:3]; o = bpy.data.objects.new("l", l); sc.collection.objects.link(o); o.location = pos; o.rotation_euler = (Vector(alvo) - Vector(pos)).to_track_quat("-Z", "Y").to_euler(); return o
-    c = (0, 0, alt * .62); area((-2.2, -3.0, alt * 1.35), c, 1.7, 330, "#fff1e2"); area((2.8, -1.8, alt * .9), c, 2.4, 130, frio); area((1.7, 2.3, alt * 1.4), c, .9, 330, frio); area((-2.1, 2.0, alt * 1.1), c, .9, 170, quente); area((0, 4.2, .3), (0, 5, 1.4), 2.5, 120, frio)
+    c = (0, 0, alt * .62); area((-2.2, -3.0, alt * 1.35), c, 1.7, 235, "#fff1e2"); area((2.8, -1.8, alt * .9), c, 2.4, 130, frio); area((1.7, 2.3, alt * 1.4), c, .9, 330, frio); area((-2.1, 2.0, alt * 1.1), c, .9, 170, quente); area((0, 4.2, .3), (0, 5, 1.4), 2.5, 120, frio)
 def foto(arq, alvo, de, lente, w, h, abre=0):
     sc = bpy.context.scene; c = bpy.data.cameras.new("c"); c.lens = lente; o = bpy.data.objects.new("c", c); sc.collection.objects.link(o); o.location = de; o.rotation_euler = (Vector(alvo) - Vector(de)).to_track_quat("-Z", "Y").to_euler()
     if abre: c.dof.use_dof = True; c.dof.focus_distance = (Vector(alvo) - Vector(de)).length; c.dof.aperture_fstop = abre
