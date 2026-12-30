@@ -88,7 +88,8 @@ def acha(sub, nomes):
             if p: return p
     print("AVISO sem recurso", sub, nomes); return None
 class Pessoa:
-    def __init__(s, nome, macro, alvos={}, pele=(), cabelo=(), sobrancelha=("eyebrow001",), olhos="brown", raca=(0, 1, 0)):
+    def __init__(s, nome, macro, alvos={}, pele=(), cabelo=(), sobrancelha=("eyebrow001",), olhos="brown", raca=(0, 1, 0), tom=None):
+        s.tom = tom
         d = TargetService.get_default_macro_info_dict(); d.update(macro); d["race"] = dict(zip(("asian", "caucasian", "african"), raca))
         c = s.c = HumanService.create_human(macro_detail_dict=d); s.nome = nome; c.name = nome
         raiz = LocationService.get_mpfb_data("targets")
@@ -118,6 +119,9 @@ class Pessoa:
             if m and m.use_nodes:
                 for n in m.node_tree.nodes:
                     if n.type == "BSDF_PRINCIPLED":
+                        lk = n.inputs["Base Color"].links
+                        if lk and s.tom:
+                            o_ = lk[0].from_socket; mx = m.node_tree.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1; m.node_tree.links.new(o_, mx.inputs[6]); mx.inputs[7].default_value = (*s.tom, 1); m.node_tree.links.new(mx.outputs[2], n.inputs["Base Color"])
                         n.inputs["Subsurface Weight"].default_value = .12; n.inputs["Subsurface Radius"].default_value = (.012, .004, .002); n.inputs["Subsurface Scale"].default_value = 1; n.inputs["Specular IOR Level"].default_value = .38
                         if not n.inputs["Roughness"].is_linked: n.inputs["Roughness"].default_value = .46
                         t = m.node_tree; no = t.nodes.new("ShaderNodeTexNoise"); no.inputs["Scale"].default_value = 900; tc = t.nodes.new("ShaderNodeTexCoord"); t.links.new(tc.outputs["Object"], no.inputs["Vector"])
@@ -341,7 +345,7 @@ def estudio(alt, frio="#7fb4ff", quente="#ffb27a"):
     f = Nos("fundo"); f.poe("Base Color", hexa("#1a1e24")); f.poe("Roughness", 1.); bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 5, 0), rotation=(math.pi / 2, 0, 0)); bpy.context.object.data.materials.append(f.m)
     def area(pos, alvo, tam, forca, cor):
         l = bpy.data.lights.new("l", "AREA"); l.size = tam; l.energy = forca; l.color = hexa(cor)[:3]; o = bpy.data.objects.new("l", l); sc.collection.objects.link(o); o.location = pos; o.rotation_euler = (Vector(alvo) - Vector(pos)).to_track_quat("-Z", "Y").to_euler(); return o
-    c = (0, 0, alt * .62); area((-2.2, -3.0, alt * 1.35), c, 1.7, 235, "#fff1e2"); area((2.8, -1.8, alt * .9), c, 2.4, 130, frio); area((1.7, 2.3, alt * 1.4), c, .9, 330, frio); area((-2.1, 2.0, alt * 1.1), c, .9, 170, quente); area((3.0, 3.4, alt * 1.2), c, 2.0, 160, "#dfe8f5"); area((0, 4.2, .3), (0, 5, 1.4), 2.5, 120, frio)
+    c = (0, 0, alt * .62); area((-2.2, -3.0, alt * 1.35), c, 1.7, 200, "#fff1e2"); area((2.8, -1.8, alt * .9), c, 2.4, 130, frio); area((1.7, 2.3, alt * 1.4), c, .9, 330, frio); area((-2.1, 2.0, alt * 1.1), c, .9, 170, quente); area((3.0, 3.4, alt * 1.2), c, 2.0, 160, "#dfe8f5"); area((0, 4.2, .3), (0, 5, 1.4), 2.5, 120, frio)
 def foto(arq, alvo, de, lente, w, h, abre=0):
     sc = bpy.context.scene; c = bpy.data.cameras.new("c"); c.lens = lente; o = bpy.data.objects.new("c", c); sc.collection.objects.link(o); o.location = de; o.rotation_euler = (Vector(alvo) - Vector(de)).to_track_quat("-Z", "Y").to_euler()
     if abre: c.dof.use_dof = True; c.dof.focus_distance = (Vector(alvo) - Vector(de)).length; c.dof.aperture_fstop = abre

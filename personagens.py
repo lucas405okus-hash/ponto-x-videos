@@ -6,19 +6,19 @@ bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete()
 S = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1)
 
 F = {  # corpo, rosto e equipamento de cada um (todos originais)
- "lince": dict(titulo="Lince", papel="Atiradora", macro=dict(gender=0., age=.60, muscle=.70, weight=.45, height=.72, proportions=.85, cupsize=.4, firmness=.7), raca=(.05, .75, .2), pele=("callharvey3d_midtoned_female", "middleage_caucasian_female"), cabelo=("ponytail01", "braid01", "bob02"), sobr=("eyebrow009", "eyebrow001"),
-   alvos={"chin/chin-width-decr": .25, "*cheek/cheek-bones-incr": .45, "nose/nose-scale-horiz-decr": .3}, uni=("#4a4f45", "#33382f", "#5d6154", "#23271f"), col="#3a3f36", dur="#30352e", ac="#d9822b", capuz=True, leve=True),
+ "lince": dict(titulo="Lince", papel="Atiradora", macro=dict(gender=0., age=.60, muscle=.56, weight=.42, height=.68, proportions=.95, cupsize=.45, firmness=.7), raca=(.05, .75, .2), pele=("callharvey3d_midtoned_female", "middleage_caucasian_female"), cabelo=("elvs_french_braid_variation", "braid01", "ponytail01"), sobr=("eyebrow010", "eyebrow001"), tom=(.95, .86, .82),
+   alvos={"chin/chin-width-decr": .55, "chin/chin-triangle": .3, "*cheek/cheek-bones-incr": .5, "nose/nose-scale-horiz-decr": .35, "mouth/mouth-upperlip-volume-incr": .5, "mouth/mouth-lowerlip-volume-incr": .5, "*eyes/eye-scale-incr": .3, "neck/neck-scale-horiz-decr": .35}, uni=("#4a4f45", "#33382f", "#5d6154", "#23271f"), col="#3a3f36", dur="#30352e", ac="#d9822b", capuz=True, leve=True),
  "falcao": dict(titulo="Falcão", papel="Assalto", macro=dict(gender=1., age=.62, muscle=.82, weight=.52, height=.58, proportions=.8), raca=(0, .8, .2), pele=("middleage_caucasian_male", "young_caucasian_male"), cabelo=("short02", "short01"), sobr=("eyebrow005", "eyebrow001"),
-   alvos={"chin/chin-width-incr": .5, "chin/chin-prominent-incr": .3, "chin/chin-bones-incr": .4, "*cheek/cheek-bones-incr": .3}, uni=("#8b7b5f", "#6d5f48", "#a08f70", "#4d4434"), col="#6f624b", dur="#5c523f", ac="#c8691f", capacete=True, oculos="#7a4a12"),
+   alvos={"chin/chin-width-incr": .5, "chin/chin-prominent-incr": .3, "chin/chin-bones-incr": .4, "*cheek/cheek-bones-incr": .3}, uni=("#8b7b5f", "#6d5f48", "#a08f70", "#4d4434"), col="#6f624b", dur="#5c523f", ac="#c8691f", capacete=True, oculos="#7a4a12", tom=(.86, .75, .68)),
  "marreta": dict(titulo="Marreta", papel="Pesado", macro=dict(gender=1., age=.66, muscle=1., weight=.72, height=.66, proportions=.6), raca=(0, .05, .95), pele=("young_african_male", "middleage_african_male"), cabelo=None, sobr=("eyebrow007", "eyebrow001"),
    alvos={"chin/chin-width-incr": .7, "neck/neck-scale-horiz-incr": .5, "nose/nose-scale-horiz-incr": .3}, uni=("#3b3f45", "#2a2d32", "#4a4f56", "#1d1f23"), col="#33373d", dur="#4c5259", ac="#e0a11e", pesado=True, fone=True),
  "faisca": dict(titulo="Faísca", papel="Engenheira", macro=dict(gender=0., age=.62, muscle=.6, weight=.48, height=.64, proportions=.8, cupsize=.35, firmness=.7), raca=(.95, .05, 0), pele=("young_asian_female", "middleage_asian_female"), cabelo=("rehmanpolanski_hair_bun_brown", "braid01", "short04"), sobr=("eyebrow010", "eyebrow001"),
-   alvos={"*cheek/cheek-volume-incr": .2}, uni=("#46525b",), col="#2c343b", dur="#d07a2a", ac="#d07a2a", testa=True, fone=True, ferramentas=True),
- "sentinela": dict(titulo="Sentinela", papel="Androide inimigo", macro=dict(gender=1., age=.45, muscle=.7, weight=.4, height=.68, proportions=.9), raca=(0, 1, 0), robo=True, dur="#b9b6a6", dur2="#2c3330", ac="#ff5a1f", visor="#ff4a16"),
+   tom=(.86, .74, .66), alvos={"*cheek/cheek-volume-incr": .2, "mouth/mouth-upperlip-volume-incr": .4, "mouth/mouth-lowerlip-volume-incr": .4, "*eyes/eye-scale-incr": .3, "chin/chin-width-decr": .3, "neck/neck-scale-horiz-decr": .3}, uni=("#46525b",), col="#2c343b", dur="#d07a2a", ac="#d07a2a", testa=True, fone=True, ferramentas=True),
+ "sentinela": dict(titulo="Sentinela", papel="Androide inimigo", macro=dict(gender=1., age=.45, muscle=.7, weight=.4, height=.68, proportions=.9), raca=(0, 1, 0), robo=True, dur="#96652a", dur2="#26292b", ac="#ff5a1f", visor="#ff4a16"),
  "colosso": dict(titulo="Colosso", papel="Chefe", macro=dict(gender=1., age=.55, muscle=1., weight=.85, height=.95, proportions=.35), raca=(0, 1, 0), robo=True, chefe=True, dur="#3c4a3f", dur2="#191b1c", ac="#ffb01f", visor="#ffae1a"),
 }[nome]
 
-p = Pessoa(nome, F["macro"], F.get("alvos", {}), F.get("pele", ("young_caucasian_male",)), F.get("cabelo") if not F.get("robo") else None, F.get("sobr"), raca=F["raca"])
+p = Pessoa(nome, F["macro"], F.get("alvos", {}), F.get("pele", ("young_caucasian_male",)), F.get("cabelo") if not F.get("robo") else None, F.get("sobr"), raca=F["raca"], tom=F.get("tom"))
 v = p.v; X, Y, Z = np.abs(v[:, 0]), v[:, 1], v[:, 2]; alt = Z.max(); O = p.osso; bx = lambda b: O(b)
 cabeca, maos, pes = p.de("head"), p.de("hand", "thumb", "index", "middle", "ring", "pinky"), p.de("foot", "ball"); neck = p.de("neck")
 tronco = p.de("spine", "clavicle", "pelvis"); zp, zs2, zs3, zn = O("pelvis")[2], O("spine_02")[2], O("spine_03")[2], O("neck_01")[2]
@@ -115,7 +115,7 @@ if not F.get("robo"):
     arma = fuzil(cor={"lince": "#3b3f36", "falcao": "#6b6049", "marreta": "#2a2c2e", "faisca": "#34383d"}[nome], acento=F["ac"], pesado=bool(pesado))
 else:
     # androide: malha de borracha por baixo, placas de metal por cima, sem rosto
-    ch = F.get("chefe"); bor = pintura("malha", "#17181b", .1, .62, .0, nervura=38); pl = pintura("placa", F["dur"], .12, .48, .9, "#8d9194", linhas=7 if not ch else 4.5); es = pintura("placa2", F["dur2"], .7, .36, .6, linhas=11); ac = luz("led", F["ac"], 9); vis = luz("visor", F["visor"], 16); me = pintura("pistao", "#8f9498", 1., .22, .1); k = 1.7 if ch else 1.
+    ch = F.get("chefe"); bor = pintura("malha", "#17181b", .1, .62, .0, nervura=38); pl = pintura("placa", F["dur"], .12, .48, .9, "#8d9194", linhas=7 if not ch else 4.5); es = pintura("placa2", F["dur2"], .7, .36, .6, linhas=11); ac = luz("led", F["ac"], 4); vis = luz("visor", F["visor"], 4.5); me = pintura("pistao", "#8f9498", 1., .22, .1); k = 1.7 if ch else 1.
     for i in range(len(p.c.data.materials)): p.c.data.materials[i] = bor
     for a in ("eyes", "eyebrows", "eyelashes", "teeth"):
         if hasattr(p, a): p.partes.remove(getattr(p, a)); bpy.data.objects.remove(getattr(p, a))
@@ -131,7 +131,7 @@ else:
         a = math.radians(az); t = (zo + dz_ - c0[2]) / r0[2]; q = math.sqrt(1 - t * t); R_ = r0 + .006; po = Vector((R_[0] * q * math.sin(a), c0[1] - R_[1] * q * math.cos(a), zo + dz_)); rot = (math.pi / 2, 0, a)
         for nm, f_, mt in (("aro", [("cil", (0, 0, .002), rl * 1.35, .012, "z")], es), ("lente", [("cil", (0, 0, .0065), rl, .008, "z")], vis)):
             o = solido(nome + f"_{nm}{i}", f_, mt, .0015, 2); o.location = po; o.rotation_euler = rot; p.prende(o, "head")
-    p.faixa("mascara", c0, q_, -66, 66, lambda a: zb - .004 + .055 * (abs(a) / 66) ** 2.2, lambda a: zo - .040 - .028 * math.exp(-(a / 16) ** 2) + .012 * (abs(a) / 66), .008, pl, n=56, m=12, quina=.003); [p.faixa(f"grelha{s}{i}", c0, q_ + .008, s * 40 - 11, s * 40 + 11, zb + .036 + i * .011, zb + .041 + i * .011, .003, es, n=10, m=3, quina=.0008) for i in range(3) for s in (1, -1)]
+    p.faixa("mascara", c0, q_, -66, 66, lambda a: zb - .004 + .055 * (abs(a) / 66) ** 2.2, lambda a: zo - .040 + .010 * math.exp(-(a / 14) ** 2) + .012 * (abs(a) / 66), .008, pl, n=56, m=12, quina=.003); [p.faixa(f"grelha{s}{i}", c0, q_ + .008, s * 40 - 11, s * 40 + 11, zb + .036 + i * .011, zb + .041 + i * .011, .003, es, n=10, m=3, quina=.0008) for i in range(3) for s in (1, -1)]
     for s in (1, -1):
         o = solido(nome + f"_ouvido{s}", [("cil", (0, 0, 0), .034, .030, "x"), ("cil", (s * .014, 0, 0), .022, .016, "x"), ("cx", (0, .018, .035), (.012, .016, .075))], es, .004, 3); o.location = (s * (r1[0] + .008), c0[1] + .008, zo - .008); p.prende(o, "head")
         o = solido(nome + f"_ledc{s}", [("cil", (0, 0, 0), .010, .006, "x")], ac, .001, 2); o.location = (s * (r1[0] + .031), c0[1] + .008, zo - .008); p.prende(o, "head")
