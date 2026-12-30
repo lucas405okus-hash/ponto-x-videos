@@ -1,0 +1,55 @@
+Info: Applied modifier was not first, result may not be as expected
+PESSOA lince 53514 altura 1.85
+JOGO     5s montado
+   item lince None 17229 ['ARMATURE']
+   item lince.low-poly eyes 86 ['ARMATURE']
+   item lince.elvs_french_braid_variation hair 4076 ['ARMATURE']
+   item lince_camisa None 9659 ['ARMATURE', 'SOLIDIFY', 'DISPLACE']
+   item lince_calca None 4932 ['ARMATURE', 'SOLIDIFY', 'DISPLACE']
+   item lince_luvas None 13304 ['ARMATURE', 'SOLIDIFY']
+   item lince_botas None 9532 ['ARMATURE']
+   item lince_cano None 240 ['ARMATURE', 'SOLIDIFY']
+   item lince_colete None 3424 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_placa_frente None 372 ['BEVEL', 'ARMATURE']
+   item lince_placa_costas None 372 ['BEVEL', 'ARMATURE']
+   item lince_carregador0 None 258 ['BEVEL', 'ARMATURE']
+   item lince_carregador1 None 258 ['BEVEL', 'ARMATURE']
+   item lince_carregador2 None 258 ['BEVEL', 'ARMATURE']
+   item lince_bolso1 None 18 ['BEVEL', 'ARMATURE']
+   item lince_bolso-1 None 18 ['BEVEL', 'ARMATURE']
+   item lince_radio None 58 ['BEVEL', 'ARMATURE']
+   item lince_emblema None 6 ['BEVEL', 'ARMATURE']
+   item lince_tras1 None 18 ['BEVEL', 'ARMATURE']
+   item lince_tras-1 None 18 ['BEVEL', 'ARMATURE']
+   item lince_cinto None 146 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_fivela None 12 ['BEVEL', 'ARMATURE']
+   item lince_cinto1-0.1 None 18 ['BEVEL', 'ARMATURE']
+   item lince_cinto10.1 None 18 ['BEVEL', 'ARMATURE']
+   item lince_cinto-10.11 None 18 ['BEVEL', 'ARMATURE']
+   item lince_coldre None 18 ['BEVEL', 'ARMATURE']
+   item lince_cinta0 None 9 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_cinta1 None 7 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_cargo1 None 252 ['BEVEL', 'ARMATURE']
+   item lince_cargo-1 None 252 ['BEVEL', 'ARMATURE']
+   item lince_divisa None 126 ['BEVEL', 'ARMATURE']
+   item lince_joelho_l None 117 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_joelho2_l None 31 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_cotovelo_l None 143 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_joelho_r None 117 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_joelho2_r None 31 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_cotovelo_r None 143 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item lince_lenco None 1530 ['ARMATURE', 'SOLIDIFY']
+JOGO     5s médias 137780
+JOGO     6s visível 121688
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Traceback (most recent call last):
+  File "/home/runner/work/ponto-x-videos/ponto-x-videos/jogo.py", line 252, in <module>
+    faz_leve(NOME, itens, 17000, fixo, esc, rig=p.r, cabeca=0 if not robo else None, sobre=sobre)
+  File "/home/runner/work/ponto-x-videos/ponto-x-videos/jogo.py", line 135, in faz_leve
+    for i, m in viva: a = tris(m); reduz(m, alvos[i]); print("   peça %-34s %6d %6d -> %5d" % (ch(m), m["antes"], a, tris(m)))
+                                                                                                      ~^^^^^^^^^
+KeyError: 'bpy_struct[key]: key "antes" not found'
+   peça lince                               17229  26068 ->  3600
+   peça lince.low-poly                         86    140 ->   140
+
+Blender quit

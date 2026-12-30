@@ -1,0 +1,63 @@
+Info: Applied modifier was not first, result may not be as expected
+PESSOA faisca 53514 altura 1.68
+JOGO     3s montado
+   item faisca None 17230 ['ARMATURE']
+   item faisca.low-poly eyes 86 ['ARMATURE']
+   item faisca.rehmanpolanski_hair_bun_brown hair 2216 ['ARMATURE']
+   item faisca_camisa None 9741 ['ARMATURE', 'SOLIDIFY', 'DISPLACE']
+   item faisca_calca None 4940 ['ARMATURE', 'SOLIDIFY', 'DISPLACE']
+   item faisca_luvas None 13298 ['ARMATURE', 'SOLIDIFY']
+   item faisca_botas None 8552 ['ARMATURE']
+   item faisca_cano None 320 ['ARMATURE', 'SOLIDIFY']
+   item faisca_colete None 3494 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_placa_frente None 468 ['BEVEL', 'ARMATURE']
+   item faisca_placa_costas None 468 ['BEVEL', 'ARMATURE']
+   item faisca_carregador0 None 258 ['BEVEL', 'ARMATURE']
+   item faisca_carregador1 None 258 ['BEVEL', 'ARMATURE']
+   item faisca_carregador2 None 258 ['BEVEL', 'ARMATURE']
+   item faisca_bolso1 None 18 ['BEVEL', 'ARMATURE']
+   item faisca_bolso-1 None 18 ['BEVEL', 'ARMATURE']
+   item faisca_radio None 58 ['BEVEL', 'ARMATURE']
+   item faisca_emblema None 6 ['BEVEL', 'ARMATURE']
+   item faisca_mochila None 882 ['BEVEL', 'ARMATURE']
+   item faisca_cilindro1 None 52 ['BEVEL', 'ARMATURE']
+   item faisca_cilindro-1 None 52 ['BEVEL', 'ARMATURE']
+   item faisca_cinto None 186 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_fivela None 12 ['BEVEL', 'ARMATURE']
+   item faisca_cinto1-0.1 None 18 ['BEVEL', 'ARMATURE']
+   item faisca_cinto10.1 None 18 ['BEVEL', 'ARMATURE']
+   item faisca_cinto-10.11 None 18 ['BEVEL', 'ARMATURE']
+   item faisca_coldre None 18 ['BEVEL', 'ARMATURE']
+   item faisca_cinta0 None 19 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_cinta1 None 9 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_cargo1 None 252 ['BEVEL', 'ARMATURE']
+   item faisca_cargo-1 None 252 ['BEVEL', 'ARMATURE']
+   item faisca_divisa None 126 ['BEVEL', 'ARMATURE']
+   item faisca_joelho_l None 135 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_joelho2_l None 27 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_cotovelo_l None 142 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_joelho_r None 135 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_joelho2_r None 27 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_cotovelo_r None 142 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_fone1 None 58 ['BEVEL', 'ARMATURE']
+   item faisca_fone-1 None 58 ['BEVEL', 'ARMATURE']
+   item faisca_mic None 52 ['BEVEL', 'ARMATURE']
+   item faisca_arco None 20 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item faisca_lente None 329 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
+   item faisca_aro_cima None 141 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
+   item faisca_aro_baixo None 141 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
+   item faisca_elastico None 177 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
+JOGO     4s médias 134822
+JOGO     5s visível 113360
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Traceback (most recent call last):
+  File "/home/runner/work/ponto-x-videos/ponto-x-videos/jogo.py", line 252, in <module>
+    faz_leve(NOME, itens, 17000, fixo, esc, rig=p.r, cabeca=0 if not robo else None, sobre=sobre)
+  File "/home/runner/work/ponto-x-videos/ponto-x-videos/jogo.py", line 135, in faz_leve
+    for i, m in viva: a = tris(m); reduz(m, alvos[i]); print("   peça %-34s %6d %6d -> %5d" % (ch(m), m["antes"], a, tris(m)))
+                                                                                                      ~^^^^^^^^^
+KeyError: 'bpy_struct[key]: key "antes" not found'
+   peça faisca                              17230  23988 ->  3599
+   peça faisca.low-poly                        86    140 ->   140
+
+Blender quit

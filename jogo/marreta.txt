@@ -1,0 +1,148 @@
+Info: Applied modifier was not first, result may not be as expected
+PESSOA marreta 53514 altura 2.01
+JOGO     4s montado
+   item marreta None 17056 ['ARMATURE']
+   item marreta.low-poly eyes 86 ['ARMATURE']
+   item marreta_camisa None 9766 ['ARMATURE', 'SOLIDIFY', 'DISPLACE']
+   item marreta_calca None 5024 ['ARMATURE', 'SOLIDIFY', 'DISPLACE']
+   item marreta_luvas None 13284 ['ARMATURE', 'SOLIDIFY']
+   item marreta_botas None 12102 ['ARMATURE']
+   item marreta_cano None 204 ['ARMATURE', 'SOLIDIFY']
+   item marreta_colete None 3578 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_placa_frente None 468 ['BEVEL', 'ARMATURE']
+   item marreta_placa_costas None 468 ['BEVEL', 'ARMATURE']
+   item marreta_carregador0 None 258 ['BEVEL', 'ARMATURE']
+   item marreta_carregador1 None 258 ['BEVEL', 'ARMATURE']
+   item marreta_carregador2 None 258 ['BEVEL', 'ARMATURE']
+   item marreta_bolso1 None 18 ['BEVEL', 'ARMATURE']
+   item marreta_bolso-1 None 18 ['BEVEL', 'ARMATURE']
+   item marreta_radio None 58 ['BEVEL', 'ARMATURE']
+   item marreta_emblema None 6 ['BEVEL', 'ARMATURE']
+   item marreta_mochila None 882 ['BEVEL', 'ARMATURE']
+   item marreta_cilindro1 None 52 ['BEVEL', 'ARMATURE']
+   item marreta_cilindro-1 None 52 ['BEVEL', 'ARMATURE']
+   item marreta_cinto None 202 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_fivela None 12 ['BEVEL', 'ARMATURE']
+   item marreta_cinto1-0.1 None 18 ['BEVEL', 'ARMATURE']
+   item marreta_cinto10.1 None 18 ['BEVEL', 'ARMATURE']
+   item marreta_cinto-10.11 None 18 ['BEVEL', 'ARMATURE']
+   item marreta_coldre None 18 ['BEVEL', 'ARMATURE']
+   item marreta_cinta0 None 17 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_cinta1 None 9 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_cargo1 None 252 ['BEVEL', 'ARMATURE']
+   item marreta_cargo-1 None 252 ['BEVEL', 'ARMATURE']
+   item marreta_divisa None 126 ['BEVEL', 'ARMATURE']
+   item marreta_joelho_l None 104 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_joelho2_l None 23 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_cotovelo_l None 72 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_joelho_r None 104 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_joelho2_r None 23 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_cotovelo_r None 72 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_ombro_l None 275 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_ombro_r None 275 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_coxa_l None 159 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_canela_l None 120 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_braco_l None 357 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_coxa_r None 159 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_canela_r None 120 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_braco_r None 357 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+   item marreta_fone1 None 58 ['BEVEL', 'ARMATURE']
+   item marreta_fone-1 None 58 ['BEVEL', 'ARMATURE']
+   item marreta_mic None 52 ['BEVEL', 'ARMATURE']
+   item marreta_arco None 40 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
+JOGO     5s médias 139364
+JOGO     7s visível 114870
+   peça marreta                             17056  20836 ->  3600
+   peça marreta.low-poly                       86    140 ->   140
+   peça marreta_camisa                      10044  14836 ->  1218
+   peça marreta_calca                        5192  10158 ->  1432
+   peça marreta_luvas                       13368  26702 ->  1899
+   peça marreta_botas                       12102  22770 ->   899
+   peça marreta_cano                          368    736 ->   230
+   peça marreta_colete                       3960   4696 ->   684
+   peça marreta_placa_frente                  468    896 ->   694
+   peça marreta_placa_costas                  468    710 ->   594
+   peça marreta_carregador0                   258    374 ->   152
+   peça marreta_carregador1                   258    458 ->   177
+   peça marreta_carregador2                   258    364 ->   149
+   peça marreta_bolso1                         18     36 ->    36
+   peça marreta_bolso-1                        18     36 ->    36
+   peça marreta_radio                          58    196 ->   128
+   peça marreta_emblema                         6     12 ->    12
+   peça marreta_mochila                       882   1438 ->   820
+   peça marreta_cilindro1                      52    184 ->   184
+   peça marreta_cilindro-1                     52    184 ->   184
+   peça marreta_cinto                         376    732 ->   240
+   peça marreta_fivela                         12     24 ->    24
+   peça marreta_cinto1-0.1                     18     36 ->    36
+   peça marreta_cinto10.1                      18     36 ->    36
+   peça marreta_cinto-10.11                    18     36 ->    36
+   peça marreta_coldre                         18     36 ->    36
+   peça marreta_cinta0                         57    112 ->    37
+   peça marreta_cinta1                         29     56 ->    33
+   peça marreta_cargo1                        252    486 ->   269
+   peça marreta_cargo-1                       252    486 ->   273
+   peça marreta_divisa                        126    240 ->    65
+   peça marreta_joelho_l                      150    300 ->   131
+   peça marreta_joelho2_l                      47     94 ->    39
+   peça marreta_cotovelo_l                    118    236 ->    77
+   peça marreta_joelho_r                      150    300 ->   131
+   peça marreta_joelho2_r                      47     94 ->    39
+   peça marreta_cotovelo_r                    118    236 ->    77
+   peça marreta_ombro_l                       355    710 ->   211
+   peça marreta_ombro_r                       355    710 ->   211
+   peça marreta_coxa_l                        215    430 ->   225
+   peça marreta_canela_l                      176    352 ->   188
+   peça marreta_braco_l                       443    886 ->   254
+   peça marreta_coxa_r                        215    430 ->   225
+   peça marreta_canela_r                      176    352 ->   189
+   peça marreta_braco_r                       443    886 ->   254
+   peça marreta_fone1                          58    196 ->   130
+   peça marreta_fone-1                         58    196 ->   130
+   peça marreta_mic                            52    184 ->    30
+   peça marreta_arco                          118    236 ->    66
+JOGO     7s junto 16960
+JOGO    21s UV aproveitamento 0.54
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+JOGO    45s assou orm
+JOGO    69s assou cor
+JOGO    94s assou normal
+JOGO    94s cobertura 0.54
+   pintura marreta.eyebrow007 123.47396087646484
+   pintura marreta.eyelashes02 292.8558349609375
+JOGO   107s oclusão
+Info: 943 vertex weights limited
+   sem peso: 0
+INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+12:10:17 | INFO: Starting glTF 2.0 export
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:10:17 | INFO: Extracting primitive: marreta
+12:10:17 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:10:17 | INFO: Primitives created: 1
+12:10:17 | INFO: Finished glTF 2.0 export in 0.07513904571533203 s
+
+JOGO   119s PRONTO marreta tris 16960 vértices 9958 MB 1.81
+
+Blender quit
