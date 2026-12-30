@@ -181,7 +181,7 @@ const venda=o=>{const b=$('comprar'),on=o&&o.aberta;
  $('preco').textContent=on?(o.preco/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Inscrições em breve';
  b.textContent=on?'Comprar e baixar agora':'Vendas ainda não abertas';b.disabled=!on;b.setAttribute('aria-disabled',String(!on));
  $('loja').replaceChildren();o=o||{vendedor:'Vídeo com IA, CNPJ 50.090.518/0001-31',suporte:'WhatsApp (64) 99270-6778'};if(o){$('loja').append(o.vendedor||'',o.vendedor&&o.suporte?' · ':'');if(o.suporte)$('loja').append(zap(o.suporte))}};
-venda();if(SERVIDOR)fetch(SERVIDOR+'/api/oferta').then(r=>r.ok?r.json():null).then(venda).catch(()=>{});
+venda({aberta:true,preco:2990,vendedor:'Vídeo com IA, CNPJ 50.090.518/0001-31',suporte:'WhatsApp (64) 99270-6778'});if(SERVIDOR)fetch(SERVIDOR+'/api/oferta').then(r=>r.ok?r.json():null).then(venda).catch(()=>venda());else venda();
 try{const p=SERVIDOR&&localStorage.pedido;$('jatem').hidden=!p;$('jatem').firstChild.href=SERVIDOR+'/obrigado?pedido='+encodeURIComponent(p||'')}catch(e){}
 $('comprar').addEventListener('click',async()=>{const b=$('comprar');b.disabled=true;b.textContent='Abrindo o pagamento...';$('aviso').textContent='';
  try{const r=await fetch(SERVIDOR+'/api/comprar',{method:'POST'}),d=await r.json();if(!d.url)throw new Error(d.erro);try{localStorage.pedido=d.pedido}catch(e){}location.href=d.url}
