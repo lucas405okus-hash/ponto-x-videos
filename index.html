@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curso de vídeo com IA</title>
+<meta name="claude:search" content="Página de venda em 3D interativa de um curso de criação de vídeos com inteligência artificial e postagem automática nas redes sociais. Vídeos verticais em 3D se organizam conforme a página rola: carrossel, série em três partes, camadas e calendário da semana. Fundo branco com azul, módulos com aulas, oferta e perguntas.">
+<meta name="description" content="24 aulas animadas para criar vídeos com IA e deixar a postagem no automático.">
+<meta property="og:title" content="Curso de vídeo com IA"><meta property="og:description" content="24 aulas animadas para criar vídeos com IA e deixar a postagem no automático."><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:image" content="https://lucas405okus-hash.github.io/ponto-x-videos/capa.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap">
+<style>
+:root{--tinta:#0d1530;--cinza:#515b78;--cor:#1d4ed8;--claro:#f0f4ff;--linha:#d8e0f4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:#fff;color:var(--tinta);color-scheme:light;font:400 17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2{font-weight:800;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,64px)}h2{font-size:clamp(28px,3.6vw,46px)}h3{font-size:19px;font-weight:700;line-height:1.3}
+a{color:inherit}.sub{color:var(--cinza);font-size:18px;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;background:var(--cor);color:#fff;font:700 17px Figtree,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .15s}
+.btn:hover{background:#163ba8}.btn[aria-disabled=true]{background:#0d153018;color:var(--tinta);cursor:default}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.larg{max-width:1200px;margin:auto;padding-inline:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--linha)}
+header .larg{display:flex;align-items:center;gap:28px;height:64px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;margin-right:auto}
+nav{display:none;gap:26px}nav a{text-decoration:none;font-weight:500;color:var(--cinza);padding:10px 0}nav a:hover{color:var(--tinta)}
+header .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(min-width:900px){nav{display:flex}}
+</style>
+<header><div class="larg">
+  <a class="marca" href="#inicio"><svg width="22" height="32" viewBox="0 0 22 32" aria-hidden="true"><rect width="22" height="32" rx="6" fill="#1d4ed8"/><path d="M8 10.5v11l8-5.5z" fill="#fff"/></svg>Vídeo com IA</a>
+  <nav><a href="#roteiro">Como funciona</a><a href="#modulos">Aulas</a><a href="#ferramentas">Ferramentas</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="btn" href="#oferta">Ver oferta</a>
+</div></header>
+
+<style>
+#historia{position:relative}
+#palco{position:sticky;top:64px;height:calc(100svh - 64px);margin-bottom:calc(64px - 100svh);overflow:hidden}
+#cena{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#dias{position:absolute;left:0;top:0;pointer-events:none;opacity:0;font-weight:700;font-size:14px;color:var(--cinza)}
+#dias span{position:absolute;transform:translate(-50%,-100%)}
+.passo{position:relative;height:150svh;pointer-events:none}
+.passo:last-child{height:125svh}
+.passo>div{position:sticky;top:64px;padding-top:28px;display:grid;gap:14px;justify-items:start}
+.passo>div>*{max-width:520px}.passo a,.passo button{pointer-events:auto}
+.opcoes{display:flex;gap:4px;background:var(--claro);border-radius:12px;padding:4px;width:100%;max-width:400px!important}
+.opcoes button{flex:1;min-height:44px;padding:0 6px;border:0;border-radius:9px;background:none;color:var(--cinza);font:700 16px Figtree,sans-serif;cursor:pointer}
+.opcoes [aria-pressed=true]{background:#fff;color:var(--tinta);box-shadow:0 1px 4px #0d153026}
+#conta{background:var(--claro);border-left:3px solid var(--cor);border-radius:0 12px 12px 0;padding:12px 16px;font-size:16px;line-height:1.45}
+#partes{display:grid;gap:8px;width:100%}
+#partes li{display:grid;grid-template-columns:78px 1fr;line-height:1.35;font-size:16px;min-height:44px}
+#partes b{color:var(--cor)}
+@media(min-width:900px){.passo>div{height:calc(100svh - 64px);align-content:center;padding-top:0;gap:20px}.passo>div>*{max-width:470px}#partes li{font-size:18px}}
+</style>
+<main>
+<div id="historia">
+<div id="palco"><canvas id="cena" aria-label="Vídeos verticais em 3D que se organizam conforme a página rola"></canvas><div id="dias" aria-hidden="true"></div></div>
+
+<section class="passo" id="inicio"><div class="larg">
+  <h1>Peça para a IA criar e postar seus vídeos</h1>
+  <p class="sub">O passo a passo completo: quais ferramentas usar, como conectar suas redes e o que escrever para a IA.</p>
+  <a class="btn" href="#modulos">Ver as aulas</a>
+</div></section>
+
+<section class="passo" id="roteiro"><div class="larg">
+  <h2>Uma ideia vira uma série</h2>
+  <div class="opcoes" id="temas" role="group" aria-label="Escolha um tema"></div>
+  <ol id="partes" aria-live="polite"></ol>
+</div></section>
+
+<section class="passo" id="producao"><div class="larg">
+  <h2>A IA cria cada camada do vídeo</h2>
+  <p class="sub">Imagem, narração, legenda e trilha. Você aprende a gerar, conferir e juntar tudo.</p>
+</div></section>
+
+<section class="passo" id="agenda"><div class="larg">
+  <h2>Você diz quantos e quando</h2>
+  <div class="opcoes" id="ritmo" role="group" aria-label="Vídeos por dia"><button data-n="1">1 por dia</button><button data-n="2">2 por dia</button><button data-n="3">3 por dia</button></div>
+  <p id="conta" aria-live="polite"></p>
+</div></section>
+</div>
+
+<style>
+.faixa{position:relative;z-index:1;padding-block:clamp(64px,9vw,112px);background:#fff}
+.faixa>.larg{display:grid;gap:36px}.clara{background:var(--claro)}
+.topo{display:grid;gap:12px;max-width:640px}
+@media(min-width:900px){.dupla>.larg{grid-template-columns:4fr 7fr;gap:72px;align-items:start}.dupla .topo{position:sticky;top:104px}}
+details{border-top:1px solid var(--linha)}details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;min-height:68px;padding:14px 0}
+summary::-webkit-details-marker{display:none}summary h3{flex:1}
+summary small{font-size:15px;color:var(--cinza);flex:none}
+summary::after{content:"";width:10px;height:10px;border:solid var(--cor);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none;margin:0 4px}
+details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.dentro{padding:0 32px 24px 0;display:grid;gap:14px}
+.dentro ol{display:grid;gap:8px}.dentro li{display:grid;grid-template-columns:24px 1fr;gap:8px}
+.dentro svg{margin-top:5px}
+.leva{color:var(--cinza)}.leva b{color:var(--tinta)}
+</style>
+<section class="faixa clara dupla" id="modulos"><div class="larg">
+  <div class="topo"><h2>8 módulos, 24 aulas animadas</h2><p class="sub">Vídeos em 2D, narrados e direto ao ponto. Cada módulo termina com algo pronto.</p></div>
+  <div id="mods"></div>
+</div></section>
+
+<style>
+.ferr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 48px}
+.ferr li{border-top:1px solid var(--linha);padding:20px 0;display:grid;gap:8px;align-content:start}
+.ferr p{display:grid;grid-template-columns:58px 1fr;gap:8px;color:var(--cinza)}.ferr b{color:var(--tinta)}
+</style>
+<section class="faixa" id="ferramentas"><div class="larg">
+  <div class="topo"><h2>Você sabe o que é grátis e o que é pago</h2><p class="sub">O curso mostra o que cada ferramenta entrega antes de você gastar.</p></div>
+  <ul class="ferr" id="ferr"></ul>
+</div></section>
+
+<style>
+.tres{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tres div{display:grid;gap:8px;align-content:start;border-top:3px solid var(--cor);padding-top:18px}
+.tres p{color:var(--cinza)}
+</style>
+<section class="faixa clara"><div class="larg">
+  <div class="topo"><h2>Como você recebe o curso</h2></div>
+  <div class="tres">
+    <div><h3>Compra pela internet</h3><p>Pix ou cartão, no checkout seguro da InfinitePay.</p></div>
+    <div><h3>Baixa na hora</h3><p>O download aparece assim que o pagamento é aprovado.</p></div>
+    <div><h3>Assiste no celular</h3><p>As aulas ficam no aplicativo e abrem até sem internet. Para Android 7 ou mais novo.</p></div>
+  </div>
+</div></section>
+
+<style>
+.quem{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.quem ul{display:grid;gap:12px;margin-top:16px}.quem li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.quem svg{margin-top:5px}
+</style>
+<section class="faixa"><div class="larg">
+  <div class="topo"><h2>Este curso é para você?</h2></div>
+  <div class="quem" id="quem"></div>
+</div></section>
+
+<style>
+#oferta{background:var(--tinta);color:#fff}
+#oferta>.larg{align-items:center}
+@media(min-width:900px){#oferta>.larg{grid-template-columns:1fr 1fr;gap:72px}}
+#oferta .sub{color:#b9c5e6}
+.cartao{background:#fff;color:var(--tinta);border-radius:20px;padding:clamp(24px,4vw,40px);display:grid;gap:22px}
+.cartao ul{display:grid;gap:12px}.cartao li{display:grid;grid-template-columns:22px 1fr;gap:10px}.cartao svg{margin-top:5px}
+#preco{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1}
+.cartao .btn{width:100%}#aviso:empty{display:none}#aviso{color:#b3261e}.mini{font-size:15px;color:var(--cinza)}
+</style>
+<section class="faixa" id="oferta"><div class="larg">
+  <div class="topo"><h2>Termine com sua automação ligada</h2><p class="sub">Você monta a sua junto com as aulas, do primeiro cadastro à semana agendada.</p></div>
+  <div class="cartao">
+    <h3>Curso completo</h3>
+    <ul id="inclui"></ul>
+    <p id="preco"></p>
+    <button class="btn" id="comprar"></button>
+    <p id="aviso" role="alert"></p>
+    <p class="mini">O aplicativo é para Android. Não funciona em iPhone.</p>
+    <p class="mini" id="jatem" hidden><a href="/obrigado">Já comprei, quero baixar</a></p>
+    <p class="mini">7 dias para desistir e receber o dinheiro de volta.</p>
+  </div>
+</div></section>
+
+<section class="faixa dupla" id="duvidas"><div class="larg"><div class="topo"><h2>Dúvidas</h2></div><div id="faq"></div></div></section>
+</main>
+<style>footer{position:relative;z-index:1;background:var(--claro);color:var(--cinza);padding-block:32px 44px;font-size:15px}</style>
+<footer><div class="larg">O resultado depende da dedicação de cada aluno. Instagram, TikTok e YouTube são marcas de seus donos e não têm ligação com este curso.<p id="loja" style="margin-top:10px"></p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// Endereço do servidor de pagamento. No GitHub Pages precisa ser escrito aqui; na Cloudflare é o próprio site.
+const SERVIDOR=location.hostname.endsWith('github.io')?'':location.origin;
+// ===== compra: o preço e a conta vêm do servidor (config.js) =====
+const zap=s=>{const n=(s.match(/\d/g)||[]).join('');const a=document.createElement('a');a.textContent=s;if(/whats/i.test(s)&&n.length>=10){a.href='https://wa.me/55'+n;a.target='_blank';a.rel='noopener'}return a};
+const venda=o=>{const b=$('comprar'),on=o&&o.aberta;
+ $('preco').textContent=on?(o.preco/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Inscrições em breve';
+ b.textContent=on?'Comprar e baixar agora':'Vendas ainda não abertas';b.disabled=!on;b.setAttribute('aria-disabled',String(!on));
+ $('loja').replaceChildren();o=o||{vendedor:'Vídeo com IA, CNPJ 50.090.518/0001-31',suporte:'WhatsApp (64) 99270-6778'};if(o){$('loja').append(o.vendedor||'',o.vendedor&&o.suporte?' · ':'');if(o.suporte)$('loja').append(zap(o.suporte))}};
+venda();if(SERVIDOR)fetch(SERVIDOR+'/api/oferta').then(r=>r.ok?r.json():null).then(venda).catch(()=>{});
+try{const p=SERVIDOR&&localStorage.pedido;$('jatem').hidden=!p;$('jatem').firstChild.href=SERVIDOR+'/obrigado?pedido='+encodeURIComponent(p||'')}catch(e){}
+$('comprar').addEventListener('click',async()=>{const b=$('comprar');b.disabled=true;b.textContent='Abrindo o pagamento...';$('aviso').textContent='';
+ try{const r=await fetch(SERVIDOR+'/api/comprar',{method:'POST'}),d=await r.json();if(!d.url)throw new Error(d.erro);try{localStorage.pedido=d.pedido}catch(e){}location.href=d.url}
+ catch(e){$('aviso').textContent=e.message||'Não consegui abrir o pagamento. Tente de novo.';b.disabled=false;b.textContent='Comprar e baixar agora'}});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+
+const sim='<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M2 7l5 5L16 2" fill="none" stroke="#1d4ed8" stroke-width="3"/></svg>',nao='<svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M3 1l12 12M15 1L3 13" fill="none" stroke="#515b78" stroke-width="2.5"/></svg>',toca='<svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true"><path d="M4 1v14l12-7z" fill="#1d4ed8"/></svg>';
+$('mods').innerHTML=[
+ ['Ferramentas','sua lista de ferramentas escolhida e as contas criadas','O que cada ferramenta faz','Grátis ou paga: qual escolher','Criar as contas do jeito certo'],
+ ['Conectar as redes','Instagram, TikTok e YouTube ligados à IA','Preparar cada conta para receber postagem','Ligar as contas à IA','Fazer a primeira postagem de teste'],
+ ['O pedido para a IA','um pedido completo, pronto para usar','Dizer o tema e o estilo dos vídeos','Dizer quantos por dia e em quais horários','As regras que a IA precisa seguir'],
+ ['Prompts de roteiro','três roteiros curtos','O gancho dos 3 primeiros segundos','A história em três partes','Mandar a IA revisar o próprio texto'],
+ ['Prompts de imagem e vídeo','as cenas da primeira parte','Criar o personagem','Manter o mesmo rosto em todas as cenas','Dar movimento às imagens'],
+ ['Voz, legenda e montagem','o primeiro vídeo pronto','Gerar a narração','Legenda no tempo da fala','Montar, exportar e conferir'],
+ ['Ligar a automação','a semana agendada','Agendar a tarefa que se repete','Conferir antes de ir ao ar','O que fazer quando falha'],
+ ['Acompanhar e melhorar','um pedido melhor que o primeiro','Responder comentários com a IA','Ler os números que importam','Ajustar o pedido com o que funcionou']
+].map((m,i)=>`<details${i?'':' open'}><summary><h3>${i+1}. ${m[0]}</h3><small>3 aulas</small></summary><div class="dentro"><ol>${m.slice(2).map(a=>`<li>${toca}<span>${a}</span></li>`).join('')}</ol><p class="leva"><b>Você termina com:</b> ${m[1]}.</p></div></details>`).join('');
+$('ferr').innerHTML=[
+ ['A IA que comanda tudo','conversa, escreve e conecta aplicativos, com limite de uso.','mais uso e tarefas que rodam sozinhas no horário marcado.'],
+ ['Conexão com as redes','poucas contas ou fila pequena de postagens.','todas as redes ligadas ao mesmo tempo.'],
+ ['Imagem e vídeo','para testar, em geral com marca d’água.','sem marca d’água e com uso comercial.'],
+ ['Narração','vozes abertas, ou planos de teste sem uso comercial.','vozes mais naturais, com licença para vender.'],
+ ['Montagem e legenda','cortes e exportação básica.','legenda automática e efeitos.']
+].map(f=>`<li><h3>${f[0]}</h3><p><b>Grátis</b><span>${f[1]}</span></p><p><b>Pago</b><span>${f[2]}</span></p></li>`).join('');
+$('quem').innerHTML=[['Sim, se você',sim,'quer um canal sem precisar aparecer','vende algo e precisa de vídeo toda semana','começa e para porque editar toma o dia','está partindo do zero'],['Não, se você',nao,'espera dinheiro garantido','quer apertar um botão e nunca revisar','pretende copiar o vídeo dos outros']].map(q=>`<div><h3>${q[0]}</h3><ul>${q.slice(2).map(t=>`<li>${q[1]}<span>${t}</span></li>`).join('')}</ul></div>`).join('');
+$('inclui').innerHTML=['24 aulas em animação 2D','Todos os prompts prontos para copiar','Guia das ferramentas grátis e pagas','Passo a passo para conectar suas redes'].map(t=>`<li>${sim}<span>${t}</span></li>`).join('');
+$('faq').innerHTML=[
+ ['Funciona no iPhone?','Não. O aplicativo é só para celular ou tablet Android. No iPhone ele não instala.'],
+ ['Preciso aparecer no vídeo?','Não. O curso usa cenas e narração geradas por IA. Se você quiser aparecer, também funciona.'],
+ ['Nunca editei nada. Consigo acompanhar?','Sim. O curso começa do primeiro vídeo e avança um passo por aula.'],
+ ['As ferramentas de IA são pagas?','Algumas têm plano grátis com limite. Outras são pagas à parte e não estão incluídas no curso.'],
+ ['Vou ganhar dinheiro com isso?','Ninguém pode garantir. Você aprende a produzir com constância e a medir o que funciona. O resultado depende do seu trabalho e do seu público.'],
+ ['Posso postar vídeo feito com IA?','Pode, seguindo as regras de cada rede. Em alguns casos é preciso avisar que o conteúdo foi feito com IA, e o curso ensina quando.']
+].map(m=>`<details><summary><h3>${m[0]}</h3></summary><div class="dentro"><p>${m[1]}</p></div></details>`).join('');
+
+const temas={
+ 'Dorama':['Ela senta na poltrona 7 e acha um bilhete com o nome dela.','Na chuva, ele diz: “Você sempre volta neste dia.”','A letra do bilhete é dela mesma.'],
+ 'Curiosidade':['O polvo tem três corações.','Saturno perderia os anéis se nada os segurasse.','Um vulcão pode criar o próprio raio.'],
+ 'Receita':['Três ingredientes, e você já tem todos em casa.','O segredo é desligar o fogo antes da hora.','Agora é só servir ainda fumegando.']};
+let tema=0,troca=0,ritmo=3;
+const mostra=k=>{$('partes').innerHTML=temas[k].map((t,i)=>`<li><b>Parte ${i+1}</b><span>${t}</span></li>`).join('');document.querySelectorAll('#temas button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));tema=Object.keys(temas).indexOf(k)};
+$('temas').innerHTML=Object.keys(temas).map(k=>`<button>${k}</button>`).join('');
+$('temas').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){mostra(e.target.textContent);troca=1}});mostra('Dorama');
+const conta=()=>{$('conta').textContent='“Crie e poste '+['1 vídeo por dia no Instagram, TikTok e YouTube, às 18h','2 vídeos por dia no Instagram, TikTok e YouTube, às 10h e às 18h','3 vídeos por dia no Instagram, TikTok e YouTube, às 10h, 14h e 18h'][ritmo-1]+'. Tema: historinhas de dorama.”';document.querySelectorAll('#ritmo button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===ritmo))};
+$('ritmo').addEventListener('click',e=>{if(e.target.dataset.n){ritmo=+e.target.dataset.n;conta()}});conta();
+$('dias').innerHTML=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>`<span>${d}</span>`).join('');
+
+// ===== cena 3D (WebGL puro) =====
+const cv=$('cena'),gl=cv.getContext('webgl',{antialias:true,alpha:false});
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!gl)$('palco').style.visibility='hidden';else{
+const N=21,L=.9,A=1.6,E=.035,D=9;
+const art=(f,leg)=>{const c=document.createElement('canvas');c.width=512;c.height=1024;const g=c.getContext('2d');g.scale(2,1024/455);f(g);
+ if(leg){g.font='800 24px Figtree,sans-serif';g.textAlign='center';const w=g.measureText(leg).width+26;g.fillStyle='#1f0d15';g.beginPath();g.rect(128-w/2,372,w,36);g.fill();g.fillStyle='#fff';g.fillText(leg,128,398)}
+ return c};
+const fundo=(g,...c)=>{const s=g.createLinearGradient(0,0,0,455);c.forEach((x,i)=>s.addColorStop(i/(c.length-1),x));g.fillStyle=s;g.fillRect(0,0,256,455)};
+const circ=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const pol=(g,c,...p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.fill()};
+const pessoa=(g,x,y,s,cab,roupa)=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=roupa;g.beginPath();g.ellipse(0,78,46,52,0,Math.PI,0);g.lineTo(46,160);g.lineTo(-46,160);g.fill();g.fillStyle='#f2bd9a';g.fillRect(-9,12,18,24);circ(g,0,0,24,'#f2bd9a');g.fillStyle=cab;g.beginPath();g.arc(0,-5,27,Math.PI*.95,Math.PI*2.05);g.lineTo(24,26);g.lineTo(17,-6);g.lineTo(-16,-6);g.lineTo(-25,24);g.fill();g.restore()};
+const arts=[
+ art(g=>{fundo(g,'#1c2a5e','#57408c','#e0787c');circ(g,186,86,34,'#ffe9b8');for(let i=0;i<9;i++){g.fillStyle='#141b40';g.fillRect(i*30-6,190-(i*47%70),27,280);for(let k=0;k<5;k++){g.fillStyle=(i+k)%3?'#ffcf6b':'#2a3468';g.fillRect(i*30+2,205-(i*47%70)+k*22,8,11)}}pessoa(g,92,232,1.15,'#2b1420','#d43f55');pessoa(g,176,222,1.2,'#161019','#27406e')}),
+ art(g=>{fundo(g,'#0d5c75','#0a3550','#051a30');for(let i=0;i<14;i++)circ(g,(i*73)%256,(i*131)%440,3+i%4,'#ffffff30');g.fillStyle='#ff7a59';g.beginPath();g.ellipse(128,170,62,72,0,0,7);g.fill();g.strokeStyle='#ff7a59';g.lineCap='round';g.lineWidth=20;for(let i=0;i<6;i++){const x=80+i*19;g.beginPath();g.moveTo(x,215);g.bezierCurveTo(x+(i-2.5)*22,260,x+(i-2.5)*8,290,x+(i-2.5)*30,322);g.stroke()}circ(g,106,176,15,'#fff');circ(g,150,176,15,'#fff');circ(g,109,179,7,'#1a0a14');circ(g,147,179,7,'#1a0a14')}),
+ art(g=>{fundo(g,'#ffc247','#ff9130','#c9441d');g.fillStyle='#2c1a18';g.beginPath();g.ellipse(128,262,108,40,0,0,7);g.fill();g.fillStyle='#f3cf83';g.beginPath();g.ellipse(128,252,88,30,0,0,7);g.fill();circ(g,104,248,20,'#fff7e6');circ(g,104,248,10,'#ff9a1f');for(let i=0;i<5;i++){g.strokeStyle='#d98f2d';g.lineWidth=5;g.beginPath();g.arc(154,252,8+i*5,0,Math.PI);g.stroke()}g.strokeStyle='#ffffff90';g.lineWidth=7;for(let i=0;i<3;i++){g.beginPath();g.moveTo(88+i*40,204);g.bezierCurveTo(70+i*40,170,110+i*40,150,88+i*40,110);g.stroke()}}),
+ art(g=>{fundo(g,'#f7c5d2','#e88aa5','#a83a62');circ(g,128,210,92,'#ffffff45');g.fillStyle='#fff3e9';g.fillRect(82,180,92,118);g.fillStyle='#ffb08f';g.fillRect(90,222,76,68);g.fillStyle='#4a1329';g.fillRect(108,136,40,38);g.fillStyle='#4a1329';g.fillRect(100,238,56,4);g.fillRect(108,250,40,4);pol(g,'#ffffffa0',[88,184],[100,184],[92,294],[88,294])}),
+ art(g=>{fundo(g,'#16112e','#3a1d52','#7a2f4e');for(let i=0;i<40;i++)circ(g,(i*97)%256,(i*61)%300,1+i%3*.7,'#fff');circ(g,128,170,64,'#f0a04b');g.strokeStyle='#ffe0a8';g.lineWidth=9;g.beginPath();g.ellipse(128,170,108,24,-.3,0,7);g.stroke();g.fillStyle='#f0a04b';g.beginPath();g.arc(128,170,64,Math.PI*.95,Math.PI*1.9);g.fill()}),
+ art(g=>{fundo(g,'#ffd3a1','#ff7d4d','#7c1f35');pol(g,'#4a1628',[0,360],[98,140],[150,140],[256,350],[256,455],[0,455]);pol(g,'#ffdc4a',[98,140],[150,140],[140,190],[150,260],[122,215],[112,300],[108,196]);for(let i=0;i<6;i++)circ(g,120+Math.sin(i*2)*34,112-i*17,20+i*4,'#5a2436b0')}),
+ art(g=>{fundo(g,'#26455f','#3f6f86','#9cc0bd');g.strokeStyle='#ffffff55';g.lineWidth=2;for(let i=0;i<40;i++){const x=(i*53)%270,y=(i*89)%440;g.beginPath();g.moveTo(x,y);g.lineTo(x-8,y+26);g.stroke()}pessoa(g,104,212,1.05,'#3b1a1e','#ffd62e');pessoa(g,160,206,1.1,'#17121c','#33415c');g.fillStyle='#e23d3d';g.beginPath();g.arc(132,176,96,Math.PI,0);g.fill();g.fillStyle='#b02330';for(let i=0;i<3;i++){g.beginPath();g.arc(68+i*64,176,32,Math.PI,0);g.fill()}}),
+ art(g=>{fundo(g,'#b9e4ea','#6fb7c9','#21617c');g.fillStyle='#f7fbfb';pol(g,'#2f5268',[0,300],[80,150],[150,290],[190,200],[256,310],[256,455],[0,455]);pol(g,'#fff',[80,150],[106,202],[84,190],[62,208],[54,199]);g.fillStyle='#123a4e';g.fillRect(0,330,256,130)}),
+ // camadas da produção
+ art(g=>{fundo(g,'#1c2a5e','#57408c','#e0787c');circ(g,186,86,34,'#ffe9b8');pessoa(g,128,200,1.7,'#2b1420','#d43f55')}),
+ art(g=>{fundo(g,'#ffd62e','#ffb81f');g.fillStyle='#240a14';for(let i=0;i<15;i++){const h=24+Math.abs(Math.sin(i*1.3)*Math.cos(i*.5))*180;g.fillRect(18+i*15,190-h/2,8,h)}},'Narração'),
+ art(g=>{fundo(g,'#ffe8dc','#ffcdb8');g.fillStyle='#240a14';[190,150,204,120,170].forEach((w,i)=>g.fillRect(128-w/2,96+i*42,w,26));g.fillStyle='#f4503a';g.fillRect(53,138,80,26)},'Legenda'),
+ art(g=>{fundo(g,'#14606b','#0c3b46');circ(g,96,240,30,'#ffe8dc');circ(g,176,216,30,'#ffe8dc');g.fillStyle='#ffe8dc';g.fillRect(114,104,12,138);g.fillRect(194,82,12,136);pol(g,'#ffe8dc',[114,104],[206,80],[206,112],[114,136])},'Trilha'),
+ art(g=>{fundo(g,'#ffe3b0','#ffc583','#f0955a');g.fillStyle='#fff8ee';g.beginPath();g.ellipse(128,268,112,46,0,0,7);g.fill();circ(g,82,222,44,'#d8392b');circ(g,68,206,9,'#ffffff70');pol(g,'#3c7a3a',[82,190],[66,166],[84,178],[98,160],[98,182]);g.fillStyle='#fffaf0';g.beginPath();g.ellipse(166,238,30,38,.3,0,7);g.fill();pol(g,'#ffc93c',[98,268],[178,286],[178,252]);circ(g,150,268,5,'#e79f1c')}),
+ art(g=>{fundo(g,'#5b2b2e','#3c1a22','#220d15');g.strokeStyle='#15090e';g.lineWidth=24;g.lineCap='round';g.beginPath();g.moveTo(170,290);g.lineTo(236,392);g.stroke();circ(g,118,216,90,'#15090e');circ(g,118,212,76,'#3a3037');g.fillStyle='#ffd36a';g.beginPath();g.ellipse(118,214,62,54,0,0,7);g.fill();circ(g,96,204,13,'#d8392b');circ(g,138,192,11,'#d8392b');circ(g,132,234,13,'#d8392b');for(let i=0;i<8;i++)circ(g,84+(i*29)%72,186+(i*17)%54,4,'#3c7a3a')})];
+
+const vs=`attribute vec3 p,n,u;uniform mat4 M,P;uniform vec2 O;varying vec3 vN,vP,vU;void main(){vec4 w=M*vec4(p,1.);vP=w.xyz;vN=mat3(M)*n;vU=u;gl_Position=P*(w-vec4(0.,0.,9.,0.));gl_Position.xy+=O*gl_Position.w;}`;
+const fs=`precision mediump float;varying vec3 vN,vP,vU;uniform sampler2D T;uniform float K;void main(){if(K>.5){gl_FragColor=vec4(.05,.1,.3,texture2D(T,vU.xy).a*.2*K);return;}vec3 n=normalize(vN),v=normalize(vec3(0.,0.,9.)-vP),l=normalize(vec3(.35,.8,.9));float d=max(dot(n,l),0.);vec3 h=normalize(l+v);float e=pow(max(dot(n,h),0.),50.);vec3 c=vec3(.07,.1,.2)*(.7+d*.7);if(vU.z>.5){vec2 q=abs(vU.xy-.5)*vec2(.9,1.6);float b=step(.418,q.x)+step(.768,q.y);c=mix(texture2D(T,vU.xy).rgb*(.8+.24*d),c,min(b,1.));}c+=e*.18;gl_FragColor=vec4(c,1.);}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const U=n=>gl.getUniformLocation(pr,n),uM=U('M'),uP=U('P'),uO=U('O'),uK=U('K');
+const v=[],R=.1,bor=[];[[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]].forEach(q=>{for(let i=0;i<=6;i++){const a=(q[2]+i/6)*Math.PI/2;bor.push([q[0]*(L/2-R)+Math.cos(a)*R,q[1]*(A/2-R)+Math.sin(a)*R,Math.cos(a),Math.sin(a)])}});
+const uv=b=>[b[0]/L+.5,.5-b[1]/A];
+bor.forEach((b,i)=>{const c=bor[(i+1)%bor.length];
+ v.push(0,0,E,0,0,1,.5,.5,1,b[0],b[1],E,0,0,1,...uv(b),1,c[0],c[1],E,0,0,1,...uv(c),1);
+ v.push(0,0,-E,0,0,-1,0,0,0,c[0],c[1],-E,0,0,-1,0,0,0,b[0],b[1],-E,0,0,-1,0,0,0);
+ const w=(q,z)=>[q[0],q[1],z,q[2],q[3],0,0,0,0];v.push(...w(b,E),...w(b,-E),...w(c,E),...w(c,E),...w(b,-E),...w(c,-E))});
+const sb=[[-.98,1.7,0,0],[-.98,-1.7,0,1],[.98,-1.7,1,1],[-.98,1.7,0,0],[.98,-1.7,1,1],[.98,1.7,1,0]].flatMap(q=>[q[0],q[1],0,0,0,1,q[2],q[3],1]);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([...v,...sb]),gl.STATIC_DRAW);
+['p','n','u'].forEach((n,i)=>{const a=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,36,i*12)});
+
+const nPlaca=v.length/9;
+const textura=c=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);return t};
+const tx=arts.map(textura);
+const cs=document.createElement('canvas');cs.width=128;cs.height=256;{const g=cs.getContext('2d');g.shadowColor='#000';g.shadowBlur=26;g.shadowOffsetX=300;g.fillStyle='#000';g.fillRect(-300+34,40,60,176)}const txS=textura(cs);
+gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+const TA=Math.tan(17.5*Math.PI/180),H=2*D*TA;let cw,ch,un,largo;
+const sec=['inicio','roteiro','producao','agenda'].map($);let areas=[];
+// cada passo ocupa só o espaço livre ao lado (ou abaixo) do texto
+const mede=()=>{const r=Math.min(devicePixelRatio||1,2);cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*r;cv.height=ch*r;gl.viewport(0,0,cv.width,cv.height);un=H/ch;largo=cw>=900;
+ const f=1/TA,n=.5,z=40;gl.uniformMatrix4fv(uP,false,[f*ch/cw,0,0,0,0,f,0,0,0,0,(z+n)/(n-z),-1,0,0,2*z*n/(n-z),0]);
+ const m=Math.max(0,(cw-1200)/2);
+ areas=sec.map(s=>{if(largo){const x0=m+530,x1=cw-m-20;return{x:(x0+x1)/2,y:ch/2,w:(x1-x0)*un,h:(ch-60)*un}}const y0=s.firstElementChild.offsetHeight+20,y1=ch-18;return{x:cw/2,y:(y0+y1)/2,w:(cw-32)*un,h:Math.max(150,y1-y0)*un}})};
+new ResizeObserver(mede).observe(cv);sec.forEach(s=>new ResizeObserver(mede).observe(s.firstElementChild));mede();
+let giro=0,vel=0,base=0;const some=(x,a,b)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return 1-k*k*(3-2*k)};
+const nada=[0,0,-1,0,0,0,0];
+const grade=a=>{const e=Math.min(a.w/(7*L*1.12),(a.h-.3)/(3*A*1.09));return{e,dx:e*L*1.12,dy:e*A*1.09}};
+const estados=[
+ (i,a)=>{if(i>6)return nada;const e=Math.min(a.h*.88/A,a.w*(largo?.36:.5)/L);let u=((i+giro+base)%7+7)%7;if(u>3.5)u-=7;const m=Math.abs(u);const g=Math.sign(u)*(largo?Math.min(m,1+(m-1)*.12):m);return[g*e*(largo?.84:.95),0,-(largo&&m>1?.75+(m-1)*2.4:m*.75)*e,0,-g*.3,0,e*(largo?some(m,1.5,1.9):some(m,2.2,2.9))]},
+ (i,a)=>{if(i>2)return nada;const e=Math.min(a.w*.305/L,a.h*.94/A),c=i-1;return[c*e*L*1.09,0,0,0,-c*.16+giro*.3+troca*6.2832,0,e]},
+ (i,a,t)=>{const c=i-7;if(c<0||c>3)return nada;const e=Math.min(a.h*.62/A,a.w*.36/L),s=e*.42;return[(c-1.5)*s*.92,(1.5-c)*s*.16,(c-1.5)*s*1.1,.1,-.5+giro*.3+(calmo?0:Math.sin(t*.5)*.05),0,e]},
+ (i,a)=>{const g=grade(a),r=Math.floor(i/7),k=i%7,on=r<ritmo;return[(k-3)*g.dx,(1-r)*g.dy-.12,0,0,giro*.12,0,on?g.e:0]}];
+const conj=[[0,6,8],[1,4,5],[12,13,2]],resto=[3,7,2,5];
+const pos=Array.from({length:N},(_,i)=>[...estados[0](i,areas[0],0)]);
+let arr=null;
+cv.addEventListener('pointerdown',e=>{arr=e.clientX;vel=0});
+addEventListener('pointermove',e=>{if(arr===null)return;vel=(e.clientX-arr)*.006;giro+=vel;arr=e.clientX});
+['pointerup','pointercancel'].forEach(k=>addEventListener(k,()=>arr=null));
+const suave=x=>x*x*(3-2*x),mat=(x,y,z,rx,ry,e)=>{const cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry);return[cy*e,sx*sy*e,-cx*sy*e,0,0,cx*e,sx*e,0,sy*e,-sx*cy*e,cx*cy*e,0,x,y,z,1]};
+let ant=0;const his=$('historia'),dias=$('dias');
+const desenha=ms=>{requestAnimationFrame(desenha);const t=ms/1000,dt=Math.min(t-ant,.05);ant=t;
+ const y=scrollY,alt=innerHeight;if(y>his.offsetTop+his.offsetHeight||!areas.length)return;
+ let p=0;for(let i=1;i<4;i++)p+=Math.max(0,Math.min(1,(y+64-sec[i].offsetTop+alt*.5)/(alt*.5)));
+ if(arr===null){giro+=vel;vel*=.92;if(p>.5)giro*=.93}if(!calmo&&p<.5)base-=dt*.22;troca=Math.max(0,troca-dt*1.8);
+ const a=Math.min(3,Math.floor(p)),b=Math.min(3,a+1),q=suave(p-a),R=areas[a],S=areas[b];
+ gl.uniform2f(uO,((R.x+(S.x-R.x)*q)/cw*2-1),1-(R.y+(S.y-R.y)*q)/ch*2);
+ const k=1-Math.exp(-dt*10);
+ for(let i=0;i<N;i++){const A0=estados[a](i,R,t),B0=estados[b](i,S,t),o=pos[i];const sa=A0[6]>.01,sb=B0[6]>.01,c01=x=>Math.max(0,Math.min(1,x));for(let j=0;j<7;j++){const w=j===6&&sa!==sb?(sa?A0[6]*c01(1-q*1.7):B0[6]*c01(q*1.7-.7)):A0[6]<.01&&j<6?B0[j]:B0[6]<.01&&j<6?A0[j]:A0[j]+(B0[j]-A0[j])*q;o[j]=j===6?o[j]+(w-o[j])*k:w}}
+ gl.clearColor(1,1,1,1);gl.clear(16640);
+ gl.enable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.bindTexture(gl.TEXTURE_2D,txS);gl.uniform1f(uK,1);
+ pos.forEach(o=>{if(o[6]>.02){gl.uniformMatrix4fv(uM,false,mat(o[0],o[1]-o[6]*.09,o[2]-.12,o[3],o[4],o[6]*1.0));gl.drawArrays(gl.TRIANGLES,nPlaca,6)}});
+ gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.uniform1f(uK,0);
+ for(let i=0;i<N;i++){const o=pos[i];if(o[6]<.02)continue;gl.uniformMatrix4fv(uM,false,mat(o[0],o[1],o[2],o[3],o[4],o[6]));
+  const im=i<3?conj[p>2.6?0:tema][i]:i>6&&i<11&&p<2.7?i+1:i<7?resto[i-3]:[1,4,3,7,0,2,5,6,12,8,13][(i*4)%11];
+  gl.bindTexture(gl.TEXTURE_2D,tx[im]);gl.drawArrays(gl.TRIANGLES,0,nPlaca)}
+ sec.forEach((s,i)=>{const d=k=>(sec[k].offsetTop-y-64)/alt;let o=i?1-Math.max(0,Math.min(1,(d(i)-(largo?.35:.05))/.3)):1;if(i<3)o*=Math.max(0,Math.min(1,(d(i+1)-.34)/.2));s.firstElementChild.style.opacity=o;s.firstElementChild.style.visibility=o<.02?'hidden':''});
+ const g=grade(areas[3]),op=Math.max(0,(p-2.8)*5);dias.style.opacity=op;if(op)[...dias.children].forEach((d,j)=>{d.style.left=areas[3].x+(j-3)*g.dx/un+'px';d.style.top=areas[3].y-(g.dy-.12+g.e*A/2+.08)/un+'px'})};
+requestAnimationFrame(desenha);
+}
+}
+</script>
+</body>
+</html>
