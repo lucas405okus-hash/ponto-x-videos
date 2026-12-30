@@ -279,6 +279,7 @@ func mostrar(o_que: String, valor: String) -> void:
 			var m := MeshInstance3D.new()
 			m.mesh = o.mesh
 			m.material_override = mat
+			m.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 			expo.add_child(m)
 			if q == nome:
 				caixa = m.mesh.get_aabb()

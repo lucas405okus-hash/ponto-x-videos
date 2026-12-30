@@ -191,13 +191,14 @@ func _ready() -> void:
 		m.layers = 2
 		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		m.extra_cull_margin = 4.0
+		m.gi_mode = GeometryInstance3D.GI_MODE_DISABLED  # a luz assada do cenário pintava o metal de laranja
 		var de := "bracos" if m.name.begins_with("fps_arms") else str(m.name).trim_suffix("_ammo")
 		if not peles.has(de):
 			peles[de] = material_arma(de != "bracos", de)
 			peles[de].set_shader_parameter("corte", 0.4)
 		m.material_override = peles[de]
 	# luzes só da arma, para ela não sumir nos cantos escuros
-	for l: Array in [[Vector3(-0.6, 0.5, 0.3), Color(1.0, 0.72, 0.45), 0.55], [Vector3(0.9, 0.35, -0.7), Color(0.45, 0.85, 1.0), 0.45]]:
+	for l: Array in [[Vector3(-0.6, 0.5, 0.3), Color(1.0, 0.88, 0.74), 0.4], [Vector3(0.9, 0.35, -0.7), Color(0.45, 0.85, 1.0), 0.4]]:
 		var o := OmniLight3D.new()
 		o.position = l[0]
 		o.light_color = l[1]
@@ -254,6 +255,7 @@ static func material_arma(metal: bool, nome := "assualt") -> ShaderMaterial:
 	m.shader = preload("res://fps/arma.gdshader")
 	for i in 3:
 		m.set_shader_parameter(["cor", "normal", "orm"][i], load(PELES[nome][i]))
+	m.set_shader_parameter("brilho", 0.62)
 	m.set_shader_parameter("detalhe", textura(("metal" if metal else "tecido") + "_nor.jpg", ruido(true)))
 	if not metal:
 		m.set_shader_parameter("escala", 9.0)

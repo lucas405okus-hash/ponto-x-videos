@@ -21,6 +21,6 @@ void fragment() {
 	AO_LIGHT_AFFECT = 0.35;
 	ROUGHNESS = o.g;
 	METALLIC = o.b;
-	SPECULAR = 0.5;
+	SPECULAR = 0.35;
 	NORMAL_MAP = vec3(n, 1.0);
 }

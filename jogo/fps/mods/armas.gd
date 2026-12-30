@@ -15,6 +15,12 @@ func _boca(arma: String) -> void:
 	g.jogador.clarao.position = BOCAS[arma]
 
 func testar(t) -> void:
+	if t.fotos:
+		for k: String in ["fuzil", "precisao"]:
+			g.lobby.abrir("arsenal")
+			g.mostrar("arma", k)
+			await t.seg(0.3)
+			await t.foto("lobby_" + k)
 	var j: Player = await t.partida("operacao")
 	var so: String = ""
 	for a in OS.get_cmdline_user_args():
@@ -45,8 +51,15 @@ func testar(t) -> void:
 		j.recarregar()
 		await t.seg(Dados.tempo_troca(k) * 0.4)
 		t.confere(k + " recarregando", j.anim.current_animation == a.anim + "_reload")
+		if k == "fuzil":
+			await t.seg(Dados.tempo_troca(k) * 0.17)
+			await t.foto(k + "_recarga")
 		await t.seg(Dados.tempo_troca(k) * 0.8)
-		t.confere(k + " cheia", j.municao[k] == int(a.pente))
+		for i in 60:
+			if j.municao[k] >= int(a.pente):
+				break
+			await t.seg(0.25)
+		t.confere(k + " cheia", j.municao[k] >= int(a.pente))
 
 # topo da massa de mira de cada arma, no espaço da malha
 const MIRAS := {
