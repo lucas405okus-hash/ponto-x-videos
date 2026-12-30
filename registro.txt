@@ -1,0 +1,315 @@
+BAIXOU rock_moss_set_01 ok
+BAIXOU rock_moss_set_02 ok
+BAIXOU rock_face_01 ok
+BAIXOU rock_face_02 ok
+BAIXOU boulder_01 ok
+BAIXOU mountainside ok
+BAIXOU namaqualand_boulder_03 ok
+BAIXOU dead_tree_trunk ok
+BAIXOU dead_tree_trunk_02 ok
+BAIXOU tree_stump_01 ok
+BAIXOU tree_stump_02 ok
+BAIXOU dry_branches_medium_01 ok
+BAIXOU concrete_road_barrier ok
+BAIXOU concrete_road_barrier_02 ok
+BAIXOU covered_car ok
+BAIXOU Barrel_01 ok
+BAIXOU barrel_03 ok
+BAIXOU Barrel_02 ok
+BAIXOU wooden_crate_01 ok
+BAIXOU wooden_crate_02 ok
+BAIXOU old_military_crate ok
+BAIXOU wooden_military_crate ok
+ALFA portable_generator Alpha portable_generator_alpha_1k.png
+BAIXOU portable_generator ok
+BAIXOU utility_box_01 ok
+BAIXOU utility_box_02 ok
+BAIXOU exterior_aircon_unit ok
+BAIXOU metal_jerrycan ok
+BAIXOU metal_jerrycan_green ok
+BAIXOU propane_tank ok
+BAIXOU old_tyre ok
+BAIXOU worn_metal_rack ok
+BAIXOU metal_office_desk ok
+BAIXOU metal_tool_chest ok
+BAIXOU industrial_storage_cart ok
+BAIXOU rollershutter_door ok
+BAIXOU modular_airduct_rectangular_01 ok
+BAIXOU modular_industrial_pipes_01 ok
+BAIXOU modular_fire_escape ok
+BAIXOU power_box_01 ok
+BAIXOU cardboard_box_01 ok
+BAIXOU cement_bag ok
+ALFA security_light Alpha security_light_alpha_1k.png
+BAIXOU security_light ok
+ALFA old_military_compressor Alpha old_military_compressor_alpha_1k.png
+ALFA industrial_wall_lamp glass_alpha industrial_wall_lamp_glass_alpha_1k.png
+BAIXOU industrial_wall_lamp ok
+BAIXOU modular_electricity_poles ok
+BAIXOU vintage_radio_transceiver ok
+BAIXOU korean_fire_extinguisher_01 ok
+BAIXOU metal_trash_can ok
+BAIXOU old_military_compressor ok
+BAIXOU hand_truck ok
+BAIXOU security_camera_01 ok
+BAIXOU tool_cart ok
+BAIXOU ladder_sectioned_01 ok
+BAIXOU steel_frame_shelves_01 ok
+BAIXOU industrial_microscope ok
+ALFA fern_02 Alpha fern_02_alpha_1k.png
+ALFA fir_sapling twigs_alpha fir_sapling_twigs_alpha_1k.png
+BAIXOU fir_sapling ok
+ALFA pine_sapling_small twig_alpha pine_sapling_small_twig_alpha_1k.png
+ALFA shrub_02 Alpha shrub_02_alpha_1k.png
+ALFA shrub_03 Alpha shrub_03_alpha_1k.png
+ALFA shrub_04 Alpha shrub_04_alpha_1k.png
+ALFA grass_medium_01 Alpha grass_medium_01_alpha_1k.png
+ALFA grass_medium_02 Alpha grass_medium_02_alpha_1k.png
+ALFA fir_sapling_medium twigs_alpha fir_sapling_medium_twigs_alpha_1k.png
+BAIXOU fir_sapling_medium ok
+BAIXOU pine_sapling_small ok
+BAIXOU fern_02 ok
+BAIXOU shrub_02 ok
+BAIXOU shrub_03 ok
+BAIXOU shrub_04 ok
+BAIXOU grass_medium_01 ok
+BAIXOU grass_medium_02 ok
+ALFA searsia_lucida Alpha searsia_lucida_alpha_1k.png
+BAIXOU searsia_lucida ok
+ALFA wild_rooibos_bush Alpha wild_rooibos_bush_alpha_1k.png
+ALFA weed_plant_02 Alpha weed_plant_02_alpha_1k.png
+ALFA searsia_burchellii Alpha searsia_burchellii_alpha_1k.png
+BAIXOU searsia_burchellii ok
+BAIXOU wild_rooibos_bush ok
+ALFA nettle_plant Alpha nettle_plant_alpha_1k.png
+BAIXOU nettle_plant ok
+BAIXOU weed_plant_02 ok
+ALFA flower_heliophila Alpha flower_heliophila_alpha_1k.png
+BAIXOU flower_heliophila ok
+ALFA fir_tree_01 twig_alpha fir_tree_01_twig_alpha_1k.png
+BAIXOU fir_tree_01 ok
+ALFA pine_tree_01 twig_alpha pine_tree_01_twig_alpha_1k.png
+BAIXOU pine_tree_01 ok
+BAIXOU forrest_ground_01 cor nor rug ao alt
+BAIXOU brown_mud_leaves_01 cor nor rug ao alt
+BAIXOU rocky_trail cor nor rug ao alt
+BAIXOU gravel_ground_01 cor nor rug ao alt
+BAIXOU rock_face_03 cor nor rug ao alt
+BAIXOU marble_cliff_05 cor nor rug ao alt
+BAIXOU ganges_river_pebbles cor nor rug ao alt
+BAIXOU grass_path_2 cor nor rug ao alt
+BAIXOU aerial_rocks_02 cor nor rug ao alt
+BAIXOU mossy_rock cor nor rug ao alt
+BAIXOU rock_wall_02 cor nor rug ao alt
+BAIXOU forest_ground_04 cor nor rug ao alt
+BAIXOU pine_bark cor nor rug ao alt
+BAIXOU corrugated_iron cor nor rug ao alt
+BAIXOU worn_corrugated_iron cor nor rug ao alt
+BAIXOU box_profile_metal_sheet cor nor rug ao alt
+BAIXOU factory_wall cor nor rug ao alt
+BAIXOU corrugated_iron_02 cor nor rug ao alt
+BAIXOU concrete_wall_007 cor nor rug ao alt
+BAIXOU concrete_floor_worn_001 cor nor rug ao alt
+BAIXOU garage_floor cor nor rug ao alt
+BAIXOU rusty_metal_02 cor nor rug ao alt
+BAIXOU blue_metal_plate cor nor rug ao alt
+BAIXOU metal_plate cor nor rug ao alt
+BAIXOU green_metal_rust cor nor rug ao alt
+BAIXOU exterior_wall_cladding_03 cor nor rug ao alt
+BAIXOU rough_concrete cor nor rug ao alt
+BAIXOU painted_metal_shutter cor nor rug ao alt
+BAIXOU belfast_sunset_puresky ok
+BAIXOU evening_road_01_puresky ok
+BAIXOU table_mountain_2_puresky ok
+BAIXOU kloofendal_misty_morning_puresky ok
+BAIXOU kloofendal_overcast_puresky ok
+GALHOS fir_tree_01 fir_tree_01_a_LOD0 163 quadros 6
+GALHOS fir_tree_01 fir_tree_01_b_LOD0 74 quadros 12
+GALHOS fir_tree_01 fir_tree_01_c_LOD0 71 quadros 18
+ASSOU rock_moss_set_01 0 rock_moss_set_01_rock01 11000 -> 898 tri 858 vert [2.24, 3.36, 1.48]
+ASSOU rock_moss_set_01 1 rock_moss_set_01_rock02 10996 -> 900 tri 909 vert [2.65, 3.27, 1.25]
+ASSOU rock_moss_set_01 2 rock_moss_set_01_rock03 5000 -> 900 tri 728 vert [2.11, 2.07, 1.09]
+ASSOU rock_moss_set_01 3 rock_moss_set_01_rock04 10589 -> 899 tri 897 vert [2.14, 1.96, 1.76]
+ASSOU rock_moss_set_01 4 rock_moss_set_01_rock05 16548 -> 900 tri 697 vert [1.81, 3.0, 1.21]
+ASSOU rock_moss_set_01 5 rock_moss_set_01_rock06 8994 -> 900 tri 795 vert [2.12, 2.76, 1.25]
+ASSOU rock_moss_set_02 0 rock_moss_set_02_rock07 9826 -> 898 tri 712 vert [1.69, 1.21, 0.75]
+ASSOU rock_moss_set_02 1 rock_moss_set_02_rock08 8000 -> 900 tri 802 vert [1.21, 0.98, 0.52]
+ASSOU rock_moss_set_02 2 rock_moss_set_02_rock09 7894 -> 900 tri 816 vert [1.62, 1.01, 0.61]
+ASSOU rock_moss_set_02 3 rock_moss_set_02_rock10 8000 -> 900 tri 756 vert [2.2, 1.55, 0.77]
+ASSOU rock_moss_set_02 4 rock_moss_set_02_rock11 8000 -> 900 tri 833 vert [1.95, 1.53, 1.31]
+ASSOU rock_moss_set_02 5 rock_moss_set_02_rock12 7999 -> 899 tri 842 vert [1.57, 1.45, 0.73]
+ASSOU rock_moss_set_02 6 rock_moss_set_02_rock13 7928 -> 900 tri 800 vert [2.1, 1.14, 1.26]
+ASSOU rock_face_02 0 rock_face_02 29564 -> 2399 tri 3076 vert [2.71, 2.13, 2.48]
+GALHOS pine_tree_01 pine_tree_01_a_LOD0 53 quadros 6
+GALHOS pine_tree_01 pine_tree_01_b_LOD0 35 quadros 12
+GALHOS pine_tree_01 pine_tree_01_c_LOD0 52 quadros 18
+ASSOU rock_face_01 0 rock_face_01 20170 -> 2400 tri 2644 vert [4.95, 3.83, 3.57]
+ASSOU dead_tree_trunk 0 dead_tree_trunk 101802 -> 500 tri 488 vert [3.04, 0.27, 0.29]
+ASSOU boulder_01 0 boulder_01 66122 -> 1200 tri 1406 vert [1.28, 1.81, 1.0]
+ASSOU mountainside 0 mountainside 153472 -> 3000 tri 4452 vert [10.21, 5.28, 10.51]
+ASSOU tree_stump_01 0 tree_stump_01 41046 -> 699 tri 848 vert [1.42, 1.59, 0.57]
+ASSOU tree_stump_02 0 tree_stump_02 62345 -> 700 tri 634 vert [1.52, 1.4, 0.51]
+ASSOU dry_branches_medium_01 0 dry_branches_medium_01_a 5933 -> 259 tri 462 vert [0.32, 1.3, 0.32]
+ASSOU dry_branches_medium_01 1 dry_branches_medium_01_b 5254 -> 260 tri 346 vert [0.15, 1.03, 0.14]
+ASSOU dry_branches_medium_01 2 dry_branches_medium_01_c 5614 -> 260 tri 316 vert [0.12, 0.78, 0.14]
+ASSOU namaqualand_boulder_03 0 boulder_03_LOD0 64826 -> 1100 tri 764 vert [2.39, 3.06, 1.46]
+ASSOU dead_tree_trunk_02 0 dead_tree_trunk_02 83128 -> 900 tri 1135 vert [4.01, 1.04, 1.04]
+ASSOU concrete_road_barrier_02 0 concrete_road_barrier_02 23822 -> 320 tri 316 vert [1.56, 0.44, 1.11]
+ASSOU concrete_road_barrier 0 concrete_road_barrier 60928 -> 320 tri 292 vert [1.54, 0.63, 0.83]
+ASSOU barrel_03 0 barrel_03 1473 -> 419 tri 565 vert [0.64, 0.64, 0.93]
+ASSOU Barrel_01 0 Barrel_01 2682 -> 419 tri 365 vert [0.56, 0.56, 0.88]
+ASSOU Barrel_02 0 Barrel_02 2688 -> 420 tri 389 vert [0.49, 0.49, 0.88]
+ASSOU wooden_crate_02 0 wooden_crate_02_crate 5156 -> 498 tri 967 vert [0.52, 1.16, 0.46]
+ASSOU covered_car 0 covered_car_wheel_01 12590 -> 2200 tri 3714 vert [1.8, 4.37, 1.41]
+ASSOU wooden_crate_01 0 wooden_crate_01_lid 6572 -> 498 tri 1152 vert [0.82, 0.41, 0.35]
+ASSOU portable_generator 0 portable_generator 26300 -> 2399 tri 4568 vert [0.81, 0.57, 0.58]
+ASSOU utility_box_01 0 utility_box_01_box 4404 -> 499 tri 854 vert [0.52, 0.43, 1.12]
+ASSOU wooden_military_crate 0 wooden_military_crate 16176 -> 1510 tri 2952 vert [1.28, 0.5, 0.46]
+ASSOU metal_jerrycan 0 metal_jerrycan 17978 -> 449 tri 808 vert [0.35, 0.17, 0.45]
+ASSOU utility_box_02 0 utility_box_02 6268 -> 600 tri 909 vert [0.92, 0.43, 1.12]
+ASSOU metal_jerrycan_green 0 metal_jerrycan_green_pin 9426 -> 450 tri 821 vert [0.36, 0.17, 0.5]
+ASSOU propane_tank 0 propane_tank 5214 -> 449 tri 808 vert [0.34, 0.34, 0.55]
+ASSOU old_tyre 0 old_tyre 2880 -> 498 tri 512 vert [0.6, 0.17, 0.61]
+ASSOU exterior_aircon_unit 0 exterior_aircon_unit 9493 -> 723 tri 1315 vert [0.94, 0.38, 0.61]
+ASSOU exterior_aircon_unit 1 exterior_aircon_unit_rusted 9493 -> 723 tri 1315 vert [0.94, 0.38, 0.61]
+ASSOU old_military_crate 0 old_military_crate_a 4705 -> 500 tri 881 vert [0.81, 0.44, 0.26]
+ASSOU old_military_crate 1 old_military_crate_b 4705 -> 500 tri 881 vert [0.81, 0.44, 0.26]
+ASSOU old_military_crate 2 old_military_crate_cloth_a 1806 -> 500 tri 537 vert [0.72, 0.5, 0.21]
+ASSOU worn_metal_rack 0 worn_metal_rack 6372 -> 700 tri 1414 vert [0.91, 0.6, 1.9]
+ASSOU metal_office_desk 0 metal_office_desk_drawer_06 6858 -> 700 tri 1330 vert [2.0, 0.95, 0.79]
+ASSOU metal_tool_chest 0 metal_tool_chest_chest 12982 -> 899 tri 1879 vert [0.69, 0.4, 0.65]
+ASSOU industrial_storage_cart 0 industrial_storage_cart 16312 -> 900 tri 1954 vert [1.61, 1.1, 1.38]
+ASSOU rollershutter_door 0 rollershutter_door 552 -> 500 tri 668 vert [1.08, 0.3, 2.4]
+ASSOU rollershutter_door 1 rollershutter_door_graffiti 552 -> 500 tri 668 vert [1.08, 0.3, 2.4]
+ASSOU power_box_01 0 power_box_01_door 21090 -> 872 tri 1728 vert [0.45, 0.34, 0.48]
+ASSOU cardboard_box_01 0 cardboard_box_01 16952 -> 300 tri 310 vert [0.39, 0.52, 0.34]
+ASSOU modular_airduct_rectangular_01 0 modular_airduct_rectangular_01_bend_01 3392 -> 400 tri 855 vert [0.66, 0.63, 0.63]
+ASSOU modular_airduct_rectangular_01 1 modular_airduct_rectangular_01_bend_02 3392 -> 400 tri 867 vert [0.83, 0.83, 0.51]
+ASSOU modular_airduct_rectangular_01 2 modular_airduct_rectangular_01_brace_01 92 -> 92 tri 145 vert [0.69, 0.04, 0.05]
+ASSOU modular_airduct_rectangular_01 3 modular_airduct_rectangular_01_brace_wire_01 96 -> 96 tri 116 vert [0.66, 0.01, 1.1]
+ASSOU modular_airduct_rectangular_01 4 modular_airduct_rectangular_01_connector_01 1808 -> 399 tri 841 vert [0.66, 0.1, 0.51]
+ASSOU modular_airduct_rectangular_01 5 modular_airduct_rectangular_01_corner_01 3200 -> 400 tri 921 vert [0.66, 0.63, 0.63]
+ASSOU modular_airduct_rectangular_01 6 modular_airduct_rectangular_01_corner_02 3200 -> 400 tri 912 vert [0.83, 0.83, 0.51]
+ASSOU modular_airduct_rectangular_01 7 modular_airduct_rectangular_01_double_01 3152 -> 400 tri 923 vert [0.66, 1.2, 0.51]
+ASSOU modular_industrial_pipes_01 0 modular_industrial_pipes_01_pipe01 600 -> 500 tri 779 vert [0.21, 0.21, 0.86]
+ASSOU modular_industrial_pipes_01 1 modular_industrial_pipes_01_pipe02 648 -> 500 tri 780 vert [0.21, 0.21, 1.95]
+ASSOU modular_industrial_pipes_01 2 modular_industrial_pipes_01_pipe03 984 -> 499 tri 750 vert [0.6, 0.21, 1.31]
+ASSOU modular_industrial_pipes_01 3 modular_industrial_pipes_01_pipe04 840 -> 500 tri 790 vert [0.42, 0.21, 0.44]
+ASSOU modular_industrial_pipes_01 4 modular_industrial_pipes_01_pipe05 984 -> 499 tri 773 vert [0.6, 0.21, 0.43]
+ASSOU modular_industrial_pipes_01 5 modular_industrial_pipes_01_pipe06 1088 -> 499 tri 885 vert [0.31, 0.21, 0.36]
+ASSOU modular_industrial_pipes_01 6 modular_industrial_pipes_01_pipe07 1408 -> 500 tri 855 vert [0.36, 0.21, 0.41]
+ASSOU modular_industrial_pipes_01 7 modular_industrial_pipes_01_pipe08 5764 -> 499 tri 1286 vert [0.26, 0.31, 0.36]
+ASSOU cement_bag 0 cement_bag 844 -> 300 tri 234 vert [0.46, 0.7, 0.18]
+ASSOU security_light 0 security_light 4668 -> 449 tri 847 vert [0.32, 0.41, 0.53]
+ASSOU industrial_wall_lamp 0 industrial_wall_lamp 4446 -> 450 tri 915 vert [0.27, 0.14, 0.43]
+ASSOU modular_fire_escape 0 modular_fire_escape_ladder_bottom 632 -> 632 tri 1024 vert [0.77, 0.06, 6.47]
+ASSOU modular_fire_escape 1 modular_fire_escape_platform_bottom 956 -> 956 tri 1668 vert [4.79, 1.36, 0.77]
+ASSOU modular_fire_escape 2 modular_fire_escape_platform_middle 1244 -> 1244 tri 2142 vert [4.79, 1.36, 0.77]
+ASSOU modular_fire_escape 3 modular_fire_escape_platform_railing 712 -> 712 tri 705 vert [2.23, 0.73, 0.99]
+ASSOU modular_fire_escape 4 modular_fire_escape_railing_bottom 1036 -> 1036 tri 1505 vert [4.71, 1.41, 0.98]
+ASSOU modular_fire_escape 5 modular_fire_escape_railing_middle 932 -> 932 tri 1383 vert [4.71, 1.39, 0.98]
+ASSOU korean_fire_extinguisher_01 0 korean_fire_extinguisher_01 9774 -> 449 tri 950 vert [0.28, 0.37, 0.66]
+ASSOU vintage_radio_transceiver 0 vintage_radio_transceiver 41529 -> 1400 tri 3205 vert [0.56, 0.42, 0.43]
+ASSOU metal_trash_can 0 metal_trash_can 4048 -> 500 tri 698 vert [0.61, 0.55, 0.91]
+ASSOU metal_trash_can 1 metal_trash_can_handle_left 416 -> 416 tri 350 vert [0.07, 0.19, 0.09]
+ASSOU hand_truck 0 hand_truck 13188 -> 800 tri 1225 vert [0.59, 0.69, 1.4]
+ASSOU old_military_compressor 0 old_military_compressor 77850 -> 2399 tri 5417 vert [0.58, 1.68, 1.19]
+ASSOU security_camera_01 0 security_camera_01 13455 -> 448 tri 822 vert [0.17, 0.55, 0.28]
+ASSOU steel_frame_shelves_01 0 steel_frame_shelves_01 4348 -> 500 tri 1100 vert [10.99, 5.01, 21.4]
+ASSOU ladder_sectioned_01 0 ladder_section_01 29139 -> 719 tri 1430 vert [0.67, 0.29, 2.12]
+ASSOU industrial_microscope 0 industrial_microscope_cable 16582 -> 700 tri 1743 vert [0.21, 0.49, 0.46]
+ASSOU tool_cart 0 tool_cart 29386 -> 900 tri 1559 vert [1.25, 0.76, 0.96]
+AVISO sem alfa pine_sapling_small pine_sapling_small_bark ['pine_sapling_small_twig_alpha_1k.png']
+CAPTUROU pine_sapling_small 0 pine_sapling_small_a [0.79, 0.73, 1.3] 142506
+CAPTUROU pine_sapling_small 1 pine_sapling_small_b [0.53, 0.73, 1.05] 122235
+CAPTUROU pine_sapling_small 2 pine_sapling_small_c [0.51, 0.58, 0.96] 133403
+CAPTUROU alfa fir_sapling fir_sapling_branches fir_sapling_twigs_alpha_1k.png
+CAPTUROU alfa fir_sapling fir_sapling_twigs fir_sapling_twigs_alpha_1k.png
+CAPTUROU fir_sapling 0 fir_sapling_a [0.86, 0.82, 1.3] 157402
+CAPTUROU fir_sapling 1 fir_sapling_b [0.64, 0.82, 0.95] 150876
+CAPTUROU fir_sapling 2 fir_sapling_c [0.62, 0.63, 0.74] 124743
+ASSOU modular_electricity_poles 0 bolt_large 122 -> 122 tri 138 vert [0.02, 0.22, 0.02]
+ASSOU modular_electricity_poles 1 bolt_small 92 -> 92 tri 107 vert [0.02, 0.09, 0.02]
+ASSOU modular_electricity_poles 2 cap 164 -> 164 tri 288 vert [0.19, 0.03, 0.32]
+ASSOU modular_electricity_poles 3 connection_large_01 13376 -> 700 tri 1935 vert [1.2, 0.87, 0.51]
+ASSOU modular_electricity_poles 4 connection_large_02 7736 -> 700 tri 1872 vert [1.2, 0.51, 0.51]
+ASSOU modular_electricity_poles 5 connection_large_offset_01 13778 -> 700 tri 1927 vert [1.2, 0.88, 0.51]
+ASSOU modular_electricity_poles 6 connection_large_offset_02 7736 -> 699 tri 1863 vert [1.2, 0.51, 0.5]
+ASSOU modular_electricity_poles 7 connection_single_01 954 -> 699 tri 935 vert [0.16, 0.27, 0.11]
+ASSOU modular_electricity_poles 8 connection_single_02 954 -> 699 tri 935 vert [0.16, 0.27, 0.11]
+ASSOU modular_electricity_poles 9 connection_single_03 1158 -> 700 tri 1024 vert [0.08, 0.12, 0.13]
+CAPTUROU fern_02 0 fern_02_a [0.55, 0.61, 0.29] 784
+CAPTUROU fern_02 1 fern_02_b [0.99, 0.89, 0.43] 2384
+CAPTUROU fern_02 2 fern_02_c [0.87, 0.77, 0.35] 2248
+CAPTUROU fern_02 3 fern_02_d [0.57, 0.59, 0.21] 816
+CAPTUROU shrub_02 0 shrub_02_a [1.64, 1.83, 2.16] 7590
+CAPTUROU shrub_02 1 shrub_02_b [2.06, 1.82, 1.95] 5242
+CAPTUROU shrub_02 2 shrub_02_c [2.48, 2.54, 2.38] 9234
+CAPTUROU shrub_02 3 shrub_02_d [1.61, 1.82, 1.95] 5188
+CAPTUROU shrub_04 0 shrub_04 [0.58, 0.15, 0.22] 27327
+CAPTUROU alfa fir_sapling_medium fir_sapling_medium_branches fir_sapling_medium_twigs_alpha_1k.png
+CAPTUROU alfa fir_sapling_medium fir_sapling_medium_branches fir_sapling_medium_twigs_alpha_1k.png
+CAPTUROU fir_sapling_medium 0 fir_sapling_medium_a_LOD0 [4.99, 5.28, 8.83] 685046
+CAPTUROU fir_sapling_medium 1 fir_sapling_medium_b_LOD0 [4.27, 3.96, 7.8] 420822
+CAPTUROU fir_sapling_medium 2 fir_sapling_medium_c_LOD0 [4.31, 4.01, 5.91] 427645
+CAPTUROU shrub_03 0 shrub_03_a [0.2, 0.15, 0.4] 2385
+CAPTUROU shrub_03 1 shrub_03_b [0.18, 0.12, 0.35] 2134
+CAPTUROU shrub_03 2 shrub_03_c [0.1, 0.11, 0.3] 1790
+CAPTUROU shrub_03 3 shrub_03_d [0.11, 0.09, 0.26] 1978
+CAPTUROU grass_medium_02 0 grass_medium_02_a [0.12, 0.12, 0.16] 714
+CAPTUROU grass_medium_02 1 grass_medium_02_b [0.18, 0.2, 0.18] 1760
+CAPTUROU grass_medium_02 2 grass_medium_02_c [0.26, 0.25, 0.23] 1215
+CAPTUROU grass_medium_02 3 grass_medium_02_d [0.32, 0.36, 0.26] 2489
+CAPTUROU grass_medium_02 4 grass_medium_02_e [0.36, 0.43, 0.4] 1664
+CAPTUROU alfa searsia_burchellii searsia_burchellii searsia_burchellii_alpha_1k.png
+CAPTUROU searsia_burchellii 0 searsia_burchellii_large_LOD0 [4.16, 5.05, 3.24] 361558
+CAPTUROU searsia_burchellii 1 searsia_burchellii_medium_LOD0 [3.58, 2.61, 2.59] 210262
+CAPTUROU searsia_burchellii 2 searsia_burchellii_small_LOD0 [1.65, 2.27, 1.94] 44516
+CAPTUROU grass_medium_01 0 grass_medium_01_large_a_LOD0 [0.32, 0.33, 0.15] 6422
+CAPTUROU grass_medium_01 1 grass_medium_01_large_b_LOD0 [0.28, 0.28, 0.17] 4626
+CAPTUROU grass_medium_01 2 grass_medium_01_large_c_LOD0 [0.28, 0.26, 0.14] 5945
+CAPTUROU grass_medium_01 3 grass_medium_01_mid_a_LOD0 [0.22, 0.22, 0.22] 2287
+CAPTUROU grass_medium_01 4 grass_medium_01_mid_b_LOD0 [0.19, 0.2, 0.18] 1257
+CAPTUROU grass_medium_01 5 grass_medium_01_mid_c_LOD0 [0.19, 0.2, 0.14] 1466
+CAPTUROU grass_medium_01 6 grass_medium_01_small_a_LOD0 [0.18, 0.16, 0.14] 833
+CAPTUROU grass_medium_01 7 grass_medium_01_small_b_LOD0 [0.17, 0.19, 0.1] 653
+CAPTUROU alfa searsia_lucida searsia_lucida searsia_lucida_alpha_1k.png
+CAPTUROU searsia_lucida 0 searsia_lucida_a_LOD0 [1.81, 1.97, 2.34] 113405
+CAPTUROU searsia_lucida 1 searsia_lucida_b_LOD0 [1.46, 1.52, 1.99] 88629
+CAPTUROU searsia_lucida 2 searsia_lucida_c_LOD0 [1.51, 1.25, 1.68] 77603
+CAPTUROU searsia_lucida 3 searsia_lucida_d_LOD0 [1.1, 0.95, 1.42] 56320
+CAPTUROU searsia_lucida 4 searsia_lucida_e_LOD0 [1.03, 0.72, 1.02] 27701
+CAPTUROU searsia_lucida 5 searsia_lucida_f_LOD0 [0.66, 0.48, 0.74] 7232
+CAPTUROU searsia_lucida 6 searsia_lucida_g_LOD0 [0.38, 0.32, 0.79] 6302
+CAPTUROU alfa wild_rooibos_bush wild_rooibos_bush wild_rooibos_bush_alpha_1k.png
+CAPTUROU wild_rooibos_bush 0 wild_rooibos_bush_a [0.7, 0.84, 0.54] 13151
+CAPTUROU wild_rooibos_bush 1 wild_rooibos_bush_b [0.52, 0.47, 0.54] 6287
+CAPTUROU wild_rooibos_bush 2 wild_rooibos_bush_c [0.43, 0.47, 0.45] 4204
+CAPTUROU wild_rooibos_bush 3 wild_rooibos_bush_d [0.33, 0.38, 0.42] 2684
+CAPTUROU wild_rooibos_bush 4 wild_rooibos_bush_e [0.28, 0.17, 0.31] 1193
+CAPTUROU weed_plant_02 0 weed_plant_02_a_LOD0 [0.22, 0.29, 0.07] 2967
+CAPTUROU weed_plant_02 1 weed_plant_02_b_LOD0 [0.19, 0.2, 0.07] 2273
+CAPTUROU weed_plant_02 2 weed_plant_02_c_LOD0 [0.14, 0.14, 0.05] 1766
+CAPTUROU weed_plant_02 3 weed_plant_02_d_LOD0 [0.15, 0.11, 0.04] 1928
+CAPTUROU weed_plant_02 4 weed_plant_02_e_LOD0 [0.12, 0.06, 0.04] 2182
+CAPTUROU flower_heliophila 0 flower_heliophila_large [1.66, 1.42, 0.4] 51517
+CAPTUROU flower_heliophila 1 flower_heliophila_medium [0.67, 0.6, 0.37] 32511
+CAPTUROU flower_heliophila 2 flower_heliophila_small [0.34, 0.27, 0.27] 17593
+CAPTUROU nettle_plant 0 nettle_plant_medium_a_LOD0 [0.08, 0.09, 0.13] 5896
+CAPTUROU nettle_plant 1 nettle_plant_medium_b_LOD0 [0.07, 0.07, 0.1] 5664
+CAPTUROU nettle_plant 2 nettle_plant_small_a_LOD0 [0.06, 0.04, 0.06] 3592
+CAPTUROU nettle_plant 3 nettle_plant_small_b_LOD0 [0.06, 0.04, 0.02] 1088
+CAPTUROU nettle_plant 4 nettle_plant_tall_a_LOD0 [0.1, 0.09, 0.22] 6984
+CAPTUROU nettle_plant 5 nettle_plant_tall_b_LOD0 [0.08, 0.09, 0.19] 8080
+CAPTUROU fir_tree_01 0 fir_tree_01_a_LOD0 [6.53, 6.43, 18.93] 4176819
+CAPTUROU fir_tree_01 1 fir_tree_01_b_LOD0 [5.61, 6.06, 14.06] 2300624
+CAPTUROU fir_tree_01 2 fir_tree_01_c_LOD0 [6.31, 5.97, 14.52] 505494
+CAPTUROU pine_tree_01 0 pine_tree_01_a_LOD0 [7.6, 8.31, 20.37] 6951524
+CAPTUROU pine_tree_01 1 pine_tree_01_b_LOD0 [7.22, 7.6, 14.88] 4234432
+CAPTUROU pine_tree_01 2 pine_tree_01_c_LOD0 [7.63, 7.86, 17.54] 5996296
+139M	/tmp/saida/capturas
+22M	/tmp/saida/ceus
+36M	/tmp/saida/galhos
+34M	/tmp/saida/pecas
+24K	/tmp/saida/registro.txt
+76M	/tmp/saida/texturas
