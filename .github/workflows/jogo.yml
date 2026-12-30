@@ -73,14 +73,6 @@ jobs:
       - name: Publicar o registro
         env: { TOKEN: "${{ github.token }}" }
         run: bash ferramentas/publica.sh modelos; grep -q "RESULTADO" /tmp/teste.txt
-      - name: Fotografar
-        run: |
-          cd /tmp/obra
-          timeout 1500 xvfb-run -a -s "-screen 0 960x432x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 960x432 --audio-driver Dummy --fixed-fps 10 -- --teste > /tmp/fotos.txt 2>&1 || echo "saiu com erro $?" >> /tmp/fotos.txt
-          grep -E "FOTO|TEMPO|COMECOU|ROTAS|RESULTADO|saiu" /tmp/fotos.txt || true
-      - name: Publicar as fotos
-        env: { TOKEN: "${{ github.token }}" }
-        run: bash ferramentas/publica.sh
       - name: Conferir o teste
         run: grep -q "RESULTADO falhas=0" /tmp/teste.txt
       - name: Gerar o APK
@@ -94,9 +86,25 @@ jobs:
           mkdir -p /tmp/apk && cd /tmp/obra && /tmp/g/godot --headless --path . --export-release Android /tmp/apk/NucleoZero.apk 2>&1 | tail -40
           ls -la /tmp/apk; $(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)apksigner verify --print-certs /tmp/apk/NucleoZero.apk | head -3
           $(ls -d $ANDROID_HOME/build-tools/*/ | tail -1)aapt dump badging /tmp/apk/NucleoZero.apk | head -8
+      - name: Testar o que está dentro do APK
+        run: |
+          rm -rf /tmp/dentro && mkdir /tmp/dentro && cd /tmp/dentro && unzip -q /tmp/apk/NucleoZero.apk 'assets/*' && cd assets
+          for m in "" "=personagens" "=drone" "=hud" "=efeitos"; do
+            timeout 300 /tmp/g/godot --headless --path . --audio-driver Dummy --fixed-fps 60 -- --teste$m > /tmp/dentro.txt 2>&1 || true
+            grep -E "FALHA|RESULTADO|SCRIPT ERROR|Failed to load|does not exist" -A2 /tmp/dentro.txt | head -40
+            grep -q "RESULTADO falhas=0" /tmp/dentro.txt || exit 1; ! grep -qE "SCRIPT ERROR|Failed to load|does not exist" /tmp/dentro.txt || exit 1
+          done
       - name: Publicar o APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view nucleo-zero >/dev/null 2>&1 || gh release create nucleo-zero --prerelease --target fps-godot --title "Núcleo Zero (teste)" --notes "Versão de teste para Android. Créditos completos dentro do jogo."
           gh release upload nucleo-zero /tmp/apk/NucleoZero.apk --clobber
+      - name: Fotografar
+        run: |
+          cd /tmp/obra
+          timeout 1200 xvfb-run -a -s "-screen 0 960x432x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 960x432 --audio-driver Dummy --fixed-fps 60 -- --teste --fotos > /tmp/fotos.txt 2>&1 || echo "saiu com erro $?" >> /tmp/fotos.txt
+          grep -E "FOTO|TEMPO|COMECOU|ROTAS|RESULTADO|saiu" /tmp/fotos.txt || true
+      - name: Publicar as fotos
+        env: { TOKEN: "${{ github.token }}" }
+        run: bash ferramentas/publica.sh

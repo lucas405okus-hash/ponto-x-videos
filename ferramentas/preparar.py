@@ -32,8 +32,19 @@ for a in glob.glob(obra + "/**/*.import", recursive=True):
         open(a, "w").write(s.replace("process/size_limit=0", "process/size_limit=1024")); n += 1
 print("PREPARADO", n, "texturas limitadas")
 # lista do que entra no APK (tree shaking: só o que o jogo usa)
-lista = ["res://" + os.path.relpath(a, obra) for a in glob.glob(obra + "/fps/**/*.*", recursive=True) if not a.endswith((".import", ".uid", "teste.gd"))]
+lista = ["res://" + os.path.relpath(a, obra) for a in glob.glob(obra + "/fps/**/*.*", recursive=True) if not a.endswith((".import", ".uid", ".py", ".txt", ".md"))]
 lista += ["res://level/level.tscn", "res://level/level.lmbake", "res://menu/settings.gd", "res://default_bus_layout.tres", "res://player/audio/step.wav", "res://player/audio/jump.wav", "res://player/audio/land.wav", "res://enemies/red_robot/audio/explosion.wav", "res://enemies/red_robot/red_robot.tscn", "res://player/model/player.glb", "res://icon.png"]
+# segue tudo o que os textos citam (o exportador não enxerga preload dentro de script)
+vistos, fila = set(), list(lista)
+while fila:
+    a = fila.pop()
+    if a in vistos: continue
+    vistos.add(a); c = obra + "/" + a[6:]
+    if a.endswith((".gd", ".tscn", ".tres", ".gdshader", ".gdshaderinc")) and os.path.exists(c):
+        for r in re.findall(r'"(res://[^"%]+\.\w+)"', open(c, errors="ignore").read()):
+            if os.path.isfile(obra + "/" + r[6:]): fila.append(r)
+            elif "ResourceLoader" not in r: print("CITADO E AUSENTE", r, "em", a)
+lista = vistos
 cfg = open(jogo + "/../ferramentas/export_presets.cfg").read()
 cfg = cfg.replace("@LISTA@", ", ".join('"%s"' % x for x in sorted(set(lista)))).replace("@CODIGO@", os.environ.get("GITHUB_RUN_NUMBER", "1"))
 open(obra + "/export_presets.cfg", "w").write(cfg)

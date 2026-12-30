@@ -1,7 +1,6 @@
 extends Node
 # Núcleo Zero: carregamento, lobby, partida, pausa e resultado.
 const ROBO: PackedScene = preload("res://enemies/red_robot/red_robot.tscn")
-const OPERADOR: PackedScene = preload("res://player/model/player.glb")
 const BRACOS: PackedScene = preload("res://fps/recursos/armas/armas.glb")
 const FONTE: Font = preload("res://menu/font/PT_Sans-Web-Bold.ttf")
 const Hud := preload("res://fps/hud.gd")
@@ -149,6 +148,34 @@ func testando() -> bool:
 			return true
 	return false
 
+# troca de mapa: "mapa" do modo é o módulo que sabe montar(); sem ele vale o reator
+var mapa: Node = null
+var mapa_no: Node3D = null
+var rota_reator: Array[Vector3] = []
+var grafo_reator: AStar3D
+
+func _usar_mapa(m: Node) -> void:
+	if mapa_no and is_instance_valid(mapa_no):
+		mundo.remove_child(mapa_no)
+		mapa_no.queue_free()
+	mapa_no = null
+	mapa = m
+	if grafo_reator == null:
+		rota_reator = rota
+		grafo_reator = grafo
+	if m == null:
+		rota = rota_reator
+		grafo = grafo_reator
+		if not cenario.is_inside_tree():
+			mundo.add_child(cenario)
+		return
+	if cenario.is_inside_tree():
+		mundo.remove_child(cenario)
+	mapa_no = m.montar()
+	mundo.add_child(mapa_no)
+	rota = m.rota
+	grafo = m.grafo
+
 func chao(p: Vector3, acima := 0.5) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * acima, p + Vector3.DOWN * 6.0, 1)
 	return mundo.get_world_3d().direct_space_state.intersect_ray(q)
@@ -202,16 +229,7 @@ func _vitrine() -> void:
 	cam_lobby.far = 260
 	vitrine.add_child(cam_lobby)
 	cam_lobby.look_at_from_position(piso + Vector3.UP * 1.25, piso + Vector3.UP * 1.2 + frente * 4.0)
-	operador = OPERADOR.instantiate()
-	vitrine.add_child(operador)
-	operador.global_position = piso + frente * 3.6
-	operador.look_at(operador.global_position - (piso - operador.global_position).rotated(Vector3.UP, -0.35))
-	var an: AnimationPlayer = operador.find_child("AnimationPlayer", true, false)
-	for nome in ["Idlecombat", "Idle"]:
-		if an.has_animation(nome):
-			an.get_animation(nome).loop_mode = Animation.LOOP_LINEAR
-			an.play(nome)
-			break
+	_trocar_operador()
 	vitrine.add_child(expo)
 	expo.global_position = piso + frente * 1.9 + Vector3.UP * 1.25
 	for l: Array in [[Vector3(-1.6, 1.4, 0.6), Color(1.0, 0.62, 0.32), 3.0], [Vector3(1.7, 1.2, 0.2), Color(0.35, 0.8, 1.0), 2.4], [Vector3(0.2, 0.6, 1.2), Color(1, 0.94, 0.85), 0.8]]:
@@ -223,17 +241,30 @@ func _vitrine() -> void:
 		vitrine.add_child(o)
 		o.global_position = cam_lobby.global_position + cam_lobby.global_basis * (l[0] + Vector3(0, 0, -2.6))
 
+var qual_operador := ""
+
+func _trocar_operador() -> void:
+	var nome: String = Dados.extra("personagens", "operador", "lince")
+	if nome == qual_operador:
+		return
+	qual_operador = nome
+	var vis := true
+	if operador:
+		vis = operador.visible
+		operador.queue_free()
+	operador = mods.personagens.criar(nome)
+	operador.visible = vis
+	vitrine.add_child(operador)
+	var frente := Vector3(-0.818, 0, -0.576)
+	var piso := cam_lobby.global_position - Vector3.UP * 1.25
+	operador.global_position = piso + frente * 2.95
+	operador.look_at(operador.global_position + (piso - operador.global_position).rotated(Vector3.UP, -0.3), Vector3.UP, true)
+	mods.personagens.tocar(operador, "exibir", 0.0)
+
 func mostrar(o_que: String, valor: String) -> void:
 	operador.visible = o_que == "operador"
 	expo.visible = o_que == "arma"
-	var cor: Color = Dados.CORES[int(Dados.d.cor)].cor
-	for m: MeshInstance3D in operador.find_children("*", "MeshInstance3D", true, false):
-		for s in m.mesh.get_surface_count():
-			var mt: Material = m.mesh.surface_get_material(s)
-			if mt is StandardMaterial3D and mt.albedo_texture:
-				var n: StandardMaterial3D = mt.duplicate()
-				n.albedo_color = cor
-				m.set_surface_override_material(s, n)
+	_trocar_operador()
 	for c in expo.get_children():
 		c.queue_free()
 	if o_que == "arma":
@@ -269,6 +300,8 @@ func ir_lobby() -> void:
 		partida = null
 	jogador = null
 	itens.clear()
+	if mapa:
+		_usar_mapa(null)
 	for n: Node in [hud, janela, lobby]:
 		if n:
 			n.queue_free()
@@ -306,6 +339,10 @@ func comecar(m: String, dif: int) -> void:
 	abates = 0
 	criticos = 0
 	tempo = 0.0
+	if Dados.modos[modo].get("mapa", "") != "":
+		_usar_mapa(mods[Dados.modos[modo].mapa])
+		await get_tree().physics_frame
+		await get_tree().physics_frame
 	partida = Node3D.new()
 	mundo.add_child(partida)
 	jogador = Player.new()
@@ -330,7 +367,8 @@ func comecar(m: String, dif: int) -> void:
 	tela.add_child(hud)
 	hud.ligar(jogador)
 	hud.pausar.connect(pausar)
-	_objetos()
+	if mapa == null:
+		_objetos()
 	estado = "partida"
 	if not DisplayServer.is_touchscreen_available():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
