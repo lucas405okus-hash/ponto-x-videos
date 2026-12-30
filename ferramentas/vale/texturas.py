@@ -37,8 +37,8 @@ if __name__ == "__main__":
         ("rock_face_03", .42, (.95, .98, 1.02), 1.25, .9), ("ganges_river_pebbles", .85, (.80, .80, .78), 1.05, .9), ("grass_path_2", .7, (.80, .80, .80), 1.1, .7)], 3)
     matriz("obra", [("exterior_wall_cladding_03", .7, (1.1, 1.12, 1.16), 1.1, .6), ("box_profile_metal_sheet", 0, (2.6, 2.6, 2.6), 1.5, .8), ("concrete_wall_007", .55, (1.05, 1.06, 1.12), 1.1, .6), ("concrete_floor_worn_001", .5, (1.35, 1.33, 1.28), 1.4, .6),
         ("blue_metal_plate", 0, (2.6, 2.6, 2.6), 1.5, .6), ("metal_plate", .15, (1.7, 1.7, 1.7), 1.1, .8), ("worn_corrugated_iron", .5, (1.15, 1.13, 1.1), 1.1, .8), ("painted_metal_shutter", .2, (1.2, 1.2, 1.2), 1.1, .7)], 4)
-    for nome, a in [("ceu_tarde", "belfast_sunset_puresky"), ("ceu_manha", "kloofendal_misty_morning_puresky")]:
+    for nome, a in [("ceu_tarde", "table_mountain_2_puresky"), ("ceu_manha", "kloofendal_misty_morning_puresky")]:
         c = hdr(f"{bruto}/ceus/{a}.hdr"); y = lum(c)[..., 0]; s = np.asarray(Image.fromarray(y).filter(ImageFilter.GaussianBlur(3)) if False else y); iy, ix = np.unravel_index(s.argmax(), s.shape); h, w = s.shape
-        med = np.median(y[:h // 2]); c = c / med * .32; x = c / (1 + c)
-        Image.fromarray((np.sqrt(x).clip(0, 1) * 255 + .5).astype(np.uint8)).save(f"{sai}/{nome}.jpg", quality=95, subsampling=0); imp(nome + ".jpg", **{"compress/mode": 1, "compress/lossy_quality": .92, "mipmaps/generate": "false"})
-        print("CEU", nome, a, "sol az", round((ix / w - .5) * 360, 1), "alt", round((.5 - iy / h) * 180, 1), "max", float(c.max()).__round__(1), "cor sol", (c[iy, ix] / c[iy, ix].max()).round(2))
+        med = np.minimum(y[: int(h * .47)], 4 * np.median(y[:h // 2])).mean(); c = c / med * .5; yl = lum(c); c = yl + (c - yl) * (.55 if nome == 'ceu_tarde' else .9); c = c[: int(h * .515)]; x = c / (1 + c)
+        Image.fromarray((np.sqrt(x).clip(0, 1) * 255 + .5).astype(np.uint8)).save(f"{sai}/{nome}.png", optimize=True); imp(nome + ".png", **{"compress/mode": 0, "mipmaps/generate": "false"})
+        print("CEU", nome, a, "sol az", round((ix / w - .5) * 360, 1), "alt", round((.5 - iy / h) * 180, 1), "max", float(c.max()).__round__(1), "cor sol", '')

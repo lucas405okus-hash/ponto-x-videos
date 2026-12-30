@@ -54,7 +54,7 @@ for n, a, v, f, w, h in (("mato0", "grass_medium_01_0", "a0", 1, 512, 256), ("ma
 casca = np.asarray(Image.open(f"{bruto}/texturas/pine_bark_cor.jpg").convert("RGB").resize((256, 1024), Image.LANCZOS)).astype(np.float32) / 255; cn = np.asarray(Image.open(f"{bruto}/texturas/pine_bark_nor.jpg").convert("RGB").resize((256, 1024), Image.LANCZOS)).astype(np.float32) / 255
 casca = lum(casca) + (casca - lum(casca)) * .55; itens["casca"] = (np.dstack([casca * .85, np.ones(casca.shape[:2], np.float32)]), cn, 256, 1024)
 L = 2048; borda = 6; pos, alt = estante({k: (v[2], v[3]) for k, v in itens.items()}, L); H = 2048; assert alt <= H, alt; C = np.zeros((H, L, 4), np.float32); N = np.zeros((H, L, 3), np.float32); N[:] = (.5, .5, 1); UV = {}
-tom = {"fir": (.50, .62, .44), "pine": (.62, .78, .56), "mato": (.62, .66, .50), "arbusto": (.50, .56, .42), "samam": (.62, .68, .52), "flor": (.9, .9, .85), "ramo": (.5, .56, .42)}
+tom = {"fir": (.50, .62, .44), "pine": (.62, .78, .56), "mato": (.95, .98, .72), "arbusto": (.50, .56, .42), "samam": (.62, .68, .52), "flor": (.9, .9, .85), "ramo": (.5, .56, .42)}
 for k, (c, n, w, h) in itens.items():
     b = 0 if k == "casca" else borda; im, no = encaixa(c, n, w - 2 * b, h - 2 * b); x, y = pos[k]; f = next((np.array(v) for p, v in tom.items() if k.startswith(p)), np.ones(3)); y0 = lum(im[..., :3]); im[..., :3] = (y0 + (im[..., :3] - y0) * .9) * f * 1.25
     C[y + b:y + h - b, x + b:x + w - b] = im; N[y + b:y + h - b, x + b:x + w - b] = no; UV[k] = ((x + b) / L, (y + b) / H, (w - 2 * b) / L, (h - 2 * b) / H)
@@ -107,7 +107,7 @@ def jovem(nome, alt, sem, leve):
         y += (.62 if leve else .36) * alt / 5 * (.55 + .5 * f); k += 1
     PL[nome] = M
 for k, (h, s) in enumerate(((5.6, 3), (3.4, 8))): jovem(f"jovem{k}_0", h, s, False); jovem(f"jovem{k}_1", h, s, True)
-def cruz(nome, peca, larg, alt, n, incl=0.0, topo=None, ao0=.45, vento=.3, curva=0.0):
+def cruz(nome, peca, larg, alt, n, incl=0.0, topo=None, ao0=.6, vento=.3, curva=0.0):
     M = Malha(); U = UV[peca]
     for k in range(n):
         a = np.pi * k / n + .3; d = np.array([np.cos(a), 0, np.sin(a)]); f = np.array([-d[2], 0, d[0]]); o = f * incl * (k - (n - 1) / 2); p = [o - d * larg / 2 - [0, .03, 0], o + d * larg / 2 - [0, .03, 0], o + d * larg / 2 + [0, alt, 0] + f * curva, o - d * larg / 2 + [0, alt, 0] + f * curva]; no = np.array([[-d[0] * .4, 1, -d[2] * .4], [d[0] * .4, 1, d[2] * .4]] + [[d[0] * .4, 1, d[2] * .4], [-d[0] * .4, 1, -d[2] * .4]]); no /= np.linalg.norm(no, axis=1, keepdims=True)
@@ -118,7 +118,7 @@ def cruz(nome, peca, larg, alt, n, incl=0.0, topo=None, ao0=.45, vento=.3, curva
             for b in range(2): k = a * 3 + b; i += [[k, k + 1, k + 4], [k, k + 4, k + 3]]
         M.poe("folha", p, no, np.stack([V[0] + V[2] * (X + 1) / 2, V[1] + V[3] * (Z + 1) / 2], 1), i, (1, 1, 1), .95, 1.0, vento * .4)
     PL[nome] = M
-cruz("mato0", "mato0", .95, .42, 3, .16, vento=.10, curva=.05); cruz("mato1", "mato1", .85, .42, 3, .14, vento=.10, curva=.04); cruz("mato2", "mato2", .62, .66, 3, .05, vento=.14); cruz("flor", "flor", .55, .42, 2, .05, vento=.1)
+cruz("mato0", "mato0", 1.15, .55, 3, .16, vento=.10, curva=.05); cruz("mato1", "mato1", 1.05, .55, 3, .14, vento=.10, curva=.04); cruz("mato2", "mato2", .62, .66, 3, .05, vento=.14); cruz("flor", "flor", .55, .42, 2, .05, vento=.1)
 cruz("arbusto0", "arbusto0", 1.75, 1.75, 5, .10, "ramo_c", .4, .08); cruz("arbusto1", "arbusto1", 1.35, 1.25, 4, .08, "ramo_c", .4, .08); cruz("samambaia", "samam_l", 1.15, .52, 3, .08, "samam_c", .4, .06)
 R = {}
 for n, M in PL.items():

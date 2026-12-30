@@ -12,10 +12,10 @@ const ARVORE_0 := [11.0, 21.0, 32.0]
 const ARVORE_1 := [30.0, 46.0, 66.0]
 const JOVEM_1 := [40.0, 60.0, 85.0]
 const ARBUSTO := [24.0, 38.0, 56.0]
-const SOMBRA := [0.0, 38.0, 62.0]
+const SOMBRA := [0.0, 34.0, 46.0]
 const CLIMAS := {
-	"tarde": {ceu = "res://fps/recursos/vale/ceu_tarde.jpg", sol = Color(1.0, 0.70, 0.43), forca = 3.3, ceu_forca = 1.15, tinta = Vector3(1.05, 0.98, 0.95), ambiente = 1.25, nevoa = Color(0.80, 0.60, 0.50), densa = 0.0036, espalha = 0.35, cor = 1.08, azimute = 37.6, sombra = 1.0},
-	"manha": {ceu = "res://fps/recursos/vale/ceu_manha.jpg", sol = Color(0.86, 0.92, 1.0), forca = 1.0, ceu_forca = 1.9, tinta = Vector3(0.98, 1.0, 1.03), ambiente = 1.5, nevoa = Color(0.66, 0.72, 0.77), densa = 0.0095, espalha = 0.05, cor = 0.94, azimute = 42.4, sombra = 0.35},
+	"tarde": {ceu = "res://fps/recursos/vale/ceu_tarde.png", sol = Color(1.0, 0.70, 0.43), forca = 3.3, ceu_forca = 1.15, tinta = Vector3(1.12, 0.98, 0.90), beira = Vector3(1.0, 0.62, 0.36), ambiente = 1.7, nevoa = Color(0.72, 0.66, 0.66), densa = 0.0022, espalha = 0.2, cor = 1.08, azimute = 49.7, sombra = 1.0},
+	"manha": {ceu = "res://fps/recursos/vale/ceu_manha.png", sol = Color(0.86, 0.92, 1.0), forca = 1.0, ceu_forca = 1.9, tinta = Vector3(0.98, 1.0, 1.03), beira = Vector3(0.18, 0.2, 0.22), ambiente = 1.5, nevoa = Color(0.66, 0.72, 0.77), densa = 0.0095, espalha = 0.05, cor = 0.94, azimute = 42.4, sombra = 0.35},
 }
 const SOL := Vector3(-0.455, 0.485, 0.747)
 
@@ -65,7 +65,7 @@ func montar() -> Node3D:
 		var o := _malha(q.malha, mats[nome])
 		if "#dentro" in q.tag:
 			internos.append(o)
-		elif nome in ["obra", "kit", "pedra", "mid_cargo_box", "container2", "container3", "container4", "flying_forklift", "reactor_cylinder"]:
+		elif nome in ["obra", "kit", "pedra", "mid_cargo_box", "cofre"]:
 			pecas.append(o)
 	_plantas(d)
 	_colisao(d)
@@ -115,9 +115,10 @@ func _materiais() -> void:
 	mats.obra = o
 	mats.kit = _peca(load("res://fps/recursos/vale/kit_cor.jpg"), load("res://fps/recursos/vale/kit_nor.jpg"), load("res://fps/recursos/vale/kit_orm.jpg"), 1.0)
 	mats.pedra = _peca(load("res://fps/recursos/vale/pedra_cor.jpg"), load("res://fps/recursos/vale/pedra_nor.jpg"), load("res://fps/recursos/vale/pedra_orm.jpg"), 0.0)
-	for k: String in ["res://level/geometry/models/mid_cargo_box.tres", "res://level/geometry/models/container2.tres", "res://level/geometry/models/container3.tres", "res://level/geometry/models/container4.tres", "res://level/geometry/models/reactor_cylinder.tres", "res://level/forklift/flying_forklift.tres"]:
+	mats.cofre = _peca(load("res://fps/recursos/vale/cofre_cor.jpg"), load("res://fps/recursos/vale/cofre_nor.jpg"), load("res://fps/recursos/vale/cofre_orm.jpg"), 0.25)
+	for k: String in ["res://level/geometry/models/mid_cargo_box.tres"]:
 		var b: BaseMaterial3D = load(k)
-		mats[k.get_file().get_basename()] = _peca(b.albedo_texture, b.normal_texture, b.roughness_texture if b is StandardMaterial3D else b.orm_texture, 0.5)
+		mats[k.get_file().get_basename()] = _peca(b.albedo_texture, b.normal_texture, b.roughness_texture if b is StandardMaterial3D else b.orm_texture, 0.25)
 	var a := _sombreador("res://fps/mods/vale/agua.gdshader")
 	a.set_shader_parameter("onda", load("res://fps/recursos/vale/onda.png"))
 	mats.agua = a
@@ -153,6 +154,8 @@ func _ar() -> void:
 	s.set_shader_parameter("foto", load(c.ceu))
 	s.set_shader_parameter("forca", c.ceu_forca / EXPO)
 	s.set_shader_parameter("tinta", c.tinta)
+	s.set_shader_parameter("beira", c.beira)
+	s.set_shader_parameter("sol", SOL)
 	# gira a foto para o sol dela cair onde está a luz
 	var az := atan2(SOL.x, -SOL.z) / TAU + 0.5
 	s.set_shader_parameter("giro", (c.azimute / 360.0 + 0.5) - az)
@@ -388,19 +391,19 @@ func _qualidade() -> void:
 		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q > 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for o in internos:
 		o.visibility_range_end = [16.0, 24.0, 34.0][q]
-	_faixa("mato", 0.0, MATO_ATE[q], 7.0, 11.0)
+	_faixa("mato", 0.0, MATO_ATE[q], 7.0, 16.0)
 	for o: MultiMeshInstance3D in grupos.get("mato", []):
 		o.multimesh.visible_instance_count = int(o.multimesh.instance_count * MATO_PARTE[q])
-	_faixa("arbusto", 0.0, ARBUSTO[q], 6.0, 21.0)
-	_faixa("arvore0", 0.0, ARVORE_0[q], 3.0, 19.0)
-	_faixa("arvore1", ARVORE_0[q], ARVORE_1[q], 3.0, 32.0)
-	_faixa("jovem0", 0.0, ARVORE_0[q], 3.0, 19.0)
-	_faixa("jovem1", ARVORE_0[q], JOVEM_1[q], 3.0, 32.0)
+	_faixa("arbusto", 0.0, ARBUSTO[q], 6.0, 31.0)
+	_faixa("arvore0", 0.0, ARVORE_0[q], 3.0, 24.0)
+	_faixa("arvore1", ARVORE_0[q], ARVORE_1[q], 3.0, 43.0)
+	_faixa("jovem0", 0.0, ARVORE_0[q], 3.0, 24.0)
+	_faixa("jovem1", ARVORE_0[q], JOVEM_1[q], 3.0, 43.0)
 	mats.longe.set_shader_parameter("de", ARVORE_1[q])
 	mats.longe.set_shader_parameter("faixa", 3.0)
-	for k: String in ["arvore0", "arvore1", "jovem0", "arbusto"]:
+	for k: String in ["arvore0", "jovem0"]:
 		for o: GeometryInstance3D in grupos.get(k, []):
-			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q == 2 or (q == 1 and k != "arbusto") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q > 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 func _faixa(tipo: String, de: float, ate: float, borda: float, raio: float) -> void:
 	mats[tipo].set_shader_parameter("de", de)
@@ -518,7 +521,8 @@ func testar(t) -> void:
 		_por(j, Vector3(v[0], 6, v[1]), Vector3(v[2], 6, v[3]))
 		j.mover = Vector2(0, -1)
 		for i in 5:
-			j.pular()
+			if j.is_on_floor():
+				j.velocity.y = 6.0
 			await t.seg(1.0)
 		j.mover = Vector2.ZERO
 		if absf(j.global_position.x) > 57.0 or j.global_position.z > 39.0 or j.global_position.z < -41.0 or j.global_position.y < -8.0:
@@ -555,6 +559,9 @@ func _orcamento(t: Node, j: Player) -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--vistas="):
 			fotos = a.get_slice("=", 1).split_floats(",")
+	if "--partes" in OS.get_cmdline_user_args():
+		await _partes(t, j)
+		return
 	for q in 3:
 		if "--sem-medir" in OS.get_cmdline_user_args():
 			break
@@ -563,7 +570,7 @@ func _orcamento(t: Node, j: Player) -> void:
 		var pior := Vector2.ZERO
 		var linha := ""
 		for v: Array in VISTAS:
-			_por(j, Vector3(v[0], 8, v[1]), Vector3(v[2], 1.5, v[3]))
+			_por(j, rota[grafo.get_closest_point(Vector3(v[0], 0, v[1]))], Vector3(v[2], 1.5, v[3]))
 			await t.quadros(4)
 			var m := await _desenho(t)
 			linha += " %dk/%d" % [m.x / 1000, m.y]
@@ -576,7 +583,37 @@ func _orcamento(t: Node, j: Player) -> void:
 		fotos = PackedFloat64Array([0, 2, 5, 3])
 	for i in fotos:
 		var v: Array = VISTAS[int(i)]
-		_por(j, Vector3(v[0], 8, v[1]), Vector3(v[2], 1.5, v[3]))
+		_por(j, rota[grafo.get_closest_point(Vector3(v[0], 0, v[1]))], Vector3(v[2], 1.5, v[3]))
 		await t.quadros(6)
 		await t.foto("vista%d" % int(i))
 	g.hud.visible = true
+
+# quanto cada grupo custa na pior vista
+func _partes(t: Node, j: Player) -> void:
+	for q in [0, 2]:
+		Dados.d.qualidade = q
+		g.aplicar_ajustes()
+		var v: Array = VISTAS[0]
+		_por(j, rota[grafo.get_closest_point(Vector3(v[0], 0, v[1]))], Vector3(v[2], 1.5, v[3]))
+		await t.quadros(4)
+		var tudo := await _desenho(t)
+		print("DIAG q%d total %dk/%d" % [q, tudo.x / 1000, tudo.y])
+		var gr := {"arma": [j.camera]}
+		for o: GeometryInstance3D in raiz.find_children("*", "GeometryInstance3D", true, false):
+			for k: String in mats:
+				if k != "nivel" and o.material_override == mats[k]:
+					var n := k + ("#" if o in internos else "")
+					if not gr.has(n):
+						gr[n] = []
+					gr[n].append(o)
+		for k: String in gr:
+			if k == "arma":
+				j.camera.cull_mask = 1
+			for o: Node3D in gr[k]:
+				if k != "arma":
+					o.visible = false
+			var m := tudo - await _desenho(t)
+			print("DIAG   %s %dk/%d (de %d)" % [k, m.x / 1000, m.y, gr[k].size()])
+			for o: Node3D in gr[k]:
+				o.visible = true
+			j.camera.cull_mask = 0xFFFFF

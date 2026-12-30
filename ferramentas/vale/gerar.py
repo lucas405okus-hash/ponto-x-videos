@@ -43,11 +43,11 @@ LUG = []
 PILHA = {"cont2": [("container3", 0, 0, 0, 0), ("container2", .35, 3.12, .1, .12)], "cont1": [("container2", 0, 0, 0, 0)], "cont1b": [("container4topbottom", 0, 0, 0, 0)], "cont3": [("container3", 0, 0, 0, 0)],
     "caixas": [("cargobox5a", 0, 0, 0, 0), ("cargobox5b", 1.75, 0, .25, .12), ("cargobox3", .1, 1.08, 0, .3)], "caixas2": [("cargobox1_a", 0, 0, 0, 0), ("cargobox3", 1.35, 0, -.2, .2), ("cargobox3", .1, 1.02, .1, -.15)], "caixote": [("cargobox5b", 0, 0, 0, 0), ("smallbox1", .1, 1.08, .3, .4)], "madeira": [("wooden_military_crate_0", 0, 0, 0, 0), ("wooden_military_crate_0", .02, .46, .02, .12), ("wooden_crate_02_0", .95, 0, .1, .5), ("wooden_military_crate_0", .2, .92, 0, -.2)],
     "muro": [("concrete_road_barrier_02_0", -.8, 0, 0, .04), ("concrete_road_barrier_02_0", .82, 0, .05, -.05)], "muro3": [("concrete_road_barrier_0", -1.6, 0, .1, .06), ("concrete_road_barrier_02_0", 0, 0, 0, -.03), ("concrete_road_barrier_0", 1.6, 0, .1, -.08), ("old_tyre_0", 2.8, 0, .2, .5)], "tambores": [("barrel_03_0", 0, 0, 0, 0), ("Barrel_01_0", .7, 0, .15, 1), ("barrel_03_0", .3, 0, .68, 2), ("Barrel_02_0", 1.35, 0, .3, 0)], "gerador": [("portable_generator_0", 0, 0, 0, 0), ("metal_jerrycan_green_0", .8, 0, .2, .4), ("metal_jerrycan_0", 1.0, 0, -.15, 1.2)],
-    "carro": [("covered_car_0", 0, 0, 0, 0)], "transito": [("transitbarrierdirection", -1.25, 0, 0, .05), ("transitbarrierdirection", 1.25, 0, .1, -.07)], "cancela": [("barrier", 0, 0, 0, 0)], "farol": [("floodlight", 0, 0, 0, 0)], "canos": [("largepipe", 0, 0, 0, np.pi / 2), ("largepipe", 0, 0, .9, np.pi / 2), ("largepipe", 0, .76, .45, np.pi / 2)], "reator": [("reactorcylinder", 0, .05, 0, np.pi / 2), ("pellet", -1.3, 0, 0, 0), ("pellet", 1.3, 0, 0, 0)],
+    "carro": [("covered_car_0", 0, 0, 0, 0)], "transito": [("transitbarrierdirection", -1.25, 0, 0, .05), ("transitbarrierdirection", 1.25, 0, .1, -.07)], "cancela": [("barrier", 0, 0, 0, 0)], "farol": [("floodlight", 0, 0, 0, 0)], "canos": [("largepipe", 0, 0, 0, np.pi / 2), ("largepipe", 0, 0, .9, np.pi / 2), ("largepipe", 0, .76, .45, np.pi / 2)], 
     "gas": [("gastriple", 0, 0, 0, 0), ("propane_tank_0", .7, 0, .1, 0)], "elevador": [("cargolift", 0, 0, 0, 0)], "empilhadeira": [("empilhadeira", 0, 0, 0, 0)], "sucata": [("old_tyre_0", 0, 0, 0, 0), ("old_tyre_0", .05, .17, .05, 1), ("metal_trash_can_0", .8, 0, .1, 0)], "sacos": [("cement_bag_0", 0, 0, 0, 0), ("cement_bag_0", .02, .18, .03, .2), ("cement_bag_0", .5, 0, .05, .1), ("pellet", .2, -.02, 0, 0)]}
 lugar(20.8, 8.4, np.pi / 2, ["cont2"]); lugar(26.8, 5.6, .25, ["caixas", "caixas2"]); lugar(8.4, 1.6, 1.45, ["muro", "transito"]); lugar(6.6, 9.4, .15, ["caixas2", "caixas"]); lugar(25.6, -2.2, 1.5, ["muro3", "transito"]); lugar(10.2, -12.4, .4, ["caixote", "madeira"]); lugar(15.8, 8.2, 1.3, ["tambores", "gas"]); lugar(33.0, -3.6, .3, ["cont1b", "cont1"])
 lugar(44.6, -11.6, 1.35, ["cont3", "cont1"]); lugar(40.6, -5.6, 1.45, ["muro3", "muro3"]); lugar(40.8, 1.8, 1.7, ["muro3", "muro3"]); lugar(47.6, 5.4, .4, ["caixas", "caixas2"]); lugar(51.4, 1.8, .15, ["carro", "carro"]); lugar(51.8, -10.6, .8, ["farol"]); lugar(43.0, 6.8, .5, ["gerador", "sacos"]); lugar(41.8, -8.8, 2.2, ["farol"])
-lugar(8.6, -29.6, .35, ["caixas", "caixas2"]); lugar(21.4, -25.4, 1.2, ["muro", "caixote"]); lugar(24.0, -31.6, .9, ["reator", "canos"]); lugar(13.4, 27.6, 1.35, ["caixote", "caixote"]); lugar(5.6, 25.2, 1.5, ["muro", "muro"]); lugar(29.0, 23.4, 1.1, ["caixas2", "madeira"]); lugar(33.8, 11.6, .8, ["muro", "transito"]); lugar(24.4, 11.6, .1, ["canos", "sacos"])
+lugar(8.6, -29.6, .35, ["caixas", "caixas2"]); lugar(21.4, -25.4, 1.2, ["muro", "caixote"]); lugar(24.0, -31.6, .9, ["canos", "caixas"]); lugar(13.4, 27.6, 1.35, ["caixote", "caixote"]); lugar(5.6, 25.2, 1.5, ["muro", "muro"]); lugar(29.0, 23.4, 1.1, ["caixas2", "madeira"]); lugar(33.8, 11.6, .8, ["muro", "transito"]); lugar(24.4, 11.6, .1, ["canos", "sacos"])
 LUG += [(-1.6, 9.7, 1.45, "empilhadeira"), (2.4, -11.6, .1, "gas"), (-3.0, -11.4, .3, "sucata"), (13.6, -30.2, .7, "gerador"), (-13.2, -4.8, .2, "elevador"), (13.6, -4.6, -.1, "sacos"), (3.4, 23.8, .5, "tambores"), (0.2, -23.6, .1, "muro")]
 h0, _ = R.relevo(sem)
 for x, z, a, k in LUG:
@@ -89,9 +89,9 @@ def pedra(nome, x, z, ang, esc, afunda=.22, incl_=None, esmaga=1.0):
     p = p * esc * [1, esmaga, 1] @ G.T; H = np.ptp(p[:, 1]); base = p[p[:, 1] < p[:, 1].min() + H * .35]; y = float(np.min(chao(x + base[:, 0], z + base[:, 2]))) - p[:, 1].min() - H * afunda
     q = p + [x, y, z]; ch = chao(q[:, 0], q[:, 2]); ao = np.clip(.42 + .58 * (q[:, 1] - ch) / .7, .42, 1); pedras.poe("pedra", q, l[2] @ G.T, l[3], l[4], tuple(np.array([1, 1, 1]) * rng.uniform(.88, 1.08)), ao); PEDR.append((x, z, np.ptp(p[:, [0, 2]], 0).max() / 2))
     if abs(x) < HX - 1 and abs(z) < HZ - 1:
-        v_ = q[ConvexHull(q[::3]).vertices * 3] if len(q) > 40 else q; cascos.append(v_.astype(np.float32)); vis = q[q[:, 1] > ch - .1]
-        if len(vis) > 4:
-            hu = ConvexHull(vis[:, [0, 2]]); m = np.ones(GX.shape, bool); e = hu.equations; j0, i0 = idx(vis[:, 0].min() - .5, vis[:, 2].min() - .5); j1, i1 = idx(vis[:, 0].max() + .5, vis[:, 2].max() + .5); s = np.s_[j0:j1 + 1, i0:i1 + 1]; m = np.all(e[:, 0, None, None] * GX[s] + e[:, 1, None, None] * GZ[s] + e[:, 2, None, None] <= .08, 0); obst[s] |= m; topo[s] = np.where(m, np.maximum(topo[s], q[:, 1].max() * .8 + topo[s] * .2), topo[s])
+        v_ = q[ConvexHull(q[::2]).vertices * 2] if len(q) > 40 else q; cascos.append(v_.astype(np.float32)); vis = q[q[:, 1] > ch - .1]
+        if len(vis) > 4 and np.ptp(vis[:, [0, 2]], 0).min() > .15:
+            hu = ConvexHull(vis[:, [0, 2]], qhull_options="QJ"); e = hu.equations; j0, i0 = idx(vis[:, 0].min() - .5, vis[:, 2].min() - .5); j1, i1 = idx(vis[:, 0].max() + .5, vis[:, 2].max() + .5); s = np.s_[j0:j1 + 1, i0:i1 + 1]; m = np.all(e[:, 0, None, None] * GX[s] + e[:, 1, None, None] * GZ[s] + e[:, 2, None, None] <= .08, 0); obst[s] |= m; topo[s] = np.where(m, np.maximum(topo[s], q[:, 1].max() * .8 + topo[s] * .2), topo[s])
 AUT = [(30.6, 8.2, 1.5), (34.6, -10.4, 1.35), (36.8, 15.4, 1.5), (26.6, -20.4, 1.5), (34.2, -26.6, 1.7), (15.4, -23.6, 1.3), (4.6, -23.2, 1.3), (28.8, -27.4, 1.3), (23.2, 27.2, 1.5), (9.6, 23.6, 1.35), (18.2, 20.6, 1.4), (9.2, 30.4, 1.6), (38.6, 21.6, 1.7), (44.8, 13.2, 1.6), (20.4, 15.4, 1.4), (9.4, 15.6, 1.25), (33.4, 27.4, 1.5), (3.2, 31.8, 1.5)]
 for x, z, e in AUT:
     for s in (1, -1): pedra(ROCHAS[int(rng.integers(9))], s * x + rng.uniform(-.7, .7), z + rng.uniform(-.7, .7), rng.uniform(0, 6.28), e * rng.uniform(.92, 1.15))
@@ -149,7 +149,7 @@ def f_arb(x, z): d, _ = R.dist_caminho(x, z); j = idx(x, z); pat = (np.abs(x) < 
 for x, z in espalha(2600, 1.9, -62, 62, -46, 34, f_arb):
     n = ("samambaia", "arbusto0", "arbusto1")[int(rng.choice(3, p=[.62, .16, .22]))]; bota(n, x, float(chao(x, z)) - .04, z, rng.uniform(0, 6.28), rng.uniform(.75, 1.3), rng.uniform(.8, 1.12))
 def f_mato(x, z): d, _ = R.dist_caminho(x, z); j = idx(x, z); pat = 1 - (np.abs(x) < 25.5) * (z > -13.2) * (z < 11.2); g = np.clip((d - 1.5) / 1.6, 0, 1) * (.18 + .82 * pat) * (1 - .75 * (np.hypot(np.abs(x) - 46.5, z + 3) < 6)) * np.clip(.75 + mch(x, z) * 1.1, .25, 1); return (chao(x, z) > R.AGUA + .12) & (decl(x, z) > .74) & (dobs[j] > .1) & (rng.random(len(x)) < g)
-q = 15500; gx_, gz_ = rng.uniform(-60, 60, q * 2), rng.uniform(-44, 33, q * 2); ok = f_mato(gx_, gz_); GR = np.stack([gx_[ok], gz_[ok]], 1)
+q = 23000; gx_, gz_ = rng.uniform(-60, 60, q * 2), rng.uniform(-44, 33, q * 2); ok = f_mato(gx_, gz_); GR = np.stack([gx_[ok], gz_[ok]], 1)
 for x, z in GR: r_ = rng.random(); m_ = float(mch(np.array([x]), np.array([z]))[0]); n = "flor" if r_ > .985 else ("mato2" if r_ > .84 else ("mato1" if r_ > .42 + m_ * .3 else "mato0")); bota(n, x, float(chao(x, z)) - .02, z, rng.uniform(0, 6.28), rng.uniform(.75, 1.3), rng.uniform(.78, 1.12))
 print("PLANTAS", {k: len(v) for k, v in Pl.items()})
 # ---------- cor do terreno, oclusão e sombra assada
@@ -202,12 +202,12 @@ par = [(i, k) for i in range(len(PTS)) for k in range(i + 1, len(PTS)) if np.hyp
 # ---------- grava
 sai = {"alturas": h, "nx": 2 * R.MX + 1, "nz": 2 * R.MZ + 1, "pontos": np.stack([PTS[:, 0], yp, PTS[:, 1]], 1), "ligas": Lg, "agua": R.AGUA}
 # terreno em blocos de 32 m com saia
-bl = 32; q = 0
-for bz in range(0, 2 * R.MZ, bl):
+bl, bl2 = 48, 40; q = 0
+for bz in range(0, 2 * R.MZ, bl2):
     for bx in range(0, 2 * R.MX, bl):
-        sl = np.s_[bz:bz + bl + 1, bx:bx + bl + 1]; n1 = bl + 1; k = np.arange(n1 * n1).reshape(n1, n1); p = np.stack([R.X[sl], h[sl], R.Z[sl]], 2).reshape(-1, 3); nn = nor[sl].reshape(-1, 3); a, b_, c, d = k[:-1, :-1], k[:-1, 1:], k[1:, :-1], k[1:, 1:]; i = np.concatenate([np.stack([a, b_, d], 2).reshape(-1, 3), np.stack([a, d, c], 2).reshape(-1, 3)])
-        cor = w[sl].reshape(-1, 4).clip(0, 1); uv = np.stack([yard[sl].ravel(), ao1[sl].ravel()], 1); P_, N_, C_, U_, I_ = [p], [nn], [cor], [uv], [i]; base = n1 * n1
-        for e in (k[0], k[-1][::-1], k[:, 0][::-1], k[:, -1]): t = p[e] - [0, 1.2, 0]; P_.append(t); N_.append(nn[e]); C_.append(cor[e]); U_.append(uv[e]); a = np.arange(n1 - 1); I_.append(np.concatenate([np.stack([e[:-1], base + a + 1, e[1:]], 1), np.stack([e[:-1], base + a, base + a + 1], 1)])); base += n1
+        sl = np.s_[bz:bz + bl2 + 1, bx:bx + bl + 1]; k = np.arange((bl + 1) * (bl2 + 1)).reshape(bl2 + 1, bl + 1); p = np.stack([R.X[sl], h[sl], R.Z[sl]], 2).reshape(-1, 3); nn = nor[sl].reshape(-1, 3); a, b_, c, d = k[:-1, :-1], k[:-1, 1:], k[1:, :-1], k[1:, 1:]; i = np.concatenate([np.stack([a, b_, d], 2).reshape(-1, 3), np.stack([a, d, c], 2).reshape(-1, 3)])
+        cor = w[sl].reshape(-1, 4).clip(0, 1); uv = np.stack([yard[sl].ravel(), ao1[sl].ravel()], 1); P_, N_, C_, U_, I_ = [p], [nn], [cor], [uv], [i]; base = k.size
+        for e in (k[0], k[-1][::-1], k[:, 0][::-1], k[:, -1]): t = p[e] - [0, 1.2, 0]; P_.append(t); N_.append(nn[e]); C_.append(cor[e]); U_.append(uv[e]); n1 = len(e); a = np.arange(n1 - 1); I_.append(np.concatenate([np.stack([e[:-1], base + a + 1, e[1:]], 1), np.stack([e[:-1], base + a, base + a + 1], 1)])); base += n1
         sai.update({f"terra{q}|p": np.vstack(P_), f"terra{q}|n": np.vstack(N_), f"terra{q}|c": np.vstack(C_), f"terra{q}|uv": np.vstack(U_), f"terra{q}|i": np.vstack(I_)}); q += 1
 sai["blocos"] = q
 # serra ao redor: da borda da grade para fora
@@ -241,11 +241,11 @@ for M in PRED: assa(M)
 for M in PRED:
     for k, l in M.m.items():
         nome = f"{M.nome}{PRED.index(M)}"
-        if k == "obra" and M.nome not in ("laje",): FEITO.setdefault((k + "@" + nome, 0), []).extend(l)
+        if k == "obra" and M.nome in ("laboratorio", "galpao", "bunker", "bomba", "torre"): FEITO.setdefault((k + "@" + nome, 0), []).extend(l)
         elif k.endswith("#dentro"): FEITO.setdefault((k + "@" + nome, 0), []).extend(l)
-        else: quadra(l, k, 34, 30)
-for k, l in sol.m.items(): quadra(l, k, 28, 26)
-for k, l in pedras.m.items(): quadra(l, k, 30, 28)
+        else: quadra(l, k, *((400, 400) if k in ("luz", "vidro", "tela") else (62, 90)))
+for k, l in sol.m.items(): quadra(l, k, *((400, 400) if k in ("luz", "vidro", "tela") else (62, 90) if k == "obra" else (41, 44)))
+for k, l in pedras.m.items(): quadra(l, k, 48, 44)
 for (t, q_), l in FEITO.items():
     b = np.cumsum([0] + [len(x[0]) for x in l]); n = f"m{len(NOM)}"; NOM.append([n, t]); sai.update({f"{n}|{a}": np.concatenate([x[j] for x in l]).astype(np.float32) for j, a in enumerate(("p", "n", "uv", "u2", "c"))}); sai[f"{n}|i"] = np.concatenate([x[5] + b[j] for j, x in enumerate(l)])
 sai["malhas"] = NOM; cx = [c for M in PRED + [sol] for c in M.caixas]
@@ -263,8 +263,8 @@ for k, l in Pl.items():
     if k.startswith(("arvore", "longe")): r_ = int(k[-1]); IMP.append(np.concatenate([l, np.repeat([[r_, LG[r_][0], LG[r_][1], 0]], len(l), 0)], 1))
     if k.startswith("longe"): continue
     if k.startswith(("arvore", "jovem")):
-        d_ = np.maximum(np.maximum(np.abs(l[:, 0]) - 56, 0), np.maximum(np.abs(l[:, 2]) - 40, 0)); grupo(k + "_0", k[:-1] + "0", l[d_ < 12], 26); grupo(k + "_1", k[:-1] + "1", l[d_ < 50], 44)
-    else: grupo(k, "mato" if k.startswith(("mato", "flor")) else "arbusto", l, 15 if k.startswith(("mato", "flor")) else 30)
+        d_ = np.maximum(np.maximum(np.abs(l[:, 0]) - 56, 0), np.maximum(np.abs(l[:, 2]) - 40, 0)); grupo(k + "_0", k[:-1] + "0", l[d_ < 12], 34); grupo(k + "_1", k[:-1] + "1", l[d_ < 40], 60)
+    else: grupo(k, "mato" if k.startswith(("mato", "flor")) else "arbusto", l, 22 if k.startswith(("mato", "flor")) else 44)
 IMP = np.concatenate(IMP); grupo("longe", "longe", IMP[:, :6], 110, IMP[:, 6:]); sai["mm"] = MM; print("MULTIMALHAS", len(MM), "impostores", len(IMP)); sai["bases"] = [[-46.5, float(chao(-46.5, -3)), -3], [46.5, float(chao(46.5, -3)), -3]]; sai["luzes"] = [[*map(float, q_)] for M in PRED for q_, f_ in M.luzes]
 grava(f"{trab}/mapa_{sem}", sai); json.dump([[x, z, a, k] for x, z, a, k in LUG], open(f"{trab}/lugares_{sem}.json", "w"))
 tri = {}; [tri.__setitem__(t.split("@")[0], tri.get(t.split("@")[0], 0) + len(sai[n + "|i"])) for n, t in NOM]; print("MALHAS", len(NOM), tri, "caixas", len(cx), "cascos", len(cascos), "troncos", len(troncos))

@@ -33,11 +33,11 @@ void fragment() {
 	if (1.0 - some < h) { discard; }
 	vec3 n = texture(nor, UV).rgb * 2.0 - 1.0;
 	vec3 w = normalize(lado * n.x + vec3(0.0, n.y + 0.45, 0.0) + dir * max(n.z, 0.15));
-	ALBEDO = t.rgb * tinta * mix(0.55, 1.0, smoothstep(0.0, 0.55, base));
-	ALPHA = t.a * 1.3;
+	ALBEDO = mix(vec3(dot(t.rgb, vec3(0.3, 0.6, 0.1))), t.rgb, 0.8) * vec3(0.92, 0.95, 1.0) * tinta * mix(0.35, 0.8, smoothstep(0.0, 0.55, base));
+	ALPHA = t.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.4;
 	NORMAL = normalize((VIEW_MATRIX * vec4(w, 0.0)).xyz);
-	BACKLIGHT = t.rgb * 0.5;
+	BACKLIGHT = t.rgb * 0.2;
 	ROUGHNESS = 0.9;
 	SPECULAR = 0.15;
 }

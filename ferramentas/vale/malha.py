@@ -75,4 +75,5 @@ def carrega(pasta, prefixo="", mat=None):
         if not f.endswith(".npz") or f == "plantas.npz": continue
         d = np.load(pasta + "/" + f); nome = f[:-4]
         r[nome] = [(mat, d["p"], d["n"], d["uv"], d["i"])] if "p" in d else [(prefixo + str(d[f"m{k}"]), d[f"p{k}"], d[f"n{k}"], d[f"uv{k}"], d[f"i{k}"]) for k in range(int(d["q"]))]
+        r[nome] = [(m, p, n, uv, i[:, ::-1]) for m, p, n, uv, i in r[nome]]   # o Godot desenha a face no sentido horário
     return r

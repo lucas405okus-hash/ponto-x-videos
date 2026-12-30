@@ -35,7 +35,7 @@ void fragment() {
 	float casca = 1.0 - UV2.x;
 	vec3 c = t.rgb * COLOR.rgb * mix(0.55, 1.0, COLOR.a);
 	ALBEDO = c;
-	ALPHA = t.a * (1.0 + clamp(length(VERTEX) * 0.022, 0.0, 0.9));
+	ALPHA = t.a * (1.0 + clamp(length(VERTEX) * 0.009, 0.0, 0.45));
 	ALPHA_SCISSOR_THRESHOLD = 0.42;
 	if (!FRONT_FACING) { NORMAL = -NORMAL; }
 #if NIVEL > 0

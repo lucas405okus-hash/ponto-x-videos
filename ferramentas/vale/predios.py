@@ -3,7 +3,7 @@
 import numpy as np
 from malha import Malha, giro
 REV, PERFIL, CONC, PISO, METAL, XADREZ, ONDA, PORTA = range(8)
-BRANCO, GRAFITE, AMARELO, AZUL, LARANJA, ACO, VERDE = (.93, .95, .96), (.22, .24, .27), (.95, .62, .10), (.16, .36, .62), (.88, .36, .10), (.55, .58, .62), (.36, .46, .38)
+BRANCO, GRAFITE, AMARELO, AZUL, LARANJA, ACO, VERDE = (.82, .84, .85), (.22, .24, .27), (.95, .62, .10), (.16, .36, .62), (.88, .36, .10), (.55, .58, .62), (.36, .46, .38)
 def parede(M, a, b, y0, y1, esp, vaos=(), fora=REV, dentro=PERFIL, cf=(1, 1, 1), cd=(.8, .82, .84), esc=.5, passo=1.4, topo=True):
     # parede de a até b (x, z); o lado de fora fica à direita de quem vai de a para b; vaos = (u0, u1, v0, v1, tipo)
     a, b = np.array([a[0], 0, a[1]], float), np.array([b[0], 0, b[1]], float); L = np.linalg.norm(b - a); u = (b - a) / L; n = np.cross(u, [0, 1, 0]); U = sorted({0, L, *[v[k] for v in vaos for k in (0, 1)]}); V = sorted({y0, y1, *[v[k] for v in vaos for k in (2, 3)]}); up = np.array([0, 1., 0])
