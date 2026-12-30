@@ -27,3 +27,6 @@ Física: camada 1 cenário, 2 personagens, 3 só jogador (valores 1, 2, 4).
 
 ## Testar
 `func testar(t) -> void` no módulo: `await t.partida(modo, dif)` devolve o jogador, `await t.arena(tipo, distancia)` põe jogador e inimigo frente a frente com visão livre, `t.mirar(r)`, `await t.seg(s)`, `await t.quadros(n)`, `t.confere("nome", condicao)`, `await t.foto("nome")`. Confira o que importa para quem joga, não só que o nó existe.
+
+## Mapas
+O modo pode ter `mapa = "nome_do_modulo"`. O módulo tem `func montar() -> Node3D` (devolve a raiz, com WorldEnvironment e luz próprios; é liberada na volta ao lobby), `var rota: Array[Vector3]` e `var grafo: AStar3D` preenchidos por `montar()`, e `var bases := [Vector3, Vector3]` (centro da base de cada time). O reator sai da árvore enquanto o mapa está em uso; `g.mapa` e `g.mapa_no` apontam para o mapa atual (null no reator). `cenario` continua existindo, mas fora da árvore.
