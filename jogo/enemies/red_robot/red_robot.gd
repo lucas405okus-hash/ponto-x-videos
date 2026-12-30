@@ -78,6 +78,18 @@ func _ready() -> void:
 	animate(0.0)
 
 
+func configurar(onda: int, dif: int) -> void:
+	health = 90.0 + 14.0 * onda + 35.0 * dif
+	dano_laser = 14.0 + 7.0 * dif + onda
+	SHOOT_WAIT = maxf(3.4 - 0.6 * dif - 0.12 * onda, 1.4)
+	AIM_TIME = 1.1 - 0.2 * dif
+	velocidade = 1.25 + 0.15 * dif
+
+
+func critico(p: Vector3) -> bool:
+	return to_local(p).y > 1.45
+
+
 func resume_approach() -> void:
 	state = State.APPROACH
 	aim_preparing = AIM_PREPARE_TIME

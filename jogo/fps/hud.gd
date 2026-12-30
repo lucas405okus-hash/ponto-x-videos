@@ -21,9 +21,11 @@ var msg_t := 0.0
 var titulo := ""
 var titulo_t := 0.0
 var botoes := {}
+# desenhos dos módulos: cada um recebe (hud) e usa hud.txt, hud.barra, hud.draw_*
+var camadas: Array[Callable] = []
 
 func _ready() -> void:
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	montar_botoes()
 
@@ -237,6 +239,8 @@ func _draw() -> void:
 		txt(Vector2(c.x, h * 0.28), titulo, 56, Color(1, 1, 1, minf(titulo_t, 1)), HORIZONTAL_ALIGNMENT_CENTER)
 	if Dados.d.fps:
 		txt(Vector2(212, 40), str(Engine.get_frames_per_second()) + " fps", 20, Color(1, 1, 1, 0.7))
+	for f: Callable in camadas:
+		f.call(self)
 	_toques()
 
 func _radar(c: Vector2, r: float) -> void:

@@ -25,7 +25,14 @@ const CORES := [
 	{nome = "Rubro", cor = Color(0.95, 0.25, 0.18), preco = 1200},
 ]
 
+# modos de jogo; um módulo pode somar os seus ("dono" = nome do módulo que cuida das regras)
+var modos := {
+	"operacao": {nome = "Operação Reator", texto = "Avance da entrada até o reator e destrua 5 ondas de robôs.", inicio = Vector3(64.8, -1.0, 78.8), mira = Vector3.ZERO},
+	"sobrevivencia": {nome = "Sobrevivência", texto = "Comece dentro do reator. As ondas não acabam. Até onde você vai?", inicio = Vector3(-2.96, -11.5, 20.2), mira = Vector3(-9, -11, -17)},
+}
+
 var d := {
+	extras = {},
 	creditos = 800, xp = 0, primaria = "fuzil", compradas = ["pistola", "fuzil"], melhorias = {},
 	cor = 0, cores = [0], abates = 0, criticos = 0, ondas = 0, partidas = 0, vitorias = 0, recorde = 0,
 	coletadas = {"abates": 0, "criticos": 0, "ondas": 0},
@@ -41,6 +48,13 @@ func _ready() -> void:
 					d[k] = v[k]
 	if not ARMAS.has(d.primaria):
 		d.primaria = "fuzil"
+
+# espaço salvo de cada módulo
+func extra(mod: String, chave: String, padrao: Variant) -> Variant:
+	return d.extras.get(mod + "." + chave, padrao)
+
+func guardar(mod: String, chave: String, valor: Variant) -> void:
+	d.extras[mod + "." + chave] = valor
 
 func salvar() -> void:
 	var f := FileAccess.open(ARQUIVO, FileAccess.WRITE)

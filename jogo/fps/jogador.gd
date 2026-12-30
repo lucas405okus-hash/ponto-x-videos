@@ -5,6 +5,11 @@ signal morreu
 signal acertou(critico: bool, matou: bool, dano: float, ponto: Vector3)
 signal ferido(direcao: float)
 signal aviso(texto: String)
+signal disparou(arma: String, origem: Vector3, fim: Vector3)
+signal recarregou(arma: String)
+signal trocou(arma: String)
+signal explodiu(ponto: Vector3)
+signal bateu(ponto: Vector3, normal: Vector3, alvo: Object)
 
 const BRACOS: PackedScene = preload("res://fps/recursos/fps_demo_arms.glb")
 const CLARAO: Texture2D = preload("res://fps/recursos/muzzle_flash_fps_1.png")
@@ -262,6 +267,7 @@ func equipar(k: String, ja := false) -> void:
 	sons.tiro.stream = load(a.som)
 	if not ja:
 		sons.troca.play()
+		trocou.emit(k)
 
 func alternar() -> void:
 	if trocando <= 0.0 and ativo:
@@ -281,6 +287,7 @@ func recarregar() -> void:
 	mirando = false
 	anim.play(a.anim + "_reload", 0.1, anim.get_animation(a.anim + "_reload").length / recarga)
 	sons.recarga.play()
+	recarregou.emit(arma)
 
 func curar() -> void:
 	if kits > 0 and vida < 100.0 and curando <= 0.0 and ativo:
@@ -346,6 +353,7 @@ func jogar_granada() -> void:
 	ex.global_position = p
 	ex.scale = Vector3.ONE * 2.6
 	sons.bum.play()
+	explodiu.emit(p)
 	tremor = clampf(1.4 - p.distance_to(global_position) * 0.06, tremor, 1.0)
 	for r in get_tree().get_nodes_in_group("robos"):
 		var dist: float = p.distance_to(r.global_position + Vector3.UP)
@@ -394,7 +402,7 @@ func atirar() -> void:
 			faisca(fim, c.normal)
 			if c.collider.is_in_group("robos"):
 				var robo: Node3D = c.collider
-				var critico: bool = robo.to_local(fim).y > 1.45
+				var critico: bool = robo.critico(fim)
 				var v: float = Dados.dano(arma) * (2.0 if critico else 1.0) * clampf(1.15 - origem.distance_to(fim) * 0.006, 0.6, 1.0)
 				var matou: bool = robo.ferir(v)
 				if not contou:
@@ -403,8 +411,12 @@ func atirar() -> void:
 				acertou.emit(critico, matou, v, fim)
 			elif c.collider is StaticBody3D:
 				furo(fim, c.normal)
+		if not c.is_empty():
+			bateu.emit(fim, c.normal, c.collider)
 		if i < 3:
 			traco(clarao.global_position, fim)
+		if i == 0:
+			disparou.emit(arma, origem, fim)
 	var co := Dados.coice(arma) * (0.7 if mirando else 1.0) * (0.75 if agachado else 1.0)
 	recuo += Vector2(randf_range(-0.35, 0.35), 1.0) * co * 0.011
 	mola = minf(mola + 0.5 * co, 1.6)

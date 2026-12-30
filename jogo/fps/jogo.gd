@@ -9,6 +9,24 @@ const Lobby := preload("res://fps/lobby.gd")
 const TOTAL_ONDAS := 5
 const ENTRADA := Vector3(64.8, -1.0, 78.8)
 
+# sinais para os módulos de res://fps/mods (ver CONTRATO.md)
+signal pronto
+signal lobby_abriu(lobby: Control)
+signal partida_comecou(jogador: Player)
+signal partida_acabou(venceu: bool, resumo: Dictionary)
+signal onda_comecou(n: int)
+signal onda_venceu(n: int)
+signal inimigo_nasceu(r: Node3D)
+signal inimigo_morreu(r: Node3D)
+signal item_pego(tipo: String)
+signal ajustes_mudaram
+
+var mods := {}
+# nome -> {cena: PackedScene, peso: float, desde: int (onda), cobra: int (vagas da onda)}
+var inimigos := {}
+# módulo que cuida das regras do modo atual (null = ondas comuns)
+var regra: Node = null
+
 var estado := "carregando"
 var modo := "operacao"
 var dificuldade := 0
@@ -53,7 +71,7 @@ func _ready() -> void:
 			InputMap.action_add_event(a[0], k)
 	cobre = ColorRect.new()
 	cobre.color = Color(0.02, 0.025, 0.03)
-	cobre.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cobre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	tela.add_child(cobre)
 	dica = Label.new()
 	dica.text = "NÚCLEO ZERO"
@@ -73,6 +91,14 @@ func _ready() -> void:
 	cobre.add_child(barra)
 	ResourceLoader.load_threaded_request("res://level/level.tscn", "", true)
 	Dados.mudou.connect(aplicar_ajustes)
+	inimigos["robo"] = {cena = ROBO, peso = 1.0, desde = 1, cobra = 1}
+	for a in ResourceLoader.list_directory("res://fps/mods/"):
+		if a.ends_with(".gd"):
+			var m: Node = load("res://fps/mods/" + a).new()
+			m.name = a.get_basename()
+			m.set("g", self)
+			mods[a.get_basename()] = m
+			add_child(m)
 
 func _process(dt: float) -> void:
 	match estado:
@@ -112,9 +138,16 @@ func _montar(cena: PackedScene) -> void:
 	_rotas()
 	_vitrine()
 	aplicar_ajustes()
+	pronto.emit()
 	ir_lobby()
-	if "--teste" in OS.get_cmdline_user_args():
+	if testando():
 		add_child(load("res://fps/teste.gd").new())
+
+func testando() -> bool:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--teste"):
+			return true
+	return false
 
 func chao(p: Vector3, acima := 0.5) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(p + Vector3.UP * acima, p + Vector3.DOWN * 6.0, 1)
@@ -248,6 +281,7 @@ func ir_lobby() -> void:
 	lobby.jogar.connect(comecar)
 	tela.add_child(lobby)
 	_revelar()
+	lobby_abriu.emit(lobby)
 
 func _revelar() -> void:
 	tela.move_child(cobre, -1)
@@ -277,11 +311,9 @@ func comecar(m: String, dif: int) -> void:
 	jogador = Player.new()
 	jogador.arma = Dados.d.primaria
 	partida.add_child(jogador)
-	var ini := ENTRADA
-	var mira := Vector3(0, 0, 0)
-	if modo == "sobrevivencia":
-		ini = Vector3(-2.96, -11.5, 20.2)
-		mira = Vector3(-9, -11, -17)
+	var ini: Vector3 = Dados.modos[modo].inicio
+	var mira: Vector3 = Dados.modos[modo].mira
+	regra = mods.get(Dados.modos[modo].get("dono", ""))
 	var c := chao(ini)
 	jogador.global_position = (c.position if not c.is_empty() else ini) + Vector3.UP * 0.1
 	var v := mira - jogador.global_position
@@ -303,6 +335,7 @@ func comecar(m: String, dif: int) -> void:
 	if not DisplayServer.is_touchscreen_available():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_revelar()
+	partida_comecou.emit(jogador)
 
 # caixas e barris do Poly Haven, tratados no Blender e no glTF Transform, servem de cobertura
 func _objetos() -> void:
@@ -353,6 +386,8 @@ func _partida(dt: float) -> void:
 	if not jogador.ativo:
 		return
 	_pegar()
+	if regra:
+		return
 	if a_nascer > 0:
 		nasce_t -= dt
 		if nasce_t <= 0.0 and vivos() < 5:
@@ -364,6 +399,7 @@ func _partida(dt: float) -> void:
 	if onda > 0 and pausa_onda <= 0.0:
 		Dados.d.ondas = int(Dados.d.ondas) + 1
 		pontos += 250 * onda
+		onda_venceu.emit(onda)
 		if modo == "operacao" and onda >= TOTAL_ONDAS:
 			terminar(true)
 			return
@@ -377,8 +413,22 @@ func _partida(dt: float) -> void:
 		a_nascer = 2 + onda + dificuldade
 		nasce_t = 0.0
 		hud.anunciar("Onda %d" % onda)
+		onda_comecou.emit(onda)
 
-func nascer(perto := Vector3.INF) -> void:
+func sortear() -> String:
+	var soma := 0.0
+	for k: String in inimigos:
+		if onda >= int(inimigos[k].desde):
+			soma += float(inimigos[k].peso)
+	var s := randf() * soma
+	for k: String in inimigos:
+		if onda >= int(inimigos[k].desde):
+			s -= float(inimigos[k].peso)
+			if s <= 0.0:
+				return k
+	return "robo"
+
+func nascer(perto := Vector3.INF, tipo := "") -> Node3D:
 	var lugar := perto
 	if lugar == Vector3.INF:
 		var bons: Array[Vector3] = []
@@ -389,7 +439,7 @@ func nascer(perto := Vector3.INF) -> void:
 		if bons.is_empty():
 			bons = rota.duplicate()
 		if bons.is_empty():
-			return
+			return null
 		bons.shuffle()
 		lugar = bons[0]
 		for tent in 20:
@@ -398,24 +448,27 @@ func nascer(perto := Vector3.INF) -> void:
 			if not c.is_empty() and c.normal.y > 0.95 and absf(c.position.y - b.y) < 0.6 and livre(c.position, 1.1):
 				lugar = c.position
 				break
-	a_nascer = maxi(a_nascer - 1, 0)
-	var r: Node3D = ROBO.instantiate()
-	r.health = 90.0 + 14.0 * onda + 35.0 * dificuldade
-	r.dano_laser = 14.0 + 7.0 * dificuldade + onda
-	r.SHOOT_WAIT = maxf(3.4 - 0.6 * dificuldade - 0.12 * onda, 1.4)
-	r.AIM_TIME = 1.1 - 0.2 * dificuldade
-	r.velocidade = 1.25 + 0.15 * dificuldade
+	if tipo == "" or not inimigos.has(tipo):
+		tipo = sortear()
+	a_nascer = maxi(a_nascer - int(inimigos[tipo].cobra), 0)
+	var r: Node3D = inimigos[tipo].cena.instantiate()
+	r.set_meta("tipo", tipo)
+	r.configurar(onda, dificuldade)
 	r.rota = proximo_passo
 	r.add_to_group("robos")
 	var v := jogador.global_position - lugar
 	r.transform = Transform3D(Basis(Vector3.UP, atan2(v.x, v.z)), lugar + Vector3.UP * 0.05)
 	partida.add_child(r)
-	r.exploded.connect(func() -> void: _largar(r.global_position))
+	r.exploded.connect(func() -> void:
+		inimigo_morreu.emit(r)
+		_largar(r.global_position))
 	r.perdido.connect(func(q: Node3D) -> void:
 		q.queue_free()
 		q.remove_from_group("robos")
 		a_nascer += 1)
 	r.cacar(jogador)
+	inimigo_nasceu.emit(r)
+	return r
 
 func _acerto(critico: bool, matou: bool, _v: float, _p: Vector3) -> void:
 	pontos += 10 + (15 if critico else 0)
@@ -463,6 +516,7 @@ func _pegar() -> void:
 					jogador.reservas[k] = mini(int(jogador.reservas[k]) + int(a.pente) * 2, int(a.reserva))
 				hud.avisar("Munição")
 			jogador.sons.troca.play()
+			item_pego.emit(m.get_meta("tipo"))
 			itens.remove_at(i)
 			m.queue_free()
 
@@ -471,14 +525,14 @@ func _janela(titulo: String, linhas: Array, botoes: Array) -> void:
 		janela.queue_free()
 	janela = ColorRect.new()
 	janela.color = Color(0.01, 0.015, 0.02, 0.72)
-	janela.set_anchors_preset(Control.PRESET_FULL_RECT)
+	janela.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	janela.process_mode = Node.PROCESS_MODE_ALWAYS
 	var modelo := Lobby.new()
 	janela.theme = modelo._tema()
 	modelo.free()
 	tela.add_child(janela)
 	var meio := CenterContainer.new()
-	meio.set_anchors_preset(Control.PRESET_FULL_RECT)
+	meio.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	janela.add_child(meio)
 	var p := PanelContainer.new()
 	p.custom_minimum_size.x = 620
@@ -548,6 +602,7 @@ func terminar(venceu: bool) -> void:
 		Dados.d.vitorias = int(Dados.d.vitorias) + 1
 	Dados.d.recorde = maxi(int(Dados.d.recorde), pontos)
 	Dados.salvar()
+	partida_acabou.emit(venceu, {pontos = pontos, abates = abates, criticos = criticos, ondas = onda, tempo = tempo, modo = modo, dificuldade = dificuldade, creditos = cred, xp = xp})
 	var prec := 100 * jogador.acertos / maxi(jogador.tiros, 1)
 	_janela("Reator salvo" if venceu else "Você caiu na onda %d" % maxi(onda, 1), [
 		["Pontos" + (" (novo recorde)" if recorde else ""), pontos], ["Robôs destruídos", abates], ["Pontos fracos", criticos],
@@ -578,6 +633,7 @@ func aplicar_ajustes() -> void:
 		cenario.world_environment.environment.glow_enabled = q > 0
 		var m: AudioStreamPlayer = cenario.get_node("Music")
 		m.volume_db = linear_to_db(maxf(float(Dados.d.musica), 0.0001)) - 8.0
+	ajustes_mudaram.emit()
 
 # se o celular não acompanhar, baixa a resolução 3D sozinho
 func _adaptar(dt: float) -> void:
@@ -585,7 +641,7 @@ func _adaptar(dt: float) -> void:
 	if fps_t < 2.0:
 		return
 	fps_t = 0.0
-	if estado != "partida" or "--teste" in OS.get_cmdline_user_args():
+	if estado != "partida" or testando():
 		return
 	var f := Engine.get_frames_per_second()
 	var j := get_viewport()

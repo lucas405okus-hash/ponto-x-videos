@@ -6,10 +6,6 @@ signal ver(o_que: String, valor: String)
 const FONTE: Font = preload("res://menu/font/PT_Sans-Web-Bold.ttf")
 const LARANJA := Color(1.0, 0.55, 0.16)
 const ESCURO := Color(0.035, 0.045, 0.055, 0.86)
-const MODOS := {
-	"operacao": ["Operação Reator", "Avance da entrada até o reator e destrua 5 ondas de robôs."],
-	"sobrevivencia": ["Sobrevivência", "Comece dentro do reator. As ondas não acabam. Até onde você vai?"],
-}
 const DIFICULDADES := ["Recruta", "Veterano", "Lenda"]
 
 var aba := "jogar"
@@ -18,13 +14,15 @@ var dificuldade := 0
 var olhando := "fuzil"
 var painel: VBoxContainer
 var abas := {}
+var menu: VBoxContainer
+var extras := {}
 var topo_creditos: Label
 var topo_nivel: Label
 var topo_barra: ProgressBar
 var rodape: Label
 
 func _ready() -> void:
-	set_anchors_preset(PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
 	theme = _tema()
 	olhando = Dados.d.primaria
@@ -36,15 +34,9 @@ func _ready() -> void:
 	lista.custom_minimum_size.x = 250
 	lista.add_theme_constant_override("separation", 8)
 	add_child(lista)
+	menu = lista
 	for k: Array in [["jogar", "Jogar"], ["arsenal", "Arsenal"], ["missoes", "Missões"], ["operador", "Operador"], ["ajustes", "Ajustes"], ["creditos", "Créditos"]]:
-		var b := Button.new()
-		b.text = k[1]
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.custom_minimum_size = Vector2(250, 62)
-		b.toggle_mode = true
-		b.pressed.connect(abrir.bind(k[0]))
-		lista.add_child(b)
-		abas[k[0]] = b
+		_item(k[0], k[1])
 	# progresso no topo
 	var t := PanelContainer.new()
 	t.set_anchors_and_offsets_preset(PRESET_TOP_RIGHT)
@@ -105,6 +97,21 @@ func _ready() -> void:
 	add_child(rodape)
 	Dados.mudou.connect(_topo)
 	abrir("jogar")
+
+func _item(chave: String, nome: String) -> void:
+	var b := Button.new()
+	b.text = nome
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size = Vector2(250, 56)
+	b.toggle_mode = true
+	b.pressed.connect(abrir.bind(chave))
+	menu.add_child(b)
+	abas[chave] = b
+
+# um módulo soma a própria aba: desenha(lobby) enche lobby.painel
+func somar_aba(chave: String, nome: String, desenha: Callable) -> void:
+	extras[chave] = desenha
+	_item(chave, nome)
 
 func _caixa(c: Color, m := 14.0) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
@@ -183,7 +190,7 @@ func _topo() -> void:
 	topo_nivel.text = "Nível " + str(Dados.nivel())
 	topo_barra.value = Dados.progresso()
 	topo_creditos.text = str(int(Dados.d.creditos)) + " créditos"
-	rodape.text = "%s  |  %s" % [Dados.ARMAS[Dados.d.primaria].nome, MODOS[modo][0] + ", " + DIFICULDADES[dificuldade]]
+	rodape.text = "%s  |  %s" % [Dados.ARMAS[Dados.d.primaria].nome, Dados.modos[modo].nome + ", " + DIFICULDADES[dificuldade]]
 
 func abrir(qual: String) -> void:
 	aba = qual
@@ -194,14 +201,17 @@ func abrir(qual: String) -> void:
 		c.queue_free()
 	_topo()
 	ver.emit("arma" if qual == "arsenal" else "operador", olhando)
-	call("_aba_" + qual)
+	if extras.has(qual):
+		extras[qual].call(self)
+	else:
+		call("_aba_" + qual)
 
 func _aba_jogar() -> void:
-	for k: String in MODOS:
-		_bot(painel, MODOS[k][0], func() -> void:
+	for k: String in Dados.modos:
+		_bot(painel, Dados.modos[k].nome, func() -> void:
 			modo = k
 			abrir("jogar"), k == modo)
-	_texto(MODOS[modo][1])
+	_texto(Dados.modos[modo].texto)
 	painel.add_child(_rotulo("Dificuldade", 22))
 	var h := _linha()
 	for i in 3:
