@@ -8,13 +8,13 @@ const EXPO := 4.8
 # por qualidade: Leve, Médio, Alto
 const MATO_ATE := [12.0, 20.0, 32.0]
 const MATO_PARTE := [0.45, 0.75, 1.0]
-const ARVORE_0 := [0.0, 13.0, 22.0]
-const JOVEM_0 := [0.0, 9.0, 15.0]
+const ARVORE_0 := [0.0, 13.0, 19.0]
+const JOVEM_0 := [0.0, 8.0, 13.0]
 const ARVORE_1 := [22.0, 38.0, 60.0]
 const JOVEM_1 := [20.0, 36.0, 64.0]
 const ARBUSTO := [18.0, 32.0, 52.0]
-const DETALHE := [0.12, 0.25, 0.55]
-const SOMBRA := [0.0, 34.0, 46.0]
+const DETALHE := [0.05, 0.18, 0.45]
+const SOMBRA := [0.0, 27.0, 44.0]
 const CLIMAS := {
 	"tarde": {ceu = "res://fps/recursos/vale/ceu_tarde.png", sol = Color(1.0, 0.70, 0.43), forca = 3.3, ceu_forca = 1.15, tinta = Vector3(1.12, 0.98, 0.90), beira = Vector3(1.0, 0.62, 0.36), ambiente = 1.7, nevoa = Color(0.72, 0.66, 0.66), densa = 0.0022, espalha = 0.2, cor = 1.08, azimute = 49.7, sombra = 1.0},
 	"manha": {ceu = "res://fps/recursos/vale/ceu_manha.png", sol = Color(0.86, 0.92, 1.0), forca = 1.0, ceu_forca = 1.9, tinta = Vector3(0.98, 1.0, 1.03), beira = Vector3(0.18, 0.2, 0.22), ambiente = 1.5, nevoa = Color(0.66, 0.72, 0.77), densa = 0.0095, espalha = 0.05, cor = 0.94, azimute = 42.4, sombra = 0.35},
@@ -49,6 +49,9 @@ func nivel() -> int:
 func montar() -> Node3D:
 	var t0 := Time.get_ticks_msec()
 	var d: Resource = load(DADOS)
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--clima="):
+			vez = int(a.get_slice("=", 1))
 	if clima == "" or not Dados.extra("vale", "clima", "alternar") in CLIMAS:
 		clima = ["tarde", "manha"][vez % 2]
 		vez += 1
@@ -142,6 +145,7 @@ func _materiais() -> void:
 	mats.vidro = v
 	for k: String in ["mato", "arbusto", "arvore0", "arvore1", "jovem0", "jovem1"]:
 		mats[k] = _folha(q)
+	mats.sombra = _folha(0)
 	mats.mato.set_shader_parameter("encolhe", 1.0)
 	mats.arbusto.set_shader_parameter("encolhe", 1.0)
 	var l := _sombreador("res://fps/mods/vale/longe.gdshader")
@@ -244,6 +248,16 @@ func _plantas(d: Resource) -> void:
 		if not grupos.has(b.tipo):
 			grupos[b.tipo] = []
 		grupos[b.tipo].append(o)
+		# a sombra de perto usa a árvore simples: mesma silhueta por um quarto do preço
+		if b.tipo in ["arvore1", "jovem1"]:
+			var s := MultiMeshInstance3D.new()
+			s.multimesh = m
+			s.material_override = mats.sombra
+			s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+			raiz.add_child(s)
+			if not grupos.has("sombra"):
+				grupos.sombra = []
+			grupos.sombra.append(s)
 
 func _forma(corpo: StaticBody3D, f: Shape3D, t: Transform3D) -> void:
 	var dono := corpo.create_shape_owner(corpo)
@@ -416,9 +430,9 @@ func _qualidade() -> void:
 	for k: String in ["arvore0", "jovem0"]:
 		for o: GeometryInstance3D in grupos.get(k, []):
 			o.visible = q > 0
-	for k: String in ["arvore0", "jovem0"]:
-		for o: GeometryInstance3D in grupos.get(k, []):
-			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q == 2 or (q == 1 and k == "arvore0") else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_faixa("sombra", 0.0, SOMBRA[q] * 0.8, 2.0, 24.0)
+	for o: GeometryInstance3D in grupos.get("sombra", []):
+		o.visible = q > 0
 
 func _faixa(tipo: String, de: float, ate: float, borda: float, raio: float) -> void:
 	mats[tipo].set_shader_parameter("de", de)
@@ -545,11 +559,16 @@ func testar(t) -> void:
 			print("DIAG saiu ", j.global_position)
 	t.confere("nao sai do mapa nem cai", not saiu)
 	var r: Node3D = g.nascer(rota[grafo.get_closest_point(Vector3(-32, 1, -1))], "robo")
-	_por(j, bases[0], Vector3(-32, 1, -1))
+	_por(j, rota[grafo.get_closest_point(Vector3(-10, 1, 3))], Vector3(-32, 1, -1))
 	j.vida = 100.0
 	var p0 := r.global_position
-	await t.seg(4.0)
-	t.confere("robo anda no vale", not r.dead and r.global_position.y > -6.0 and (r.global_position.distance_to(p0) > 0.8 or j.vida < 100.0))
+	for i in 24:
+		await t.seg(0.5)
+		j.vida = 100.0
+		if r.global_position.distance_to(p0) > 2.0:
+			break
+	print("DIAG robo de ", p0, " a ", r.global_position)
+	t.confere("robo anda no vale", not r.dead and r.global_position.y > -6.0 and (r.global_position.distance_to(p0) > 2.0))
 	r.ferir(99999.0)
 	if t.fotos:
 		await _orcamento(t, j)
@@ -574,6 +593,9 @@ func _orcamento(t: Node, j: Player) -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--vistas="):
 			fotos = a.get_slice("=", 1).split_floats(",")
+	if "--tecnicas" in OS.get_cmdline_user_args():
+		await _tecnicas(t, j)
+		return
 	if "--partes" in OS.get_cmdline_user_args():
 		await _partes(t, j)
 		return
@@ -608,7 +630,7 @@ func _partes(t: Node, j: Player) -> void:
 	for q in [0, 2]:
 		Dados.d.qualidade = q
 		g.aplicar_ajustes()
-		var v: Array = VISTAS[0]
+		var v: Array = VISTAS[1]
 		_por(j, rota[grafo.get_closest_point(Vector3(v[0], 0, v[1]))], Vector3(v[2], 1.5, v[3]))
 		await t.quadros(4)
 		var tudo := await _desenho(t)
@@ -632,3 +654,40 @@ func _partes(t: Node, j: Player) -> void:
 			for o: Node3D in gr[k]:
 				o.visible = true
 			j.camera.cull_mask = 0xFFFFF
+
+# antes e depois de cada técnica, na mesma vista, no Alto
+func _tecnicas(t: Node, j: Player) -> void:
+	_por(j, rota[grafo.get_closest_point(Vector3(-30, 0, -23))], Vector3(-8, 1.5, -27))
+	await t.quadros(4)
+	var base := await _desenho(t)
+	print("DIAG tudo ligado %dk/%d" % [base.x / 1000, base.y])
+	var casos := {
+		"sem oclusao": func() -> void: get_viewport().use_occlusion_culling = false,
+		"sem LOD de malha": func() -> void:
+			for o: GeometryInstance3D in pecas + fixas:
+				o.lod_bias = 100.0,
+		"arvores sempre completas": func() -> void:
+			for k: String in ["arvore0", "jovem0"]:
+				_faixa(k, 0.0, 400.0, 3.0, 24.0),
+		"mato sem limite de distancia": func() -> void: _faixa("mato", 0.0, 200.0, 7.0, 21.0),
+		"sombra com a arvore completa": func() -> void:
+			for k: String in ["arvore0", "jovem0"]:
+				for o: GeometryInstance3D in grupos[k]:
+					o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON,
+		"uma chamada por planta": func() -> void: pass,
+	}
+	for k: String in casos:
+		casos[k].call()
+		var m := await _desenho(t)
+		if k == "uma chamada por planta":
+			var n := 0
+			for q: String in grupos:
+				for o: MultiMeshInstance3D in grupos[q]:
+					n += o.multimesh.instance_count
+			print("DIAG plantas em MultiMesh: %d, em %d nos" % [n, grupos.values().map(func(x: Array) -> int: return x.size()).reduce(func(a: int, b: int) -> int: return a + b)])
+		else:
+			print("DIAG %s %dk/%d" % [k, m.x / 1000, m.y])
+		get_viewport().use_occlusion_culling = true
+		for o: GeometryInstance3D in grupos["arvore0"] + grupos["jovem0"]:
+			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_qualidade()

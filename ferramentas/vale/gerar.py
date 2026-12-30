@@ -41,7 +41,7 @@ def lugar(x, z, ang, itens, giro_esp=True):
         dx, dz = rng.uniform(-.5, .5, 2) if giro_esp else (0, 0); LUG.append((s * x + dx, z + dz, (ang if s > 0 else -ang) + rng.uniform(-.10, .10), itens[(0 if s > 0 else 1) % len(itens)] if len(itens) > 1 and rng.random() < .75 else itens[int(rng.integers(len(itens)))]))
 LUG = []
 PILHA = {"cont2": [("container3", 0, 0, 0, 0), ("container2", .35, 3.12, .1, .12)], "cont1": [("container2", 0, 0, 0, 0)], "cont1b": [("container4topbottom", 0, 0, 0, 0)], "cont3": [("container3", 0, 0, 0, 0)],
-    "caixas": [("cargobox5a", 0, 0, 0, 0), ("cargobox5b", 1.75, 0, .25, .12), ("cargobox3", .1, 1.08, 0, .3)], "caixas2": [("cargobox1_a", 0, 0, 0, 0), ("cargobox3", 1.35, 0, -.2, .2), ("cargobox3", .1, 1.02, .1, -.15)], "caixote": [("cargobox5b", 0, 0, 0, 0), ("smallbox1", .1, 1.08, .3, .4)], "madeira": [("wooden_military_crate_0", 0, 0, 0, 0), ("wooden_military_crate_0", .02, .46, .02, .12), ("wooden_crate_02_0", .95, 0, .1, .5), ("wooden_military_crate_0", .2, .92, 0, -.2)],
+    "caixas": [("cargobox5a", 0, 0, 0, 0), ("cargobox5b", 1.75, 0, .25, .12), ("cargobox3", .1, 1.08, 0, .3)], "caixas2": [("cargobox1_a", 0, 0, 0, 0), ("cargobox3", 1.35, 0, -.2, .2), ("cargobox3", .1, 1.02, .1, -.15)], "caixote": [("cargobox5b", 0, 0, 0, 0), ("smallbox1", .1, 1.08, .3, .4)], "madeira": [("cargobox2", 0, 0, 0, 0), ("wooden_crate_02_0", 1.15, 0, .1, .5), ("wooden_crate_02_0", 1.12, .46, .1, .2), ("old_military_crate_0", .1, .9, 0, -.2)],
     "muro": [("concrete_road_barrier_02_0", -.8, 0, 0, .04), ("concrete_road_barrier_02_0", .82, 0, .05, -.05)], "muro3": [("concrete_road_barrier_0", -1.6, 0, .1, .06), ("concrete_road_barrier_02_0", 0, 0, 0, -.03), ("concrete_road_barrier_0", 1.6, 0, .1, -.08), ("old_tyre_0", 2.8, 0, .2, .5)], "tambores": [("barrel_03_0", 0, 0, 0, 0), ("Barrel_01_0", .7, 0, .15, 1), ("barrel_03_0", .3, 0, .68, 2), ("Barrel_02_0", 1.35, 0, .3, 0)], "gerador": [("portable_generator_0", 0, 0, 0, 0), ("metal_jerrycan_green_0", .8, 0, .2, .4), ("metal_jerrycan_0", 1.0, 0, -.15, 1.2)],
     "carro": [("covered_car_0", 0, 0, 0, 0)], "transito": [("transitbarrierdirection", -1.25, 0, 0, .05), ("transitbarrierdirection", 1.25, 0, .1, -.07)], "cancela": [("barrier", 0, 0, 0, 0)], "farol": [("floodlight", 0, 0, 0, 0)], "canos": [("largepipe", 0, 0, 0, np.pi / 2), ("largepipe", 0, 0, .9, np.pi / 2), ("largepipe", 0, .76, .45, np.pi / 2)], 
     "gas": [("gastriple", 0, 0, 0, 0), ("propane_tank_0", .7, 0, .1, 0)], "elevador": [("cargolift", 0, 0, 0, 0)], "empilhadeira": [("empilhadeira", 0, 0, 0, 0)], "sucata": [("old_tyre_0", 0, 0, 0, 0), ("old_tyre_0", .05, .17, .05, 1), ("metal_trash_can_0", .8, 0, .1, 0)], "sacos": [("cement_bag_0", 0, 0, 0, 0), ("cement_bag_0", .02, .18, .03, .2), ("cement_bag_0", .5, 0, .05, .1), ("pellet", .2, -.02, 0, 0)]}
@@ -100,10 +100,10 @@ gz, gx = np.gradient(gaussian_filter(h, 1.0)); dec = np.hypot(gx, gz); feitas = 
 ys, xs = np.where((dec > .85) & (h > R.AGUA - .3)); ordem = rng.permutation(len(ys)); PAREDE = 0
 for k in ordem:
     x, z = xs[k] - R.MX, ys[k] - R.MZ; dj = max(abs(x) - 57, R.JZ0 - z - 3, z - 60, 0)
-    if dj > 20 or (len(feitas) and min((x - a) ** 2 + (z - b) ** 2 for a, b in feitas) < (3.9 if dj < 1 else 5.6) ** 2): continue
+    if dj > 13 or (len(feitas) and min((x - a) ** 2 + (z - b) ** 2 for a, b in feitas) < (3.9 if dj < 1 else 5.6) ** 2): continue
     if abs(x) < 54 and abs(z) < 38 and R.dist_caminho(np.array([x]), np.array([z]))[0][0] < 4.2: continue
     dx, dz = -gx[ys[k], xs[k]], -gz[ys[k], xs[k]]; feitas.append((x, z)); a = np.arctan2(dx, dz); escarpa = -23 < z < -12 and abs(x) < 50
-    if rng.random() < .62: pedra("rock_face_01_0", x, z, a + rng.uniform(-.25, .25), (rng.uniform(.75, .95) if escarpa else rng.uniform(1.2, 2.1)), .16, -.12); PAREDE += 1
+    if rng.random() < (.62 if dj < 1.5 else .3): pedra("rock_face_01_0", x, z, a + rng.uniform(-.25, .25), (rng.uniform(.75, .95) if escarpa else rng.uniform(1.2, 2.1)), .16, -.12); PAREDE += 1
     else: pedra(ROCHAS[int(rng.integers(6))], x, z, rng.uniform(0, 6.28), rng.uniform(1.2, 1.7) if escarpa else rng.uniform(1.6, 2.8), .3)
     if len(feitas) > 210: break
 for k in range(46):  # pedras do rio e da margem

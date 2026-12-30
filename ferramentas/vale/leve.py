@@ -2,7 +2,7 @@
 import sys, json, numpy as np, os
 from malha import carrega
 from pacote import grava
-ent, trab = sys.argv[1:3]; P = carrega(ent); alvo = {"container2": 900, "container3": 800, "container4topbottom": 1000, "container4bare1": 1900, "carro": 9000, "empilhadeira": 1300, "reactorcylinder": 1700, "cargolift": 600, "cargobox3": 850, "cargobox3lid": 250}
+ent, trab = sys.argv[1:3]; P = carrega(ent); alvo = {"container2": 900, "container3": 800, "container4topbottom": 1000, "container4bare1": 1900, "carro": 9000, "empilhadeira": 1300, "reactorcylinder": 1700, "cargolift": 600, "cargobox3": 1450, "cargobox1_a": 1156, "smallbox1": 852, "cargobox3lid": 250}
 if len(sys.argv) == 3:
     d = {}
     for n, l in P.items():
