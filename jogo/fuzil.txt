@@ -1,62 +1,62 @@
 JOGO     0s médias 1112
-JOGO     0s visível 996
-   peça a_acento                               12     24 ->    24
-   peça a_cano                                 78    184 ->   184
-   peça a_coronha                              38    116 ->   116
-   peça a_corpo                                18     24 ->    24
-   peça a_frente                                6     12 ->    12
-   peça a_gatilho                              12     12 ->    12
-   peça a_guarda                               12     24 ->    24
-   peça a_lanterna                             32    104 ->   104
-   peça a_lente                                52    184 ->   184
+JOGO     0s visível 848
+   peça a_acento                               12     20 ->    20
+   peça a_cano                                 78    162 ->   162
+   peça a_coronha                              38     70 ->    70
+   peça a_corpo                                18     32 ->    32
+   peça a_frente                                6     10 ->    10
+   peça a_gatilho                              12     18 ->    18
+   peça a_guarda                               12     18 ->    18
+   peça a_lanterna                             32     88 ->    88
+   peça a_lente                                52    140 ->   140
    peça a_mira                                 12     24 ->    24
    peça a_pente                                12     24 ->    24
    peça a_punho                                 6     12 ->    12
-   peça a_trilho                              126    252 ->   252
-JOGO     0s junto 996
-JOGO    12s UV aproveitamento 0.71
+   peça a_trilho                              126    230 ->   230
+JOGO     0s junto 848
+JOGO    36s UV aproveitamento 0.74
 Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-JOGO    16s assou orm
-JOGO    19s assou cor
-JOGO    24s assou normal
-JOGO    24s cobertura 0.70
-JOGO    34s oclusão
+JOGO    42s assou orm
+JOGO    47s assou cor
+JOGO    55s assou normal
+JOGO    55s cobertura 0.73
+JOGO    67s oclusão
 INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-12:14:18 | INFO: Starting glTF 2.0 export
-12:14:18 | INFO: Extracting primitive: fuzil
-12:14:18 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-12:14:18 | INFO: Primitives created: 1
-12:14:18 | INFO: Finished glTF 2.0 export in 0.008142709732055664 s
+12:23:41 | INFO: Starting glTF 2.0 export
+12:23:41 | INFO: Extracting primitive: fuzil
+12:23:41 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:23:41 | INFO: Primitives created: 1
+12:23:41 | INFO: Finished glTF 2.0 export in 0.011599302291870117 s
 
-JOGO    41s PRONTO fuzil tris 996 vértices 584 MB 0.29
+JOGO    79s PRONTO fuzil tris 848 vértices 624 MB 0.27
 JOGO     0s médias 1100
-JOGO     0s visível 984
-   peça a_acento                               12     24 ->    24
-   peça a_cano                                 78    184 ->   184
-   peça a_coronha                              38    116 ->   116
-   peça a_corpo                                18     24 ->    24
-   peça a_frente                                6     12 ->    12
-   peça a_gatilho                              12     12 ->    12
-   peça a_guarda                               12     24 ->    24
-   peça a_lanterna                             32    104 ->   104
-   peça a_lente                                52    184 ->   184
+JOGO     0s visível 836
+   peça a_acento                               12     20 ->    20
+   peça a_cano                                 78    162 ->   162
+   peça a_coronha                              38     70 ->    70
+   peça a_corpo                                18     32 ->    32
+   peça a_frente                                6     10 ->    10
+   peça a_gatilho                              12     16 ->    16
+   peça a_guarda                               12     20 ->    20
+   peça a_lanterna                             32     88 ->    88
+   peça a_lente                                52    140 ->   140
    peça a_mira                                 12     24 ->    24
    peça a_pente                                 6     12 ->    12
    peça a_punho                                 6     12 ->    12
-   peça a_trilho                              126    252 ->   252
-JOGO     0s junto 984
-JOGO    18s UV aproveitamento 0.75
-JOGO    21s assou orm
-JOGO    25s assou cor
-JOGO    29s assou normal
-JOGO    29s cobertura 0.74
-JOGO    39s oclusão
-12:15:05 | INFO: Starting glTF 2.0 export
-12:15:05 | INFO: Extracting primitive: fuzil_pesado
-12:15:05 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-12:15:05 | INFO: Primitives created: 1
-12:15:05 | INFO: Finished glTF 2.0 export in 0.007939815521240234 s
+   peça a_trilho                              126    230 ->   230
+JOGO     0s junto 836
+JOGO    49s UV aproveitamento 0.74
+JOGO    55s assou orm
+JOGO    61s assou cor
+JOGO    68s assou normal
+JOGO    68s cobertura 0.73
+JOGO    80s oclusão
+12:25:14 | INFO: Starting glTF 2.0 export
+12:25:14 | INFO: Extracting primitive: fuzil_pesado
+12:25:14 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:25:14 | INFO: Primitives created: 1
+12:25:14 | INFO: Finished glTF 2.0 export in 0.011770486831665039 s
 
-JOGO    47s PRONTO fuzil_pesado tris 984 vértices 576 MB 0.29
+JOGO    92s PRONTO fuzil_pesado tris 836 vértices 616 MB 0.28
 
 Blender quit

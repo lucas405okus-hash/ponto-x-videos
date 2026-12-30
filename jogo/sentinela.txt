@@ -68,122 +68,126 @@ JOGO     5s montado
    item sentinela_reator None 12 ['BEVEL', 'ARMATURE']
    item sentinela_reator2 None 24 ['BEVEL', 'ARMATURE']
 JOGO     5s médias 147786
-JOGO     9s visível 100334
+JOGO    14s visível 99276
+WARN (bke.modifier): source/blender/blenkernel/intern/modifier.cc:425 BKE_modifier_set_error: Object: "J_sentinela_lente1", Modifier: "d", Modifier requires more than 3 input faces
+WARN (bke.modifier): source/blender/blenkernel/intern/modifier.cc:425 BKE_modifier_set_error: Object: "J_sentinela_lente1", Modifier: "d", Modifier requires more than 3 input faces
+WARN (bke.modifier): source/blender/blenkernel/intern/modifier.cc:425 BKE_modifier_set_error: Object: "J_sentinela_lente2", Modifier: "d", Modifier requires more than 3 input faces
+WARN (bke.modifier): source/blender/blenkernel/intern/modifier.cc:425 BKE_modifier_set_error: Object: "J_sentinela_lente2", Modifier: "d", Modifier requires more than 3 input faces
    peça sentinela                           21377    904 ->   904
-   peça sentinela_fibra                     15695  27098 ->  2442
-   peça sentinela_cranio                     2081   3248 ->   474
-   peça sentinela_fronte                     1033   2066 ->   215
-   peça sentinela_crista1                     131    262 ->    48
+   peça sentinela_fibra                     15695  27292 ->  2518
+   peça sentinela_cranio                     2081   3248 ->   486
+   peça sentinela_fronte                     1033   2066 ->   221
+   peça sentinela_crista1                     131    262 ->    49
    peça sentinela_crista-1                    131    262 ->    48
-   peça sentinela_topo                       1033   2066 ->   283
-   peça sentinela_face                        667   1282 ->   160
-   peça sentinela_aro0                         26     92 ->    76
-   peça sentinela_lente0                       26     92 ->    50
-   peça sentinela_aro1                         26     92 ->    40
-   peça sentinela_lente1                       26     92 ->    26
-   peça sentinela_aro2                         26     92 ->    40
-   peça sentinela_lente2                       26     92 ->    26
-   peça sentinela_mascara                     737   1474 ->   176
-   peça sentinela_grelha10                     40     80 ->    20
-   peça sentinela_grelha-10                    40     80 ->    20
+   peça sentinela_topo                       1033   2066 ->   290
+   peça sentinela_face                        667    614 ->   109
+   peça sentinela_aro0                         26     62 ->    57
+   peça sentinela_lente0                       26     22 ->    22
+   peça sentinela_aro1                         26     50 ->    28
+   peça sentinela_lente1                       26     22 ->    22
+   peça sentinela_aro2                         26     66 ->    32
+   peça sentinela_lente2                       26     22 ->    22
+   peça sentinela_mascara                     737   1452 ->   177
+   peça sentinela_grelha10                     40     80 ->    21
+   peça sentinela_grelha-10                    40     80 ->    21
    peça sentinela_grelha11                     40     80 ->    21
    peça sentinela_grelha-11                    40     80 ->    20
    peça sentinela_grelha12                     40     80 ->    21
    peça sentinela_grelha-12                    40     80 ->    21
-   peça sentinela_ouvido1                      58    104 ->   104
-   peça sentinela_ledc1                        26     92 ->    24
-   peça sentinela_pistao10.028                 52    184 ->   110
-   peça sentinela_pistao1-0.004                52    184 ->   110
-   peça sentinela_ouvido-1                     58    104 ->   104
-   peça sentinela_ledc-1                       26     92 ->    24
-   peça sentinela_pistao-10.028                52    184 ->   110
-   peça sentinela_pistao-1-0.004               52    184 ->   110
-   peça sentinela_peito                      2650   5300 ->   729
-   peça sentinela_dorso                      1388   2692 ->   597
-   peça sentinela_abd0                        308    616 ->   220
-   peça sentinela_abd1                        310    620 ->   210
-   peça sentinela_abd2                        204    408 ->   160
-   peça sentinela_bacia                       568   1136 ->   389
-   peça sentinela_gola                        562   1124 ->   206
-   peça sentinela_ombro_l                     341    682 ->   265
-   peça sentinela_biceps_l                    377    754 ->   282
-   peça sentinela_antebraco_l                 529   1058 ->   364
-   peça sentinela_punho_l                     256    512 ->   115
-   peça sentinela_coxa_l                      377    754 ->   425
-   peça sentinela_coxa2_l                     149    298 ->   188
-   peça sentinela_joelho_l                    236    472 ->   241
-   peça sentinela_canela_l                    507   1014 ->   570
-   peça sentinela_ombro_r                     341    682 ->   265
-   peça sentinela_biceps_r                    377    754 ->   282
-   peça sentinela_antebraco_r                 529   1058 ->   364
-   peça sentinela_punho_r                     255    510 ->   115
-   peça sentinela_coxa_r                      377    754 ->   426
-   peça sentinela_coxa2_r                     149    298 ->   188
-   peça sentinela_joelho_r                    236    472 ->   241
-   peça sentinela_canela_r                    507   1014 ->   570
+   peça sentinela_ouvido1                      58    122 ->   122
+   peça sentinela_ledc1                        26     70 ->    19
+   peça sentinela_pistao10.028                 52    128 ->    90
+   peça sentinela_pistao1-0.004                52    144 ->   102
+   peça sentinela_ouvido-1                     58    172 ->   172
+   peça sentinela_ledc-1                       26     70 ->    20
+   peça sentinela_pistao-10.028                52    128 ->    91
+   peça sentinela_pistao-1-0.004               52    148 ->   104
+   peça sentinela_peito                      2650   5300 ->   747
+   peça sentinela_dorso                      1388   2692 ->   612
+   peça sentinela_abd0                        308    616 ->   224
+   peça sentinela_abd1                        310    620 ->   215
+   peça sentinela_abd2                        204    408 ->   163
+   peça sentinela_bacia                       568   1136 ->   399
+   peça sentinela_gola                        562   1124 ->   211
+   peça sentinela_ombro_l                     341    682 ->   271
+   peça sentinela_biceps_l                    377    754 ->   288
+   peça sentinela_antebraco_l                 529   1058 ->   374
+   peça sentinela_punho_l                     256    512 ->   118
+   peça sentinela_coxa_l                      377    754 ->   436
+   peça sentinela_coxa2_l                     149    298 ->   194
+   peça sentinela_joelho_l                    236    472 ->   219
+   peça sentinela_canela_l                    507   1014 ->   582
+   peça sentinela_ombro_r                     341    682 ->   270
+   peça sentinela_biceps_r                    377    754 ->   288
+   peça sentinela_antebraco_r                 529   1058 ->   374
+   peça sentinela_punho_r                     255    510 ->   117
+   peça sentinela_coxa_r                      377    754 ->   435
+   peça sentinela_coxa2_r                     149    298 ->   194
+   peça sentinela_joelho_r                    236    472 ->   220
+   peça sentinela_canela_r                    507   1014 ->   582
    peça sentinela_pes                        5110  10220 ->  1000
    peça sentinela_maos                      12737  25474 ->  1900
    peça sentinela_nucleo                       52    184 ->   184
-   peça sentinela_nucleo2                      26     92 ->    76
-   peça sentinela_tubo1                        52    184 ->   184
+   peça sentinela_nucleo2                      26     70 ->    60
+   peça sentinela_tubo1                        52    142 ->   142
    peça sentinela_grade1                       30     60 ->    60
-   peça sentinela_tubo-1                       52    184 ->   184
+   peça sentinela_tubo-1                       52    142 ->   142
    peça sentinela_grade-1                      30     60 ->    60
-   peça sentinela_reator                       12     24 ->    24
+   peça sentinela_reator                       12     22 ->    22
    peça sentinela_reator2                      24     48 ->    48
-JOGO    10s junto 16959
-JOGO    27s UV aproveitamento 0.51
+JOGO    15s junto 16981
+JOGO    36s UV aproveitamento 0.51
 Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-JOGO    51s assou orm
-JOGO    75s assou cor
-JOGO   100s assou normal
-JOGO   102s assou luz
-JOGO   102s cobertura 0.50
-JOGO   114s oclusão
-Info: 1432 vertex weights limited
+JOGO    60s assou orm
+JOGO    84s assou cor
+JOGO   110s assou normal
+JOGO   113s assou luz
+JOGO   113s cobertura 0.50
+JOGO   124s oclusão
+Info: 1447 vertex weights limited
    sem peso: 0
 INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-12:15:44 | INFO: Starting glTF 2.0 export
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:44 | INFO: Extracting primitive: sentinela
-12:15:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-12:15:44 | INFO: Primitives created: 1
-12:15:44 | INFO: Finished glTF 2.0 export in 0.08990764617919922 s
+12:24:34 | INFO: Starting glTF 2.0 export
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:34 | INFO: Extracting primitive: sentinela
+12:24:34 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:24:34 | INFO: Primitives created: 1
+12:24:34 | INFO: Finished glTF 2.0 export in 0.09359478950500488 s
 
-JOGO   125s PRONTO sentinela tris 16959 vértices 10045 MB 1.90
+JOGO   136s PRONTO sentinela tris 16981 vértices 10296 MB 1.87
 
 Blender quit

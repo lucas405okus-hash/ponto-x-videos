@@ -1,6 +1,6 @@
 Info: Applied modifier was not first, result may not be as expected
 PESSOA marreta 53514 altura 2.01
-JOGO     7s montado
+JOGO     3s montado
    pele aspereza False 0.46000000834465027
    pele aspereza False 0.46000000834465027
    pele aspereza False 0.46000000834465027
@@ -34,8 +34,6 @@ JOGO     7s montado
    item marreta_cinto10.1 None 18 ['BEVEL', 'ARMATURE']
    item marreta_cinto-10.11 None 18 ['BEVEL', 'ARMATURE']
    item marreta_coldre None 18 ['BEVEL', 'ARMATURE']
-   item marreta_cinta0 None 17 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
-   item marreta_cinta1 None 9 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
    item marreta_cargo1 None 252 ['BEVEL', 'ARMATURE']
    item marreta_cargo-1 None 252 ['BEVEL', 'ARMATURE']
    item marreta_divisa None 126 ['BEVEL', 'ARMATURE']
@@ -57,99 +55,97 @@ JOGO     7s montado
    item marreta_fone-1 None 58 ['BEVEL', 'ARMATURE']
    item marreta_mic None 52 ['BEVEL', 'ARMATURE']
    item marreta_arco None 40 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
-JOGO     7s médias 139364
-JOGO    11s visível 120552
+JOGO     4s médias 139058
+JOGO    10s visível 118654
    peça marreta                             17056  21836 ->  3599
    peça marreta.low-poly                       86    172 ->   172
-   peça marreta_camisa                      10044  16566 ->  1249
-   peça marreta_calca                        5192  10366 ->  1395
+   peça marreta_camisa                      10044  16986 ->  1364
+   peça marreta_calca                        5125  10246 ->  1478
    peça marreta_luvas                       13368  26736 ->  1900
-   peça marreta_botas                       12102  24056 ->   900
-   peça marreta_cano                          368    736 ->   220
-   peça marreta_colete                       3960   5436 ->   707
-   peça marreta_placa_frente                  468    924 ->   684
-   peça marreta_placa_costas                  468    826 ->   630
-   peça marreta_carregador0                   258    482 ->   171
-   peça marreta_carregador1                   258    512 ->   182
-   peça marreta_carregador2                   258    466 ->   167
-   peça marreta_bolso1                         18     36 ->    36
-   peça marreta_bolso-1                        18     36 ->    36
-   peça marreta_radio                          58    196 ->   122
+   peça marreta_botas                       12102  24126 ->   898
+   peça marreta_cano                          368    736 ->   238
+   peça marreta_colete                       3960   5540 ->   766
+   peça marreta_placa_frente                  468    496 ->   496
+   peça marreta_placa_costas                  468    390 ->   390
+   peça marreta_carregador0                   258    206 ->   117
+   peça marreta_carregador1                   258    296 ->   149
+   peça marreta_carregador2                   258    196 ->   114
+   peça marreta_bolso1                         18     28 ->    28
+   peça marreta_bolso-1                        18     28 ->    28
+   peça marreta_radio                          58    152 ->   131
    peça marreta_emblema                         6     12 ->    12
-   peça marreta_mochila                       882   1614 ->   848
-   peça marreta_cilindro1                      52    184 ->   184
-   peça marreta_cilindro-1                     52    184 ->   184
-   peça marreta_cinto                         376    752 ->   233
-   peça marreta_fivela                         12     24 ->    24
-   peça marreta_cinto1-0.1                     18     36 ->    36
-   peça marreta_cinto10.1                      18     36 ->    36
-   peça marreta_cinto-10.11                    18     36 ->    36
-   peça marreta_coldre                         18     36 ->    36
-   peça marreta_cinta0                         57    114 ->    35
-   peça marreta_cinta1                         29     58 ->    32
-   peça marreta_cargo1                        252    502 ->   262
-   peça marreta_cargo-1                       252    502 ->   264
-   peça marreta_divisa                        126    252 ->    64
-   peça marreta_joelho_l                      150    300 ->   124
-   peça marreta_joelho2_l                      47     94 ->    37
-   peça marreta_cotovelo_l                    118    236 ->    73
-   peça marreta_joelho_r                      150    300 ->   125
-   peça marreta_joelho2_r                      47     94 ->    37
-   peça marreta_cotovelo_r                    118    236 ->    74
-   peça marreta_ombro_l                       355    710 ->   204
-   peça marreta_ombro_r                       355    710 ->   204
-   peça marreta_coxa_l                        215    430 ->   216
-   peça marreta_canela_l                      176    352 ->   180
-   peça marreta_braco_l                       443    886 ->   243
-   peça marreta_coxa_r                        215    430 ->   216
-   peça marreta_canela_r                      176    352 ->   180
-   peça marreta_braco_r                       443    886 ->   243
-   peça marreta_fone1                          58    196 ->   126
-   peça marreta_fone-1                         58    196 ->   126
-   peça marreta_mic                            52    184 ->    30
-   peça marreta_arco                          118    236 ->    64
-JOGO    13s junto 16958
-JOGO    34s UV aproveitamento 0.54
+   peça marreta_mochila                       882   1652 ->   920
+   peça marreta_cilindro1                      52    148 ->   148
+   peça marreta_cilindro-1                     52    152 ->   152
+   peça marreta_cinto                         376    752 ->   251
+   peça marreta_fivela                         12     14 ->    14
+   peça marreta_cinto1-0.1                     18     24 ->    24
+   peça marreta_cinto10.1                      18     30 ->    30
+   peça marreta_cinto-10.11                    18     32 ->    32
+   peça marreta_coldre                         18     34 ->    34
+   peça marreta_cargo1                        252    384 ->   248
+   peça marreta_cargo-1                       252    298 ->   220
+   peça marreta_divisa                        126    216 ->    61
+   peça marreta_joelho_l                      150    300 ->   220
+   peça marreta_joelho2_l                      47     94 ->    94
+   peça marreta_cotovelo_l                    118    236 ->    79
+   peça marreta_joelho_r                      150    300 ->   220
+   peça marreta_joelho2_r                      47     94 ->    94
+   peça marreta_cotovelo_r                    118    236 ->    79
+   peça marreta_ombro_l                       355    710 ->   219
+   peça marreta_ombro_r                       355    710 ->   219
+   peça marreta_coxa_l                        215    430 ->   234
+   peça marreta_canela_l                      176    352 ->   194
+   peça marreta_braco_l                       443    886 ->   262
+   peça marreta_coxa_r                        215    430 ->   234
+   peça marreta_canela_r                      176    352 ->   194
+   peça marreta_braco_r                       443    886 ->   262
+   peça marreta_fone1                          58    172 ->   126
+   peça marreta_fone-1                         58    172 ->   126
+   peça marreta_mic                            52    140 ->    31
+   peça marreta_arco                          118    236 ->    70
+JOGO    10s junto 16971
+JOGO    31s UV aproveitamento 0.55
 Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-JOGO    60s assou orm
-JOGO    86s assou cor
-JOGO   114s assou normal
-JOGO   114s cobertura 0.54
-   pintura marreta.eyebrow007 121.5764389038086
-   pintura marreta.eyelashes02 278.89190673828125
-JOGO   133s oclusão
-Info: 943 vertex weights limited
+JOGO    44s assou orm
+JOGO    58s assou cor
+JOGO    72s assou normal
+JOGO    72s cobertura 0.55
+   pintura marreta.eyebrow007 129.61541748046875
+   pintura marreta.eyelashes02 309.8477478027344
+JOGO    83s oclusão
+Info: 983 vertex weights limited
    sem peso: 0
 INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-12:16:12 | INFO: Starting glTF 2.0 export
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:12 | INFO: Extracting primitive: marreta
-12:16:12 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-12:16:12 | INFO: Primitives created: 1
-12:16:12 | INFO: Finished glTF 2.0 export in 0.10535192489624023 s
+12:23:35 | INFO: Starting glTF 2.0 export
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | INFO: Extracting primitive: marreta
+12:23:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:23:35 | INFO: Primitives created: 1
+12:23:35 | INFO: Finished glTF 2.0 export in 0.052959442138671875 s
 
-JOGO   147s PRONTO marreta tris 16958 vértices 9698 MB 1.75
+JOGO    90s PRONTO marreta tris 16971 vértices 10068 MB 1.73
 
 Blender quit

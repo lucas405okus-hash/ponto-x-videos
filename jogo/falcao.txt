@@ -1,6 +1,6 @@
 Info: Applied modifier was not first, result may not be as expected
 PESSOA falcao 53514 altura 1.85
-JOGO     6s montado
+JOGO     4s montado
    pele aspereza False 0.46000000834465027
    pele aspereza False 0.46000000834465027
    pele aspereza False 0.46000000834465027
@@ -33,8 +33,6 @@ JOGO     6s montado
    item falcao_cinto10.1 None 18 ['BEVEL', 'ARMATURE']
    item falcao_cinto-10.11 None 18 ['BEVEL', 'ARMATURE']
    item falcao_coldre None 18 ['BEVEL', 'ARMATURE']
-   item falcao_cinta0 None 19 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
-   item falcao_cinta1 None 11 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
    item falcao_cargo1 None 252 ['BEVEL', 'ARMATURE']
    item falcao_cargo-1 None 252 ['BEVEL', 'ARMATURE']
    item falcao_divisa None 126 ['BEVEL', 'ARMATURE']
@@ -61,114 +59,112 @@ JOGO     6s montado
    item falcao_aro_cima None 141 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
    item falcao_aro_baixo None 141 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
    item falcao_elastico None 177 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
-JOGO     6s médias 139082
-JOGO    10s visível 125756
+JOGO     4s médias 138792
+JOGO    10s visível 122994
    peça falcao                              16950  25122 ->  2400
    peça falcao.low-poly                        86    172 ->   172
-   peça falcao_camisa                       10168  18094 ->  1643
-   peça falcao_calca                         5172  10326 ->  1790
+   peça falcao_camisa                       10168  18182 ->  1893
+   peça falcao_calca                         5127  10250 ->  2023
    peça falcao_luvas                        13362  26724 ->  1899
    peça falcao_botas                        10512  20926 ->   900
-   peça falcao_cano                           400    800 ->   348
-   peça falcao_colete                        4090   6210 ->   933
-   peça falcao_placa_frente                   468    932 ->   804
-   peça falcao_placa_costas                   468    932 ->   796
-   peça falcao_carregador0                    258    438 ->   234
-   peça falcao_carregador1                    258    508 ->   264
-   peça falcao_carregador2                    258    422 ->   226
-   peça falcao_bolso1                          18     36 ->    36
-   peça falcao_bolso-1                         18     36 ->    36
-   peça falcao_radio                           58    196 ->   178
+   peça falcao_cano                           400    800 ->   398
+   peça falcao_colete                        4090   6318 ->  1082
+   peça falcao_placa_frente                   468    500 ->   500
+   peça falcao_placa_costas                   468    548 ->   548
+   peça falcao_carregador0                    258    168 ->   168
+   peça falcao_carregador1                    258    266 ->   220
+   peça falcao_carregador2                    258    136 ->   136
+   peça falcao_bolso1                          18     28 ->    28
+   peça falcao_bolso-1                         18     26 ->    26
+   peça falcao_radio                           58    152 ->   152
    peça falcao_emblema                          6     12 ->    12
-   peça falcao_tras1                           18     36 ->    36
-   peça falcao_tras-1                          18     36 ->    36
-   peça falcao_cinto                          388    756 ->   308
-   peça falcao_fivela                          12     24 ->    24
-   peça falcao_cinto1-0.1                      18     36 ->    36
-   peça falcao_cinto10.1                       18     36 ->    36
-   peça falcao_cinto-10.11                     18     36 ->    36
-   peça falcao_coldre                          18     36 ->    36
-   peça falcao_cinta0                          63    118 ->    43
-   peça falcao_cinta1                          37     74 ->    42
-   peça falcao_cargo1                         252    502 ->   392
-   peça falcao_cargo-1                        252    502 ->   382
-   peça falcao_divisa                         126    252 ->    94
-   peça falcao_joelho_l                       147    294 ->   164
-   peça falcao_joelho2_l                       51    102 ->    55
-   peça falcao_cotovelo_l                     117    234 ->    87
-   peça falcao_joelho_r                       147    294 ->   164
-   peça falcao_joelho2_r                       51    102 ->    55
-   peça falcao_cotovelo_r                     117    234 ->    86
-   peça falcao_ombro_l                        356    712 ->   254
-   peça falcao_ombro_r                        356    712 ->   254
-   peça falcao_capacete                      2113   4318 ->   449
-   peça falcao_aba                            480    960 ->   143
-   peça falcao_nervura-1                       61    122 ->    32
-   peça falcao_nervura1                        61    122 ->    31
-   peça falcao_suporte                         12     24 ->    24
-   peça falcao_trilho1                         42     84 ->    84
-   peça falcao_trilho-1                        42     84 ->    84
+   peça falcao_tras1                           18     30 ->    30
+   peça falcao_tras-1                          18     28 ->    28
+   peça falcao_cinto                          388    776 ->   362
+   peça falcao_fivela                          12     14 ->    14
+   peça falcao_cinto1-0.1                      18     26 ->    26
+   peça falcao_cinto10.1                       18     32 ->    32
+   peça falcao_cinto-10.11                     18     32 ->    32
+   peça falcao_coldre                          18     34 ->    34
+   peça falcao_cargo1                         252    382 ->   382
+   peça falcao_cargo-1                        252    276 ->   276
+   peça falcao_divisa                         126     96 ->    53
+   peça falcao_joelho_l                       147    294 ->   220
+   peça falcao_joelho2_l                       51    102 ->   102
+   peça falcao_cotovelo_l                     117    234 ->    99
+   peça falcao_joelho_r                       147    294 ->   220
+   peça falcao_joelho2_r                       51    102 ->   102
+   peça falcao_cotovelo_r                     117    234 ->    99
+   peça falcao_ombro_l                        356    712 ->   291
+   peça falcao_ombro_r                        356    712 ->   291
+   peça falcao_capacete                      2113   4318 ->   517
+   peça falcao_aba                            480    882 ->   154
+   peça falcao_nervura-1                       61    104 ->    33
+   peça falcao_nervura1                        61    122 ->    37
+   peça falcao_suporte                         12     22 ->    22
+   peça falcao_trilho1                         42     72 ->    72
+   peça falcao_trilho-1                        42     72 ->    72
    peça falcao_bateria                          6     12 ->    12
-   peça falcao_fone1                           58    196 ->   182
-   peça falcao_fone-1                          58    196 ->   182
-   peça falcao_mic                             52    184 ->    42
-   peça falcao_lente                          437    874 ->   117
-   peça falcao_aro_cima                       241    482 ->    76
-   peça falcao_aro_baixo                      241    482 ->    77
-   peça falcao_elastico                       301    602 ->   140
-JOGO    11s junto 16961
-JOGO    26s UV aproveitamento 0.53
+   peça falcao_fone1                           58    162 ->   162
+   peça falcao_fone-1                          58    168 ->   168
+   peça falcao_mic                             52    140 ->    49
+   peça falcao_lente                          437    788 ->   127
+   peça falcao_aro_cima                       241    448 ->    83
+   peça falcao_aro_baixo                      241    482 ->    88
+   peça falcao_elastico                       301    462 ->   136
+JOGO    10s junto 16982
+JOGO    23s UV aproveitamento 0.55
 Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-JOGO    61s assou orm
-JOGO    97s assou cor
-JOGO   134s assou normal
-JOGO   135s cobertura 0.53
-   pintura falcao.eyebrow005 284.5115051269531
-   pintura falcao.eyelashes02 340.2773742675781
-JOGO   154s oclusão
-Info: 1009 vertex weights limited
+JOGO    39s assou orm
+JOGO    55s assou cor
+JOGO    72s assou normal
+JOGO    72s cobertura 0.55
+   pintura falcao.eyebrow005 320.1161804199219
+   pintura falcao.eyelashes02 388.7792053222656
+JOGO    83s oclusão
+Info: 1115 vertex weights limited
    sem peso: 0
 INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-12:16:31 | INFO: Starting glTF 2.0 export
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:16:31 | INFO: Extracting primitive: falcao
-12:16:31 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-12:16:31 | INFO: Primitives created: 1
-12:16:31 | INFO: Finished glTF 2.0 export in 0.09550118446350098 s
+12:23:35 | INFO: Starting glTF 2.0 export
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:23:35 | INFO: Extracting primitive: falcao
+12:23:35 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:23:35 | INFO: Primitives created: 1
+12:23:35 | INFO: Finished glTF 2.0 export in 0.06108260154724121 s
 
-JOGO   172s PRONTO falcao tris 16961 vértices 9854 MB 1.84
+JOGO    92s PRONTO falcao tris 16982 vértices 10401 MB 1.83
 
 Blender quit

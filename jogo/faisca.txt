@@ -35,8 +35,6 @@ JOGO     5s montado
    item faisca_cinto10.1 None 18 ['BEVEL', 'ARMATURE']
    item faisca_cinto-10.11 None 18 ['BEVEL', 'ARMATURE']
    item faisca_coldre None 18 ['BEVEL', 'ARMATURE']
-   item faisca_cinta0 None 19 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
-   item faisca_cinta1 None 9 ['ARMATURE', 'SOLIDIFY', 'BEVEL']
    item faisca_cargo1 None 252 ['BEVEL', 'ARMATURE']
    item faisca_cargo-1 None 252 ['BEVEL', 'ARMATURE']
    item faisca_divisa None 126 ['BEVEL', 'ARMATURE']
@@ -54,102 +52,100 @@ JOGO     5s montado
    item faisca_aro_cima None 141 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
    item faisca_aro_baixo None 141 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
    item faisca_elastico None 177 ['SOLIDIFY', 'BEVEL', 'ARMATURE']
-JOGO     6s médias 134822
-JOGO    10s visível 120480
+JOGO     6s médias 134450
+JOGO    14s visível 118196
    peça faisca                              17230  27160 ->  3599
    peça faisca.low-poly                        86    172 ->   172
    peça faisca.rehmanpolanski_hair_bun_brown      0   4432 ->  2300
-   peça faisca_camisa                       10013  16240 ->   957
-   peça faisca_calca                         5114  10088 ->  1147
+   peça faisca_camisa                       10013  16306 ->  1035
+   peça faisca_calca                         5018   9924 ->  1213
    peça faisca_luvas                        13382  26764 ->  1900
    peça faisca_botas                         8552  16752 ->   899
-   peça faisca_cano                           480    960 ->   252
-   peça faisca_colete                        3782   5586 ->   536
-   peça faisca_placa_frente                   468    932 ->   596
-   peça faisca_placa_costas                   468    500 ->   430
-   peça faisca_carregador0                    258    444 ->   171
-   peça faisca_carregador1                    258    512 ->   190
-   peça faisca_carregador2                    258    450 ->   174
-   peça faisca_bolso1                          18     36 ->    36
-   peça faisca_bolso-1                         18     36 ->    36
-   peça faisca_radio                           58    196 ->   128
-   peça faisca_emblema                          6     12 ->    12
-   peça faisca_mochila                        882   1616 ->   890
-   peça faisca_cilindro1                       52    184 ->   184
-   peça faisca_cilindro-1                      52    184 ->   184
-   peça faisca_cinto                          370    690 ->   196
-   peça faisca_fivela                          12     24 ->    24
-   peça faisca_cinto1-0.1                      18     36 ->    36
-   peça faisca_cinto10.1                       18     36 ->    36
-   peça faisca_cinto-10.11                     18     36 ->    36
-   peça faisca_coldre                          18     36 ->    36
-   peça faisca_cinta0                          59    118 ->    33
-   peça faisca_cinta1                          31     62 ->    13
-   peça faisca_cargo1                         252    502 ->   302
-   peça faisca_cargo-1                        252    502 ->   292
-   peça faisca_divisa                         126    250 ->    68
-   peça faisca_joelho_l                       191    382 ->   127
-   peça faisca_joelho2_l                       55    110 ->    36
-   peça faisca_cotovelo_l                     202    404 ->    79
-   peça faisca_joelho_r                       191    382 ->   126
-   peça faisca_joelho2_r                       55    110 ->    36
-   peça faisca_cotovelo_r                     202    404 ->    80
-   peça faisca_fone1                           58    196 ->   130
-   peça faisca_fone-1                          58    196 ->   130
-   peça faisca_mic                             52    184 ->    30
-   peça faisca_arco                            62    124 ->    40
-   peça faisca_lente                          437    874 ->    78
-   peça faisca_aro_cima                       241    482 ->    58
-   peça faisca_aro_baixo                      241    482 ->    58
-   peça faisca_elastico                       301    602 ->    92
-JOGO    11s junto 16965
-JOGO    38s UV aproveitamento 0.57
+   peça faisca_cano                           480    960 ->   272
+   peça faisca_colete                        3782   5634 ->   582
+   peça faisca_placa_frente                   468    494 ->   432
+   peça faisca_placa_costas                   468    306 ->   294
+   peça faisca_carregador0                    258    172 ->   112
+   peça faisca_carregador1                    258    308 ->   161
+   peça faisca_carregador2                    258    158 ->   111
+   peça faisca_bolso1                          18     30 ->    30
+   peça faisca_bolso-1                         18     32 ->    32
+   peça faisca_radio                           58    152 ->   137
+   peça faisca_emblema                          6     10 ->    10
+   peça faisca_mochila                        882   1652 ->   968
+   peça faisca_cilindro1                       52    154 ->   154
+   peça faisca_cilindro-1                      52    154 ->   154
+   peça faisca_cinto                          370    692 ->   211
+   peça faisca_fivela                          12     14 ->    14
+   peça faisca_cinto1-0.1                      18     26 ->    26
+   peça faisca_cinto10.1                       18     32 ->    32
+   peça faisca_cinto-10.11                     18     32 ->    32
+   peça faisca_coldre                          18     34 ->    34
+   peça faisca_cargo1                         252    378 ->   287
+   peça faisca_cargo-1                        252    280 ->   239
+   peça faisca_divisa                         126    154 ->    50
+   peça faisca_joelho_l                       191    382 ->   219
+   peça faisca_joelho2_l                       55    110 ->   110
+   peça faisca_cotovelo_l                     202    404 ->    86
+   peça faisca_joelho_r                       191    382 ->   219
+   peça faisca_joelho2_r                       55    110 ->   110
+   peça faisca_cotovelo_r                     202    404 ->    87
+   peça faisca_fone1                           58    172 ->   132
+   peça faisca_fone-1                          58    172 ->   132
+   peça faisca_mic                             52    140 ->    33
+   peça faisca_arco                            62    124 ->    43
+   peça faisca_lente                          437    874 ->    85
+   peça faisca_aro_cima                       241    482 ->    63
+   peça faisca_aro_baixo                      241    482 ->    62
+   peça faisca_elastico                       301    590 ->    98
+JOGO    15s junto 16971
+JOGO    34s UV aproveitamento 0.56
 Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-JOGO    58s assou orm
-JOGO    78s assou cor
-JOGO   100s assou normal
-JOGO   100s assou alfa
-JOGO   100s cobertura 0.56
-   pintura faisca.eyebrow010 189.8846435546875
-   pintura faisca.eyelashes02 244.0391082763672
-JOGO   119s oclusão
-Info: 720 vertex weights limited
+JOGO    62s assou orm
+JOGO    91s assou cor
+JOGO   123s assou normal
+JOGO   124s assou alfa
+JOGO   124s cobertura 0.56
+   pintura faisca.eyebrow010 204.50509643554688
+   pintura faisca.eyelashes02 262.5447692871094
+JOGO   142s oclusão
+Info: 731 vertex weights limited
    sem peso: 0
 INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
-12:15:58 | INFO: Starting glTF 2.0 export
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
-12:15:58 | INFO: Extracting primitive: faisca
-12:15:58 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-12:15:58 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
-12:15:58 | INFO: Primitives created: 1
-12:15:58 | INFO: Finished glTF 2.0 export in 0.11696290969848633 s
+12:24:45 | INFO: Starting glTF 2.0 export
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | WARNING: Armature must be the parent of skinned meshArmature is selected by its name, but may be false in case of instances
+12:24:45 | INFO: Extracting primitive: faisca
+12:24:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:24:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+12:24:45 | INFO: Primitives created: 1
+12:24:45 | INFO: Finished glTF 2.0 export in 0.11014747619628906 s
 
-JOGO   133s PRONTO faisca tris 16965 vértices 9769 MB 2.68
+JOGO   160s PRONTO faisca tris 16971 vértices 10166 MB 2.66
 
 Blender quit
