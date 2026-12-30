@@ -43,7 +43,8 @@ function cena(x,y,w,h,t){g.save();g.beginPath();g.roundRect(x,y,w,h,18);g.clip()
 function celular(x,y,w,t,f){const h=w*1.78;cx(x-9,y-9,w+18,h+18,26,C.tinta);if(f)f(x,y,w,h);else cena(x,y,w,h,t)}
 function balao(x,y,w,h,c='#fff',lado=-1){cx(x,y,w,h,22,c);g.fillStyle=c;g.beginPath();const b=lado<0?x+40:x+w-40;g.moveTo(b-14,y+h-2);g.lineTo(b+lado*22,y+h+26);g.lineTo(b+16,y+h-2);g.fill()}
 function fundo(t,k=0){g.fillStyle=C.claro;g.fillRect(0,0,W,H);g.fillStyle='#e2eafe';g.beginPath();g.arc(1080,120,260,0,7);g.fill();g.beginPath();g.arc(140,520,180,0,7);g.fill();g.fillStyle='#dbe5fd';g.fillRect(0,560,W,160);linha([[0,560],[W,560]],C.linha,3)}
-function legenda(s,u,d){const p=quebra(s,980,28,700),pg=Math.ceil(p.length/2),i=Math.min(pg-1,Math.floor(cl(u/d)*pg)),l=p.slice(i*2,i*2+2);const h=l.length*38+22;g.font=F(28,700);const w=Math.max(...l.map(a=>g.measureText(a).width))+48;cx(W/2-w/2,H-22-h,w,h,14,C.tinta);l.forEach((a,k)=>txt(a,W/2,H-22-h+42+k*38,28,'#fff','center',700))}
+const equil=(s,l,t,p)=>{const q=quebra(s,l,t,p);if(q.length<2)return q;let r=q,m=l;while((m-=20)>120){const z=quebra(s,m,t,p);if(z.length>q.length||z.some(a=>g.measureText(a).width>l))break;r=z}return r};
+function legenda(s,u,d){const p=equil(s,980,28,700),pg=Math.ceil(p.length/2),i=Math.min(pg-1,Math.floor(cl(u/d)*pg)),l=p.slice(i*2,i*2+2);const h=l.length*38+22;g.font=F(28,700);const w=Math.max(...l.map(a=>g.measureText(a).width))+48;cx(W/2-w/2,H-22-h,w,h,14,C.tinta);l.forEach((a,k)=>txt(a,W/2,H-22-h+42+k*38,28,'#fff','center',700))}
 let DAD;function carregar(d){DAD=d;let t=0.4;d.falas.forEach(f=>{f.ini=t;t+=f.dur+(f.pausa??.35);f.fim=t});DAD.total=t+.8;return DAD.total}
 function quadro(t){const i=Math.max(0,DAD.falas.findIndex(f=>t<f.fim)<0?DAD.falas.length-1:DAD.falas.findIndex(f=>t<f.fim)),f=DAD.falas[i],u=Math.max(0,t-f.ini),boca=DAD.boca[Math.floor(t*DAD.fps)]||0;
  fundo(t);const gr=cenas[f.cena??i],ini=DAD.falas[f.desde??i].ini;const a=sv((t-ini+.12)/.3);

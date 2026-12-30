@@ -4,3 +4,7 @@ __pycache__/
 modelos/
 saida/
 __pycache__/
+app/assets/*.mp4
+app/assets/capas/
+app/assets/conteudo.js
+modelos/
