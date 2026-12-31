@@ -115,7 +115,7 @@ func montar(membro: RefCounted, modulo: Node) -> void:
 	forma.shape = c
 	forma.position.y = 0.94
 	add_child(forma)
-	modelo = sq.g.mods.personagens.criar(m.chave)
+	modelo = sq.g.mods.personagens.criar(m.chave, sq.g.mods.personagens.skin_de(m.chave) if m.time == 0 else "padrao")
 	add_child(modelo)
 	sq.vestir(modelo, m.time)
 	anim = modelo.find_child("AnimationPlayer", true, false)

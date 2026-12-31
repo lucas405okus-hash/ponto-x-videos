@@ -44,7 +44,8 @@ var msg := ""
 var msg_t := 0.0
 var titulo := ""
 var titulo_t := 0.0
-var botoes := {}
+var botoes := {} # nome -> [centro, raio, escala]
+var opaco := 1.0
 # desenhos dos módulos: cada um recebe (hud) e usa hud.txt, hud.barra, hud.draw_*
 var camadas: Array[Callable] = []
 # botões dos módulos: nome -> {lugar: func(hud) -> [centro, raio], acao: Callable, desenha: func(hud)}
@@ -192,6 +193,16 @@ func montar_botoes() -> void:
 	}
 	for k: String in extras:
 		botoes[k] = extras[k].lugar.call(self)
+	# lugares e tamanhos escolhidos no editor: fração da área segura, para servir em qualquer tela
+	var meus: Dictionary = Dados.extra("hud", "lugares", {})
+	opaco = float(Dados.extra("hud", "opaco", 1.0))
+	for k: String in botoes:
+		var esc := 1.0
+		if meus.has(k) and k != "troca":
+			esc = clampf(float(meus[k][2]), 0.6, 1.8)
+			var r: float = botoes[k][1] * esc
+			botoes[k] = [Vector2(clampf(lerpf(e, w, float(meus[k][0])), e + r, w - r), clampf(lerpf(margem.y, h, float(meus[k][1])), margem.y + r, h - r)), r]
+		botoes[k].append(esc)
 
 func _input(e: InputEvent) -> void:
 	if not visible or j == null:
@@ -776,20 +787,22 @@ func _radar() -> void:
 # desenha o fundo do botão e deixa a transformação pronta para o ícone (centro na origem)
 func _botao(k: String, cheio := false, cor := Color(0.02, 0.03, 0.04, 0.42)) -> void:
 	var p: Vector2 = botoes[k][0]
-	var r: float = botoes[k][1]
+	var esc: float = botoes[k][2]
+	var r: float = botoes[k][1] / esc
 	var seguro := _segurado(k)
 	var t: float = toques.get(k, 0.0)
-	var s := 0.92 if seguro else 1.0
+	var s := (0.92 if seguro else 1.0) * esc
+	cor.a *= opaco
 	if t > 0.0:
-		draw_arc(p, r + (0.22 - t) * 90.0, 0, TAU, 40, Color(1, 1, 1, t * 3.0), 3.0)
+		draw_arc(p, r * esc + (0.22 - t) * 90.0, 0, TAU, 40, Color(1, 1, 1, t * 3.0), 3.0)
 	draw_set_transform(p, 0.0, Vector2(s, s))
 	draw_circle(Vector2.ZERO, r, Color(LARANJA, 0.8) if cheio or seguro else cor)
 	if seguro:
 		draw_circle(Vector2.ZERO, r, Color(1, 1, 1, 0.18))
-	draw_arc(Vector2.ZERO, r, 0, TAU, 40, Color(1, 1, 1, 0.95 if seguro else 0.5), 4.0 if seguro else 2.0)
+	draw_arc(Vector2.ZERO, r, 0, TAU, 40, Color(1, 1, 1, 0.95 if seguro else 0.5 * opaco), 4.0 if seguro else 2.0)
 
 func _toques() -> void:
-	var b := Color(1, 1, 1, 0.92)
+	var b := Color(1, 1, 1, 0.92 * opaco)
 	var p := base if manche >= 0 else Vector2(200 + margem.x, size.y - 230 - margem.w)
 	var corre := j.correndo
 	draw_circle(p, 85, Color(0.02, 0.03, 0.04, 0.28))
@@ -802,7 +815,7 @@ func _toques() -> void:
 			draw_line(q, q + Vector2(14, 8), CIANO, 4.0)
 	for k: String in ["tiro", "tiro2"]:
 		_botao(k, false, Color(LARANJA, 0.4))
-		var s: float = botoes[k][1] / 72.0
+		var s: float = botoes[k][1] / botoes[k][2] / 72.0
 		for v in EIXOS:
 			draw_line(v * 14 * s, v * 34 * s, b, 5.0 * s)
 		draw_arc(Vector2.ZERO, 24 * s, 0, TAU, 32, b, 4.0 * s)
@@ -816,7 +829,7 @@ func _toques() -> void:
 	draw_line(Vector2(-3, 4), Vector2(-9, 15), b, 5.0)
 	draw_line(Vector2(-9, 15), Vector2(-23, 15), b, 5.0)
 	if corrida:
-		draw_arc(Vector2.ZERO, botoes.corre[1] + 5.0, 0, TAU, 40, CIANO, 4.0)
+		draw_arc(Vector2.ZERO, botoes.corre[1] / botoes.corre[2] + 5.0, 0, TAU, 40, CIANO, 4.0)
 	_botao("mira", j.mirando)
 	draw_arc(Vector2.ZERO, 20, 0, TAU, 32, b, 3.0)
 	draw_circle(Vector2.ZERO, 4, b)
@@ -833,7 +846,7 @@ func _toques() -> void:
 	var a: Dictionary = Dados.ARMAS[j.arma]
 	_botao("recarga", j.recarga > 0)
 	if j.recarga <= 0.0 and j.municao[j.arma] <= ceili(int(a.pente) * 0.25) and j.reservas[j.arma] > 0:
-		draw_arc(Vector2.ZERO, botoes.recarga[1], 0, TAU, 40, LARANJA, 5.0)
+		draw_arc(Vector2.ZERO, botoes.recarga[1] / botoes.recarga[2], 0, TAU, 40, LARANJA, 5.0)
 	draw_arc(Vector2.ZERO, 17, 0.3, TAU - 0.7, 28, b, 4.0)
 	_triangulo(Vector2(8, -18), Vector2(24, -14), Vector2(14, -2), b)
 	_botao("granada")

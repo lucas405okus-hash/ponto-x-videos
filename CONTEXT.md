@@ -15,3 +15,9 @@ Não abra os outros módulos: fale com eles pelos sinais do CONTRATO.md.
 4. Quem planeja e confere é o modelo principal; construção vai para Sonnet; tarefa miúda e repetitiva vai para Haiku. Um ou dois ajudantes por vez.
 5. Relatório de ajudante: até 10 linhas, sem colar código nem registro.
 
+
+## Vestiário, skins, roupa solta e editor de HUD
+- `mods/vestiario.gd`: sala (aba "operador"), giro com o dedo no lobby, compra e uso das skins; `mods/vestiario/editor_hud.gd` estende o hud.gd e grava `Dados.extra("hud","lugares")` = {botão: [x, y, escala]} em fração da área segura, e `opaco`.
+- `mods/personagens.gd`: `SKINS`, `criar(nome, skin)`, `expor()` (desconta a exposição do mapa: sem isso a cor estoura). Texturas `<nome>_<skin>.png` saem de `ferramentas/personagens/skins.py`.
+- `mods/personagens/roupas.gd`: capa, sobretudo, saia e cachecol feitos na hora, com SpringBoneSimulator3D. Skin nova = uma linha em SKINS + uma paleta no skins.py.
+- Teste com foto: esperar sem desenhar (`_esperar`), senão demora 10 minutos.

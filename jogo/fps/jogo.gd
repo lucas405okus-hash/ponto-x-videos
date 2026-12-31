@@ -242,29 +242,36 @@ func _vitrine() -> void:
 		o.global_position = cam_lobby.global_position + cam_lobby.global_basis * (l[0] + Vector3(0, 0, -2.6))
 
 var qual_operador := ""
+var giro_base := 0.0
 
 func _trocar_operador() -> void:
 	var nome: String = Dados.extra("personagens", "operador", "lince")
-	if nome == qual_operador:
+	var skin: String = mods.personagens.skin_de(nome)
+	if nome + ":" + skin == qual_operador:
 		return
-	qual_operador = nome
-	var vis := true
-	if operador:
-		vis = operador.visible
-		operador.queue_free()
-	operador = mods.personagens.criar(nome)
-	operador.visible = vis
-	vitrine.add_child(operador)
+	vestir_operador(nome, skin)
 	var frente := Vector3(-0.818, 0, -0.576)
 	var piso := cam_lobby.global_position - Vector3.UP * 1.25
 	operador.global_position = piso + frente * 2.95
 	operador.look_at(operador.global_position + (piso - operador.global_position).rotated(Vector3.UP, -0.3), Vector3.UP, true)
+	giro_base = operador.rotation.y
 	mods.personagens.tocar(operador, "exibir", 0.0)
 
+func vestir_operador(nome: String, skin: String) -> void:
+	qual_operador = nome + ":" + skin
+	var vis := true
+	if operador:
+		vis = operador.visible
+		operador.queue_free()
+	operador = mods.personagens.criar(nome, skin)
+	operador.visible = vis
+	vitrine.add_child(operador)
+
 func mostrar(o_que: String, valor: String) -> void:
+	if lobby == null or lobby.aba != "operador":
+		_trocar_operador()
 	operador.visible = o_que == "operador"
 	expo.visible = o_que == "arma"
-	_trocar_operador()
 	for c in expo.get_children():
 		c.queue_free()
 	if o_que == "arma":

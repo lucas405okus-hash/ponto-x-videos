@@ -300,6 +300,9 @@ func _cilindro(s: Shader, cor: Color, alto: float) -> MeshInstance3D:
 # ---------- aparência dos times ----------
 func vestir(no: Node3D, time: int) -> void:
 	for q: MeshInstance3D in no.find_children("*", "MeshInstance3D", true, false):
+		if q.material_override is ShaderMaterial:
+			_panos.append(q.material_override)
+			continue
 		for s in q.mesh.get_surface_count():
 			var mt := q.get_active_material(s)
 			if mt is ShaderMaterial:
@@ -330,6 +333,7 @@ func vestir(no: Node3D, time: int) -> void:
 
 # os mapas usam exposições diferentes e nada disto recebe luz: compensa aqui
 var _expo := 1.0
+var _panos: Array[ShaderMaterial] = []
 func _expor() -> void:
 	if j == null:
 		return
@@ -338,6 +342,9 @@ func _expor() -> void:
 	_expo = clampf(2.3 / e, 0.2, 1.0)
 	for mt: ShaderMaterial in _tintas.values():
 		mt.set_shader_parameter("expo", _expo)
+	for mt in _panos:
+		mt.set_shader_parameter("expo", _expo)
+	_panos.clear()
 	for t: int in _contornos:
 		_contornos[t].albedo_color = CONTORNO[t] * _expo
 	var k := clampf(4.8 / e, 0.8, 2.8)

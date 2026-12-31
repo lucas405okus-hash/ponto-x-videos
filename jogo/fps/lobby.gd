@@ -35,7 +35,7 @@ func _ready() -> void:
 	lista.add_theme_constant_override("separation", 8)
 	add_child(lista)
 	menu = lista
-	for k: Array in [["jogar", "Jogar"], ["arsenal", "Arsenal"], ["missoes", "Missões"], ["operador", "Operador"], ["ajustes", "Ajustes"], ["creditos", "Créditos"]]:
+	for k: Array in [["jogar", "Jogar"], ["arsenal", "Arsenal"], ["missoes", "Missões"], ["operador", "Vestiário"], ["ajustes", "Ajustes"], ["creditos", "Créditos"]]:
 		_item(k[0], k[1])
 	# progresso no topo
 	var t := PanelContainer.new()
@@ -283,16 +283,7 @@ func _aba_missoes() -> void:
 			abrir("missoes"), false, tem >= alvo)
 
 func _aba_operador() -> void:
-	var usa: String = Dados.extra("personagens", "operador", "lince")
-	var lista: Dictionary = get_parent().get_parent().mods.personagens.NOMES
-	for k: String in lista:
-		if not lista[k].inimigo:
-			_bot(painel, "%s  |  %s" % [lista[k].nome, lista[k].papel], func() -> void:
-				Dados.guardar("personagens", "operador", k)
-				Dados.salvar()
-				abrir("operador"), k == usa)
-	_texto(lista[usa].texto)
-	_texto("Partidas: %d   Vitórias: %d   Robôs destruídos: %d" % [int(Dados.d.partidas), int(Dados.d.vitorias), int(Dados.d.abates)])
+	get_parent().get_parent().mods.vestiario.desenhar(self)
 
 func _opcao(nome: String, chave: String, opcoes: Array) -> void:
 	painel.add_child(_rotulo(nome, 22))
@@ -307,6 +298,7 @@ func _aba_ajustes() -> void:
 	_opcao("Gráficos", "qualidade", [["Leve", 0], ["Médio", 1], ["Alto", 2]])
 	_opcao("Sensibilidade da mira", "sens", [["Lenta", 0.65], ["Média", 1.0], ["Rápida", 1.5]])
 	_opcao("Mira que gruda", "grude", [["Não", 0], ["Sim", 1]])
+	_bot(painel, "Editar os botões da tela", func() -> void: get_parent().get_parent().mods.vestiario.abrir_editor())
 	_opcao("Sons", "volume", [["Mudo", 0.0], ["Baixo", 0.4], ["Alto", 0.8]])
 	_opcao("Música", "musica", [["Sem", 0.0], ["Baixa", 0.5], ["Alta", 1.0]])
 	_opcao("Contador de quadros", "fps", [["Não", 0], ["Sim", 1]])
