@@ -8,12 +8,12 @@ def ler(p): a=cv2.imread(p)[...,::-1]; return cv2.resize(a,(W,H),interpolation=c
 def ss(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 class Estado:
     def __init__(s,n):
-        s.base=ler(f'{P}/{n}.png'); s.g={}
+        s.base=ler(f'{P}/{n}.png'); s.g={}; ref=ler(f'{P}/{n}_ref.png') if os.path.exists(f'{P}/{n}_ref.png') else s.base
         for j in glob.glob(f'{P}/{n}_[a-z].json'):
             g=j[-6]; x0,y0,x1,y1=json.load(open(j)); X0,X1,Y0,Y1=int(x0*W),int(np.ceil(x1*W)),int((1-y1)*H),int(np.ceil((1-y0)*H))
             m=np.zeros((Y1-Y0,X1-X0),f32); e=int(.012*W); l,r,t,b=(0 if X0<=0 else e),(0 if X1>=W else e),(0 if Y0<=0 else e),(0 if Y1>=H else e); m[t:m.shape[0]-b,l:m.shape[1]-r]=1; m=cv2.GaussianBlur(m,(0,0),e*.45)[...,None]
             ps={int(f[-6:-4]):f for f in glob.glob(f'{P}/{n}_{g}[0-9][0-9].png')}
-            D={k:(ler(f)[Y0:Y1,X0:X1].astype(np.int16)-s.base[Y0:Y1,X0:X1]).astype(np.int16) for k,f in ps.items()}
+            D={k:(ler(f)[Y0:Y1,X0:X1].astype(np.int16)-(s.base if g=='w' else ref)[Y0:Y1,X0:X1]).astype(np.int16) for k,f in ps.items()}
             s.g[g]=(X0,Y0,X1,Y1,m,D)
     def quadro(s,poses):
         im=s.base.astype(f32)
@@ -25,7 +25,7 @@ class Estado:
         return np.clip(im/255.,0,1)
 class Cena:
     def __init__(s,n):
-        s.n=n; nomes=sorted({os.path.basename(f)[:-4] for f in glob.glob(f'{P}/{n}.png')+glob.glob(f'{P}/{n}_*.png') if '_nevoa' not in f and not f[-7:-6].isalpha()}) 
+        s.n=n; nomes=sorted({os.path.basename(f)[:-4] for f in glob.glob(f'{P}/{n}.png')+[f for f in glob.glob(f'{P}/{n}_*.png') if not f.endswith('_ref.png')] if '_nevoa' not in f and not f[-7:-6].isalpha()}) 
         s.e={x[len(n)+1:]:Estado(x) for x in nomes}
         m=cv2.imread(sorted(glob.glob(f'{P}/{n}_nevoa_*.png')+glob.glob(f'{P}/{n}_*_nevoa_*.png'))[-1],-1); m=m.astype(f32)/(65535. if m.dtype==np.uint16 else 255.); m=m if m.ndim==2 else m[...,0]
         z=np.maximum(cv2.resize(np.clip(m,0,1)**2.2*16,(W,H)),.35); inv=cv2.dilate(1/z,np.ones((9,9))); s.inv=cv2.GaussianBlur(inv,(0,0),7); s.foco=np.median(s.inv[H//3:2*H//3,W//3:2*W//3]); s.am=1./max(np.percentile(np.abs(s.inv-s.foco),97),1e-4)
@@ -54,7 +54,7 @@ def poses(n,t):
     if n=='p4': d['c']=(t/.34)%3 if t>.5 else 0
     if n=='p6': d['m']=(t-.7)*7%3 if t>.7 else 0
     if n=='p8': d['s']=19*ss(.55,2.7,t)
-    if n=='p9': d['m']=ss(.9,1.25,t)+ss(1.6,2.0,t)+ss(2.7,3.2,t); d['w']=np.clip((t-.2)*7.5,0,31)
+    if n=='p9': d['m']=ss(.9,1.25,t)+ss(1.6,2.0,t)+ss(2.7,3.2,t); d['w']=np.clip((t+.1)*11,0,31)
     return d
 def fonte(c,t):
     n=c.n; ps=poses(n,t)
@@ -103,7 +103,7 @@ def gerar(T):
     im+=np.random.default_rng(int(T*FPS)).normal(size=(H//2,W//2,1)).astype(f32).repeat(2,0).repeat(2,1)*.006
     for x,y,tx in LEG:
         if x<T<y: leg(im,tx,ss(x,x+.14,T)*(1-ss(y-.16,y,T)))
-    if T>38.9: leg(im,FIM,ss(38.9,39.35,T)*(1-ss(DUR-.3,DUR,T)))
+    if T>39.3: leg(im,FIM,ss(39.3,39.7,T)*(1-ss(DUR-.3,DUR,T)))
     return (np.clip(im,0,1)*255+.5).astype(np.uint8)
 if sys.argv[2].endswith('.png'):   # folha de conferencia
     fs=[cv2.resize(gerar(float(x)),(360,640),interpolation=cv2.INTER_AREA) for x in sys.argv[3:]]; fs+=[fs[0]*0]*((-len(fs))%6)

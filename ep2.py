@@ -31,9 +31,9 @@ def sapatos(n,pos,rz,alto=.86,inteira=False,pe_=0.):
         ob('sap',G['sv'],G['st'],COURO,e,cor=G['sc'],s=S); ob('sola',G['lv'],G['lt'],COURO,e,cor=G['lc'],s=S); ob('perna',G['pv'],G['pt'],PELEH,e,cor=G['pc'],s=S)
     o=pano(0,-.045,.112,.080,.36,alto,VES,11,.06,.17,abre=.12); o.parent=g; NOVOS.append(o)
     if inteira:   # vista de costas: casaco, bracos e coque grisalho, sem rosto
-        casaco=np.tile((.30,.07,.07),(len(G['tv']),1)); ob('tr',G['tv']*(.78,.78,.80)+(0,-.4,14.6*1.0),G['tt'],PAN,g,cor=casaco,s=S)
-        cab_=np.where(((G['cv'][:,2]>-.55))[:,None],(.36,.34,.33),(.40,.20,.12)); ob('cb',G['cv']*(.95,.95,.95)+(0,-.4,13.0),G['ct'],PAN,g,cor=cab_,s=S)
-        ob('coque',G['cv']*.42+(0,-1.25,13.15),G['ct'],PAN,g,cor=np.tile((.33,.31,.30),(len(G['cv']),1)),s=S)
+        casaco=np.tile((.30,.07,.07),(len(G['tv']),1)); ob('tr',G['tv']*(.78,.78,.80)+(0,-.4,14.6),G['tt'],PAN,g,cor=casaco,s=S)
+        cab_=np.where(((G['cv'][:,2]>-.55))[:,None],(.36,.34,.33),(.40,.20,.12)); ob('cb',G['cv']*(.95,.95,.95)+(0,-.4,14.7),G['ct'],PAN,g,cor=cab_,s=S)
+        ob('coque',G['cv']*.42+(0,-1.25,14.85),G['ct'],PAN,g,cor=np.tile((.33,.31,.30),(len(G['cv']),1)),s=S)
         for sx in(-1,1): manga([(sx*.12,-.04,1.14),(sx*.165,-.05,.98),(sx*.17,-.03,.78),(sx*.155,.0,.66)],.042,.026,False,'braco').parent=g
     return g,gs
 # ---------- luz que o interruptor liga ----------
@@ -241,6 +241,7 @@ if PLANO in('p1','p6','p9'):
         a=math.radians(36)*(-1+2*k/7); sel=peso(BX[:,0])>.15; P_=abana(BX[sel],BX[sel,0],a)[:,::3].reshape(-1,3)*S; pts+= [mw@Vector(p) for p in P_[::37].tolist()]
     GRUPOS=[('r',8,rabo,pts)]+GRUPOS
 if NOME=='p9x': GRUPOS=GRUPOS[:1]
+if os.environ.get('SOG'): GRUPOS=[g_ for g_ in GRUPOS if g_[0]==os.environ['SOG']]
 def caixa_tela(objs,passo,n):
     xs=[];ys=[]
     for k in range(n):
