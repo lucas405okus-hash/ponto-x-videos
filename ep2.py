@@ -193,9 +193,9 @@ if PLANO=='p6':
     ESTADOS=[('off',lambda:acende(False)),('on',lambda:acende(True))]
     GRUPOS=[('m',4,coca,[g])]
 if PLANO=='p9':
-    sap,pes=sapatos('neide',(.02,.15,.004),math.radians(90),1.7)
+    sap,pes=sapatos('neide',(-.16,.15,.004),math.radians(90),1.7)
     def anda(k):
-        sap.location.x=.02-k*.028
+        sap.location.x=-.16-k*.024
         for j,p in enumerate(pes):
             f=(k/4+j)%2; p.location.y=(.075-.15*f) if f<1 else (-.075+.15*(f-1)); p.location.z=.025*math.sin(math.pi*(f-1)) if f>=1 else 0
     anda(0)
