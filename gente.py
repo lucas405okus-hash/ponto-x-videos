@@ -22,6 +22,6 @@ def cab(p):
 pl=lambda p:mix(mix(np.tile(V(.50,.24,.14),(len(p),1)),V(.45,.17,.11),ss(0,1.4,r2(p))),V(.33,.15,.09),ss(1.3,2.,np.abs(r3(p)))*.8)
 guarda('c',cab,(-1.2,-1.15,-1.75),(1.2,1.15,1.15),.024,pl)
 def tronco(p): q=lado(p); h=ell(p,(0,-.2,-2.75),(1.55,.85,1.25)); h=smin(h,ell(q,(1.35,-.2,-2.55),(.75,.68,.70)),.4); h=smin(h,cap(p,(0,-.2,-2.6),(0,-.2,-6.),1.45,1.35),.6); h=smax(h,-ell(p,(0,-.18,-1.45),(.55,.55,.30)),.08); return h+.02*r2(p*.9)
-guarda('t',tronco,(-2.6,-1.6,-6.2),(2.6,1.2,-1.0),.045,lambda p:np.where((np.sin(p[:,0]*14)>.15)[:,None],V(.045,.11,.28),V(.66,.64,.56)))
+guarda('t',tronco,(-2.6,-2.0,-6.2),(2.6,1.5,-1.0),.045,lambda p:np.where((np.sin(p[:,0]*14)>.15)[:,None],V(.045,.11,.28),V(.66,.64,.56)))
 D['mv'],D['mt'],D['mc'],D['uv'],D['uq'],_,_,_=mao.malha_mao()
 np.savez(sys.argv[1],**D); print('GENTE ok')

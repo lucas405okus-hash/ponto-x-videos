@@ -4,18 +4,18 @@ import numpy as np
 from mathutils import Vector,Matrix,Euler
 A=sys.argv[sys.argv.index('--')+1:]; PLANO,OUT=A[0],A[1]; TESTE=PLANO.startswith('teste'); SEG=int(PLANO[5:]) if TESTE else 0; PLANO='close' if TESTE else 'chegou' if PLANO=='rabo' else PLANO; E=lambda k,d:type(d)(os.environ.get(k,d))
 CFG=dict(
- p1=dict(ZX='.22',ZY='.56',ZYAW='90',ABRE='0',ABRE2='0',YAW='-32',PITCH='0',ROLL='7',OREL='.05'),
+ p1=dict(ZX='.27',ZY='.56',ZYAW='90',ABRE='0',ABRE2='0',YAW='-32',PITCH='0',ROLL='7',OREL='.05'),
  p2=dict(ZX='.3',ZY='.12',ZYAW='-90',ABRE='4',ABRE2='4',YAW='4',PITCH='-4',ROLL='0',OREL='-.5',SOB='.03'),
  p3=dict(ABRE='0',ABRE2='0',SOL='3.4',AZ='35',EL='38',ENCH='.6',REC='0',EXPO='.0'),
  p4=dict(),
- p5=dict(ZX='.2',ZY='.2',ZYAW='-78',ABRE='4',ABRE2='4',YAW='8',PITCH='2',ROLL='8'),
- p6=dict(ZX='.22',ZY='.56',ZYAW='90',ABRE='0',ABRE2='0',YAW='-40',PITCH='-3',ROLL='-8',PISCA='1',SOB='.045'),
+ p5=dict(ZX='.2',ZY='.25',ZYAW='-60',ABRE='4',ABRE2='4',YAW='4',PITCH='2',ROLL='8'),
+ p6=dict(ZX='.27',ZY='.56',ZYAW='90',ABRE='0',ABRE2='0',YAW='-40',PITCH='-3',ROLL='-8',PISCA='1',SOB='.045'),
  p7=dict(ABRE='0',ABRE2='0',HY='2.2',HX0='-1.6'),
  p8=dict(ABRE='0',ABRE2='0',HY='2.2',HX0='-1.6'),
- p9=dict(ZX='.22',ZY='.56',ZYAW='90',ABRE='0',ABRE2='100',YAW='-34',PITCH='2',ROLL='-6',ABRE_='0')).get(PLANO,{})
+ p9=dict(ZX='.27',ZY='.56',ZYAW='90',ABRE='0',ABRE2='100',YAW='-34',PITCH='2',ROLL='-6',ABRE_='0')).get(PLANO,{})
 NOITE=PLANO in('p1','p2','p5','p6','p7','p8','p9')
 if NOITE: CFG={**dict(SOL='0',REC='5',ENCH='.55',EXPO='.35'),**CFG}
-HOLE=(-1.60,-.13,.72)
+HOLE=(-1.14,-.44,.80)
 HOLE_R=lambda a:.27*(1+.13*np.sin(3*a+1)+.09*np.sin(7*a)+.05*np.sin(13*a+2))
 os.environ.update({k:v for k,v in CFG.items() if k not in os.environ}); QUENTE=False
 PH=os.path.expanduser('~/ph'); D=np.load('/tmp/z.npz'); S=.1; rng=np.random.default_rng(3)
@@ -98,8 +98,8 @@ mc=bpy.data.materials.new('cornea'); mc.use_nodes=True; t=mc.node_tree; t.nodes.
 cam=bpy.data.cameras.new('cam'); co=liga(bpy.data.objects.new('cam',cam)); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.clip_start=.02
 def mira(o,p,a): o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler()
 bpy.context.view_layer.update(); hc=cab.matrix_world.translation
-CAMS_=dict(p1=((.82,-.34,.64),(.02,.56,.45),44.,3.5),p2=((2.05,-.16,.80),(-.6,.14,.40),45.,2.2),p3=((.30,1.42,1.16),(.30,.76,.70),46.,3.2),p4=((0,-2,1),(0,0,1),50.,2.),
- p5=((-3.15,.0,.60),(-.3,.09,.12),44.,4.),p6=((.55,-1.18,.74),(.20,.52,.47),41.,3.2),p7=((.12,-.95,.78),(.36,1.0,1.10),43.,4.5),p8=((.12,-.95,.78),(.48,2.13,1.57),98.,5.),p9=((2.05,-1.05,.98),(-.12,.34,.56),41.,4.))
+CAMS_=dict(p1=((.72,-.46,.76),(-.09,.55,.46),54.,3.5),p2=((2.05,-.16,.80),(-.6,.14,.40),45.,2.2),p3=((.30,1.62,1.30),(.30,.76,.70),43.,3.5),p4=((0,-2,1),(0,0,1),50.,2.),
+ p5=((-2.5,-1.05,.56),(.1,.45,.02),39.,3.5),p6=((.56,-1.25,.76),(.23,.52,.47),37.,3.2),p7=((.12,-.95,.78),(.36,1.0,1.10),43.,4.5),p8=((.12,-.95,.78),(.48,2.13,1.57),98.,5.),p9=((1.65,-1.40,1.08),(-.10,.42,.56),37.,4.))
 cp,al,le,fs=CAMS_[PLANO]; cp=Vector(cp); mira(co,cp,al); cam.lens=E('LENTE',le)
 alvo=dict(p2=Vector((-3.,.0,.5))).get(PLANO,cp)
 for s in (1,-1):
@@ -110,7 +110,7 @@ for s in (1,-1):
         if n=='cornea': o.visible_shadow=False
     malha('lagr',D['tv']*[s,1,1],D['tq'] if s==1 else D['tq'][:,::-1],mc,cab).visible_shadow=False
 f_=co.matrix_world if False else None
-bpy.context.view_layer.update(); olho=cab.matrix_world@Vector(D['EC']*[1,1,1]*S+D['EA']*S*.26); eix=co.matrix_world.to_quaternion()@Vector((0,0,-1)); cam.dof.use_dof=True; cam.dof.focus_distance=(dict(p3=Vector((.3,.80,.75)),p5=Vector((-1.75,.02,.05)),p7=Vector((.25,.7,.9)),p8=Vector((.48,2.13,1.5)),p9=Vector((.15,.5,.45)),p1=Vector((-.17,.56,.47))).get(PLANO,olho)-cp).dot(eix); cam.dof.aperture_fstop=fs; cam.dof.aperture_blades=0
+bpy.context.view_layer.update(); olho=cab.matrix_world@Vector(D['EC']*[1,1,1]*S+D['EA']*S*.26); eix=co.matrix_world.to_quaternion()@Vector((0,0,-1)); cam.dof.use_dof=True; cam.dof.focus_distance=(dict(p3=Vector((.3,.80,.75)),p5=Vector((-1.35,-.35,.1)),p7=Vector((.25,.7,.9)),p8=Vector((.48,2.13,1.5)),p9=Vector((.15,.5,.45)),p1=Vector((-.17,.56,.47))).get(PLANO,olho)-cp).dot(eix); cam.dof.aperture_fstop=fs; cam.dof.aperture_blades=0
 # lenco
 ml,t,b=mat('lenco'); L=t.links.new; tc=no(t,'ShaderNodeTexCoord'); ob=tc.outputs['Object']; nz=no(t,'ShaderNodeTexNoise',_Scale=22.,_Detail=6.,_Roughness=.65); L(ob,nz.inputs[0]); rp=no(t,'ShaderNodeValToRGB'); L(nz.outputs[0],rp.inputs[0]); rp.color_ramp.elements[0].position=.32; rp.color_ramp.elements[0].color=(.018,.062,.15,1); rp.color_ramp.elements[1].position=.66; rp.color_ramp.elements[1].color=(.20,.31,.42,1); L(rp.outputs[0],b.inputs['Base Color'])
 b.inputs['Roughness'].default_value=.9; b.inputs['Sheen Weight'].default_value=.5; b.inputs['Sheen Roughness'].default_value=.4
@@ -226,7 +226,7 @@ v,f=torno([(0,0),(.095,0),(.10,.01),(.125,.10),(.142,.19),(.146,.20),(.158,.205)
 folhas('vf',copa((VX,VY,.36),(.17,.17,.14),1500,16),.055,(.07,.16,.04),MF); folhas('vfl',copa((VX,VY,.40),(.17,.17,.12),260,16),.036,(.75,.12,.03),MB)
 # bicicleta encostada
 AR,PN,CR=simples('qdro',(.26,.035,.022),.35,.4),simples('pneu',(.018,.016,.015),.8),simples('cromo',(.55,.53,.50),.3,0,1)
-a=np.linspace(0,2*np.pi,72,endpoint=False); R=.33; bk=vazio('bike',(E('BX',-1.02 if PLANO!='p5' else -.95),.44,0),rot=(math.radians(-9),0,0)); ro=lambda c,r:np.stack([c+r*np.cos(a),0*a,R+r*np.sin(a)],-1); LP=[];LC=[];LQ=[]
+a=np.linspace(0,2*np.pi,72,endpoint=False); R=.33; bk=vazio('bike',(E('BX',-1.30),.44,0),rot=(math.radians(-9),0,0)); ro=lambda c,r:np.stack([c+r*np.cos(a),0*a,R+r*np.sin(a)],-1); LP=[];LC=[];LQ=[]
 for c in (-.52,.52):
     LP.append(tubo(ro(c,R-.02),.019,10,True)); LC.append(tubo(ro(c,R-.045),.009,8,True)); LC.append(tubo([(c,-.03,R),(c,.03,R)],.02,10)); LC+= [tubo([(c+.02*math.cos(k*2.1),(-1)**k*.02,R),(c+(R-.045)*math.cos(k*math.pi/16),0,R+(R-.045)*math.sin(k*math.pi/16))],.0012,4) for k in range(32)]; g=np.linspace(.35,2.7,24); LQ.append(tubo(np.stack([c+(R+.03)*np.cos(g),0*g,R+(R+.03)*np.sin(g)],-1),.018,8))
 sel,mov,gui=(-.22,0,.80),(-.08,0,.30),(.36,0,.86); LQ+=[tubo(p,.015,10) for p in ([(-.17,0,.68),mov],[(-.16,0,.70),(.37,0,.76)],[mov,(.40,0,.66)],[(-.17,0,.68),(-.52,0,R)],[mov,(-.52,0,R)],[(.36,0,.80),(.42,0,.60),(.52,0,R)])]

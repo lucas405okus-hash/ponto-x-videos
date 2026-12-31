@@ -29,7 +29,7 @@ def sapatos(n,pos,rz,parte=True,pe_=0.):
     for k,sx in enumerate((-1,1)):
         e=vazio('p',(sx*.062,pe_*sx,0),g,(0,0,-sx*.10)); gs.append(e)
         ob('sap',G['sv'],G['st'],COURO,e,cor=G['sc'],s=S); ob('sola',G['lv'],G['lt'],COURO,e,cor=G['lc'],s=S); ob('perna',G['pv'],G['pt'],PELEH,e,cor=G['pc'],s=S)
-    o=pano(0,-.045,.125,.092,.27,.86,VES,11,.06,.17,abre=.12); o.parent=g; NOVOS.append(o)
+    o=pano(0,-.045,.112,.080,.36,.86,VES,11,.06,.17,abre=.12); o.parent=g; NOVOS.append(o)
     return g,gs
 # ---------- luz que o interruptor liga ----------
 def emis(n,v):
@@ -41,7 +41,7 @@ NOITE=PLANO in('p1','p2','p5','p6','p7','p8','p9')
 if NOITE:
     def spot(n,p,al,ang,c):
         l=bpy.data.lights.new(n,'SPOT'); l.spot_size=ang; l.spot_blend=.85; l.color=c; l.shadow_soft_size=.14; o=liga(bpy.data.objects.new(n,l)); mira(o,p,al)
-    spot('rua',*dict(p1=((1.1,-1.0,2.2),(-.1,.45,.3)),p2=((-.6,-.7,2.6),(-1.3,.15,0)),p5=((-1.5,-.9,2.4),(-1.55,.0,0)),p6=((1.0,-1.2,2.3),(.2,.45,.3)),p9=((.9,-1.2,2.6),(-.2,.3,.1))).get(PLANO,((-.2,-1.6,2.4),(.3,.7,.7))),1.15,(1,.66,.34))
+    spot('rua',*dict(p1=((1.1,-1.0,2.2),(-.1,.45,.3)),p2=((-.6,-.7,2.6),(-1.3,.15,0)),p5=((-1.2,-1.7,2.4),(-1.25,-.35,0)),p6=((1.0,-1.2,2.3),(.2,.45,.3)),p9=((.9,-1.2,2.6),(-.2,.3,.1))).get(PLANO,((-.2,-1.6,2.4),(.3,.7,.7))),1.15,(1,.66,.34))
     base_a={o.name:o.data.energy for o in bpy.data.objects if o.type=='LIGHT' and o.data.name[0]=='a'}
 def acende(on):
     luz('lamp',26. if on else 0.); luz('poste',80. if on else 0.); luz('casa',(14. if on else 4.) if PLANO!='p7' else 20.)
@@ -49,32 +49,33 @@ def acende(on):
     for n,e in base_a.items(): bpy.data.objects[n].data.energy=e*(1. if on else .75)
     emis('gl',9. if on else .0); emis('luz',.12)
     sc.view_settings.exposure=E('EXPO',.35)+(0. if on else -.15)
-    if ALAV: ALAV.rotation_euler=(math.radians(0 if on else 62),0,0)
+    if ALAV: ALAV.rotation_euler=(0,math.radians(0 if on else 76),0)
 ALAV=None
 # ---------- interruptor velho e enorme, na face do pilar que da para o portao ----------
 SX,SY,SZ=GX0,.565,.47
 if PLANO in('p1','p6','p9'):
     PORC=ph('cal',3.,(.62,.50,.30),.45,.5); PORC.name='porc'; BAQ=simples('baquelite',(.028,.012,.006),.28,.5); LAT2=simples('latao2',(.55,.36,.12),.34,0,1); MARF=simples('marfim',(.72,.60,.36),.35,.4); PRET=simples('sujo',(.05,.035,.02),.9)
-    caixa('placa',(SX-.01,SY-.095,SZ-.135),(SX+.028,SY+.095,SZ+.135),PORC,.012); caixa('miolo',(SX+.02,SY-.062,SZ-.092),(SX+.046,SY+.062,SZ+.092),BAQ,.016); caixa('fenda',(SX+.04,SY-.02,SZ-.066),(SX+.048,SY+.02,SZ+.066),PRET,.004)
-    for dy in(-.07,.07):
-        for dz in(-.11,.11): v,f=tubo([(SX+.025,SY+dy,SZ+dz),(SX+.036,SY+dy,SZ+dz)],.010,16); Q('paraf',v,f,LAT2); caixa('rasgo',(SX+.035,SY+dy-.009,SZ+dz-.0018),(SX+.0372,SY+dy+.009,SZ+dz+.0018),PRET,0)
+    caixa('placa',(SX-.01,SY-.11,SZ-.155),(SX+.028,SY+.11,SZ+.155),PORC,.012); caixa('miolo',(SX+.02,SY-.072,SZ-.105),(SX+.046,SY+.072,SZ+.105),BAQ,.016); caixa('fenda',(SX+.04,SY-.02,SZ-.066),(SX+.048,SY+.02,SZ+.066),PRET,.004)
+    for dy in(-.084,.084):
+        for dz in(-.128,.128): v,f=tubo([(SX+.025,SY+dy,SZ+dz),(SX+.036,SY+dy,SZ+dz)],.010,16); Q('paraf',v,f,LAT2); caixa('rasgo',(SX+.035,SY+dy-.009,SZ+dz-.0018),(SX+.0372,SY+dy+.009,SZ+dz+.0018),PRET,0)
     ALAV=vazio('alavanca',(SX+.04,SY,SZ)); d=np.array((.78,0,.62))
+    PORC.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.3
     def bola(c,r,m,pai):
         a=np.linspace(0,np.pi,14); b=np.linspace(0,2*np.pi,24,endpoint=False); V=np.stack([np.outer(np.sin(a),np.cos(b)),np.outer(np.sin(a),np.sin(b)),np.outer(np.cos(a),np.ones(24))],-1).reshape(-1,3)*r+c; I=np.arange(14*24).reshape(14,24); Q('bola',V,np.stack([I[:-1],I[1:],np.roll(I,-1,1)[1:],np.roll(I,-1,1)[:-1]],-1).reshape(-1,4),m,pai=pai)
     v,f=tubo([(0,0,0),tuple(d*.075)],.015,16); Q('haste',v,f,LAT2,pai=ALAV); bola(d*.085,.028,MARF,ALAV)
     v,f=tubo([(SX+.012,SY+.03,SZ+.13),(SX+.012,SY+.035,SZ+.4),(SX+.008,SY+.03,H+.19)],.011,10); Q('fio',v,f,BAQ)
 if PLANO=='p9':
-    FITA=simples('crepe',(.60,.45,.20),.75)
+    FITA=simples('crepe',(.72,.58,.30),.55)
     def tira(pts,w):
         P=np.array(pts,float); t=np.linspace(0,1,len(P)); u=np.linspace(0,1,30); P=np.stack([np.interp(u,t,P[:,i]) for i in range(3)],-1); lat=np.cross(np.gradient(P,axis=0),(1,0,0)); lat/=np.linalg.norm(lat,axis=1)[:,None]
         V=np.concatenate([P-lat*w/2,P+lat*w/2]); V[:,0]+=np.tile(.0015*np.sin(u*40),2); Q('fita',V,[(i,i+1,i+31,i+30) for i in range(29)],FITA)
-    for dz in(1,-1): tira([(SX+.030,SY-.17,SZ+.075-.11*dz),(SX+.050,SY-.07,SZ+.075-.04*dz),(SX+.134,SY,SZ+.066),(SX+.050,SY+.07,SZ+.075+.04*dz),(SX+.030,SY+.17,SZ+.075+.11*dz)],.042)
+    for dz in(1,-1): tira([(SX+.030,SY-.125,SZ+.06-.09*dz),(SX+.052,SY-.06,SZ+.06-.035*dz),(SX+.135,SY,SZ+.064),(SX+.052,SY+.06,SZ+.06+.035*dz),(SX+.030,SY+.125,SZ+.06+.09*dz)],.028)
 # ---------- cena por plano ----------
 ESTADOS=[('',None)]; GRUPOS=[]
 def some(o): o.hide_render=True; [some(k) for k in o.children]
 if PLANO in('p3','p7','p8'): some(raiz)
 def pote(pos,aberto):
-    PL=simples('plastico',(.18,.46,.58),.35,.35); TP=simples('tampa',(.80,.78,.70),.3,.4); BOLO=simples('bolo',(.78,.46,.06),.85); CROS=simples('crosta',(.36,.13,.022),.7)
+    PL=simples('plastico',(.18,.46,.58),.35,.35); TP=simples('tampa',(.80,.78,.70),.3,.4); BOLO=simples('bolo',(.90,.64,.08),.85); CROS=simples('crosta',(.70,.36,.04),.7)
     for m_,es in((BOLO,130.),(CROS,90.)):
         t=m_.node_tree; nz=no(t,'ShaderNodeTexNoise',_Scale=es,_Detail=6.,_Roughness=.75); t.links.new(no(t,'ShaderNodeNewGeometry').outputs['Position'],nz.inputs[0]); u=no(t,'ShaderNodeBump',_Strength=1.,_Distance=.006); t.links.new(nz.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
     g=vazio('pote',pos); W_,D_,H_=.15,.10,.115
@@ -85,8 +86,8 @@ def pote(pos,aberto):
     if aberto:
         for i,x in enumerate((-.092,0,.092)):
             for j,y in enumerate((-.042,.042)):
-                z=.082+rng.normal()*.008; r=rng.normal()*.10
-                for a,b,m in (((-.041,-.038,-.06),(.041,.038,.0),BOLO),((-.042,-.039,.0),(.042,.039,.016),CROS)):
+                z=.090+rng.normal()*.012; r=rng.normal()*.22
+                for a,b,m in (((-.038,-.034,-.06),(.038,.034,.006),BOLO),((-.039,-.035,.006),(.039,.035,.015),CROS)):
                     o=caixa('fatia',a,b,m,.012); o.parent=g; o.location=(x,y,z); o.rotation_euler=(0,r*.4,r)
     else: caixa('tampao',(-W_-.012,-D_-.012,H_),(W_+.012,D_+.012,H_+.022),TP,.01).parent=g
     for dx in(-W_,W_): v,f=tubo([(dx,0,H_-.02),(dx*.55,0,H_+.14),(0,0,H_+.215),(0,0,H_+.245)],.004,8); Q('cordao',v,f,simples('barb',(.45,.30,.14),.9),pai=g)
@@ -95,11 +96,11 @@ if PLANO=='p3':
     s.color=(1.,.82,.58)
     Z0=.655; PT=(.30,.80,Z0)
     fech=pote(PT,False); n0=len(NOVOS)
-    maos=[mao_em((PT[0]+.235,PT[1]+.11,Z0+.07),(-.62,-.75,-.05),(1,-.2,.5),-1,1.05), mao_em((PT[0]-.235,PT[1]+.11,Z0+.09),(.62,-.75,-.08),(-1,-.2,.5),1,1.05)]
-    for g,sx in zip(maos,(1,-1)): p=np.array(g.location); manga([p+(sx*-.01,.012,0),p+(sx*.11,.19,-.05),p+(sx*.22,.42,-.10),p+(sx*.30,.9,-.05)],.040,.075)
+    maos=[mao_em((PT[0]+.215,PT[1]+.15,Z0+.07),(-.70,-.70,.0),(.5,-.1,.85),-1,1.15), mao_em((PT[0]-.215,PT[1]+.15,Z0+.09),(.70,-.70,-.05),(-.5,-.1,.85),1,1.15)]
+    for g,sx in zip(maos,(1,-1)): p=np.array(g.location); manga([p+(sx*-.01,.01,0),p+(sx*.09,.14,-.02),p+(sx*.15,.36,-.04),p+(sx*.20,.9,.02)],.043,.082)
     def apaga(o,v): o.hide_render=v; [apaga(k,v) for k in o.children]
     ab=pote(PT,True)
-    TP=bpy.data.materials['tampa']; tampa=caixa('tampafora',(-.165,-.115,-.011),(.165,.115,.011),TP,.01); tampa.location=(PT[0]+.215,PT[1]+.03,Z0+.20); tampa.rotation_euler=(math.radians(14),math.radians(58),0)
+    TP=bpy.data.materials['tampa']; tampa=caixa('tampafora',(-.165,-.115,-.011),(.165,.115,.011),TP,.01); tampa.location=(PT[0]+.235,PT[1]+.02,Z0+.22); tampa.rotation_euler=(math.radians(14),math.radians(58),0)
     def estado(e):
         apaga(fech,e=='abre'); apaga(ab,e!='abre'); apaga(tampa,e!='abre'); maos[0].location.z=Z0+(.19 if e=='abre' else .07)
         for o in bpy.data.objects:
@@ -107,7 +108,7 @@ if PLANO=='p3':
     ESTADOS=[('fecha',lambda:estado('fecha')),('abre',lambda:estado('abre'))]
 if PLANO in('p7','p8'):
     PT=(.17,.615,.62); pote(PT,False)
-    g=mao_em((PT[0]-.135,PT[1]-.06,PT[2]+.385),(.90,.28,-.33),(-.1,-.55,.85),1,.95); p=np.array(g.location); manga([p+(.008,0,0),p+(-.13,-.05,.0),p+(-.30,-.11,-.12),p+(-.55,-.20,-.55)],.038,.085,False)
+    g=mao_em((PT[0]-.135,PT[1]-.06,PT[2]+.385),(.90,.28,-.33),(-.1,-.55,.85),1,1.15); p=np.array(g.location); manga([p+(.008,0,0),p+(-.13,-.05,.0),p+(-.30,-.11,-.12),p+(-.55,-.20,-.55)],.045,.095,False)
     MOL2=MOL; x0,x1,z0,z1=-.02,.98,1.12,2.06
     caixa('mol7',(x0-.09,HY-.05,z0-.09),(x1+.09,HY+.02,z1+.09),MOL2)
     def tex(k):
@@ -144,7 +145,7 @@ if PLANO=='p4':
     caixa('dorso',(-.075,-.008,.012),(.075,.008,.034),pente,.005).parent=g
     for j in range(17): caixa('dente',(-.070+j*.0085,-.005,-.022),(-.066+j*.0085,.005,.014),pente,.001).parent=g
     mg=mao_em((0,0,0),(-.90,.35,.05),(.15,-.55,.82),1,1.05,pai=cb); braco=manga([(0,0,0),(0,0,1)],.042,.08); braco.parent=cb
-    ch=curvas('tres',np.zeros((3,12,3))+.1,np.tile((.05,.035,.025),(3,1)),np.full(3,.0032),PELO,cb,.35)
+    ch=curvas('tres',np.zeros((3,12,3))+.1,np.tile((.035,.022,.015),(3,1)),np.full(3,.0085),PELO,cb,.35)
     def pose4(k):
         x=(.035,-.01,-.055,-.01)[k]; g.location=(x,-.01,.108); g.rotation_euler=(0,math.radians(-x*140),0)
         mg.location=(x+.115,-.02,.135)
@@ -162,9 +163,9 @@ if PLANO=='p4':
     cp=Vector(O+(.30,-1.20,.20)); mira(co,cp,O+(-.005,.12,-.01)); cam.lens=62.; cam.dof.focus_distance=1.2; cam.dof.aperture_fstop=2.4; sc.view_settings.exposure=0.
     GRUPOS=[('c',4,pose4,[g,braco,mg,ch])]
 if PLANO=='p5':
-    sap,pes=sapatos('neide',(-1.93,.17,.004),math.radians(-90))
+    sap,pes=sapatos('neide',(-1.57,-.27,.004),math.radians(-60))
     def onde(e):
-        b=e=='b'; sap.location=(-1.90,.36,.004) if b else (-1.93,.17,.004); sap.rotation_euler=(0,0,math.radians(-68 if b else -90)); pes[0].location.y=.06 if b else 0; pes[1].location.y=-.07 if b else 0
+        b=e=='b'; sap.location=(-1.50,-.05,.004) if b else (-1.57,-.27,.004); sap.rotation_euler=(0,0,math.radians(-36 if b else -60)); pes[0].location.y=.06 if b else 0; pes[1].location.y=-.07 if b else 0
     def est(e,on): onde(e); acende(on)
     ESTADOS=[(f'{e}_{n}',(lambda e=e,on=on:est(e,on))) for e in 'ab' for n,on in(('off',False),('on',True))]
     FUNDO=simples('breu',(.004,.003,.002),1.); TER=ph('terra',2.5,(.55,.36,.22),.6,1.6); TER.name='terrah'
@@ -176,7 +177,7 @@ if PLANO=='p5':
         t=rng.uniform(0,6.28); rr=HOLE_R(np.array(t))*rng.uniform(1.02,1.28); r=rng.uniform(.012,.045)*(1 if i%4 else 1.7)
         o=caixa('lasca',(-r,-r*.8,-r*.45),(r,r*.8,r*.45),PED,r*.25); o.location=(HOLE[0]+np.cos(t)*rr,HOLE[1]+np.sin(t)*rr*HOLE[2],r*.35); o.rotation_euler=tuple(rng.normal(size=3)*.45)
 if PLANO=='p6':
-    sap,pes=sapatos('neide',(.62,.40,.004),math.radians(80))
+    sap,pes=sapatos('neide',(.60,.38,.004),math.radians(80))
     hw=cab.matrix_world.inverted()
     esp=np.array((-1,1,1)); g=vazio('mao6',(0,0,0),cab)
     ob('mao6',D['mv']*esp*S,D['mt'][:,::-1],PELEH,g,cor=D['mc']); ob('unha6',D['uv']*esp*S,D['uq'][:,::-1],UNHA,g)
@@ -188,9 +189,9 @@ if PLANO=='p6':
     ESTADOS=[('off',lambda:acende(False)),('on',lambda:acende(True))]
     GRUPOS=[('m',4,coca,[g])]
 if PLANO=='p9':
-    sap,pes=sapatos('neide',(-1.7,.12,.004),math.radians(90))
+    sap,pes=sapatos('neide',(-1.2,.10,.004),math.radians(90))
     def anda(k):
-        sap.location.x=-2.05+k*.13
+        sap.location.x=-1.45+k*.085
         for j,p in enumerate(pes):
             f=(k/8*2+j)%2; p.location.y=(.075-.15*f) if f<1 else (-.075+.15*(f-1)); p.location.z=.025*math.sin(math.pi*(f-1)) if f>=1 else 0
     anda(0)
@@ -231,7 +232,7 @@ def caixa_tela(objs,passo,n):
                 L_=[]; pil=[o]
                 while pil:
                     q=pil.pop(); pil+=list(q.children)
-                    if q.type=='MESH': co_=np.empty(len(q.data.vertices)*3,np.float32); q.data.vertices.foreach_get('co',co_); L_+=[q.matrix_world@Vector(p) for p in co_.reshape(-1,3)[::17].tolist()]
+                    if q.type=='MESH': co_=np.empty(len(q.data.vertices)*3,np.float32); q.data.vertices.foreach_get('co',co_); L_+=[q.matrix_world@Vector(p) for p in co_.reshape(-1,3)[::max(1,len(q.data.vertices)//600)].tolist()]
                     elif q.type=='CURVES': a_=q.data.attributes['position']; co_=np.empty(len(a_.data)*3,np.float32); a_.data.foreach_get('vector',co_); L_+=[q.matrix_world@Vector(p) for p in co_.reshape(-1,3)[::3].tolist()]
             for p in L_: u=wcv(sc,co,p); xs.append(u.x); ys.append(u.y)
         if objs and isinstance(objs[0],Vector): break

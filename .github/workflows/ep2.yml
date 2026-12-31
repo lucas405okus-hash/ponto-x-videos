@@ -6,7 +6,7 @@ jobs:
   cena:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { plano: [voz, p1, p2, p3, p4, p5, p6, p7, p8, p9] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { plano: [p1, p3, p4, p5, p6, p7, p8, p9] } }
     steps:
       - uses: actions/checkout@v4
       - if: matrix.plano != 'voz'
