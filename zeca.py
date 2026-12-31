@@ -1,6 +1,7 @@
 # Zeca: malha por campos de distancia (SDF) e pelo penteado fio a fio, tudo em numpy.
 # Unidade de modelagem: 1 = 10 cm. Frente do cao = -Y. Cabeca no espaco proprio.
 import numpy as np, sys, os
+PE=os.environ.get('POSE')=='pe'; MOL=os.environ.get('MOLHADO')=='1'
 from scipy.spatial import cKDTree
 from scipy.ndimage import map_coordinates
 from skimage.measure import marching_cubes
@@ -94,8 +95,19 @@ def sdf_nariz(p):
     return h
 # ---------- corpo sentado (chao z=0) ----------
 RABO=[(0,1.9,.55),(.7,2.35,.36),(1.5,2.3,.32),(2.1,1.7,.34),(2.25,1.0,.42)]
+if PE: RABO=[(0,3.35,3.35),(0,3.85,3.95),(0,3.95,4.65),(0,3.65,5.25),(0,3.30,5.55)]
 def sdf_corpo(p):
     q=lado(p)
+    if PE:
+        h=ell(q,(0,-.05,2.95),(1.0,1.0,1.12)); h=smin(h,cap(q,(0,.0,3.5),(0,-.25,4.8),.90,.76),.4)
+        h=smin(h,cap(q,(0,.3,3.05),(0,2.75,3.10),.93,.78),.5); h=smin(h,ell(q,(.62,-.30,2.75),(.45,.55,.80)),.3)
+        pat=lambda cx,cy:np.minimum.reduce([ell(q,(cx+dx,cy+dy,.17),(.10,.21,.165)) for dx,dy in((-.20,.05),(-.07,-.05),(.07,-.05),(.20,.05))])
+        h=smin(h,cap(q,(.60,-.36,2.4),(.54,-.44,1.25),.40,.285),.22); h=smin(h,cap(q,(.54,-.44,1.25),(.54,-.50,.35),.27,.225),.08)
+        h=smin(h,smin(ell(q,(.54,-.66,.24),(.30,.33,.23)),pat(.54,-.94),.035),.10)
+        h=smin(h,ell(q,(.52,2.75,2.55),(.48,.72,.95)),.3); h=smin(h,cap(q,(.60,2.55,2.0),(.58,2.95,1.10),.38,.20),.2); h=smin(h,cap(q,(.58,2.95,1.10),(.58,2.75,.32),.19,.20),.08)
+        h=smin(h,smin(ell(q,(.58,2.58,.24),(.28,.33,.22)),pat(.58,2.30),.035),.10)
+        for i in range(len(RABO)-1): h=smin(h,cap(p,RABO[i],RABO[i+1],.22-.035*i,.185-.035*i),.10)
+        return smax(h,-p[...,2]+.012,.03)
     h=ell(q,(0,-.05,2.95),(1.02,1.0,1.30))
     h=smin(h,cap(q,(0,.0,3.5),(0,-.25,4.8),.90,.76),.4)
     h=smin(h,cap(q,(0,.35,2.9),(0,1.35,1.25),.93,.98),.5)
@@ -130,6 +142,7 @@ def raizes(v,t,n,peso,N):
     return (v[t[i]]*B).sum(1),nrm((n[t[i]]*B).sum(1))
 def fios(p,n,d,L,lev,curva,grav,tufo,ptufo,K=7,frizz=.05):
     """p raiz, n normal, d penteado tangente, L comprimento, lev levantamento 0..1"""
+    if MOL: tufo,ptufo,lev,grav,frizz=70,np.minimum(ptufo*1.75,.97),lev*.35,grav+.45*ss(.08,.3,L),.02
     N=len(p); t=np.linspace(0,1,K,dtype=F)[None,:,None]
     d=nrm(d-(d*n).sum(-1,keepdims=True)*n); L=L[:,None,None]; lev=np.broadcast_to(lev,N)[:,None]
     j=rng.normal(size=(N,3)).astype(F)*.16
@@ -208,18 +221,19 @@ def corpo_pelo(v,t,n,N,passos=None):
         L=.29+.07*ss(1.,3.,z)+.24*gau(q,(0,-1.0,3.2),(.7,.7,1.0))+.20*ss(3.6,4.6,z)
         L=np.where((z<2.2)&(y<.1),.10+.10*ss(.9,2.2,z)+.10*ss(-.25,.0,y),L); L=np.where(z<.42,np.minimum(L,.075),L)
         L=np.where(K.query(p)[0]<.34,.50,L); return (L*(1+.15*r2(p)).clip(.6,1.4)).astype(F)
-    def peso(c): w=1/(comp(c)+.05); w[c[:,2]<.03]=0; w[c[:,2]>5.0]=0; return w
+    def peso(c): w=1/(comp(c)+.05); w[c[:,2]<.03]=0; w[(c[:,2]>5.0)&(c[:,1]<1.5)]=0; return w
     p,no=raizes(v,t,n,peso,N); q=lado(p); L=comp(p)*rng.uniform(.6,1.12,N).astype(F); z=q[:,2]; y=q[:,1]
     d=np.tile(V(0,.45,-1),(N,1)); fr=ss(.2,-.6,y); d[:,1]=.55*(1-fr); d[:,0]=.18*np.sign(p[:,0])*fr
     co=gau(q,(1.1,1.,1.),(.7,1.2,1.1))[:,None]; d=d*(1-co)+np.stack([p[:,0]*0,np.full(N,.4),np.full(N,-.9)],-1)*co
     d=np.where((z<.42)[:,None],V(0,-.8,-.5),d)
+    if PE: tr=(ss(.3,1.2,y)*(z>1.6))[:,None]; d=d*(1-tr)+V(0,1.,-.55)*tr
     dk,i=K.query(p); ra=dk<.34; d=np.where(ra[:,None],nrm(TR[i])+V(0,0,-.15),d)
     d=d+nrm(np.stack([r1(p),r1(p+9),r1(p+17)],-1))*.28
     X=fios(p,no,d.astype(F),L,np.where(z<.42,.12,np.where(ra,.4,.22)).astype(F),1.15,.15,30,np.where(L<.12,.3,.65).astype(F))
     X[...,2]=np.maximum(X[...,2],.01)
     c=mix(CAR,CLA,np.clip(.25+.35*r2(p)+.3*r1(p),0,1)); c=mix(c,ESC,.6*ss(.1,1.,y)*ss(1.5,3.2,z+y*.6))
     g=ss(.95,.45,np.abs(p[:,0])*1.25+.12*r2(p))*ss(-.35,-.75,y)*ss(1.7,2.1,z)*ss(4.9,4.3,z*.98)
-    g=np.maximum(g,ss(.95,.45,z+.15*r2(p))*(y<1.2)*(~ra)); g=np.maximum(g,.9*ra*ss(1.2,.8,y)*(p[:,0]>1.6))
+    g=np.maximum(g,ss(.95,.45,z+.15*r2(p))*((y<1.2)|PE)*(~ra)); g=np.maximum(g,.9*ra*(ss(4.9,5.3,z) if PE else ss(1.2,.8,y)*(p[:,0]>1.6)))
     g=np.maximum(g,.05); br=rng.random(N)<g; c=np.where(br[:,None],mix(BRA,CIN,rng.random(N)**3*.22),c)*(rng.uniform(.70,1.25,N)*np.exp(.22*TUFO))[:,None]
     return X,c.clip(.01,.92).astype(F),np.where(L<.12,.0011,.0016).astype(F)
 PINTAS=[V(.33+.02*k-.02*l,-1.42+.085*k,-.31-.055*l) for l in range(4) for k in range(4)]
@@ -287,16 +301,29 @@ def peso_orelha(P):
     for s in (1,-1):
         d,i=OK_[s].query(P,workers=-1); k=(d<m)&(P[:,0]*s>0); m[k]=d[k]; l[k]=s; w[k]=(ss(.30,.03,d)*ss(.05,.42,OR[s][3][i,0]))[k]
     return w,l
+if MOL: CAR,CLA,ESC,BRA,CIN=CAR*.55,CLA*.45,ESC*.6,BRA*.55,CIN*.5
 def tudo(q=1.,nc=420000,nb=420000):
     D={}
     D['cv'],D['ct'],D['cn']=malha(sdf_cabeca,(-1.55,-1.75,-1.2),(1.55,1.15,1.32),.0145/q)
     D['nv'],D['nt'],_=malha(sdf_nariz,(-.35,-1.85,-.45),(.35,-1.3,.08),.0065/q)
-    D['bv'],D['bt'],D['bn']=malha(sdf_corpo,(-1.7,-1.45,-.02),(2.6,2.75,5.45),.03/q)
+    D['bv'],D['bt'],D['bn']=malha(sdf_corpo,(-1.7,-1.45,-.02),((1.7,4.4,5.9) if PE else (2.6,2.75,5.45)),.03/q)
     pes=lambda P:peso_orelha(P)
-    D['cc']=pele(D['cv']); D['cvo'],D['cvl']=pes(D['cv']); D['hX'],D['hC'],D['hR']=cabeca_pelo(D['cv'],D['ct'],D['cn'],nc); D['hXo'],D['hXl']=pes(D['hX'][:,0])
+    D['cc']=pele(D['cv']); D['cvo'],D['cvl']=pes(D['cv']); D['hX'],D['hC'],D['hR']=cabeca_pelo(D['cv'],D['ct'],D['cn'],nc)
+    if os.environ.get('MAO')=='1':
+        import mao; D['mv'],D['mt'],D['mc'],D['uv'],D['uq'],D['sv'],D['sq'],fm=mao.malha_mao(); X=D['hX']; k=ss(-.02,.16,fm(X[:,0]))*.92+.08; D['hX']=(X[:,:1]+(X-X[:,:1])*k[:,None,None]).astype(F)
+    D['hXo'],D['hXl']=pes(D['hX'][:,0])
     D['bX'],D['bC'],D['bR']=corpo_pelo(D['bv'],D['bt'],D['bn'],nb); D['wX']=bigodes()
     D['lv'],D['lq'],D['lu'],D['kv'],D['kq'],D['ku']=lenco(); D['ov'],D['ko'],D['oq']=olho_malha(); D['tv'],D['tq']=lagrima()
     D['EC'],D['EA'],D['EU'],D['EV'],D['ER']=EC,EA,EU,EV,F(ER); return D
 if __name__=='__main__':
-    import time; t0=time.time(); D=tudo(float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])); np.savez(sys.argv[1],**D)
+    import time; t0=time.time()
+    if len(sys.argv)==2:   # pe e chinelo da Dona Cida (calcanhar em y negativo... ela olha para o Zeca, +Y)
+        def pe(p):
+            h=ell(p,(0,-.62,.46),(.31,.36,.33)); h=smin(h,cap(p,(0,-.35,.42),(0,.95,.33),.30,.27),.2); h=smin(h,cap(p,(0,-.50,.75),(0,-.42,2.6),.27,.40),.28); h=smin(h,cap(p,(0,-.80,.75),(0,-.72,1.5),.10,.10),.16)
+            for s_ in(-1,1): h=smin(h,ell(p,(.27*s_,-.40,.98),(.10,.13,.13)),.10)
+            return smax(h,-(p[:,2]-.17),.05)+.006*r3(p*1.2)
+        def sola(p): x=p[:,0]/(.42+.10*ss(.2,1.,p[:,1])); y=(p[:,1]-.12)/1.28; h=((np.abs(x)**3+np.abs(y)**3)**(1/3)-1)*.42; return smax(h,np.abs(p[:,2]-.11)-.085,.05)
+        def tira(p): return smax(smax(np.abs(pe(p)-.05)-.028,np.abs(p[:,1]-.62)-.30,.05),-(p[:,2]-.10),.05)
+        pv,pt,_=malha(pe,(-.8,-1.3,.05),(.8,1.4,2.7),.03); sv,st,_=malha(sola,(-.8,-1.4,-.05),(.8,1.6,.3),.025); tv,tt,_=malha(tira,(-.8,.1,.0),(.8,1.2,1.),.022)
+        c=mix(np.tile(V(.42,.20,.12),(len(pv),1)),V(.40,.14,.085),ss(.75,.35,pv[:,2])*.7); np.savez(sys.argv[1],pv=pv,pt=pt,pc=c.astype(F),sv=sv,st=st,tv=tv,tt=tt); sys.exit(); D=tudo(float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])); np.savez(sys.argv[1],**D)
     print('ZECA',round(time.time()-t0),'s',{k:v.shape for k,v in D.items() if k in('cv','bv','nv','hX','bX')})

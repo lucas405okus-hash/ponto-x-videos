@@ -1,0 +1,20 @@
+name: Episodio 1
+on: { push: { branches: [curta], paths: [ep1.env, .github/workflows/ep1.yml] } }
+permissions: { contents: write }
+concurrency: { group: ep1, cancel-in-progress: true }
+jobs:
+  cena:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { plano: [abraco, chegou, noite, chuva, manha, fim] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/bl
+            ~/ph
+          key: curta-1
+      - run: bash rodar.sh ${{ matrix.plano }}
+      - run: bash subir.sh ${{ matrix.plano }}
+        env: { TOKEN: "${{ github.token }}" }
