@@ -1,14 +1,30 @@
 GENTE ok
-ZECA 22 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (56614, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
-FEITO p6_off 16 s
-FEITO p6_off_r00 18 s
-FEITO p6_off_r07 20 s
-FEITO p6_off_m00 22 s
-FEITO p6_off_m03 23 s
-FEITO p6_on 39 s
-FEITO p6_on_r00 41 s
-FEITO p6_on_r07 43 s
-FEITO p6_on_m00 44 s
-FEITO p6_on_m03 46 s
-TEMPO p6 46 s
-17
+ZECA 44 s {'cv': (150360, 3), 'nv': (18984, 3), 'bv': (88586, 3), 'hX': (600000, 7, 3), 'bX': (550000, 7, 3)}
+FEITO p6_off 409 s
+FEITO p6_off_r00 445 s
+FEITO p6_off_r01 481 s
+FEITO p6_off_r02 518 s
+FEITO p6_off_r03 554 s
+FEITO p6_off_r04 591 s
+FEITO p6_off_r05 627 s
+FEITO p6_off_r06 662 s
+FEITO p6_off_r07 698 s
+FEITO p6_off_m00 716 s
+FEITO p6_off_m01 734 s
+FEITO p6_off_m02 752 s
+FEITO p6_off_m03 769 s
+FEITO p6_on 1247 s
+FEITO p6_on_r00 1291 s
+FEITO p6_on_r01 1335 s
+FEITO p6_on_r02 1379 s
+FEITO p6_on_r03 1424 s
+FEITO p6_on_r04 1468 s
+FEITO p6_on_r05 1512 s
+FEITO p6_on_r06 1557 s
+FEITO p6_on_r07 1601 s
+FEITO p6_on_m00 1621 s
+FEITO p6_on_m01 1642 s
+FEITO p6_on_m02 1663 s
+FEITO p6_on_m03 1683 s
+TEMPO p6 1683 s
+33
