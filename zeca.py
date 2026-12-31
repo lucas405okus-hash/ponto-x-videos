@@ -143,7 +143,7 @@ def fios(p,n,d,L,lev,curva,grav,tufo,ptufo,K=7,frizz=.05):
     sol=rng.random(N)<.035; X[sol]=p[sol][:,None]+(X[sol]-p[sol][:,None])*1.25+n[sol][:,None]*(L[sol]*.38*t)   # fios soltos
     global TUFO; TUFO=np.random.default_rng(5).normal(size=len(g)).astype(F)[i]
     return X.astype(F)
-CAR=V(.40,.150,.036); CLA=V(.60,.31,.105); ESC=V(.13,.043,.013); BRA=V(.80,.71,.58); CIN=V(.50,.44,.38)
+CAR=V(.36,.125,.028); CLA=V(.56,.27,.085); ESC=V(.13,.043,.013); BRA=V(.80,.71,.58); CIN=V(.50,.44,.38)
 def mix(a,b,f): return a+(b-a)*np.asarray(f)[...,None]
 r1,r2,r3=Ruido(1.3,1),Ruido(3.5,2),Ruido(9,3)
 def zona_cabeca(p):
@@ -191,15 +191,15 @@ def cabeca_pelo(v,t,n,N):
     c=mix(c,CLA,.7*gau(q,(.8,-.2,-.5),(.4,.5,.35)))
     c=mix(c,ESC,np.where(eo,.45+.45*to,0).clip(0,1)); c=mix(c,CLA,np.where(eo&dentro,.6,0))
     c=mix(c,ESC*.55,.8*np.exp(-(np.clip(olho,0,3)/.045)**2))
-    g=.93*ss(-.70,-1.36,q[:,1]+.10*r2(p)+.30*np.abs(q[:,0]))                               # focinho grisalho
+    g=.90*ss(-.62,-1.42,q[:,1]+.10*r2(p)+.30*np.abs(q[:,0]))                               # focinho grisalho
     g=np.maximum(g,ss(-.35,-.70,q[:,2])*ss(.0,-.7,q[:,1])*.88)
     g=np.maximum(g,.62*sobr(q,.22,.065)); g=np.maximum(g,.55*gau(q,(.44,-.9,-.26),(.3,.3,.10)))
     g=np.maximum(g,.75*gau(q,(0,-.75,.30),(.085,.5,.45)))
-    g=np.maximum(g,.10*ss(.3,-.5,q[:,1]))
+    g=np.maximum(g,.17*ss(.3,-.5,q[:,1])+.22*gau(q,(.75,-.5,-.35),(.35,.4,.35)))
     u=rng.random(len(p)); br=u<g; c=np.where(br[:,None],mix(BRA,CIN,rng.random(len(p))**2.2*.75),c)
     pin=np.zeros(len(p)); 
-    for a in PINTAS: pin=np.maximum(pin,np.exp(-(((q-a)**2).sum(-1))/.024**2))
-    c=mix(c,ESC,.75*pin)
+    for a in PINTAS: pin=np.maximum(pin,np.exp(-(((q-a)**2).sum(-1))/.030**2))
+    c=mix(c,ESC,.9*pin)
     c=c*(rng.uniform(.70,1.25,len(p))*np.exp(.20*TUFO))[:,None].astype(F); return X,c.clip(.01,.92).astype(F),np.where(L<.1,.00075,.00100).astype(F)
 def corpo_pelo(v,t,n,N,passos=None):
     K=cKDTree(np.concatenate([np.linspace(RABO[i],RABO[i+1],30) for i in range(4)])); TR=np.repeat([np.subtract(RABO[i+1],RABO[i]) for i in range(4)],30,0)
@@ -220,7 +220,7 @@ def corpo_pelo(v,t,n,N,passos=None):
     c=mix(CAR,CLA,np.clip(.25+.35*r2(p)+.3*r1(p),0,1)); c=mix(c,ESC,.6*ss(.1,1.,y)*ss(1.5,3.2,z+y*.6))
     g=ss(.95,.45,np.abs(p[:,0])*1.25+.12*r2(p))*ss(-.35,-.75,y)*ss(1.7,2.1,z)*ss(4.9,4.3,z*.98)
     g=np.maximum(g,ss(.95,.45,z+.15*r2(p))*(y<1.2)*(~ra)); g=np.maximum(g,.9*ra*ss(1.2,.8,y)*(p[:,0]>1.6))
-    g=np.maximum(g,.05); br=rng.random(N)<g; c=np.where(br[:,None],mix(BRA,CIN,rng.random(N)**2.5*.5),c)*(rng.uniform(.70,1.25,N)*np.exp(.22*TUFO))[:,None]
+    g=np.maximum(g,.05); br=rng.random(N)<g; c=np.where(br[:,None],mix(BRA,CIN,rng.random(N)**3*.22),c)*(rng.uniform(.70,1.25,N)*np.exp(.22*TUFO))[:,None]
     return X,c.clip(.01,.92).astype(F),np.where(L<.12,.0011,.0016).astype(F)
 PINTAS=[V(.33+.02*k-.02*l,-1.42+.085*k,-.31-.055*l) for l in range(4) for k in range(4)]
 def bigodes():
