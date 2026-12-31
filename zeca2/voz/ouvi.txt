@@ -1,0 +1,5 @@
+1.00 pm_alex 1.05 tom1.0 1.00s 1 | Some, praga! | SOME PRAGA
+0.99 pf_dora 0.98 tom1.0 4.35s 2 | Toda noite, dez e meia, o Zeca faz discoteca no portão do Seu Arlindo. | Toda noite e dez e meia, o Zeca faz discoteca no portão do seu Arlindo.
+0.99 pf_dora 0.95 tom1.0 2.30s 3 | Aí o Seu Arlindo começou a ganhar bolo. | Aí o seu ar lindo começou a ganhar bolo.
+1.00 pf_dora 0.93 tom1.0 1.64s 4 | E ele jura que é paquera. | E ele jura que é paquera.
+0.95 pf_dora 0.90 tom0.87 2.55s 7 | Deus lhe pague essa luz, viu, Seu Arlindo. | Deus de pague essa luz, viu seu ar lindo.
