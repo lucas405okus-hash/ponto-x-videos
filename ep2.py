@@ -27,7 +27,7 @@ def mao_em(pulso,d,up,esp=1,esc=1.,pai=None):
 def sapatos(n,pos,rz,alto=.86):
     g=vazio(n,pos,rot=(0,0,rz)); gs=[]
     for k,sx in enumerate((-1,1)):
-        e=vazio('p',(sx*.062,pe_*sx,0),g,(0,0,-sx*.10)); gs.append(e)
+        e=vazio('p',(sx*.062,0,0),g,(0,0,-sx*.10)); gs.append(e)
         ob('sap',G['sv'],G['st'],COURO,e,cor=G['sc'],s=S); ob('sola',G['lv'],G['lt'],COURO,e,cor=G['lc'],s=S); ob('perna',G['pv'],G['pt'],PELEH,e,cor=G['pc'],s=S)
     o=pano(0,-.045,.112,.080,.36,alto,VES,11,.06,.17,abre=.12); o.parent=g; NOVOS.append(o)
     return g,gs
@@ -237,7 +237,9 @@ if PLANO in('p1','p6','p9'):
     GRUPOS=[('r',8,rabo,pts)]+GRUPOS
 if NOME=='p9x': GRUPOS=GRUPOS[:1]
 TODOS=GRUPOS
-if os.environ.get('SOG'): GRUPOS=[g_ for g_ in GRUPOS if g_[0] in os.environ['SOG']]
+SOG=os.environ.get('SOG',''); KS=os.environ.get('KS','')
+if SOG: GRUPOS=[g_ for g_ in GRUPOS if g_[0] in SOG]
+cy=sc.cycles; AM0,RU0=cy.samples,cy.adaptive_threshold
 def caixa_tela(objs,passo,n):
     xs=[];ys=[]
     for k in range(n):
@@ -261,13 +263,16 @@ for en,fe in ESTADOS:
     nome=NOME+('_'+en if en else ''); fo.file_slots[0].path=nome+'_nevoa_'
     for g_ in TODOS: g_[2](0)
     if fe: fe()
-    sc.render.use_border=False; renderiza(nome)
+    cy.samples,cy.adaptive_threshold=AM0,RU0; sc.render.use_border=False
+    if not SOG or 'b' in SOG: renderiza(nome)
+    cy.samples,cy.adaptive_threshold=min(AM0,24),max(RU0,.06)
     for gn,n,passo,objs in GRUPOS:
         if gn=='f' and en!='on': continue
         cx=caixa_tela(objs,passo,n); sc.render.use_border=True; sc.render.use_crop_to_border=False
         sc.render.border_min_x,sc.render.border_min_y,sc.render.border_max_x,sc.render.border_max_y=cx
         json.dump(cx,open(f'{OUT}/{nome}_{gn}.json','w')); fo.file_slots[0].path='lixo_'
         ks=range(n) if not E('PREVIA',0) else sorted({0,n//2,n-1})
+        if KS: a_,b_=map(int,KS.split('-')); ks=range(a_,b_+1)
         for k in ks: passo(k); renderiza(f'{nome}_{gn}{k:02d}')
         passo(0)
     pass
