@@ -2,7 +2,7 @@
 import bpy,sys,os,math,time,json
 import numpy as np
 from mathutils import Vector,Matrix,Euler
-A=sys.argv[sys.argv.index('--')+1:]; PLANO,OUT=A[0],A[1]; E=lambda k,d:type(d)(os.environ.get(k,d))
+A=sys.argv[sys.argv.index('--')+1:]; PLANO,OUT=A[0],A[1]; TESTE=PLANO.startswith('teste'); SEG=int(PLANO[5:]) if TESTE else 0; PLANO='close' if TESTE else PLANO; E=lambda k,d:type(d)(os.environ.get(k,d))
 PH=os.path.expanduser('~/ph'); D=np.load('/tmp/z.npz'); S=.1; rng=np.random.default_rng(3)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; col=sc.collection
 def liga(o,pai=None): col.objects.link(o); o.parent=pai; return o
@@ -61,11 +61,11 @@ ZX=.30; RZ=math.radians(E('ZYAW',2.0))
 raiz=vazio('zeca',(ZX,0,0),rot=(0,0,RZ)); CB=np.array([0,-.62,5.15])
 mp,t,b=mat('pele'); L=t.links.new; L(vcor(t,'cor').outputs['Color'],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.42; b.inputs['Coat Weight'].default_value=.25; b.inputs['Coat Roughness'].default_value=.25; b.inputs['Subsurface Weight'].default_value=.08; b.inputs['Subsurface Scale'].default_value=.004
 nz=no(t,'ShaderNodeTexNoise',_Scale=900.,_Detail=3.); bu=no(t,'ShaderNodeBump',_Strength=.25,_Distance=.0006); L(no(t,'ShaderNodeTexCoord').outputs['Object'],nz.inputs[0]); L(nz.outputs[0],bu.inputs['Height']); L(bu.outputs[0],b.inputs['Normal'])
-mn,t,b=mat('nariz'); L=t.links.new; b.inputs['Base Color'].default_value=(.016,.011,.010,1); b.inputs['Roughness'].default_value=.38; b.inputs['Coat Weight'].default_value=.8; b.inputs['Coat Roughness'].default_value=.12
+mn,t,b=mat('nariz'); L=t.links.new; b.inputs['Base Color'].default_value=(.016,.011,.010,1); b.inputs['Roughness'].default_value=.38; b.inputs['Coat Weight'].default_value=.55; b.inputs['Coat Roughness'].default_value=.17
 vo=no(t,'ShaderNodeTexVoronoi',_Scale=620.,feature='SMOOTH_F1'); nz=no(t,'ShaderNodeTexNoise',_Scale=120.,_Detail=4.); bu=no(t,'ShaderNodeBump',_Strength=.55,_Distance=.0009,invert=True); b2=no(t,'ShaderNodeBump',_Strength=.3,_Distance=.0015); tc=no(t,'ShaderNodeTexCoord')
 L(tc.outputs['Object'],vo.inputs[0]); L(tc.outputs['Object'],nz.inputs[0]); L(vo.outputs[0],bu.inputs['Height']); L(nz.outputs[0],b2.inputs['Height']); L(b2.outputs[0],bu.inputs['Normal']); L(bu.outputs[0],b.inputs['Normal'])
 cab=vazio('cabeca',CB*S,raiz,(math.radians(E('PITCH',2.5)),math.radians(E('ROLL',9.)),math.radians(E('YAW',10.))))
-CX=np.array(D['hX']); malha('cab',D['cv'],D['ct'],mp,cab,cor=D['cc']); malha('nar',D['nv'],D['nt'],mn,cab); curvas('pcab',CX,D['hC'],D['hR'],PELO,cab)
+CX=np.array(D['hX']); oc=malha('cab',D['cv'],D['ct'],mp,cab,cor=D['cc']); malha('nar',D['nv'],D['nt'],mn,cab); oh=curvas('pcab',CX,D['hC'],D['hR'],PELO,cab)
 W=D['wX']; curvas('big',W,np.full((len(W),3),(.75,.70,.62)),np.full(len(W),.0033),PELO,cab,.1)
 malha('corpo',D['bv'],D['bt'],simples('pc',(.16,.075,.03),.8),raiz); curvas('pcorpo',D['bX'],D['bC'],D['bR'],PELO,raiz)
 # olhos
@@ -77,8 +77,8 @@ rp=no(t,'ShaderNodeValToRGB'); cr=rp.color_ramp; L(sb.outputs[0],rp.inputs[0])
 pts=[(.0,(.002,.002,.002)),(.385,(.002,.002,.002)),(.42,(.10,.035,.010)),(.52,(.42,.17,.040)),(.64,(.30,.105,.022)),(.735,(.09,.03,.010)),(.785,(.012,.006,.005)),(.82,(.03,.018,.014)),(.86,(.50,.38,.31)),(1.,(.60,.44,.37))]
 while len(cr.elements)<len(pts): cr.elements.new(.5)
 for e,(p,c) in zip(cr.elements,pts): e.position=p; e.color=(*c,1)
-mx=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='OVERLAY'); mx.inputs[0].default_value=.75; L(rp.outputs[0],mx.inputs[6]); L(n1.outputs[0],mx.inputs[7]); L(mx.outputs[2],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.5
-mc=bpy.data.materials.new('cornea'); mc.use_nodes=True; t=mc.node_tree; t.nodes.clear(); L=t.links.new; o=no(t,'ShaderNodeOutputMaterial'); s_=no(t,'ShaderNodeMixShader'); f=no(t,'ShaderNodeFresnel',_IOR=1.42); g=no(t,'ShaderNodeBsdfGlossy',_Roughness=.012); g.inputs[0].default_value=(.24,.24,.26,1); L(f.outputs[0],s_.inputs[0]); L(no(t,'ShaderNodeBsdfTransparent').outputs[0],s_.inputs[1]); L(g.outputs[0],s_.inputs[2]); L(s_.outputs[0],o.inputs[0])
+mx=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='OVERLAY'); mx.inputs[0].default_value=.75; L(rp.outputs[0],mx.inputs[6]); L(n1.outputs[0],mx.inputs[7]); L(mx.outputs[2],b.inputs['Base Color']); b.inputs['Roughness'].default_value=.6; b.inputs['Specular IOR Level'].default_value=0.
+mc=bpy.data.materials.new('cornea'); mc.use_nodes=True; t=mc.node_tree; t.nodes.clear(); L=t.links.new; o=no(t,'ShaderNodeOutputMaterial'); s_=no(t,'ShaderNodeMixShader'); f=no(t,'ShaderNodeFresnel',_IOR=1.42); g=no(t,'ShaderNodeBsdfGlossy',_Roughness=.012); g.inputs[0].default_value=(.55,.55,.58,1); L(f.outputs[0],s_.inputs[0]); L(no(t,'ShaderNodeBsdfTransparent').outputs[0],s_.inputs[1]); L(g.outputs[0],s_.inputs[2]); L(s_.outputs[0],o.inputs[0])
 # ---------------- camera ----------------
 cam=bpy.data.cameras.new('cam'); co=liga(bpy.data.objects.new('cam',cam)); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.clip_start=.02
 def mira(o,p,a): o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler()
@@ -176,7 +176,7 @@ for x0,x1,z0,z1,por in ((-.1,.72,0,2.05,1),(1.35,2.3,.95,2.0,0)):
     else: caixa('jan',(x0,HY-.05,z0),(x1,HY,z1),BRI); [caixa('esq',(x0+k*.46,HY-.06,z0),(x0+.03+k*.46,HY-.03,z1),MAD,0) for k in range(3)]; caixa('esqh',(x0,HY-.06,1.45),(x1,HY-.03,1.49),MAD,0); [caixa('ven',(a,HY-.10,z0),(a+.46,HY-.05,z1),MAD) for a in (x0-.55,x1+.09)]
 # folhagem
 def mat_folha(n,c,c2,tr=.55):
-    m,t,b=mat(n); L=t.links.new; o=t.nodes['Material Output']; oi=vcor(t,'cor'); T=no(t,'ShaderNodeBsdfTranslucent'); L(oi.outputs[0],b.inputs['Base Color']); g=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); g.inputs[0].default_value=1; L(oi.outputs[0],g.inputs[6]); g.inputs[7].default_value=(1.,.78,.30,1) if tr<.7 else (1,.8,.8,1); L(g.outputs[2],T.inputs[0]); b.inputs['Roughness'].default_value=.45; s=no(t,'ShaderNodeMixShader'); s.inputs[0].default_value=tr; L(b.outputs[0],s.inputs[1]); L(T.outputs[0],s.inputs[2]); L(s.outputs[0],o.inputs[0]); return m
+    m,t,b=mat(n); L=t.links.new; o=t.nodes['Material Output']; oi=vcor(t,'cor'); T=no(t,'ShaderNodeBsdfTranslucent'); L(oi.outputs[0],b.inputs['Base Color']); g=no(t,'ShaderNodeMix',data_type='RGBA',blend_type='MULTIPLY'); g.inputs[0].default_value=1; L(oi.outputs[0],g.inputs[6]); g.inputs[7].default_value=(1.,.90,.36,1) if tr<.7 else (1,.8,.8,1); L(g.outputs[2],T.inputs[0]); b.inputs['Roughness'].default_value=.45; s=no(t,'ShaderNodeMixShader'); s.inputs[0].default_value=tr; L(b.outputs[0],s.inputs[1]); L(T.outputs[0],s.inputs[2]); L(s.outputs[0],o.inputs[0]); return m
 MF=mat_folha('folha',0,0); MB=mat_folha('flor',0,0,.75)
 def folhas(n,P,tam,c,m,sombra=True):
     N=len(P); a=rng.normal(size=(N,3)); a/=np.linalg.norm(a,axis=1)[:,None]; b_=np.cross(a,rng.normal(size=(N,3))); b_/=np.linalg.norm(b_,axis=1)[:,None]; n_=np.cross(a,b_); l=(tam*rng.uniform(.6,1.3,N))[:,None]
@@ -185,7 +185,7 @@ def copa(c,r,N,k=44):
     q=rng.normal(size=(k,3)); q/=np.linalg.norm(q,axis=1)[:,None]; q=np.array(c)+q*np.array(r)*rng.uniform(.35,.95,(k,1)); i=rng.integers(0,k,N); d=rng.normal(size=(N,3)); d/=np.linalg.norm(d,axis=1)[:,None]; return q[i]+d*np.mean(r)*.36*rng.uniform(.25,1.45,(N,1))
 CAS=simples('tronco',(.10,.055,.03),.9)
 for c,r,N in (((-5.2,9,3.1),(2.0,1.8,1.7),26000),((-1.9,12.5,3.6),(1.7,1.5,1.5),22000),((-8,14,4.2),(3,2.5,2.4),24000),((5.5,10,4.4),(2.6,2.4,1.8),22000),((-1.0,8.6,1.2),(1.3,.8,1.1),16000),((-3.4,7.5,1.0),(1.4,.8,1.0),16000)):
-    folhas('arv',copa(c,r,N),.15,(.13,.125,.022),MF,False); v,f=tubo([(c[0],c[1],-.1),(c[0]+.1,c[1],c[2]*.5),(c[0],c[1],c[2])],.14); Q('tr',v,f,CAS)
+    folhas('arv',copa(c,r,N),.15,(.115,.135,.024),MF,False); v,f=tubo([(c[0],c[1],-.1),(c[0]+.1,c[1],c[2]*.5),(c[0],c[1],c[2])],.14); Q('tr',v,f,CAS)
 for c,r,N in (((-2.6,3.6,.42),(1.0,.5,.55),12000),((-1.35,2.1,.25),(.45,.35,.36),6000),((1.75,2.6,.35),(.75,.45,.5),9000)): folhas('arb',copa(c,r,N),.055,(.085,.115,.025),MF)
 # primavera sobre o muro
 pc=[((-1.15,.80,1.18),(.50,.20,.20)),((-1.75,.75,1.15),(.5,.22,.25)),((-.95,.60,.98),(.20,.09,.16)),((1.75,.8,1.25),(.45,.2,.22))]
@@ -217,12 +217,12 @@ s=bpy.data.lights.new('sol','SUN'); s.energy=E('SOL',24.); s.color=(1.,.60,.30);
 def area(p,alvo,tam,en,c,spec=1.): l=bpy.data.lights.new('a','AREA'); l.shape='RECTANGLE'; l.size,l.size_y=tam; l.energy=en; l.color=c; l.specular_factor=spec; o=liga(bpy.data.objects.new('a',l)); mira(o,p,alvo); return o
 K=E('ENCH',1.); alv=(ZX,0,.45)
 area((-1.1,-2.2,1.7),alv,(1.5,1.5),24*K,(1.,.78,.56)); area((2.6,-1.8,1.4),alv,(1.6,1.6),5*K,(.95,.88,.85))
-# contraluz de reforco e brilho dos olhos
+REC=bpy.data.collections.new('molhado'); [REC.objects.link(o) for o in bpy.data.objects if o.name.split('.')[0] in ('cornea','lagr','nar')]
 area((ZX-.75,1.0,1.15),(ZX,-.05,.5),(.5,.7),E('REC',34.),(1.,.62,.30)); area((ZX+.95,.75,.95),(ZX,-.05,.45),(.4,.6),E('REC',34.)*.55,(1.,.66,.36))
-bm=bpy.data.materials.new('br'); bm.use_nodes=True; t=bm.node_tree; t.nodes.clear(); e=no(t,'ShaderNodeEmission',_Strength=E('BRILHO',420.)); e.inputs[0].default_value=(1,.90,.76,1); t.links.new(e.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
+bm=bpy.data.materials.new('br'); bm.use_nodes=True; t=bm.node_tree; t.nodes.clear(); e=no(t,'ShaderNodeEmission',_Strength=E('BRILHO',190.)); e.inputs[0].default_value=(1,.90,.76,1); t.links.new(e.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
 q_=co.matrix_world.to_quaternion(); 
 for dx,dy,r in ((-.30,.42,.10),(.27,.02,.035)):
-    a=np.linspace(0,2*np.pi,24,endpoint=False); ctr=cp+q_@Vector((dx,dy,.05)); o=Q('br',np.stack([r*np.cos(a),r*np.sin(a),0*a],-1),[list(range(24))],bm); o.location=ctr; o.rotation_euler=(ctr-hc).to_track_quat('Z','Y').to_euler(); o.visible_camera=False; o.visible_diffuse=False; o.visible_shadow=False; o.visible_transmission=False
+    a=np.linspace(0,2*np.pi,24,endpoint=False); ctr=cp+q_@Vector((dx,dy,.05)); o=Q('br',np.stack([r*np.cos(a),r*np.sin(a),0*a],-1),[list(range(24))],bm); o.location=ctr; o.rotation_euler=(ctr-hc).to_track_quat('Z','Y').to_euler(); o.visible_camera=False; o.visible_diffuse=False; o.visible_shadow=False; o.visible_transmission=False; o.light_linking.receiver_collection=REC
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; e=no(t,'ShaderNodeTexEnvironment'); hs=E('CEU',.55); bg.inputs[1].default_value=hs
 if os.path.exists(PH+'/ceu.hdr'):
     e.image=bpy.data.images.load(PH+'/ceu.hdr'); W_,H_=e.image.size; px=np.empty(W_*H_*4,np.float32); e.image.pixels.foreach_get(px); lu=px.reshape(H_,W_,4)[...,:3].sum(-1); iy,ix=np.unravel_index(np.argmax(lu),lu.shape); print('SOL do ceu elev',90-180*(1-(iy+.5)/H_),'max',lu.max(),'med',lu.mean())
@@ -238,4 +238,16 @@ sc.render.resolution_x,sc.render.resolution_y=1080,1920; sc.render.resolution_pe
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=E('EXPO',.0)
 w.mist_settings.start=1.5; w.mist_settings.depth=16; w.mist_settings.falloff='LINEAR'; bpy.context.view_layer.use_pass_mist=True
 sc.use_nodes=True; t=sc.node_tree; t.nodes.clear(); rl=no(t,'CompositorNodeRLayers'); cp_=no(t,'CompositorNodeComposite'); t.links.new(rl.outputs['Image'],cp_.inputs[0]); fo=no(t,'CompositorNodeOutputFile',base_path=OUT); fo.format.file_format='PNG'; fo.format.color_mode='BW'; fo.format.view_settings.view_transform='Raw' if False else fo.format.view_settings.view_transform; fo.file_slots[0].path=PLANO+'_nevoa_'; t.links.new(rl.outputs['Mist'],fo.inputs[0])
-sc.render.image_settings.file_format='PNG'; sc.render.filepath=f'{OUT}/{PLANO}_cru.png'; t0=time.time(); bpy.ops.render.render(write_still=True); print('TEMPO',PLANO,round(time.time()-t0,1),'s')
+sc.render.image_settings.file_format='PNG'; sc.render.filepath=f'{OUT}/{PLANO}_cru.png'; t0=time.time()
+if TESTE:
+    from mathutils import Euler
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from mov import Mov,pose
+    M1,M2=Mov(D,D['cv'],'cv'),Mov(D,CX[:,0],'hX'); T0=time.time(); n=0
+    sc.render.resolution_percentage=100; sc.render.resolution_x,sc.render.resolution_y=720,1280
+    for q in range(SEG,72,E('SEGS',4)):
+        if time.time()-T0>E('LIMITE',1980): print('PAROU em',q); break
+        p=pose(q); r=p.pop('rot'); cab.rotation_euler=[math.radians(x) for x in r]
+        oc.data.vertices.foreach_set('co',(M1(D['cv'],**p)*S).astype(np.float32).ravel()); oc.data.update(); oh.data.attributes['position'].data.foreach_set('vector',(M2(CX,**p)*S).astype(np.float32).ravel()); oh.data.update_tag()
+        sc.frame_set(q); sc.render.filepath=f'{OUT}/q{q:03d}_cru.png'; fo.file_slots[0].path='nev_'; bpy.ops.render.render(write_still=True); n+=1
+    print('TEMPO POR QUADRO',round((time.time()-T0)/max(n,1),1),'s',n); sys.exit(0)
+bpy.ops.render.render(write_still=True); print('TEMPO',PLANO,round(time.time()-t0,1),'s')

@@ -161,12 +161,12 @@ def comp_cabeca(p,z):
     L+=.05*gau(q,(0,-1.2,-.85),(.25,.4,.15))
     L+=.25*ss(.2,.9,y)*ss(.3,-.5,zz)
     L=np.where(ore<.09,.15,L)
-    L*=.22+.78*ss(.012,.24,olho); L*=.35+.65*ss(.0,.16,nariz); L*=.45+.55*ss(.0,.07,lab)
+    L*=.22+.78*ss(.012,.24,olho); L*=.35+.65*ss(.0,.16,nariz); L*=.32+.68*ss(.0,.09,lab)
     return L*(1+.18*r2(p)).clip(.6,1.4)
 def cabeca_pelo(v,t,n,N):
     def peso(c):
         z=zona_cabeca(c); L=comp_cabeca(c,z); q=z[0]
-        w=1/(L+.035); w[(z[1]<.017)|(z[2]<.012)|(z[3]<.010)]=0
+        w=1/(L+.035); w[(z[1]<.017)|(z[2]<.012)|(z[3]<.015)]=0
         w[(np.linalg.norm(q-EC,axis=-1)<ER+.012)]=0
         w[(c[:,2]<-.55)&(c[:,1]>.35)]*=.6
         return w
@@ -281,13 +281,19 @@ def pele(p,z=None):
     """cor da pele por vertice (cabeca)"""
     q,olho,nariz,lab,ore,_=zona_cabeca(p); c=np.tile(CAR*.55,(len(p),1)); c=mix(c,V(.38,.27,.21),ss(-.7,-1.2,q[:,1]))
     esc=np.maximum(np.exp(-(np.clip(olho,0,3)/.036)**2),np.maximum(np.exp(-(np.clip(nariz,0,3)/.035)**2),np.exp(-(lab/.028)**2)))
-    c=mix(c,V(.028,.018,.015),np.clip(esc*1.15,0,1)); c=mix(c,V(.42,.17,.13),np.where(ore<.05,.45,0)*(1-esc)); return c.astype(F)
+    c=mix(c,V(.050,.028,.022),np.clip(esc*1.15,0,1)); c=mix(c,V(.42,.17,.13),np.where(ore<.05,.45,0)*(1-esc)); return c.astype(F)
+def peso_orelha(P):
+    w=np.zeros(len(P),F); l=np.zeros(len(P),F); m=9*np.ones(len(P))
+    for s in (1,-1):
+        d,i=OK_[s].query(P,workers=-1); k=(d<m)&(P[:,0]*s>0); m[k]=d[k]; l[k]=s; w[k]=(ss(.30,.03,d)*ss(.05,.42,OR[s][3][i,0]))[k]
+    return w,l
 def tudo(q=1.,nc=420000,nb=420000):
     D={}
     D['cv'],D['ct'],D['cn']=malha(sdf_cabeca,(-1.55,-1.75,-1.2),(1.55,1.15,1.32),.0145/q)
     D['nv'],D['nt'],_=malha(sdf_nariz,(-.35,-1.85,-.45),(.35,-1.3,.08),.0065/q)
     D['bv'],D['bt'],D['bn']=malha(sdf_corpo,(-1.7,-1.45,-.02),(2.6,2.75,5.45),.03/q)
-    D['cc']=pele(D['cv']); D['hX'],D['hC'],D['hR']=cabeca_pelo(D['cv'],D['ct'],D['cn'],nc)
+    pes=lambda P:peso_orelha(P)
+    D['cc']=pele(D['cv']); D['cvo'],D['cvl']=pes(D['cv']); D['hX'],D['hC'],D['hR']=cabeca_pelo(D['cv'],D['ct'],D['cn'],nc); D['hXo'],D['hXl']=pes(D['hX'][:,0])
     D['bX'],D['bC'],D['bR']=corpo_pelo(D['bv'],D['bt'],D['bn'],nb); D['wX']=bigodes()
     D['lv'],D['lq'],D['lu'],D['kv'],D['kq'],D['ku']=lenco(); D['ov'],D['ko'],D['oq']=olho_malha(); D['tv'],D['tq']=lagrima()
     D['EC'],D['EA'],D['EU'],D['EV'],D['ER']=EC,EA,EU,EV,F(ER); return D
