@@ -83,7 +83,7 @@ mc=bpy.data.materials.new('cornea'); mc.use_nodes=True; t=mc.node_tree; t.nodes.
 cam=bpy.data.cameras.new('cam'); co=liga(bpy.data.objects.new('cam',cam)); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.clip_start=.02
 def mira(o,p,a): o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler()
 bpy.context.view_layer.update(); hc=cab.matrix_world.translation
-if PLANO=='close': cp=hc+Vector((E('CX',.42),-E('CY',1.02),.10)); mira(co,cp,hc+Vector((.015,-.05,-.022))); cam.lens=E('LENTE',76.); fs=2.0
+if PLANO=='close': cp=hc+Vector((E('CX',.42),-E('CY',1.02),.10)); mira(co,cp,hc+Vector((.015,-.05,-.022))); cam.lens=E('LENTE',70.); fs=2.0
 else: cp=Vector((.92,-2.0,.56)); mira(co,cp,(.17,0,.475)); cam.lens=E('LENTEP',46.); fs=1.6
 alvo=cp+Vector((-.02,0,.16)) if PLANO=='close' else cp+Vector((-.1,0,.25))
 for s in (1,-1):
@@ -96,7 +96,7 @@ for s in (1,-1):
 f_=co.matrix_world if False else None
 bpy.context.view_layer.update(); olho=cab.matrix_world@Vector(D['EC']*[1,1,1]*S+D['EA']*S*.26); eix=co.matrix_world.to_quaternion()@Vector((0,0,-1)); cam.dof.use_dof=True; cam.dof.focus_distance=(olho-cp).dot(eix); cam.dof.aperture_fstop=fs; cam.dof.aperture_blades=0
 # lenco
-ml,t,b=mat('lenco'); L=t.links.new; tc=no(t,'ShaderNodeTexCoord'); ob=tc.outputs['Object']; nz=no(t,'ShaderNodeTexNoise',_Scale=22.,_Detail=6.,_Roughness=.65); L(ob,nz.inputs[0]); rp=no(t,'ShaderNodeValToRGB'); L(nz.outputs[0],rp.inputs[0]); rp.color_ramp.elements[0].position=.32; rp.color_ramp.elements[0].color=(.022,.070,.17,1); rp.color_ramp.elements[1].position=.72; rp.color_ramp.elements[1].color=(.13,.24,.38,1); L(rp.outputs[0],b.inputs['Base Color'])
+ml,t,b=mat('lenco'); L=t.links.new; tc=no(t,'ShaderNodeTexCoord'); ob=tc.outputs['Object']; nz=no(t,'ShaderNodeTexNoise',_Scale=22.,_Detail=6.,_Roughness=.65); L(ob,nz.inputs[0]); rp=no(t,'ShaderNodeValToRGB'); L(nz.outputs[0],rp.inputs[0]); rp.color_ramp.elements[0].position=.32; rp.color_ramp.elements[0].color=(.018,.062,.15,1); rp.color_ramp.elements[1].position=.66; rp.color_ramp.elements[1].color=(.20,.31,.42,1); L(rp.outputs[0],b.inputs['Base Color'])
 b.inputs['Roughness'].default_value=.9; b.inputs['Sheen Weight'].default_value=.5; b.inputs['Sheen Roughness'].default_value=.4
 h=[]
 for dr in ('X','Y'):
@@ -216,12 +216,12 @@ AZ,EL=math.radians(E('AZ',-25.)),math.radians(E('EL',15.)); ds=Vector((math.sin(
 s=bpy.data.lights.new('sol','SUN'); s.energy=E('SOL',24.); s.color=(1.,.60,.30); s.angle=math.radians(1.8); o=liga(bpy.data.objects.new('sol',s)); o.rotation_euler=ds.to_track_quat('Z','Y').to_euler()
 def area(p,alvo,tam,en,c,spec=1.): l=bpy.data.lights.new('a','AREA'); l.shape='RECTANGLE'; l.size,l.size_y=tam; l.energy=en; l.color=c; l.specular_factor=spec; o=liga(bpy.data.objects.new('a',l)); mira(o,p,alvo); return o
 K=E('ENCH',1.); alv=(ZX,0,.45)
-area((-1.1,-2.2,1.7),alv,(1.5,1.5),24*K,(1.,.78,.56)); area((2.6,-1.8,1.4),alv,(1.6,1.6),5*K,(.95,.88,.85))
+area((-1.1,-2.2,1.7),alv,(1.5,1.5),31*K,(1.,.80,.57)); area((2.6,-1.8,1.4),alv,(1.6,1.6),5*K,(.95,.88,.85))
 REC=bpy.data.collections.new('molhado'); [REC.objects.link(o) for o in bpy.data.objects if o.name.split('.')[0] in ('cornea','lagr','nar')]
 area((ZX-.75,1.0,1.15),(ZX,-.05,.5),(.5,.7),E('REC',34.),(1.,.62,.30)); area((ZX+.95,.75,.95),(ZX,-.05,.45),(.4,.6),E('REC',34.)*.55,(1.,.66,.36))
 bm=bpy.data.materials.new('br'); bm.use_nodes=True; t=bm.node_tree; t.nodes.clear(); e=no(t,'ShaderNodeEmission',_Strength=E('BRILHO',190.)); e.inputs[0].default_value=(1,.90,.76,1); t.links.new(e.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
 q_=co.matrix_world.to_quaternion(); 
-for dx,dy,r in ((-.30,.42,.10),(.27,.02,.035)):
+for dx,dy,r in ((-.30,.42,.14),(.27,.02,.035)):
     a=np.linspace(0,2*np.pi,24,endpoint=False); ctr=cp+q_@Vector((dx,dy,.05)); o=Q('br',np.stack([r*np.cos(a),r*np.sin(a),0*a],-1),[list(range(24))],bm); o.location=ctr; o.rotation_euler=(ctr-hc).to_track_quat('Z','Y').to_euler(); o.visible_camera=False; o.visible_diffuse=False; o.visible_shadow=False; o.visible_transmission=False; o.light_linking.receiver_collection=REC
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; e=no(t,'ShaderNodeTexEnvironment'); hs=E('CEU',.55); bg.inputs[1].default_value=hs
 if os.path.exists(PH+'/ceu.hdr'):

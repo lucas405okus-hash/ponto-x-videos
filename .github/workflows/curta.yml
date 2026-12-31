@@ -7,7 +7,7 @@ jobs:
   quadro:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, max-parallel: 2, matrix: { plano: [close, portao] } }
+    strategy: { fail-fast: false, max-parallel: 2, matrix: { plano: [close, portao, teste0, teste1, teste2, teste3] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
@@ -28,4 +28,6 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with: { path: s, merge-multiple: true }
-      - run: cd s && git init -q -b curta-saida && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Quadros" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" curta-saida
+      - run: |
+          cd s; if ls zeca_q*.png >/dev/null 2>&1; then sudo apt-get install -yq ffmpeg >/dev/null 2>&1 || true; ffmpeg -loglevel error -y -framerate 24 -pattern_type glob -i 'zeca_q*.png' -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart zeca_teste.mp4; ls zeca_q*.png | wc -l > n.txt; mkdir k; cp zeca_q000.png zeca_q012.png zeca_q030.png zeca_q044.png zeca_q071.png k/ || true; rm zeca_q*.png; fi
+          git init -q -b curta-saida && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Quadros" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" curta-saida

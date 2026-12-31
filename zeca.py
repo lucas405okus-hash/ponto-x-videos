@@ -143,7 +143,7 @@ def fios(p,n,d,L,lev,curva,grav,tufo,ptufo,K=7,frizz=.05):
     sol=rng.random(N)<.035; X[sol]=p[sol][:,None]+(X[sol]-p[sol][:,None])*1.25+n[sol][:,None]*(L[sol]*.38*t)   # fios soltos
     global TUFO; TUFO=np.random.default_rng(5).normal(size=len(g)).astype(F)[i]
     return X.astype(F)
-CAR=V(.36,.125,.028); CLA=V(.56,.27,.085); ESC=V(.13,.043,.013); BRA=V(.80,.71,.58); CIN=V(.50,.44,.38)
+CAR=V(.36,.125,.028); CLA=V(.56,.27,.085); ESC=V(.13,.043,.013); BRA=V(.82,.71,.55); CIN=V(.50,.44,.38)
 def mix(a,b,f): return a+(b-a)*np.asarray(f)[...,None]
 r1,r2,r3=Ruido(1.3,1),Ruido(3.5,2),Ruido(9,3)
 def zona_cabeca(p):
@@ -193,7 +193,7 @@ def cabeca_pelo(v,t,n,N):
     c=mix(c,ESC*.55,.8*np.exp(-(np.clip(olho,0,3)/.045)**2))
     g=.90*ss(-.62,-1.42,q[:,1]+.10*r2(p)+.30*np.abs(q[:,0]))                               # focinho grisalho
     g=np.maximum(g,ss(-.35,-.70,q[:,2])*ss(.0,-.7,q[:,1])*.88)
-    g=np.maximum(g,.62*sobr(q,.22,.065)); g=np.maximum(g,.55*gau(q,(.44,-.9,-.26),(.3,.3,.10)))
+    g=np.maximum(g,.88*sobr(q,.23,.075)); g=np.maximum(g,.62*gau(q,(.44,-.9,-.26),(.32,.3,.12)))
     g=np.maximum(g,.75*gau(q,(0,-.75,.30),(.085,.5,.45)))
     g=np.maximum(g,.17*ss(.3,-.5,q[:,1])+.22*gau(q,(.75,-.5,-.35),(.35,.4,.35)))
     u=rng.random(len(p)); br=u<g; c=np.where(br[:,None],mix(BRA,CIN,rng.random(len(p))**2.2*.75),c)
