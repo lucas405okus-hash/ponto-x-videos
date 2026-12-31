@@ -24,12 +24,17 @@ def mao_em(pulso,d,up,esp=1,esc=1.,pai=None):
         p=G[vn]-PUN; p=((p@DIRE)[:,None]*d+(p@l0)[:,None]*l*esp+(p@u0)[:,None]*up)*S*esc; f=G[tn] if esp==1 else G[tn][:,::-1]
         ob('mao',p,f,m,g,cor=G[cn] if cn else None)
     return g
-def sapatos(n,pos,rz,parte=True,pe_=0.):
+def sapatos(n,pos,rz,alto=.86,inteira=False,pe_=0.):
     g=vazio(n,pos,rot=(0,0,rz)); gs=[]
     for k,sx in enumerate((-1,1)):
         e=vazio('p',(sx*.062,pe_*sx,0),g,(0,0,-sx*.10)); gs.append(e)
         ob('sap',G['sv'],G['st'],COURO,e,cor=G['sc'],s=S); ob('sola',G['lv'],G['lt'],COURO,e,cor=G['lc'],s=S); ob('perna',G['pv'],G['pt'],PELEH,e,cor=G['pc'],s=S)
-    o=pano(0,-.045,.112,.080,.36,.86,VES,11,.06,.17,abre=.12); o.parent=g; NOVOS.append(o)
+    o=pano(0,-.045,.112,.080,.36,alto,VES,11,.06,.17,abre=.12); o.parent=g; NOVOS.append(o)
+    if inteira:   # vista de costas: casaco, bracos e coque grisalho, sem rosto
+        casaco=np.tile((.30,.07,.07),(len(G['tv']),1)); ob('tr',G['tv']*(.78,.78,.80)+(0,-.4,14.6*1.0),G['tt'],PAN,g,cor=casaco,s=S)
+        cab_=np.where(((G['cv'][:,2]>-.55))[:,None],(.36,.34,.33),(.40,.20,.12)); ob('cb',G['cv']*(.95,.95,.95)+(0,-.4,13.0),G['ct'],PAN,g,cor=cab_,s=S)
+        ob('coque',G['cv']*.42+(0,-1.25,13.15),G['ct'],PAN,g,cor=np.tile((.33,.31,.30),(len(G['cv']),1)),s=S)
+        for sx in(-1,1): manga([(sx*.12,-.04,1.14),(sx*.165,-.05,.98),(sx*.17,-.03,.78),(sx*.155,.0,.66)],.042,.026,False,'braco').parent=g
     return g,gs
 # ---------- luz que o interruptor liga ----------
 def emis(n,v):
@@ -80,7 +85,7 @@ def pote(pos,aberto):
     PL=simples('plastico',(.18,.46,.58),.35,.35); TP=simples('tampa',(.80,.78,.70),.3,.4); BOLO=simples('bolo',(.90,.64,.08),.85); CROS=simples('crosta',(.42,.16,.015),.7)
     for m_,es in((BOLO,130.),(CROS,90.)):
         t=m_.node_tree; nz=no(t,'ShaderNodeTexNoise',_Scale=es,_Detail=6.,_Roughness=.75); t.links.new(no(t,'ShaderNodeNewGeometry').outputs['Position'],nz.inputs[0]); u=no(t,'ShaderNodeBump',_Strength=1.,_Distance=.006); t.links.new(nz.outputs[0],u.inputs['Height']); t.links.new(u.outputs[0],t.nodes['Principled BSDF'].inputs['Normal'])
-    for m_,c1,c2 in((BOLO,(.95,.72,.14),(.70,.42,.03)),(CROS,(.55,.24,.02),(.24,.08,.008))):
+    for m_,c1,c2 in((BOLO,(.98,.76,.16),(.90,.62,.07)),(CROS,(.80,.45,.04),(.58,.27,.02))):
         t=m_.node_tree; nz=no(t,'ShaderNodeTexNoise',_Scale=38.,_Detail=5.); t.links.new(no(t,'ShaderNodeNewGeometry').outputs['Position'],nz.inputs[0]); rp=no(t,'ShaderNodeValToRGB'); e_=rp.color_ramp.elements; e_[0].position=.4; e_[0].color=(*c2,1); e_[1].position=.62; e_[1].color=(*c1,1); t.links.new(nz.outputs[0],rp.inputs[0]); t.links.new(rp.outputs[0],t.nodes['Principled BSDF'].inputs['Base Color'])
     g=vazio('pote',pos); W_,D_,H_=.15,.10,.115
     for a,b in (((-W_,-D_,0),(W_,D_,.012)),((-W_,-D_,0),(-W_+.012,D_,H_)),((W_-.012,-D_,0),(W_,D_,H_)),((-W_,-D_,0),(W_,-D_+.012,H_)),((-W_,D_-.012,0),(W_,D_,H_))):
@@ -167,7 +172,7 @@ if PLANO=='p4':
     cp=Vector(O+(.30,-1.20,.20)); mira(co,cp,O+(-.005,.12,-.01)); cam.lens=62.; cam.dof.focus_distance=1.2; cam.dof.aperture_fstop=2.4; sc.view_settings.exposure=0.
     GRUPOS=[('c',4,pose4,[g,braco,mg,ch])]
 if PLANO=='p5':
-    sap,pes=sapatos('neide',(-1.57,-.27,.004),math.radians(-60))
+    sap,pes=sapatos('neide',(-1.57,-.27,.004),math.radians(-60),1.35)
     def onde(e):
         b=e=='b'; sap.location=(-1.34,-.02,.004) if b else (-1.57,-.27,.004); sap.rotation_euler=(0,0,math.radians(-28 if b else -60)); pes[1].location.z=.035 if b else 0; pes[0].location.y=.06 if b else 0; pes[1].location.y=-.07 if b else 0
     def est(e,on): onde(e); acende(on)
@@ -193,9 +198,9 @@ if PLANO=='p6':
     ESTADOS=[('off',lambda:acende(False)),('on',lambda:acende(True))]
     GRUPOS=[('m',4,coca,[g])]
 if PLANO=='p9':
-    sap,pes=sapatos('neide',(-1.2,.10,.004),math.radians(90))
+    sap,pes=sapatos('neide',(-.40,.0,.004),math.radians(90),.95,True)
     def anda(k):
-        sap.location.x=-1.50+k*.032
+        sap.location.x=-.40-k*.028
         for j,p in enumerate(pes):
             f=(k/4+j)%2; p.location.y=(.075-.15*f) if f<1 else (-.075+.15*(f-1)); p.location.z=.025*math.sin(math.pi*(f-1)) if f>=1 else 0
     anda(0)
@@ -211,6 +216,7 @@ if PLANO=='p9':
         for _ in range(10): Qb[1:-1]=(Qb[:-2]+Qb[1:-1]*2+Qb[2:])/4
         V,_f=tubo(Qb,1.,48); V=V.reshape(40,48,3); rr=.033+.045*u; rr[:3]*=1.15; V=Qb[:,None]+(V-Qb[:,None])*rr[:,None,None]; br.data.vertices.foreach_set('co',V.astype(np.float32).ravel()); br.data.update()
     serve(0)
+    if NOME=='p9x': some(pt); some(mg); some(br); some(pc); some(sap)
     GRUPOS=[('m',4,serve,[mg,br,pc]),('w',32,anda,[sap])]
 if PLANO in('p1','p2','p7','p8','p9'):
     ESTADOS=[('off',lambda:acende(False)),('on',lambda:acende(True))] if PLANO in('p1','p2') else [('',lambda:acende(True))]
@@ -220,7 +226,7 @@ if PLANO=='p1':   # chinelo que passa longe
     for sx in(-1,1): v,f=tubo([(0,.070,.022),(sx*.022,.035,.044),(sx*.043,-.015,.022)],.0075,10); Q('tira_ch',v,f,VM,pai=ch_)
     def voa(k):
         if k==0: ch_.location=(0,0,-3); return
-        u=(k-1)/6; ch_.location=(.62-.95*u,1.15-1.0*u,.66+.20*math.sin(math.pi*u)); ch_.rotation_euler=(.5+4.5*u,.4,1.0+2.5*u); ch_.scale=(.85,.85,.85)
+        u=(k-1)/6; ch_.location=(.50-.95*u,.44-.10*u,.77+.10*math.sin(math.pi*u)); ch_.rotation_euler=(.5+4.5*u,.4,1.0+2.5*u); ch_.scale=(.8,.8,.8)
     voa(0); GRUPOS=[('f',8,voa,[ch_])]
 # ---------- rabo batendo ----------
 if PLANO in('p1','p6','p9'):
@@ -259,6 +265,7 @@ for en,fe in ESTADOS:
     if fe: fe()
     sc.render.use_border=False; renderiza(nome)
     for gn,n,passo,objs in GRUPOS:
+        if gn=='f' and en!='on': continue
         cx=caixa_tela(objs,passo,n); sc.render.use_border=True; sc.render.use_crop_to_border=False
         sc.render.border_min_x,sc.render.border_min_y,sc.render.border_max_x,sc.render.border_max_y=cx
         json.dump(cx,open(f'{OUT}/{nome}_{gn}.json','w')); fo.file_slots[0].path='lixo_'
