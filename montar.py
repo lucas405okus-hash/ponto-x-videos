@@ -47,27 +47,47 @@ LEG=[(a,b,texto(L,1420 if len(L)==2 else 1460)) for a,b,L in TRECHOS]; TF=texto(
 def sobre(base,c,dx=0,dy=0,ang=0,pivo=(0,0)):
     M=cv2.getRotationMatrix2D(pivo,ang,1); M[:,2]+=(dx,dy); c=cv2.warpAffine(c,M,(W,H),flags=cv2.INTER_LINEAR); return base*(1-c[...,3:])+c[...,:3]*c[...,3:]
 # ---------- penas caindo ----------
-def pluma(cor,ponta):
-    im=Image.new('RGBA',(360,360)); d=ImageDraw.Draw(im); r=np.random.default_rng(int(cor[0])+7)
-    for i in range(230):
-        s=r.random(); x=50+250*s; y=180+26*np.sin(s*2.6); l=62*np.sin(np.pi*min(.94,s*.9+.05))**.7*r.uniform(.75,1.1); lado=r.choice([-1,1]); c=np.array(cor)*(1-s**3)+np.array(ponta)*s**3; c=tuple(int(v*r.uniform(.75,1.2)) for v in c)
-        d.line([(x,y),(x+l*.75,y+lado*l*.55)],fill=c+(235,),width=4)
-    d.line([(20+280*s,180+26*np.sin(max(s*1.1-.1,0)*2.6)) for s in np.linspace(0,1,24)],fill=(225,220,170,255),width=4)
+def pluma(cor,ponta):     # pena de voo: canudo nu, penugem na base, barbas finas e inclinadas, ponta escura
+    im=Image.new('RGBA',(360,360)); d=ImageDraw.Draw(im); r=np.random.default_rng(int(cor[0])+7); eixo=lambda s:(30+300*s,196-34*np.sin(s*2.4))
+    for i in range(520):
+        s=.22+.78*r.random(); x,y=eixo(s); lado=r.choice([-1,1]); l=(50 if lado>0 else 30)*np.sin(np.pi*min(.97,(s-.2)*1.15+.06))**.55*r.uniform(.9,1.05)
+        if .55<s<.585 and lado>0: continue                                   # fenda nas barbas
+        k=ss(.55,1,s); c=np.array(cor)*(1-k)+np.array(ponta)*k; c=tuple(int(v*r.uniform(.85,1.12)) for v in c)
+        d.line([(x,y),(x+l*.7,y+lado*l*.42),(x+l*1.15,y+lado*l*.58)],fill=c+(225,),width=3)
+    for i in range(90):
+        x,y=eixo(.16+.12*r.random()); a=r.uniform(-2.6,2.6); l=r.uniform(12,34); d.line([(x,y),(x+l*np.cos(a),y+l*np.sin(a))],fill=(190,200,170,110),width=2)
+    d.line([eixo(s) for s in np.linspace(0,.93,30)],fill=(232,226,196,255),width=4); d.line([eixo(s) for s in np.linspace(0,.2,8)],fill=(232,226,196,255),width=7)
     return np.asarray(im).astype(f32)/255
-PL=[pluma((62,140,30),(215,185,40)),pluma((40,110,40),(200,60,30))]
-PENAS=[(0,.00,470,640,70,215,.9,0),(1,.30,660,520,-50,175,.7,2),(0,.75,560,420,30,190,.55,4)]
+PL=[pluma((70,150,35),(20,60,45)),pluma((190,170,35),(60,110,30))]
+PENAS=[(0,.05,470,620,70,205,1.0,0),(1,.35,650,500,-45,170,.8,2)]
 def caem(im,t):
     for k,(i,atraso,x,y,vx,vy,esc,fase) in enumerate(PENAS):
         u=t-atraso
         if u<0: continue
         yy=min(y+vy*u,1340+k*40); parou=yy>=1340+k*40; up=u if not parou else (1340+k*40-y)/vy
-        xx=x+vx*up+85*np.sin(up*2.6+fase); ang=-20+38*np.sin(up*2.6+fase+1.4)
+        xx=x+vx*up+85*np.sin(up*2.6+fase); ang=-35+42*np.sin(up*2.6+fase+1.4)
         M=cv2.getRotationMatrix2D((180,180),ang,esc*.8); M[:,2]+=(xx-180,yy-180); c=cv2.warpAffine(PL[i],M,(W,H),flags=cv2.INTER_LINEAR); c=cv2.GaussianBlur(c,(0,0),1.1); a=c[...,3:]; im=im*(1-a)+c[...,:3]*np.array([1,.9,.76],f32)*a
     return im
+# o poleiro solto saiu com a sombra dos pes: redesenha as faixas escuras ao longo da barra e apara o pe do poste
+def limpa_poleiro(c):
+    c=c.copy(); c[...,3]*=1-ss(1205,1222,YY)
+    ys,xs=np.where(c[...,3]>.6); barra=ys<ys.min()+130; bx=xs[barra]; k=np.polyfit(bx,ys[barra],1)[0]; x0=bx.min()+22; x1=bx.max()-50
+    M=np.float32([[1,0,0],[-k,1,k*x0]]); r=cv2.warpAffine(c,M,(W,H),flags=cv2.INTER_LINEAR)     # barra na horizontal
+    yb,xb=np.where(r[...,3]>.6); meio=yb[xb==x0+5]; t=meio.min()+3; b=meio.min()+int(np.ptp(yb[xb==x0+5]))-3; b=min(b,t+100)
+    seg=r[t:b,x0:x1,:3]; lum=seg@np.array([.3,.6,.1],f32); rel=lum/np.maximum(np.percentile(lum,70,axis=1,keepdims=True),.02)
+    ruim=cv2.dilate((np.percentile(rel,20,axis=0)<.62).astype(np.uint8)[None],np.ones((1,19)))[0].astype(bool); col=np.arange(seg.shape[1]); ruim[[0,-1]]=False
+    for y in range(seg.shape[0]):
+        for ch in range(3): seg[y,ruim,ch]=np.interp(col[ruim],col[~ruim],seg[y,~ruim,ch])
+    seg+=(rng.random(seg.shape[:2]).astype(f32)-.5)[...,None]*.035*ruim[None,:,None]
+    novo=r.copy(); novo[t:b,x0:x1,:3]=np.clip(seg,0,1); m=np.zeros((H,W),f32); m[t:b,x0:x1]=ruim[None,:]; m=cv2.GaussianBlur(m,(0,0),2)
+    Mi=cv2.invertAffineTransform(M); novo=cv2.warpAffine(novo,Mi,(W,H)); m=cv2.warpAffine(m,Mi,(W,H))[...,None]; c[...,:3]=c[...,:3]*(1-m)+novo[...,:3]*m; return c
 # ---------- quadro ----------
+def POL():
+    if 'pol' not in IM: IM['pol']=limpa_poleiro(q('vazio_pol'))
+    return IM['pol']
 def pose(c,T,fr):
     if c=='vazio':
-        t=max(T-QUEDA,0); ang=11*np.exp(-t/1.3)*np.sin(2*np.pi*1.25*t+.5); return caem(sobre(q('vazio_m0'),q('vazio_pol'),ang=ang,pivo=(545,1225)),t)
+        t=max(T-QUEDA,0); ang=11*np.exp(-t/1.3)*np.sin(2*np.pi*1.25*t+.5); return caem(sobre(q('vazio_m0'),POL(),ang=ang,pivo=(545,1225)),t)
     m=int(BOCA[fr]); base=q(f'{c}_m0'); im=q(f'{c}_m{m}') if m else base
     olho=None
     if c=='calado' and OLHA[0]<T<OLHA[1]: olho='olha'
