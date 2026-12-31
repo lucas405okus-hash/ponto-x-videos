@@ -260,6 +260,7 @@ def renderiza(nome):
     sc.render.filepath=f'{OUT}/{nome}_cru.png'; bpy.ops.render.render(write_still=True); print('FEITO',nome,round(time.time()-t0),'s',flush=True)
 t0=time.time(); SO=os.environ.get('SO','')
 for en,fe in ESTADOS:
+    if SO and en!=SO: continue
     nome=NOME+('_'+en if en else ''); fo.file_slots[0].path=nome+'_nevoa_'
     for g_ in GRUPOS: g_[2](0)
     if fe: fe()
