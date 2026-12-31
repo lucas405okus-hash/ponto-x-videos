@@ -21,3 +21,4 @@ Não abra os outros módulos: fale com eles pelos sinais do CONTRATO.md.
 - `mods/personagens.gd`: `SKINS`, `criar(nome, skin)`, `expor()` (desconta a exposição do mapa: sem isso a cor estoura). Texturas `<nome>_<skin>.png` saem de `ferramentas/personagens/skins.py`.
 - `mods/personagens/roupas.gd`: capa, sobretudo, saia e cachecol feitos na hora, com SpringBoneSimulator3D. Skin nova = uma linha em SKINS + uma paleta no skins.py.
 - Teste com foto: esperar sem desenhar (`_esperar`), senão demora 10 minutos.
+- Vale: um clima só ("dia"), céu gerado por `ferramentas/vale/ceu.py`; o brilho na tela e a luz que o céu joga no mapa são separados em `ceu.gdshader`.

@@ -19,8 +19,7 @@ const DETALHE_OBRA := [0.05, 0.18, 0.45] # construção perde batente e janela a
 const VERSAO := [1, 1, 0]
 const SOMBRA := [0.0, 22.0, 40.0]
 const CLIMAS := {
-	"tarde": {ceu = "res://fps/recursos/vale/ceu_tarde.png", sol = Color(1.0, 0.70, 0.43), forca = 3.3, ceu_forca = 1.15, tinta = Vector3(1.12, 0.98, 0.90), beira = Vector3(1.0, 0.62, 0.36), ambiente = 1.7, nevoa = Color(0.72, 0.66, 0.66), densa = 0.0022, espalha = 0.2, cor = 1.08, azimute = 49.7, sombra = 1.0},
-	"manha": {ceu = "res://fps/recursos/vale/ceu_manha.png", sol = Color(0.86, 0.92, 1.0), forca = 1.0, ceu_forca = 1.9, tinta = Vector3(0.98, 1.0, 1.03), beira = Vector3(0.18, 0.2, 0.22), ambiente = 1.5, nevoa = Color(0.66, 0.72, 0.77), densa = 0.0095, espalha = 0.05, cor = 0.94, azimute = 42.4, sombra = 0.35},
+	"dia": {ceu = "res://fps/recursos/vale/ceu_dia.png", sol = Color(1.0, 0.90, 0.76), forca = 3.5, ceu_forca = 1.35, ambiente = 1.55, nevoa = Color(0.60, 0.74, 0.90), densa = 0.0022, espalha = 0.12, cor = 1.1, sombra = 1.0},
 }
 const SOL := Vector3(-0.455, 0.485, 0.747)
 
@@ -42,7 +41,6 @@ var internos: Array[GeometryInstance3D] = []
 var versoes := {} # peça -> [completa, metade, um quarto]
 var projeta := {} # peça -> cópia leve que só faz sombra
 var tempo_montar := 0
-var vez := 0
 
 func _ready() -> void:
 	Dados.modos["vale"] = {nome = "Vale (ondas)", texto = "Posto de pesquisa entre a encosta e o rio, ao ar livre. Três caminhos, construções abertas e mata.", inicio = bases[0], mira = Vector3(-34, 1.5, -1), mapa = "vale"}
@@ -54,12 +52,7 @@ func nivel() -> int:
 func montar() -> Node3D:
 	var t0 := Time.get_ticks_msec()
 	var d: Resource = load(DADOS)
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--clima="):
-			vez = int(a.get_slice("=", 1))
-	if clima == "" or not Dados.extra("vale", "clima", "alternar") in CLIMAS:
-		clima = ["tarde", "manha"][vez % 2]
-		vez += 1
+	clima = "dia"
 	raiz = Node3D.new()
 	raiz.name = "Vale"
 	pecas.clear()
@@ -181,12 +174,6 @@ func _ar() -> void:
 	var s := _sombreador("res://fps/mods/vale/ceu.gdshader")
 	s.set_shader_parameter("foto", load(c.ceu))
 	s.set_shader_parameter("forca", c.ceu_forca / EXPO)
-	s.set_shader_parameter("tinta", c.tinta)
-	s.set_shader_parameter("beira", c.beira)
-	s.set_shader_parameter("sol", SOL)
-	# gira a foto para o sol dela cair onde está a luz
-	var az := atan2(SOL.x, -SOL.z) / TAU + 0.5
-	s.set_shader_parameter("giro", (c.azimute / 360.0 + 0.5) - az)
 	var ceu := Sky.new()
 	ceu.sky_material = s
 	ceu.radiance_size = Sky.RADIANCE_SIZE_128
@@ -206,7 +193,7 @@ func _ar() -> void:
 	e.fog_density = c.densa
 	e.fog_sun_scatter = c.espalha
 	e.fog_aerial_perspective = 0.35
-	e.fog_sky_affect = 0.12
+	e.fog_sky_affect = 0.0
 	e.glow_intensity = 0.4
 	e.glow_bloom = 0.02
 	e.glow_hdr_threshold = 1.0
@@ -224,7 +211,7 @@ func _ar() -> void:
 	sol.shadow_blur = 1.2
 	sol.shadow_bias = 0.05
 	sol.shadow_normal_bias = 1.4
-	sol.shadow_opacity = 0.95 if clima == "tarde" else 0.55
+	sol.shadow_opacity = 0.95
 	sol.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	sol.basis = Basis.looking_at(-SOL)
 	raiz.add_child(sol)
