@@ -1,14 +1,14 @@
 GENTE ok
-ZECA 14 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (56614, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
-SEMRENDER
-Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
-Traceback (most recent call last):
-  File "/home/runner/work/ponto-x-videos/ponto-x-videos/cena.py", line 322, in <module>
-    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'ep2.py')).read())
-  File "<string>", line 196, in <module>
-  File "<string>", line 30, in sapatos
-NameError: name 'pe_' is not defined. Did you mean: 'pe'?
-SOL do ceu elev 2.021484375 max 79.0 med 2.9603708
-
-Blender quit
-1
+ZECA 13 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (56614, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
+FEITO p9 13 s
+FEITO p9_r00 15 s
+FEITO p9_r04 16 s
+FEITO p9_r07 18 s
+FEITO p9_m00 22 s
+FEITO p9_m02 26 s
+FEITO p9_m03 30 s
+FEITO p9_w00 35 s
+FEITO p9_w16 39 s
+FEITO p9_w31 43 s
+TEMPO p9 43 s
+15
