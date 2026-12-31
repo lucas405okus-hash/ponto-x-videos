@@ -1,0 +1,38 @@
+[
+ {
+  "voz": "faber",
+  "texto": "Reunião de emergência. O problema é: temos reunião demais.",
+  "ouvido": "Reunião de emergência. O problema é, temos reunião demais.",
+  "segundos": 4.18
+ },
+ {
+  "voz": "santa",
+  "texto": "Verdade. Essa já é a sexta de hoje.",
+  "ouvido": "Verdade, essa já é a cesta de hoje.",
+  "segundos": 2.37
+ },
+ {
+  "voz": "alex",
+  "texto": "Ideia! E se a gente fizer menos reunião?",
+  "ouvido": "ideia e se a gente fizer menos reunião.",
+  "segundos": 2.41
+ },
+ {
+  "voz": "faber",
+  "texto": "Genial. Vamos marcar uma reunião pra falar disso.",
+  "ouvido": "Genial, vamos marcar uma reunião para falar disso.",
+  "segundos": 3.49
+ },
+ {
+  "voz": "alex",
+  "texto": "Isso podia ser um e-mail!",
+  "ouvido": "Isso podia ser um e-mail.",
+  "segundos": 1.6
+ },
+ {
+  "voz": "faber",
+  "texto": "Ótimo. Quinta-feira, reunião sobre o e-mail.",
+  "ouvido": "Ótimo! Quinta-feira, reunião sobre o e-mail.",
+  "segundos": 3.32
+ }
+]

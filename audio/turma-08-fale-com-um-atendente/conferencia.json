@@ -1,0 +1,44 @@
+[
+ {
+  "voz": "faber",
+  "texto": "Para falar com um atendente, diga atendente.",
+  "ouvido": "para falar como atendente diga atendente.",
+  "segundos": 2.64
+ },
+ {
+  "voz": "alex",
+  "texto": "Atendente!",
+  "ouvido": "Atendente!",
+  "segundos": 1.05
+ },
+ {
+  "voz": "faber",
+  "texto": "Entendi. Você quer três linhas novas.",
+  "ouvido": "Entende. Você quer três linhas novas.",
+  "segundos": 3.03
+ },
+ {
+  "voz": "alex",
+  "texto": "Não! Eu quero falar com uma pessoa!",
+  "ouvido": "Não, eu quero falar com uma pessoa.",
+  "segundos": 1.9
+ },
+ {
+  "voz": "faber",
+  "texto": "Transferindo para o nosso especialista.",
+  "ouvido": "transferindo para o nosso especialista.",
+  "segundos": 2.21
+ },
+ {
+  "voz": "santa",
+  "texto": "Alô? É meu primeiro dia. Que botão é esse aqui?",
+  "ouvido": "Alô, é meu primeiro dia que botão é esse aqui.",
+  "segundos": 2.73
+ },
+ {
+  "voz": "alex",
+  "texto": "Volta pro robô! Volta pro robô!",
+  "ouvido": "Valteprucho... Valteprucho...",
+  "segundos": 2.07
+ }
+]

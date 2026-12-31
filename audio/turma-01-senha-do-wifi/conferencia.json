@@ -1,0 +1,50 @@
+[
+ {
+  "voz": "alex",
+  "texto": "Juca, qual é a senha do uai fai?",
+  "ouvido": "Juca qual é a senha do wi-fi?",
+  "segundos": 1.88
+ },
+ {
+  "voz": "santa",
+  "texto": "Come primeiro.",
+  "ouvido": "Come Primeiros!",
+  "segundos": 1.07
+ },
+ {
+  "voz": "alex",
+  "texto": "Obrigado, já almocei. Qual é a senha?",
+  "ouvido": "Obrigado, jao mocei. Qual é a senha?",
+  "segundos": 2.28
+ },
+ {
+  "voz": "santa",
+  "texto": "Come primeiro!",
+  "ouvido": "Come Primeiros!",
+  "segundos": 1.11
+ },
+ {
+  "voz": "alex",
+  "texto": "Tá bom! Comi um pastel, uma coxinha e a sua marmita. E agora?",
+  "ouvido": "Tá bom? Come um pastel, uma coxinha e a sua marmita. E agora?",
+  "segundos": 3.41
+ },
+ {
+  "voz": "santa",
+  "texto": "Agora digita. A senha é come primeiro, tudo junto.",
+  "ouvido": "Agora digita, a senha come primeiro tudo junto.",
+  "segundos": 3.05
+ },
+ {
+  "voz": "alex",
+  "texto": "Ah! Entrou!",
+  "ouvido": "As intros.",
+  "segundos": 0.98
+ },
+ {
+  "voz": "santa",
+  "texto": "Peraí. A minha marmita?",
+  "ouvido": "Espera aí, a minha marmita.",
+  "segundos": 1.45
+ }
+]

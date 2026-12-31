@@ -1,0 +1,44 @@
+[
+ {
+  "voz": "santa",
+  "texto": "Calor, né?",
+  "ouvido": "Calornes!",
+  "segundos": 0.9
+ },
+ {
+  "voz": "alex",
+  "texto": "É.",
+  "ouvido": "É agudos.",
+  "segundos": 0.79
+ },
+ {
+  "voz": "santa",
+  "texto": "Mas disse que vai chover.",
+  "ouvido": "mas disse que vai chover.",
+  "segundos": 1.62
+ },
+ {
+  "voz": "alex",
+  "texto": "Disse.",
+  "ouvido": "De ver se eu...",
+  "segundos": 0.7
+ },
+ {
+  "voz": "santa",
+  "texto": "Pronto. Acabou meu assunto, e a gente tá no segundo andar.",
+  "ouvido": "Pronto, acabou o meu assunto e a gente está no segundo andar.",
+  "segundos": 3.26
+ },
+ {
+  "voz": "faber",
+  "texto": "Elevador parado. Conserto em três horas.",
+  "ouvido": "elevador parado, com certo em 3 horas.",
+  "segundos": 3.17
+ },
+ {
+  "voz": "santa",
+  "texto": "E esse calor, hein?",
+  "ouvido": "E esse calor é ele!",
+  "segundos": 1.28
+ }
+]

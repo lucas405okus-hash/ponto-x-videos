@@ -1,0 +1,44 @@
+[
+ {
+  "voz": "faber",
+  "texto": "Juca, a sua prova está igual à do Tonhão.",
+  "ouvido": "Juca, a sua prova está igual a do Tonhão.",
+  "segundos": 2.47
+ },
+ {
+  "voz": "santa",
+  "texto": "Coincidência, professor.",
+  "ouvido": "Coincidência, professor.",
+  "segundos": 1.69
+ },
+ {
+  "voz": "faber",
+  "texto": "Na questão cinco, ele escreveu: não sei.",
+  "ouvido": "Na questão 5, ele escreveu, não sei.",
+  "segundos": 2.93
+ },
+ {
+  "voz": "santa",
+  "texto": "E daí?",
+  "ouvido": "PIDARIS",
+  "segundos": 0.66
+ },
+ {
+  "voz": "faber",
+  "texto": "Você escreveu: eu também não.",
+  "ouvido": "Você escreveu, eu também não.",
+  "segundos": 1.99
+ },
+ {
+  "voz": "alex",
+  "texto": "Você copiou até isso, Juca?",
+  "ouvido": "Você copiou até isso, Juca.",
+  "segundos": 1.79
+ },
+ {
+  "voz": "faber",
+  "texto": "E onde era pra colocar o nome, ele colocou: Tonhão.",
+  "ouvido": "E onde era para colocar o nome? Ele colocou Tonhão.",
+  "segundos": 3.09
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "voz": "santa",
+  "texto": "Economizei quatrocentos reais!",
+  "ouvido": "economizei 400 reais.",
+  "segundos": 2.03
+ },
+ {
+  "voz": "faber",
+  "texto": "Que orgulho. Como?",
+  "ouvido": "que eu olho. Como?",
+  "segundos": 1.83
+ },
+ {
+  "voz": "santa",
+  "texto": "A televisão era mil, paguei seiscentos!",
+  "ouvido": "A televisão era mil, paguei seiscentos.",
+  "segundos": 2.3
+ },
+ {
+  "voz": "faber",
+  "texto": "E você tinha seiscentos reais?",
+  "ouvido": "E você tinha 600 reais?",
+  "segundos": 2.05
+ },
+ {
+  "voz": "santa",
+  "texto": "Não. Parcelei em doze vezes.",
+  "ouvido": "Não parcelei em 12 vezes.",
+  "segundos": 1.83
+ },
+ {
+  "voz": "alex",
+  "texto": "Juca, corre! A geladeira tá pela metade do preço!",
+  "ouvido": "Juca corre, a geladeira está pela metade do preço.",
+  "segundos": 3.03
+ },
+ {
+  "voz": "santa",
+  "texto": "Vamos economizar mais!",
+  "ouvido": "Vamos economizar mais.",
+  "segundos": 1.69
+ },
+ {
+  "voz": "faber",
+  "texto": "Nesse ritmo de economia, vocês quebram na sexta.",
+  "ouvido": "Nesse ritmo de economia, vocês quebram uma sexta.",
+  "segundos": 3.16
+ }
+]

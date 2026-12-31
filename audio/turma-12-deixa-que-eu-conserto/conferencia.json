@@ -1,0 +1,50 @@
+[
+ {
+  "voz": "santa",
+  "texto": "Tonhão, a torneira tá pingando.",
+  "ouvido": "Tonhão, a torneira está pingando.",
+  "segundos": 1.83
+ },
+ {
+  "voz": "alex",
+  "texto": "Deixa comigo! Eu vi um vídeo.",
+  "ouvido": "Deixe comigo, eu vi um vídeo.",
+  "segundos": 1.88
+ },
+ {
+  "voz": "santa",
+  "texto": "Você viu o vídeo inteiro?",
+  "ouvido": "Você viu o vídeo inteiro.",
+  "segundos": 1.69
+ },
+ {
+  "voz": "alex",
+  "texto": "Vi a metade.",
+  "ouvido": "Via metade.",
+  "segundos": 1.05
+ },
+ {
+  "voz": "santa",
+  "texto": "E o que tinha na outra metade?",
+  "ouvido": "e o que tinha na outra metade.",
+  "segundos": 1.79
+ },
+ {
+  "voz": "alex",
+  "texto": "Acho que era: primeiro, feche o registro.",
+  "ouvido": "Acho que era primeiro feche o registro.",
+  "segundos": 2.37
+ },
+ {
+  "voz": "faber",
+  "texto": "Parabéns. A cozinha agora é uma piscina.",
+  "ouvido": "Parabéns. A cozinha agora é uma piscina.",
+  "segundos": 3.07
+ },
+ {
+  "voz": "santa",
+  "texto": "Sabe que ficou bom? Deixa assim.",
+  "ouvido": "Sabe que ficou bom? Deixe assim.",
+  "segundos": 1.9
+ }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "voz": "alex",
+  "texto": "Essa fila não anda. Vou pra outra.",
+  "ouvido": "Essa fila não anda, vou pra outra.",
+  "segundos": 1.98
+ },
+ {
+  "voz": "santa",
+  "texto": "Tonhão, a sua andou.",
+  "ouvido": "Tonhão Gashuando",
+  "segundos": 1.26
+ },
+ {
+  "voz": "alex",
+  "texto": "O quê? Então vou voltar!",
+  "ouvido": "O que, então, vou voltar?",
+  "segundos": 1.64
+ },
+ {
+  "voz": "santa",
+  "texto": "Agora andou a outra.",
+  "ouvido": "Agora sendo a outra.",
+  "segundos": 1.43
+ },
+ {
+  "voz": "alex",
+  "texto": "Isso é perseguição!",
+  "ouvido": "Isso é perseguição.",
+  "segundos": 1.32
+ },
+ {
+  "voz": "faber",
+  "texto": "Caixa cinco livre!",
+  "ouvido": "Caixa 5 Livre.",
+  "segundos": 1.53
+ },
+ {
+  "voz": "alex",
+  "texto": "É minha! Sai da frente!",
+  "ouvido": "É minha, sai da frente.",
+  "segundos": 1.43
+ },
+ {
+  "voz": "faber",
+  "texto": "Caixa cinco fechado.",
+  "ouvido": "Acha sim com o fechado.",
+  "segundos": 1.53
+ },
+ {
+  "voz": "santa",
+  "texto": "Já paguei. Quer carona?",
+  "ouvido": "Já paguei quercaronas.",
+  "segundos": 1.51
+ }
+]

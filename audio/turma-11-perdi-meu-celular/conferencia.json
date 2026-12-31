@@ -1,0 +1,44 @@
+[
+ {
+  "voz": "alex",
+  "texto": "Juca, socorro! Perdi meu celular!",
+  "ouvido": "Ducas Socorro, perdi meu celular.",
+  "segundos": 2.09
+ },
+ {
+  "voz": "santa",
+  "texto": "Calma! Quando foi a última vez que você usou?",
+  "ouvido": "Calma quando foi a última vez que você usou.",
+  "segundos": 2.5
+ },
+ {
+  "voz": "alex",
+  "texto": "Agora! Tava falando com você!",
+  "ouvido": "Agora estava falando com você.",
+  "segundos": 1.86
+ },
+ {
+  "voz": "santa",
+  "texto": "E você tá falando comigo por onde?",
+  "ouvido": "E você tá falando comigo por onde?",
+  "segundos": 2.35
+ },
+ {
+  "voz": "alex",
+  "texto": "Pelo celular, ué! Para de me enrolar e me ajuda a procurar!",
+  "ouvido": "pelo celular web para de me enrolar e me ajuda a procurar.",
+  "segundos": 3.11
+ },
+ {
+  "voz": "santa",
+  "texto": "Tá escuro aí? Acende a lanterna do celular.",
+  "ouvido": "Está escuro aí, acende a lanterna do celular.",
+  "segundos": 2.65
+ },
+ {
+  "voz": "alex",
+  "texto": "Boa ideia! Achei a lanterna! Agora só falta o celular!",
+  "ouvido": "Boa ideia a cheia lanterna, agora só falta o celular.",
+  "segundos": 3.22
+ }
+]

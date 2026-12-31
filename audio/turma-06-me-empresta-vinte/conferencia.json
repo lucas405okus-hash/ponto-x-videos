@@ -1,0 +1,44 @@
+[
+ {
+  "voz": "alex",
+  "texto": "Juca, me empresta vinte reais?",
+  "ouvido": "Juca, minha impresta, R$ 20.",
+  "segundos": 1.94
+ },
+ {
+  "voz": "santa",
+  "texto": "Só tenho dez.",
+  "ouvido": "Só tenho 10.",
+  "segundos": 1.05
+ },
+ {
+  "voz": "alex",
+  "texto": "Então me dá os dez e fica me devendo dez.",
+  "ouvido": "Então me dá os 10 e fica me devendo 10.",
+  "segundos": 2.67
+ },
+ {
+  "voz": "santa",
+  "texto": "Fechado! Obrigado, viu?",
+  "ouvido": "Fechado. Obrigado, Viu.",
+  "segundos": 1.62
+ },
+ {
+  "voz": "faber",
+  "texto": "Juca, você acabou de pagar pra ficar devendo.",
+  "ouvido": "Juca, você acabou de pagar para ficar devendo.",
+  "segundos": 2.94
+ },
+ {
+  "voz": "santa",
+  "texto": "Peraí. Tonhão!",
+  "ouvido": "Peraí, Estoniau.",
+  "segundos": 1.0
+ },
+ {
+  "voz": "alex",
+  "texto": "Amanhã eu cobro! Com juros!",
+  "ouvido": "Amanhã eu cobro conjuros.",
+  "segundos": 1.81
+ }
+]

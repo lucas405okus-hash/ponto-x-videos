@@ -1,0 +1,50 @@
+[
+ {
+  "voz": "santa",
+  "texto": "Nada. Não tem nada nessa geladeira.",
+  "ouvido": "Nada não tem nada nessa geladeira.",
+  "segundos": 2.11
+ },
+ {
+  "voz": "faber",
+  "texto": "Juca, é a quinta vez que você abre. Não nasceu nada.",
+  "ouvido": "Juca, é a quinta vez que você abre. Não nasceu nada.",
+  "segundos": 3.76
+ },
+ {
+  "voz": "santa",
+  "texto": "Só tô conferindo.",
+  "ouvido": "Só estou conferindo.",
+  "segundos": 1.3
+ },
+ {
+  "voz": "faber",
+  "texto": "Tem ovo, tem arroz, tem salada.",
+  "ouvido": "Tem ovo, tem arroz, tem salada.",
+  "segundos": 2.3
+ },
+ {
+  "voz": "santa",
+  "texto": "Então. Nada.",
+  "ouvido": "Então nada.",
+  "segundos": 1.02
+ },
+ {
+  "voz": "faber",
+  "texto": "Tinha um pudim.",
+  "ouvido": "Tinha um pudim.",
+  "segundos": 1.21
+ },
+ {
+  "voz": "santa",
+  "texto": "Tinha? Como assim, tinha?",
+  "ouvido": "chinha como assim chinha",
+  "segundos": 1.47
+ },
+ {
+  "voz": "alex",
+  "texto": "Que pudim? Não vi pudim nenhum.",
+  "ouvido": "Que pudim, não vi pudim nenhum.",
+  "segundos": 1.81
+ }
+]

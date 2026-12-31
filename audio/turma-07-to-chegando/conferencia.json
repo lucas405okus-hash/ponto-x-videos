@@ -1,0 +1,44 @@
+[
+ {
+  "voz": "alex",
+  "texto": "Juca, cadê você? A festa já começou!",
+  "ouvido": "Duca, cadê você? A festa já começou.",
+  "segundos": 2.3
+ },
+ {
+  "voz": "santa",
+  "texto": "Tô chegando! Já tô no carro!",
+  "ouvido": "Tô chegando, já tô no carro.",
+  "segundos": 1.75
+ },
+ {
+  "voz": "alex",
+  "texto": "Que ronco é esse?",
+  "ouvido": "Que honco é esse?",
+  "segundos": 1.19
+ },
+ {
+  "voz": "santa",
+  "texto": "É o motor.",
+  "ouvido": "É o motor.",
+  "segundos": 0.87
+ },
+ {
+  "voz": "alex",
+  "texto": "Engraçado. Eu tô aqui na porta do seu quarto.",
+  "ouvido": "Engraçado, eu tô aqui na porta do seu quarto.",
+  "segundos": 2.56
+ },
+ {
+  "voz": "santa",
+  "texto": "Ué. Se você tá aqui e eu também, quem é que tá na festa?",
+  "ouvido": "Pois se você tá aqui eu também, quem é que tá na festa?",
+  "segundos": 2.92
+ },
+ {
+  "voz": "faber",
+  "texto": "Parabéns pra mim. Nesta data querida.",
+  "ouvido": "Parabéns pra mim. Nesta data que guida.",
+  "segundos": 2.73
+ }
+]

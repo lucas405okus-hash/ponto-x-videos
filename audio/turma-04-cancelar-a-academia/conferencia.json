@@ -1,0 +1,50 @@
+[
+ {
+  "voz": "faber",
+  "texto": "Bem-vindo, Tonhão! Faz onze meses que você não aparece.",
+  "ouvido": "Bem-vindo, Tonhão. Faz 11 meses que você não aparece.",
+  "segundos": 3.97
+ },
+ {
+  "voz": "alex",
+  "texto": "Vim cancelar a academia.",
+  "ouvido": "Vim cancelar a academia.",
+  "segundos": 1.64
+ },
+ {
+  "voz": "faber",
+  "texto": "Claro. O cancelamento é no décimo andar. De escada.",
+  "ouvido": "Claro, o cancelamento é no décimo andar. Diz cada.",
+  "segundos": 3.84
+ },
+ {
+  "voz": "alex",
+  "texto": "Dez andares? Ai, minhas asas.",
+  "ouvido": "Desandares aí minhas asas.",
+  "segundos": 1.88
+ },
+ {
+  "voz": "faber",
+  "texto": "Parabéns! Treino concluído.",
+  "ouvido": "Parabéns, treino concluído.",
+  "segundos": 2.5
+ },
+ {
+  "voz": "alex",
+  "texto": "Cadê o papel pra eu assinar?",
+  "ouvido": "Cadê o papel para eu assinar?",
+  "segundos": 1.75
+ },
+ {
+  "voz": "faber",
+  "texto": "Ficou lá embaixo.",
+  "ouvido": "Ficou lá embaixo.",
+  "segundos": 1.36
+ },
+ {
+  "voz": "alex",
+  "texto": "Vocês são bons nisso.",
+  "ouvido": "Vocês são bons nisso.",
+  "segundos": 1.54
+ }
+]

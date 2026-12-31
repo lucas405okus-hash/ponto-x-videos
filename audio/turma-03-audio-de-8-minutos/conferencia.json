@@ -1,0 +1,50 @@
+[
+ {
+  "voz": "alex",
+  "texto": "Juca, te mandei um áudio. Ouviu?",
+  "ouvido": "Duca, te mandei um áudio ouviu.",
+  "segundos": 2.01
+ },
+ {
+  "voz": "santa",
+  "texto": "Tinha oito minutos, Tonhão!",
+  "ouvido": "Tinha 8 minutos, Tonhão.",
+  "segundos": 1.66
+ },
+ {
+  "voz": "alex",
+  "texto": "Ouviu ou não ouviu?",
+  "ouvido": "Ou view ou não ou views.",
+  "segundos": 1.41
+ },
+ {
+  "voz": "santa",
+  "texto": "Ouvi. Sete minutos de: é, então, peraí.",
+  "ouvido": "Houve sete minutos de agudo, então, pera aí.",
+  "segundos": 2.77
+ },
+ {
+  "voz": "alex",
+  "texto": "E o final?",
+  "ouvido": "E o fim now!",
+  "segundos": 0.85
+ },
+ {
+  "voz": "santa",
+  "texto": "No final você fala: deixa pra lá, depois eu explico.",
+  "ouvido": "No final você fala, deixa pra lá, depois eu explico.",
+  "segundos": 3.18
+ },
+ {
+  "voz": "alex",
+  "texto": "Pois é. Expliquei no outro.",
+  "ouvido": "pois é expliquei no outro.",
+  "segundos": 1.69
+ },
+ {
+  "voz": "santa",
+  "texto": "O outro tem vinte e dois minutos!",
+  "ouvido": "O outro tem 22 minutos.",
+  "segundos": 2.15
+ }
+]

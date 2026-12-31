@@ -1,0 +1,50 @@
+[
+ {
+  "voz": "faber",
+  "texto": "Seis horas. Hora de acordar.",
+  "ouvido": "Seis horas. Hora de acordar.",
+  "segundos": 2.4
+ },
+ {
+  "voz": "alex",
+  "texto": "Só mais cinco minutinhos.",
+  "ouvido": "Só mais cinco minutinhos.",
+  "segundos": 1.77
+ },
+ {
+  "voz": "faber",
+  "texto": "Tonhão, você é um galo.",
+  "ouvido": "Ponhão, você é um galo.",
+  "segundos": 1.79
+ },
+ {
+  "voz": "alex",
+  "texto": "E daí?",
+  "ouvido": "e dali.",
+  "segundos": 0.66
+ },
+ {
+  "voz": "faber",
+  "texto": "Quem acorda a cidade inteira é você.",
+  "ouvido": "Quem acorda a cidade inteira é você.",
+  "segundos": 2.23
+ },
+ {
+  "voz": "alex",
+  "texto": "E quem acordou o pessoal hoje?",
+  "ouvido": "E quem acordou o pessoal hoje?",
+  "segundos": 1.98
+ },
+ {
+  "voz": "faber",
+  "texto": "Ninguém. Todo mundo perdeu a hora.",
+  "ouvido": "Ninguém aí. Todo mundo perdeu a hora.",
+  "segundos": 2.45
+ },
+ {
+  "voz": "alex",
+  "texto": "Então ninguém tá atrasado. Boa noite.",
+  "ouvido": "Então ninguém está atrasado boa noite.",
+  "segundos": 2.43
+ }
+]
