@@ -1,0 +1,11 @@
+name: Juca voz
+on: { push: { branches: [curta-juca], paths: [voz.py, falas.json, .github/workflows/juca-voz.yml] } }
+permissions: { contents: write }
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: T0=$SECONDS; sudo apt-get install -yq espeak-ng >/dev/null 2>&1; pip install -q kokoro-onnx faster-whisper soundfile scipy && mkdir -p /tmp/s && python voz.py && echo "MAQUINA voz $((SECONDS-T0)) s" >/tmp/s/voz/tempo.txt && bash subir.sh voz
+        env: { TOKEN: "${{ github.token }}" }
