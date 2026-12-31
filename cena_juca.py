@@ -44,7 +44,7 @@ m,t,b=mat('pena',rug=.52,sheen=.35,spec=.3); uv=no(t,'ShaderNodeUVMap').outputs[
 barba=ruido(t,1.,2.,uv,(85.,2.5,1.)); sx=no(t,'ShaderNodeSeparateXYZ'); t.links.new(uv,sx.inputs[0]); ab=no(t,'ShaderNodeMath',operation='ABSOLUTE'); t.links.new(sx.outputs[1],ab.inputs[0])
 c=mix(t,vcor(t),rampa(t,barba,[(.32,(.62,.62,.62)),(.68,(1.3,1.3,1.3))]),1.,'MULTIPLY')
 raq=no(t,'ShaderNodeMapRange'); t.links.new(ab.outputs[0],raq.inputs[0]); raq.inputs[1].default_value=.03; raq.inputs[2].default_value=.12; raq.inputs[3].default_value=.45; raq.inputs[4].default_value=0
-t.links.new(mix(t,c,(.30,.34,.10),raq.outputs[0]),b.inputs['Base Color']); bump(t,b,barba,.55,.0012); MT['pena']=m
+t.links.new(mix(t,c,mix(t,vcor(t),(1.7,1.7,1.4),1.,'MULTIPLY'),raq.outputs[0]),b.inputs['Base Color']); bump(t,b,barba,.45,.001); MT['pena']=m
 m,t,b=mat('pele',rug=.75,spec=.2); t.links.new(vcor(t),b.inputs['Base Color']); MT['pele']=m
 def pelada(n,rug,esc,forca,dist,coat=0,vor=True):
     m,t,b=mat(n,rug=rug,coat=coat); P=no(t,'ShaderNodeNewGeometry').outputs['Position']
@@ -103,7 +103,7 @@ r=(D['R:penugem'][:,None]*S*(1-.85*np.linspace(0,1,K)**2)[None]).astype(np.float
 cu.attributes.new('cor','FLOAT_COLOR','CURVE').data.foreach_set('color',np.c_[D['C:penugem'],np.ones(N)].astype(np.float32).ravel()); cu.materials.append(m); liga(bpy.data.objects.new('pen',cu))
 # ---------------- camera ----------------
 H=Vector(D['H']); camd=Vector(D['camd'])
-al,el,dist,lens,fs=(H+Vector((0,-.25,-.30)),4,11.0,70.,2.0) if PLANO=='close' else (Vector((0,0,.20)),8,21.,58.,.9)
+al,el,dist,lens,fs=(H+Vector((-.10,-.32,-.27)),4,11.0,70.,2.0) if PLANO=='close' else (Vector((0,0,.20)),8,21.,58.,.9)
 e=math.radians(el); cp=(al+dist*(camd*math.cos(e)+Vector((0,0,math.sin(e)))))*S; al=al*S
 cam=bpy.data.cameras.new('cam'); co=liga(bpy.data.objects.new('cam',cam)); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.clip_start=.02; cam.lens=lens
 def mira(o,p,a): o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler()
@@ -115,22 +115,22 @@ alvo=H*S+Vector((0,0,-.1))
 def area(p,a,tam,en,c,spec=1.):
     l=bpy.data.lights.new('a','AREA'); l.size=tam*S; l.energy=en; l.color=c; l.specular_factor=spec; o=liga(bpy.data.objects.new('a',l)); mira(o,p,a); return o
 K=E('LUZ',1.)
-area(pos(9,8,-10),alvo,7,9.*K,(1.,.80,.56))              # principal quente
+area(pos(9,8,-10),alvo,7,12.*K,(1.,.80,.56))              # principal quente
 area(pos(-12,2,-8),alvo,10,2.2*K,(.80,.85,1.))           # enchimento frio
-area(pos(-6,7,6),alvo,3,8.*K,(1.,.56,.22))               # contraluz
-area(pos(7,4,6),alvo,3,5.*K,(1.,.66,.34))
+area(pos(-6,7,6),alvo,3,17.*K,(1.,.56,.22))               # contraluz
+area(pos(7,4,6),alvo,3,10.*K,(1.,.66,.34))
 area(pos(0,14,11),pos(0,-2,16),10,14.*K,(1.,.66,.36))    # parede do fundo
 area(pos(-10,6,2),pos(-4,-2,5),5,5.*K,(1.,.72,.45))      # balcao e estufa
 def ponto(p,en,c,r=.03):
     l=bpy.data.lights.new('p','POINT'); l.energy=en; l.color=c; l.shadow_soft_size=r; liga(bpy.data.objects.new('p',l)).location=p
 a32=math.radians(32)
 def B(x,y,z): return Vector((x*math.cos(a32)-y*math.sin(a32),x*math.sin(a32)+y*math.cos(a32),z))*S
-ponto(B(-3.1,3.6,-.1),1.6*K,(1,.62,.26))                 # dentro da estufa
+ponto(B(-3.1,3.6,-.1),5.*K,(1,.62,.26))                 # dentro da estufa
 for x,y,z in ((-6.5,11,4.5),(-1.2,12.5,5.6),(4.8,10,3.9)): ponto(B(x,y,z),5*K,(1,.55,.2))
 # pontos de brilho nos olhos (so a cornea ve)
 REC=bpy.data.collections.new('brilho'); [REC.objects.link(bpy.data.objects['cornea'])]
 bm=bpy.data.materials.new('br'); bm.use_nodes=True; t=bm.node_tree; t.nodes.clear(); em=no(t,'ShaderNodeEmission',_Strength=E('BRILHO',130.)); em.inputs[0].default_value=(1,.90,.76,1); t.links.new(em.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
-for dx,dy,r in ((-.22,.34,.10),(.24,.02,.028)):
+for dx,dy,r in ((-.20,.22,.17),(.22,.0,.06)):
     ctr=cp+direita*dx+cima*dy+fw*.05; a=np.linspace(0,2*np.pi,24,endpoint=False); me=bpy.data.meshes.new('br'); me.from_pydata([(r*math.cos(x),r*math.sin(x),0) for x in a],[],[list(range(24))]); me.materials.append(bm); o=liga(bpy.data.objects.new('br',me)); o.location=ctr; o.rotation_euler=(ctr-H*S).to_track_quat('Z','Y').to_euler(); o.visible_camera=o.visible_diffuse=o.visible_shadow=o.visible_transmission=False; o.light_linking.receiver_collection=REC
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background']; bg.inputs[0].default_value=(.16,.095,.052,1); bg.inputs[1].default_value=1.
 # ---------------- render ----------------

@@ -136,15 +136,15 @@ def fora_olho(P):
     return W_(q)
 def cabeca_dist(p):
     q=L_(p); rosto=ss(-.25,-.7,q[:,1])*reg(p)
-    return (.105*(1-reg(p))+.066*reg(p)-.018*rosto)
+    return (.080*(1-reg(p))+.064*reg(p)-.018*rosto)
 p=espalha(cabeca_dist); p=p[longe_rosto(p)&(p[:,2]>.33)]
 # despenado: falhas e penas arrepiadas
 FALHAS=[V(.70,-.55,1.75),W_(V(.35,.25,.76)),V(.95,.35,1.2)]
 df=np.min([np.linalg.norm(p-f,axis=1) for f in FALHAS],axis=0); p=p[~((df<.24)&(rng.random(len(p))<.6))]
 n=normal(p); N=len(p); k=reg(p); q=L_(p); d=nrm(fluxo(p)+rng.normal(size=(N,3))*.13)
 baixo=ss(2.4,1.0,p[:,2])
-L=(.36+.17*baixo)*(1-k)+.21*k; L*=1-.32*ss(-.3,-.8,q[:,1])*k; L*=rng.uniform(.8,1.2,N); Wd=L*(.55+.03*k)
-lift=np.full(N,.10)+rng.random(N)*.06; arr=rng.random(N)<.025; lift=np.where(arr,rng.uniform(.35,.75,N),lift); d=np.where(arr[:,None],nrm(d+rng.normal(size=(N,3))*.5),d)
+L=(.27+.12*baixo)*(1-k)+.20*k; L*=1-.32*ss(-.3,-.8,q[:,1])*k; L*=rng.uniform(.8,1.2,N); Wd=L*(.52+.04*k)
+lift=np.full(N,.07)+rng.random(N)*.05; arr=rng.random(N)<.022; lift=np.where(arr,rng.uniform(.22,.42,N),lift); d=np.where(arr[:,None],nrm(d+rng.normal(size=(N,3))*.5),d)
 c=cor_ave(p); velho=(rng.random(N)<.05)&(k>.5); c=np.where(velho[:,None],mix(c,CINZA,.55),c)
 verde=(c[:,1]>c[:,0]*2)&(c[:,1]>c[:,2]*2)
 borda=np.where(verde,np.where((p[:,2]>2.0)&(q[:,1]>-.35),.80,.45),.10)
@@ -154,17 +154,19 @@ v_,f_,c_,u_=M['pena'][-1]; M['pena'][-1]=(fora_olho(v_).astype(np.float32),f_,c_
 peca('pele',bv,bt,cor_ave(bv)*.55)
 
 # ---- penugem fina na cabeca e nas falhas
-def fios(nome,X,C,r): M.setdefault(nome,[]).append((X.astype(np.float32),C.astype(np.float32),r))
+def fios(nome,X,C,r): M.setdefault(nome,[]).append((X.astype(np.float32),np.asarray(C,np.float32),r))
 def penugem(n_,p,L,cores,lev):
     n=normal(p); d=nrm(fluxo(p)+rng.normal(size=(len(p),3))*.35); d=nrm(d-(d*n).sum(-1,keepdims=True)*n); t=np.linspace(0,1,5)[None,:,None]
     X=p[:,None]+n[:,None]*.012+nrm(d+n*lev)[:,None]*t*L[:,None,None]+n[:,None]*(t*t*L[:,None,None]*.25)+rng.normal(size=(len(p),5,3))*.006*t
     X=fora_olho(X.reshape(-1,3)).reshape(X.shape); fios(n_,X,cores,.0016)
 i=rng.integers(0,len(bt),60000); a,b,c_=bv[bt[i,0]],bv[bt[i,1]],bv[bt[i,2]]; pp=(a+b+c_)/3+rng.normal(size=(60000,3))*.008
 pp=pp[longe_rosto(pp)&(reg(pp)>.4)]; penugem('penugem',pp,rng.uniform(.04,.13,len(pp)),cor_ave(pp)*rng.uniform(.8,1.5,(len(pp),1)),.35)
+i=rng.integers(0,len(bt),30000); pp=(bv[bt[i,0]]+bv[bt[i,1]]+bv[bt[i,2]])/3+rng.normal(size=(30000,3))*.01
+pp=pp[(reg(pp)<=.4)&(pp[:,2]>.35)]; pp=pp+normal(pp)*.012; penugem('penugem',pp,rng.uniform(.07,.17,len(pp)),cor_ave(pp)*rng.uniform(.9,1.6,(len(pp),1)),.3)
 for f in FALHAS:
-    pp=f+rng.normal(size=(2500,3))*.13
+    pp=f+rng.normal(size=(1100,3))*.10
     for _ in range(3): pp=pp-normal(pp)*amostra(G,pp)[:,None]
-    penugem('penugem',pp,rng.uniform(.08,.18,len(pp)),mix(np.tile(CINZA,(len(pp),1)),V(.6,.58,.5),rng.random(len(pp))),.8)
+    penugem('penugem',pp,rng.uniform(.06,.14,len(pp)),mix(cor_ave(pp),CINZA*.8,.3+.6*rng.random(len(pp))),.7)
 
 # ---- penas longas: asa e cauda
 def longas(base,dire,fora,L,W,c,escuro=.3):
@@ -177,25 +179,24 @@ k=np.linspace(-1,1,9); base=np.stack([.30*k,.62-.05*k*k+.012*np.arange(9),np.ful
 cau=np.where((np.abs(k)>.6)[:,None],VERDE*.8+VERM*.25,VERDE2*.8+AMAR*.06)
 longas(base,np.stack([.16*k,np.full(9,.40),np.full(9,-1)],-1),np.stack([.2*k,np.ones(9),np.full(9,.4)],-1),2.25-.45*np.abs(k)+rng.normal(size=9)*.08,np.full(9,.34),cau,.15)
 
-# ---- crista: tres penas finas, uma torta
-def pena_curva(pts,w,cor,lado_,nome='pena'):
-    s=np.linspace(0,1,24); P=spl(pts,s); a=np.linspace(-1,1,7); T=nrm(np.gradient(P,axis=0)); S_=nrm(np.cross(T,np.tile(lado_,(24,1))))
-    hw=w/2*np.sqrt(np.clip(1-((s-.45)/.56)**2,0,1)); v=P[:,None]+S_[:,None]*(a[None,:]*hw[:,None])[...,None]
-    v=v+rng.normal(size=v.shape)*.004*(np.abs(a)[None,:,None]>.9)
-    u=np.stack([np.repeat((s*1.0)[:,None],7,1)-np.abs(a)*hw[:,None],np.repeat(a[None],24,0)],-1)
-    peca(nome,v,grade(24,7),np.array(cor)*(.6+.5*s[:,None,None]*np.ones((24,7,1))).reshape(-1,1),u)
-F_=V(*(V(1,-.2,0)@RH.T))
-for pts,w,cor in (([(0,-.10,.74),(.00,.02,1.08),(.02,.24,1.30),(.03,.52,1.34)],.17,VERDE2),
-                  ([(-.08,.02,.74),(-.18,.18,.98),(-.26,.42,1.06),(-.30,.62,1.02)],.14,VERDE),
-                  ([(.06,-.18,.75),(.09,-.22,1.10),(.15,-.20,1.36),(.42,-.34,1.38),(.62,-.52,1.20)],.15,AMAR*.8+VERDE2*.3)):
-    pena_curva(W_(np.array(pts)),w,cor,V(*(V(1,0,.15)@RH.T)))
+# ---- crista: tres penas de barbas soltas, uma torta
+def barbas(pts,w,cor,N=420):
+    s=rng.uniform(.0,1,N); P=spl(pts,s); T=nrm(spl(pts,np.minimum(s+.04,1))-spl(pts,np.maximum(s-.04,0))); lado=nrm(np.cross(T,V(*(V(1,0,.1)@RH.T))))*rng.choice([-1,1],N)[:,None]
+    l=(w*np.sqrt(np.clip(1-((s-.45)/.57)**2,0,1))*rng.uniform(.7,1.15,N))[:,None,None]; t=np.linspace(0,1,5)[None,:,None]
+    X=P[:,None]+(lado*.75+T*.9)[:,None]*t*l+rng.normal(size=(N,5,3))*.004*t; fios('penugem',X,cor*rng.uniform(.7,1.4,(N,1)),.0022)
+    X=spl(pts,np.linspace(0,1,5))[None]+rng.normal(size=(8,1,3))*.004; fios('penugem',X,np.tile(cor*1.5,(8,1)),.006)
+for pts,w,cor in (([(0,-.10,.74),(.00,.02,1.05),(.02,.22,1.24),(.03,.46,1.28)],.13,VERDE2),
+                  ([(-.08,.02,.74),(-.18,.18,.95),(-.26,.40,1.02),(-.30,.58,.98)],.11,VERDE),
+                  ([(.06,-.18,.75),(.09,-.22,1.08),(.15,-.20,1.32),(.40,-.34,1.34),(.60,-.52,1.16)],.13,AMAR*.8+VERDE2*.3)):
+    barbas(W_(np.array(pts)),w,cor)
 
-# ---- sobrancelhas: a do lado da camera bem arqueada
-for s,pts in ((1,[(.19,-.86,.37),(.42,-.80,.58),(.66,-.56,.60),(.82,-.26,.47)]),(-1,[(-.19,-.86,.38),(-.42,-.80,.41),(-.66,-.57,.39),(-.80,-.30,.32)])):
-    t=rng.random(130); C=spl(pts,t); T=nrm(spl(pts,np.minimum(t+.05,1))-spl(pts,np.maximum(t-.05,0)))
-    B=C+rng.normal(size=(130,3))*.016; n=nrm(B*V(1,1,.4)); Bw=W_(B); Tw=nrm(T@RH.T); nw=n@RH.T
-    cor=mix(np.tile(V(.020,.075,.055),(130,1)),V(.55,.56,.47),(rng.random(130)<.22)*.9)
-    penas('pena',Bw+nw*.015,Tw+nrm(rng.normal(size=(130,3)))*.16+V(0,0,.05),nw,rng.uniform(.13,.23,130)*(1-.3*t),.038,cor,rng.uniform(.10,.30,130),False,escuro=0.)
+# ---- sobrancelhas de velho: fios, a do lado da camera bem arqueada
+for s,pts in ((1,[(.19,-.86,.37),(.42,-.80,.58),(.66,-.56,.60),(.84,-.24,.48)]),(-1,[(-.19,-.86,.38),(-.42,-.80,.41),(-.66,-.57,.39),(-.82,-.28,.33)])):
+    m_=900; t=rng.random(m_); C=spl(pts,t); T=nrm(spl(pts,np.minimum(t+.05,1))-spl(pts,np.maximum(t-.05,0)))
+    B=C+rng.normal(size=(m_,3))*.020; nl=nrm(B*V(1,1,.4)); d=nrm(T+nl*.35+V(0,0,.25)+rng.normal(size=(m_,3))*.16)
+    l=(rng.uniform(.09,.19,m_)*(1+.5*(t>.75)))[:,None,None]; u=np.linspace(0,1,5)[None,:,None]
+    X=(B+nl*.035)[:,None]+d[:,None]*u*l+V(0,0,-.35)*u*u*l
+    cor=mix(np.tile(V(.012,.040,.032),(m_,1)),V(.62,.62,.54),(rng.random(m_)<.20)*.9); fios('penugem',W_(X),cor,.0030)
 
 # ---- olhos
 def direcoes(n=140,m=200):
@@ -233,6 +234,7 @@ def mandibula(n_,pts,w,ht,hb,cor,k=70,m=64):
     t=np.linspace(0,1,k); P=spl(pts,t); T=nrm(np.gradient(P,axis=0)); X=V(1,0,0); U=nrm(np.cross(X,T)); U*=np.sign(U[0,2]); a=np.linspace(0,2*PI,m,endpoint=False)
     prof=lambda x:np.interp(t,np.linspace(0,1,len(x)),x); w,ht,hb=prof(w),prof(ht),prof(hb)
     ca,sa=np.cos(a),np.sin(a); sx=np.sign(ca)*np.abs(ca)**.9; sy=np.where(sa>0,np.abs(sa)**.85,-np.abs(sa)**.7)
+    P=V(0,-.66,.05)+(P-V(0,-.66,.05))*.94; w,ht,hb=w*.94,ht*.94,hb*.94
     v=P[:,None]+X*(w[:,None]*sx[None])[...,None]+U[:,None]*(np.where(sa[None]>0,ht[:,None],hb[:,None])*sy[None])[...,None]
     peca(n_,W_(v),grade(k,m,True),cor(t,sa).reshape(-1,3),np.stack(np.broadcast_arrays(t[:,None],(a/(2*PI))[None]),-1))
 def cor_bico(t,sa):
@@ -241,8 +243,8 @@ def cor_bico(t,sa):
     return mix(c,V(.30,.24,.15),(np.exp(-((t-.30)/.16)**2)[:,None]*np.clip(-sa,0,1)[None])*.7+np.exp(-((t-.36)/.2)**2)[:,None]*np.exp(-((np.abs(sa)[None]-.5)/.2)**2)*.45)
 mandibula('bico',[(0,-.64,.06),(0,-1.00,.14),(0,-1.30,.01),(0,-1.40,-.28),(0,-1.30,-.53),(0,-1.16,-.62)],
           [.31,.30,.23,.15,.08,.006],[.30,.27,.21,.14,.075,.006],[.25,.20,.11,.06,.035,.004],cor_bico)
-mandibula('bico',[(0,-.60,-.42),(0,-.82,-.60),(0,-1.02,-.60),(0,-1.11,-.48)],[.27,.23,.16,.085],[.06,.05,.045,.03],[.18,.16,.11,.04],lambda t,sa:cor_bico(t*.5+.35,sa))
-tubo('lingua',W_([(0,-.60,-.38),(0,-.85,-.47),(0,-1.00,-.47)]),[.12,.10,.065],V(.10,.055,.06),16,24,False)
+mandibula('bico',[(0,-.60,-.44),(0,-.82,-.68),(0,-1.02,-.73),(0,-1.13,-.63)],[.27,.23,.16,.085],[.06,.05,.045,.03],[.18,.16,.11,.04],lambda t,sa:cor_bico(t*.5+.35,sa))
+tubo('lingua',W_([(0,-.60,-.40),(0,-.85,-.55),(0,-1.00,-.58)]),[.12,.10,.065],V(.10,.055,.06),16,24,False)
 for s in (1,-1):
     peca_c=W_(V(.135*s,-.845,.305)); TH,FI=direcoes(16,24)
     dd=np.stack([np.sin(TH)*np.cos(FI),np.sin(TH)*np.sin(FI)*.55,np.cos(TH)*.7],-1); peca('narina',peca_c+dd*.048,grade(16,24,True),V(.004,.003,.003))
@@ -277,7 +279,7 @@ for x in np.arange(-16,16,1.05): bloco('madeira',B_(x,-1.85,TOPO-5.2),(1.0,.25,9
 bloco('piso',B_(0,0,-12.6),(60,60,.3),R=RB)
 bloco('azulejo',B_(0,15.6,1),(60,.4,30),R=RB,r=.02)
 # estufa de salgados
-EX,EY=-3.1,3.9
+EX,EY=-3.7,3.9
 def em(x,y,z): return B_(EX+x,EY+y,TOPO+z)
 bloco('inox',em(0,0,.22),(4.6,2.2,.44),R=RB,r=.08)
 for x in (-2.25,2.25):
@@ -300,7 +302,7 @@ CP=B_(1.55,.35,TOPO)
 torno('copo',[(0,.05),(.33,.03),(.355,.0),(.37,.04),(.44,.66),(.47,.90),(.485,.93),(.47,.95),(.445,.93),(.41,.62),(.345,.10),(0,.09)],CP,m=192,faces=18,fz=(.03,.66))
 torno('cafe',[(0,.095),(.335,.11),(.39,.50),(0,.50)],CP)
 # banquinho
-BQ=B_(-2.9,-3.9,0)
+BQ=B_(-2.1,-3.8,0)
 torno('assento',[(0,-4.35),(1.25,-4.4),(1.38,-4.22),(1.30,-4.02),(0,-3.95)],V(BQ[0],BQ[1],0))
 for a in (.6,2.2,3.8,5.3): tubo('madeira',[(BQ[0]+.9*np.cos(a),BQ[1]+.9*np.sin(a),-4.3),(BQ[0]+1.25*np.cos(a),BQ[1]+1.25*np.sin(a),-12.4)],[.17,.17],(1,1,1),12,6,False)
 # prateleiras com garrafas e potes sem rotulo
