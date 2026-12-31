@@ -1,0 +1,16 @@
+== pm_alex media 0.988
+1.00 0.98 2.46s 1 | Eu não sou fofoqueiro. Eu só moro no balcão. | Eu não sou fofoqueiro, eu só moro no balcão.
+1.00 0.98 3.08s 2 | Ontem, o Seu Nelson pediu um café e falou: hoje eu pago. | Ontem o seu Nelson pediu um café e falou, hoje eu pago.
+1.00 0.98 1.86s 3 | Eu ri tanto, que caí do poleiro. | Eu ri tanto que caí do poleiro.
+0.98 0.98 3.52s 4 | Aí entrou a mulher dele e perguntou: Juca, meu marido passou aqui? | Aí entrou a mulher dele e perguntou. Juka, meu marido, passou aqui.
+1.00 0.98 1.99s 5 | Eu sou profissional. Fiquei quieto. | Eu sou profissional, fiquei quieto.
+1.00 0.98 1.51s 6 | Ela mostrou um amendoim. | Ela mostrou um amendoim.
+0.93 0.98 2.41s 7 | Mesa três. Camisa azul. Atrás da planta. | Mesa 3, camisa azul atrás da planta.
+== pm_santa media 0.990
+1.00 0.98 2.57s 1 | Eu não sou fofoqueiro. Eu só moro no balcão. | Eu não sou fofoqueiro, eu só moro no balcão.
+1.00 0.98 3.14s 2 | Ontem, o Seu Nelson pediu um café e falou: hoje eu pago. | Ontem o seu Nelson pediu um café e falou, hoje eu pago.
+1.00 0.98 1.88s 3 | Eu ri tanto, que caí do poleiro. | Eu ri tanto que caí do poleiro.
+1.00 0.98 3.57s 4 | Aí entrou a mulher dele e perguntou: Juca, meu marido passou aqui? | Aí entrou a mulher dele e perguntou, Juca, meu marido, passou aqui.
+1.00 0.98 1.99s 5 | Eu sou profissional. Fiquei quieto. | Eu sou profissional, fiquei quieto.
+1.00 0.98 1.59s 6 | Ela mostrou um amendoim. | Ela mostrou um amendoim.
+0.93 0.98 2.43s 7 | Mesa três. Camisa azul. Atrás da planta. | Mesa 3, camisa azul atrás da planta.
