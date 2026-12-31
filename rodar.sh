@@ -28,7 +28,7 @@ for c in "$@"; do
     vazio)  r $c pol layer;;
   esac
   [ $c = dedura ] && r $c vira full YAW=-40 PITCH=4 ROLL=6 GAZE=lado
-  cp $O/${c}_nevoa_*.png $S/ep1/
+  cp $O/${c}_nevoa_*.png $O/ep1/${c}_*.png $S/ep1/
   for f in $O/${c}_*.box; do [ -e $f ] && cp $f $S/ep1/; done
 done
 echo "MAQUINA $* $((SECONDS-T0)) s" | tee "$S/ep1/tempo_$1.txt"
