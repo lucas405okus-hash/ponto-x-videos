@@ -4,15 +4,37 @@ const BOCAS := {
 	"pistola": Vector3(0, -0.02, -0.46), "fuzil": Vector3(0, -0.116, -1.15), "metralhadora": Vector3(0, -0.076, -1.21),
 	"escopeta": Vector3(0, -0.017, -1.18), "precisao": Vector3(0, -0.045, -1.15),
 }
+# versão das malhas por qualidade (0 completa, 1 metade, 2 um quarto)
+const BRACOS := [2, 1, 1]
+const ARMA := [1, 1, 0]
 var g: Node
+var leves: Dictionary = load("res://fps/recursos/armas/leves.res").get_meta("malhas")
+var cheias := {}
 
 func _ready() -> void:
 	g.partida_comecou.connect(func(j: Player) -> void:
 		j.trocou.connect(_boca)
-		_boca(j.arma))
+		_boca(j.arma)
+		_aliviar())
+	g.ajustes_mudaram.connect(_aliviar)
 
 func _boca(arma: String) -> void:
 	g.jogador.clarao.position = BOCAS[arma]
+
+func _aliviar() -> void:
+	if not is_instance_valid(g.jogador):
+		return
+	var q := clampi(int(Dados.d.qualidade), 0, 2)
+	for k: String in leves:
+		var o: MeshInstance3D = g.jogador.bracos.find_child(k, true, false)
+		if not o:
+			continue
+		if not cheias.has(k):
+			cheias[k] = o.mesh
+		if not o.material_override:
+			o.material_override = cheias[k].surface_get_material(0)
+		var v: int = BRACOS[q] if k == "fps_arms_extended" else ARMA[q]
+		o.mesh = cheias[k] if v == 0 else leves[k][v - 1]
 
 func testar(t) -> void:
 	if t.fotos:

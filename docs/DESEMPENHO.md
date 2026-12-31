@@ -3,20 +3,30 @@ Medido com `RenderingServer.get_rendering_info` em 8 vistas na altura do jogador
 
 | Nível | Triângulos (menor a maior das 8 vistas) | Meta | Desenhos (maior) | Meta |
 |---|---|---|---|---|
-| Leve | 155 a 183 mil | 120 mil (não cumprida) | 99 | 90 (não cumprida) |
-| Médio | 297 a 393 mil | 250 mil (não cumprida) | 150 | 160 (cumprida) |
-| Alto | 548 a 699 mil | 500 mil (não cumprida) | 211 | 260 (cumprida) |
+| Leve | 100 a 117 mil | 120 mil (cumprida) | 89 | 90 (cumprida) |
+| Médio | 166 a 247 mil | 250 mil (cumprida) | 132 | 160 (cumprida) |
+| Alto | 351 a 496 mil | 500 mil (cumprida) | 186 | 260 (cumprida) |
 
-Só a arma e as mãos são cerca de 32 mil triângulos e 3 desenhos em todos os níveis.
+A folga é pequena na pior vista (trilha norte). Peça nova no mapa: medir de novo.
+
+## O que fechou a conta (31/12/2026)
+- **Sombra com cópia leve**: contêineres, caixas e pedras projetam a sombra por uma malha de cerca de um quarto do peso. Era o maior gasto do Alto.
+- **Leve e Médio usam a metade** dessas peças. As malhas juntadas têm 40 a 60 m, então o jogador está quase sempre dentro delas e o LOD automático não entrava.
+- **Pedra** tem redução própria (`ferramentas/vale/leves.gd`): o simplificador comum sumia com pedras inteiras que servem de cobertura. **Construção fica completa**: perdia batente e janela.
+- **Braços e armas**: braços de 20 mil para 10 mil (5 mil no Leve); arma pela metade no Leve e no Médio.
+- **Grupos de plantas somem pelo tamanho real** de cada grupo, não por um raio fixo.
+- Custo visual: o Leve mostra menos arbustos e troca a árvore pelo cartão mais perto. Médio e Alto ficaram quase iguais (fotos em `previews/vale-antes-depois.jpg`).
+
+Refazer as versões leves (depois de mudar o mapa ou as armas): `godot --headless --path . --script ferramentas/vale/leves.gd`.
 
 ## Do primeiro mapa montado ao atual (pior vista)
-| Nível | Antes | Depois |
-|---|---|---|
-| Leve | 372 mil / 199 | 183 mil / 99 |
-| Médio | 662 mil / 302 | 393 mil / 150 |
-| Alto | 1.049 mil / 480 | 699 mil / 211 |
+| Nível | Primeiro | 30/12 | Agora |
+|---|---|---|---|
+| Leve | 372 mil / 199 | 183 mil / 99 | 117 mil / 89 |
+| Médio | 662 mil / 302 | 393 mil / 150 | 247 mil / 132 |
+| Alto | 1.049 mil / 480 | 699 mil / 211 | 496 mil / 186 |
 
-## Cada técnica, desligada sozinha (Alto, trilha norte; tudo ligado = 683 mil / 213)
+## Cada técnica, desligada sozinha (medido em 30/12, antes das versões leves; Alto, trilha norte; tudo ligado = 683 mil / 213)
 | Técnica | Sem ela |
 |---|---|
 | LOD automático das malhas | 755 mil / 213 |

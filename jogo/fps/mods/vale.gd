@@ -3,18 +3,21 @@ extends Node
 # aqui só se monta a cena e se escolhe o nível de detalhe. Ver docs/DESEMPENHO.md.
 const DADOS := "res://fps/recursos/vale/mapa_1.res"
 const MASCARA := "res://fps/recursos/vale/mascara_1.png"
+const LEVES := "res://fps/recursos/vale/leves.res"
 const PLANTAS := "res://fps/recursos/vale/plantas.res"
 const EXPO := 4.8
 # por qualidade: Leve, Médio, Alto
-const MATO_ATE := [12.0, 20.0, 32.0]
-const MATO_PARTE := [0.45, 0.75, 1.0]
-const ARVORE_0 := [0.0, 13.0, 19.0]
-const JOVEM_0 := [0.0, 8.0, 13.0]
-const ARVORE_1 := [22.0, 38.0, 60.0]
-const JOVEM_1 := [20.0, 36.0, 64.0]
-const ARBUSTO := [18.0, 32.0, 52.0]
-const DETALHE := [0.05, 0.18, 0.45]
-const SOMBRA := [0.0, 27.0, 44.0]
+const MATO_ATE := [8.0, 17.0, 30.0]
+const MATO_PARTE := [0.5, 0.65, 0.9]
+const ARVORE_0 := [0.0, 9.0, 16.0]
+const JOVEM_0 := [0.0, 7.0, 12.0]
+const ARVORE_1 := [16.0, 34.0, 56.0]
+const JOVEM_1 := [13.0, 32.0, 60.0]
+const ARBUSTO := [9.0, 28.0, 50.0]
+const DETALHE := [0.05, 0.07, 0.38]
+const DETALHE_OBRA := [0.05, 0.18, 0.45] # construção perde batente e janela antes do resto
+const VERSAO := [1, 1, 0]
+const SOMBRA := [0.0, 22.0, 40.0]
 const CLIMAS := {
 	"tarde": {ceu = "res://fps/recursos/vale/ceu_tarde.png", sol = Color(1.0, 0.70, 0.43), forca = 3.3, ceu_forca = 1.15, tinta = Vector3(1.12, 0.98, 0.90), beira = Vector3(1.0, 0.62, 0.36), ambiente = 1.7, nevoa = Color(0.72, 0.66, 0.66), densa = 0.0022, espalha = 0.2, cor = 1.08, azimute = 49.7, sombra = 1.0},
 	"manha": {ceu = "res://fps/recursos/vale/ceu_manha.png", sol = Color(0.86, 0.92, 1.0), forca = 1.0, ceu_forca = 1.9, tinta = Vector3(0.98, 1.0, 1.03), beira = Vector3(0.18, 0.2, 0.22), ambiente = 1.5, nevoa = Color(0.66, 0.72, 0.77), densa = 0.0095, espalha = 0.05, cor = 0.94, azimute = 42.4, sombra = 0.35},
@@ -36,6 +39,8 @@ var grupos := {}
 var pecas: Array[GeometryInstance3D] = []
 var fixas: Array[GeometryInstance3D] = []
 var internos: Array[GeometryInstance3D] = []
+var versoes := {} # peça -> [completa, metade, um quarto]
+var projeta := {} # peça -> cópia leve que só faz sombra
 var tempo_montar := 0
 var vez := 0
 
@@ -61,19 +66,29 @@ func montar() -> Node3D:
 	internos.clear()
 	fixas.clear()
 	grupos.clear()
+	versoes.clear()
+	projeta.clear()
 	_materiais()
 	_ar()
 	for m: ArrayMesh in d.get_meta("terra"):
 		fixas.append(_malha(m, mats.terreno))
 	_malha(d.get_meta("serra"), mats.terreno).ignore_occlusion_culling = true
 	_malha(d.get_meta("agua"), mats.agua)
-	for q: Dictionary in d.get_meta("malhas"):
+	var leves: Array = load(LEVES).get_meta("malhas")
+	var malhas: Array = d.get_meta("malhas")
+	for i in malhas.size():
+		var q: Dictionary = malhas[i]
 		var nome: String = q.tag.get_slice("@", 0).get_slice("#", 0)
 		var o := _malha(q.malha, mats[nome])
+		if not leves[i].is_empty():
+			versoes[o] = [q.malha] + leves[i]
 		if "#dentro" in q.tag:
 			internos.append(o)
 		elif nome in ["obra", "kit", "pedra", "rocha", "mid_cargo_box", "cofre"]:
 			pecas.append(o)
+			if versoes.has(o):
+				projeta[o] = _malha(leves[i][1], mats[nome])
+				projeta[o].cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	_plantas(d)
 	_colisao(d)
 	_rotas(d)
@@ -412,11 +427,16 @@ func _qualidade() -> void:
 	mats.terreno.set_shader_parameter("sombra_longe", SOMBRA[q])
 	for o in pecas:
 		var grande: bool = o.material_override in [mats.obra, mats.cofre, mats.pedra]
-		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if (q == 2 and o.material_override != mats.rocha) or (q == 1 and grande) else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for o: GeometryInstance3D in pecas + fixas + internos:
-		o.lod_bias = DETALHE[q]
+		if projeta.has(o):
+			projeta[o].visible = q == 2 or (q == 1 and grande)
+		elif o.material_override == mats.obra:
+			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if q > 0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for o: MeshInstance3D in versoes:
+		o.mesh = versoes[o][VERSAO[q]]
+	for o: GeometryInstance3D in pecas + fixas + internos + projeta.values():
+		o.lod_bias = DETALHE_OBRA[q] if o.material_override == mats.obra else DETALHE[q]
 	for o in internos:
-		o.visibility_range_end = [16.0, 24.0, 34.0][q]
+		o.visibility_range_end = [9.0, 22.0, 32.0][q]
 	_faixa("mato", 0.0, MATO_ATE[q], 7.0, 21.0)
 	for o: MultiMeshInstance3D in grupos.get("mato", []):
 		o.multimesh.visible_instance_count = int(o.multimesh.instance_count * MATO_PARTE[q])
@@ -430,7 +450,7 @@ func _qualidade() -> void:
 	for k: String in ["arvore0", "jovem0"]:
 		for o: GeometryInstance3D in grupos.get(k, []):
 			o.visible = q > 0
-	_faixa("sombra", 0.0, SOMBRA[q] * 0.8, 2.0, 24.0)
+	_faixa("sombra", 0.0, SOMBRA[q] * 0.62, 2.0, 24.0)
 	for o: GeometryInstance3D in grupos.get("sombra", []):
 		o.visible = q > 0
 
@@ -439,8 +459,9 @@ func _faixa(tipo: String, de: float, ate: float, borda: float, raio: float) -> v
 	mats[tipo].set_shader_parameter("ate", ate)
 	mats[tipo].set_shader_parameter("faixa", borda)
 	for o: GeometryInstance3D in grupos.get(tipo, []):
-		o.visibility_range_begin = maxf(de - borda - raio, 0.0)
-		o.visibility_range_end = ate + raio
+		var r := minf(raio, o.get_aabb().size.length() * 0.5 + 0.5) # do centro do grupo à planta mais longe
+		o.visibility_range_begin = maxf(de - borda - r, 0.0)
+		o.visibility_range_end = ate + r
 
 func _trocar_nivel(q: int) -> void:
 	var antigos := mats.duplicate()
@@ -615,6 +636,9 @@ func _orcamento(t: Node, j: Player) -> void:
 		print("DIAG qualidade ", q, linha)
 		t.confere("orcamento %d: %d mil triangulos, %d desenhos" % [q, pior.x / 1000, pior.y], pior.x <= TETO[q].x and pior.y <= TETO[q].y)
 	Dados.d.qualidade = 2
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--nivel="):
+			Dados.d.qualidade = int(a.get_slice("=", 1))
 	g.aplicar_ajustes()
 	if fotos.is_empty():
 		fotos = PackedFloat64Array([0, 2, 5, 3])
@@ -627,7 +651,7 @@ func _orcamento(t: Node, j: Player) -> void:
 
 # quanto cada grupo custa na pior vista
 func _partes(t: Node, j: Player) -> void:
-	for q in [0, 2]:
+	for q in 3:
 		Dados.d.qualidade = q
 		g.aplicar_ajustes()
 		var v: Array = VISTAS[1]
