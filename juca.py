@@ -124,9 +124,9 @@ def fluxo(p):
     q=L_(p); dc=nrm(q-V(0,-1.25,.05)); dc[:,2]-=.25; dc=dc@RH.T
     db=np.tile(V(0,.30,-1),(len(p),1)); db[:,0]=-.12*np.sign(p[:,0]); k=reg(p)[:,None]
     return nrm(db*(1-k)+dc*k)
-def longe_rosto(p):
+def longe_rosto(p,olho=1.50):
     q=L_(p); ok=np.ones(len(p),bool)
-    for s in (1,-1): ok&=np.linalg.norm(q-EYE[s],axis=1)>ER*1.50
+    for s in (1,-1): ok&=np.linalg.norm(q-EYE[s],axis=1)>ER*olho
     ok&=np.linalg.norm((q-V(0,-.82,-.08))/V(.24,.30,.36),axis=1)>1
     return ok
 def fora_olho(P):
@@ -160,7 +160,7 @@ def penugem(n_,p,L,cores,lev):
     X=p[:,None]+n[:,None]*.012+nrm(d+n*lev)[:,None]*t*L[:,None,None]+n[:,None]*(t*t*L[:,None,None]*.25)+rng.normal(size=(len(p),5,3))*.006*t
     X=fora_olho(X.reshape(-1,3)).reshape(X.shape); fios(n_,X,cores,.0016)
 i=rng.integers(0,len(bt),60000); a,b,c_=bv[bt[i,0]],bv[bt[i,1]],bv[bt[i,2]]; pp=(a+b+c_)/3+rng.normal(size=(60000,3))*.008
-pp=pp[longe_rosto(pp)&(reg(pp)>.4)]; penugem('penugem',pp,rng.uniform(.04,.13,len(pp)),cor_ave(pp)*rng.uniform(.8,1.5,(len(pp),1)),.35)
+pp=pp[longe_rosto(pp,1.22)&(reg(pp)>.4)]; penugem('penugem',pp,rng.uniform(.04,.13,len(pp)),cor_ave(pp)*rng.uniform(.8,1.5,(len(pp),1)),.35)
 i=rng.integers(0,len(bt),9000); pp=(bv[bt[i,0]]+bv[bt[i,1]]+bv[bt[i,2]])/3+rng.normal(size=(9000,3))*.01
 pp=pp[(reg(pp)<=.4)&(pp[:,2]>.35)]; pp=pp+normal(pp)*.012; penugem('penugem',pp,rng.uniform(.05,.12,len(pp)),cor_ave(pp)*rng.uniform(.9,1.5,(len(pp),1)),.3)
 for f in FALHAS:
@@ -188,7 +188,7 @@ def barbas(pts,w,cor,N=750):
 for pts,w,cor in (([(0,-.10,.74),(.00,.02,1.05),(.02,.22,1.24),(.03,.46,1.28)],.13,VERDE2),
                   ([(-.08,.02,.74),(-.18,.18,.95),(-.26,.40,1.02),(-.30,.58,.98)],.11,VERDE),
                   ([(.06,-.18,.75),(.09,-.22,1.08),(.15,-.20,1.32),(.40,-.34,1.34),(.60,-.52,1.16)],.13,AMAR*.8+VERDE2*.3)):
-    barbas(W_(np.array(pts)),w*1.3,cor*.85)
+    barbas(W_(np.array(pts)),w*1.45,cor*.55)
 
 # ---- sobrancelhas de velho: fios, a do lado da camera bem arqueada
 for s,pts in ((1,[(.19,-.86,.37),(.42,-.80,.58),(.66,-.56,.60),(.84,-.24,.48)]),(-1,[(-.19,-.86,.38),(-.42,-.80,.41),(-.66,-.57,.39),(-.82,-.28,.33)])):
