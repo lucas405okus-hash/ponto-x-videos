@@ -1,0 +1,3 @@
+DUR=40.4
+CENAS=[('portao',0,5.8),('close',5.8,9.3),('noite',9.3,15.3),('chuva',15.3,18.9),('manha',18.9,22.4),('ouve',22.4,27.2),('chegou',27.2,30.8),('abraco',30.8,37.6),('fim',37.6,40.4)]
+FALAS={'1':(1.25,['Todo dia, às cinco da tarde,','o Zeca senta no mesmo portão.']),'2':(6.7,['Ele espera a Dona Cida.']),'3a':(10.0,['Ela se mudou faz um ano.']),'3b':(12.2,['Mas cachorro não','entende de mudança.']),'4':(16.3,['Choveu, e ele ficou.']),'5':(19.9,['Fez frio, e ele ficou.']),'6':(22.75,['Até que hoje, ele ouviu','um chinelo na rua de pedra.']),'7':(28.3,['Ele conhece aquele passo.']),'8a':(31.7,['Dona Cida voltou.']),'8b':(34.0,['E, desta vez,','com a chave de casa.'])}

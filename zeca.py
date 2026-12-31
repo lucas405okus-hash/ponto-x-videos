@@ -325,5 +325,6 @@ if __name__=='__main__':
         def sola(p): x=p[:,0]/(.42+.10*ss(.2,1.,p[:,1])); y=(p[:,1]-.12)/1.28; h=((np.abs(x)**3+np.abs(y)**3)**(1/3)-1)*.42; return smax(h,np.abs(p[:,2]-.11)-.085,.05)
         def tira(p): return smax(smax(np.abs(pe(p)-.05)-.028,np.abs(p[:,1]-.62)-.30,.05),-(p[:,2]-.10),.05)
         pv,pt,_=malha(pe,(-.8,-1.3,.05),(.8,1.4,2.7),.03); sv,st,_=malha(sola,(-.8,-1.4,-.05),(.8,1.6,.3),.025); tv,tt,_=malha(tira,(-.8,.1,.0),(.8,1.2,1.),.022)
-        c=mix(np.tile(V(.42,.20,.12),(len(pv),1)),V(.40,.14,.085),ss(.75,.35,pv[:,2])*.7); np.savez(sys.argv[1],pv=pv,pt=pt,pc=c.astype(F),sv=sv,st=st,tv=tv,tt=tt); sys.exit(); D=tudo(float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])); np.savez(sys.argv[1],**D)
+        c=mix(np.tile(V(.42,.20,.12),(len(pv),1)),V(.40,.14,.085),ss(.75,.35,pv[:,2])*.7); np.savez(sys.argv[1],pv=pv,pt=pt,pc=c.astype(F),sv=sv,st=st,tv=tv,tt=tt); sys.exit()
+    D=tudo(float(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4])); np.savez(sys.argv[1],**D)
     print('ZECA',round(time.time()-t0),'s',{k:v.shape for k,v in D.items() if k in('cv','bv','nv','hX','bX')})
