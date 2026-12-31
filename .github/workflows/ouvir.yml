@@ -1,0 +1,22 @@
+name: Transcrever live
+on: {push: {branches: [live-temp], paths: [ouvir.py]}}
+permissions: {contents: write}
+jobs:
+  ouvir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: {n: ["00","01","02","03","04","05","06","07","08","09","10","11"]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q faster-whisper
+      - run: python ouvir.py ${{ matrix.n }}
+      - name: guardar
+        run: |
+          mkdir -p txt; mv ${{ matrix.n }}.json txt/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add txt; git commit -qm "t${{ matrix.n }}"
+          for k in $(seq 20); do git pull -q --rebase origin live-temp && git push -q origin HEAD:live-temp && break; sleep $((RANDOM%8+2)); done
