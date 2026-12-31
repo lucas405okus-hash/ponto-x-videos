@@ -1,3 +1,9 @@
-DUR=40.4
-CENAS=[('portao',0,5.8),('close',5.8,9.3),('noite',9.3,15.3),('chuva',15.3,18.9),('manha',18.9,22.4),('ouve',22.4,27.2),('chegou',27.2,30.8),('abraco',30.8,37.6),('fim',37.6,40.4)]
-FALAS={'1':(1.25,['Todo dia, às cinco da tarde,','o Zeca senta no mesmo portão.']),'2':(6.7,['Ele espera a Dona Cida.']),'3a':(10.0,['Ela se mudou faz um ano.']),'3b':(12.2,['Mas cachorro não','entende de mudança.']),'4':(16.3,['Choveu, e ele ficou.']),'5':(19.9,['Fez frio, e ele ficou.']),'6':(22.75,['Até que hoje, ele ouviu','um chinelo na rua de pedra.']),'7':(28.3,['Ele conhece aquele passo.']),'8a':(31.7,['Dona Cida voltou.']),'8b':(34.0,['E, desta vez,','com a chave de casa.'])}
+# Tempos do ep2 (montar.py e som.py)
+DUR=42.2
+CENAS=[('p1',0,4.8),('p2',4.8,10.4),('p3',10.4,14.2),('p4',14.2,17.6),('p5',17.6,23.8),('p6',23.8,28.2),('p7',28.2,32.6),('p8',32.6,35.6),('p9x',35.6,37.1),('p9',37.1,DUR)]
+FALAS={'1':(2.55,['Some, praga!']),'2':(5.35,['Toda noite, dez e meia, o Zeca faz','discoteca no portão do Seu Arlindo.']),'3':(11.1,['Aí o Seu Arlindo','começou a ganhar bolo.']),
+ '4':(14.9,['E ele jura que é paquera.']),'7':(29.0,['Deus lhe pague essa luz,','viu, Seu Arlindo.'])}
+# interruptor: (tempo no plano, aceso). Cada troca = um TEC; no maximo 1,25 piscada por segundo
+LUZ={'p1':[(0,0),(.6,1),(1.7,0),(2.3,1),(3.6,0),(4.25,1)],'p2':[(0,0),(.55,1),(1.35,0),(2.15,1),(2.95,0),(3.75,1),(4.55,0),(5.1,1)],
+ 'p5':[(0,0),(1.3,1),(2.9,0),(4.1,1)],'p6':[(0,1),(.8,0),(1.2,1),(1.6,0),(2.0,1),(2.4,0),(2.8,1),(3.2,0),(3.6,1)]}
+CHINELO=(2.3,2.85)          # voo do chinelo no p1

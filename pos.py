@@ -4,7 +4,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter as G
 o=sys.argv[1]
 for f in sorted(glob.glob(f'{o}/*_cru.png')):
-    nome=os.path.basename(f)[:-8]; p=nome.split('_')[0]
+    nome=os.path.basename(f)[:-8]; p=nome.split('_')[0][:2]
     a=(np.asarray(Image.open(f).convert('RGB'))/255.)**2.2; h,w,_=a.shape; k=h/1920
     n=glob.glob(f'{o}/{re.sub(r"_[a-z][0-9][0-9]$","",nome)}_nevoa_*.png')
     cor,forca=((.34,.17,.055),.20) if p=='p3' else ((0,0,0),0) if p=='p4' else ((.03,.05,.13),.45)

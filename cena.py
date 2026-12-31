@@ -2,17 +2,17 @@
 import bpy,sys,os,math,time,json
 import numpy as np
 from mathutils import Vector,Matrix,Euler
-A=sys.argv[sys.argv.index('--')+1:]; PLANO,OUT=A[0],A[1]; TESTE=PLANO.startswith('teste'); SEG=int(PLANO[5:]) if TESTE else 0; PLANO='close' if TESTE else 'chegou' if PLANO=='rabo' else PLANO; E=lambda k,d:type(d)(os.environ.get(k,d))
+A=sys.argv[sys.argv.index('--')+1:]; PLANO,OUT=A[0],A[1]; TESTE=PLANO.startswith('teste'); SEG=int(PLANO[5:]) if TESTE else 0; NOME=PLANO; PLANO='p9' if PLANO=='p9x' else PLANO; E=lambda k,d:type(d)(os.environ.get(k,d))
 CFG=dict(
- p1=dict(ZX='.27',ZY='.56',ZYAW='90',ABRE='0',ABRE2='0',YAW='-32',PITCH='0',ROLL='7',OREL='.05'),
+ p1=dict(ZX='.31',ZY='.56',ZYAW='90',ABRE='0',ABRE2='0',YAW='-32',PITCH='0',ROLL='7',OREL='.05'),
  p2=dict(ZX='.3',ZY='.12',ZYAW='-90',ABRE='4',ABRE2='4',YAW='4',PITCH='-4',ROLL='0',OREL='-.5',SOB='.03'),
  p3=dict(ABRE='0',ABRE2='0',SOL='3.4',AZ='35',EL='38',ENCH='.6',REC='0',EXPO='.0'),
  p4=dict(),
  p5=dict(ZX='.2',ZY='.25',ZYAW='-60',ABRE='4',ABRE2='4',YAW='4',PITCH='2',ROLL='8'),
- p6=dict(ZX='.27',ZY='.56',ZYAW='90',ABRE='0',ABRE2='0',YAW='-40',PITCH='-3',ROLL='-8',PISCA='1',SOB='.045'),
+ p6=dict(ZX='.31',ZY='.56',ZYAW='90',ABRE='0',ABRE2='0',YAW='-40',PITCH='-3',ROLL='-8',PISCA='1',SOB='.045'),
  p7=dict(ABRE='0',ABRE2='0',HY='2.2',HX0='-1.6'),
  p8=dict(ABRE='0',ABRE2='0',HY='2.2',HX0='-1.6'),
- p9=dict(ZX='.27',ZY='.56',ZYAW='90',ABRE='0',ABRE2='100',YAW='-34',PITCH='2',ROLL='-6',ABRE_='0')).get(PLANO,{})
+ p9=dict(ZX='.31',ZY='.56',ZYAW='90',ABRE='0',ABRE2='100',YAW='-34',PITCH='2',ROLL='-6',ABRE_='0')).get(PLANO,{})
 NOITE=PLANO in('p1','p2','p5','p6','p7','p8','p9')
 if NOITE: CFG={**dict(SOL='0',REC='5',ENCH='.55',EXPO='.35'),**CFG}
 HOLE=(-1.14,-.44,.80)
@@ -98,9 +98,9 @@ mc=bpy.data.materials.new('cornea'); mc.use_nodes=True; t=mc.node_tree; t.nodes.
 cam=bpy.data.cameras.new('cam'); co=liga(bpy.data.objects.new('cam',cam)); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.clip_start=.02
 def mira(o,p,a): o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler()
 bpy.context.view_layer.update(); hc=cab.matrix_world.translation
-CAMS_=dict(p1=((.72,-.46,.76),(-.09,.55,.46),54.,3.5),p2=((2.05,-.16,.80),(-.6,.14,.40),45.,2.2),p3=((.30,1.62,1.30),(.30,.76,.70),43.,3.5),p4=((0,-2,1),(0,0,1),50.,2.),
+CAMS_=dict(p1=((.74,-.47,.80),(-.07,.55,.51),51.,3.5),p2=((2.05,-.16,.80),(-.6,.14,.40),45.,2.2),p3=((.30,1.68,1.34),(.30,.78,.68),40.,3.5),p4=((0,-2,1),(0,0,1),50.,2.),
  p5=((-2.5,-1.05,.56),(.1,.45,.02),39.,3.5),p6=((.56,-1.25,.76),(.23,.52,.47),37.,3.2),p7=((.12,-.95,.78),(.36,1.0,1.10),43.,4.5),p8=((.12,-.95,.78),(.48,2.13,1.57),98.,5.),p9=((1.65,-1.40,1.08),(-.10,.42,.56),37.,4.))
-cp,al,le,fs=CAMS_[PLANO]; cp=Vector(cp); mira(co,cp,al); cam.lens=E('LENTE',le)
+cp,al,le,fs=CAMS_['p1' if NOME=='p9x' else PLANO]; cp=Vector(cp); mira(co,cp,al); cam.lens=E('LENTE',le)
 alvo=dict(p2=Vector((-3.,.0,.5))).get(PLANO,cp)
 for s in (1,-1):
     ec=D['EC']*[s,1,1]*S; g=(cab.matrix_world.inverted()@alvo-Vector(ec)).normalized(); ea=Vector(D['EA']*[s,1,1]); frente=Vector((0,-1,.03)); a=g.angle(frente); g=frente.lerp(g,min(1,math.radians(24)/max(a,1e-4))).normalized() if a>math.radians(24) else g
@@ -110,7 +110,7 @@ for s in (1,-1):
         if n=='cornea': o.visible_shadow=False
     malha('lagr',D['tv']*[s,1,1],D['tq'] if s==1 else D['tq'][:,::-1],mc,cab).visible_shadow=False
 f_=co.matrix_world if False else None
-bpy.context.view_layer.update(); olho=cab.matrix_world@Vector(D['EC']*[1,1,1]*S+D['EA']*S*.26); eix=co.matrix_world.to_quaternion()@Vector((0,0,-1)); cam.dof.use_dof=True; cam.dof.focus_distance=(dict(p3=Vector((.3,.80,.75)),p5=Vector((-1.35,-.35,.1)),p7=Vector((.25,.7,.9)),p8=Vector((.48,2.13,1.5)),p9=Vector((.15,.5,.45)),p1=Vector((-.17,.56,.47))).get(PLANO,olho)-cp).dot(eix); cam.dof.aperture_fstop=fs; cam.dof.aperture_blades=0
+bpy.context.view_layer.update(); olho=cab.matrix_world@Vector(D['EC']*[1,1,1]*S+D['EA']*S*.26); eix=co.matrix_world.to_quaternion()@Vector((0,0,-1)); cam.dof.use_dof=True; cam.dof.focus_distance=(dict(p3=Vector((.3,.80,.75)),p5=Vector((-1.35,-.35,.1)),p7=Vector((.25,.7,.9)),p8=Vector((.48,2.13,1.5)),p9=Vector((.15,.5,.45)),p1=Vector((-.17,.56,.47))).get('p1' if NOME=='p9x' else PLANO,olho)-cp).dot(eix); cam.dof.aperture_fstop=fs; cam.dof.aperture_blades=0
 # lenco
 ml,t,b=mat('lenco'); L=t.links.new; tc=no(t,'ShaderNodeTexCoord'); ob=tc.outputs['Object']; nz=no(t,'ShaderNodeTexNoise',_Scale=22.,_Detail=6.,_Roughness=.65); L(ob,nz.inputs[0]); rp=no(t,'ShaderNodeValToRGB'); L(nz.outputs[0],rp.inputs[0]); rp.color_ramp.elements[0].position=.32; rp.color_ramp.elements[0].color=(.018,.062,.15,1); rp.color_ramp.elements[1].position=.66; rp.color_ramp.elements[1].color=(.20,.31,.42,1); L(rp.outputs[0],b.inputs['Base Color'])
 b.inputs['Roughness'].default_value=.9; b.inputs['Sheen Weight'].default_value=.5; b.inputs['Sheen Roughness'].default_value=.4
