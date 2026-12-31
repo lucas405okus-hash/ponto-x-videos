@@ -1,5 +1,5 @@
 # Montagem ep2: quadros do Blender (luz acesa/apagada + poses recortadas), camera 2,5D, legendas. uso: montar.py pasta audio saida.mp4 | pasta folha.png t1 t2 ...
-import cv2,numpy as np,sys,os,glob,json,wave,subprocess
+import cv2,numpy as np,sys,os,glob,json,wave,subprocess,re
 from PIL import Image,ImageDraw,ImageFont
 from roteiro import *
 P=sys.argv[1]; W,H,FPS=1080,1920,24; rng=np.random.default_rng(2); cv2.setNumThreads(2); f32=np.float32
@@ -19,13 +19,13 @@ class Estado:
         im=s.base.astype(f32)
         for g,k in poses.items():
             if g not in s.g: continue
-            X0,Y0,X1,Y1,m,D=s.g[g]; ks=sorted(D); n=ks[-1]; k=float(np.clip(k,0,n))
+            X0,Y0,X1,Y1,m,D=s.g[g]; ks=sorted(D); n=ks[-1]; k=float(np.clip(round(float(k)),0,n))
             a=max(i for i in ks if i<=k); b=min(i for i in ks if i>=k); w=(k-a)/(b-a) if b>a else 0
             d=D[a].astype(f32) if w<1e-3 else D[a]*(1-w)+D[b]*f32(w); im[Y0:Y1,X0:X1]+=d*m
         return np.clip(im/255.,0,1)
 class Cena:
     def __init__(s,n):
-        s.n=n; nomes=sorted({os.path.basename(f)[:-4] for f in glob.glob(f'{P}/{n}.png')+[f for f in glob.glob(f'{P}/{n}_*.png') if not f.endswith('_ref.png')] if '_nevoa' not in f and not f[-7:-6].isalpha()}) 
+        s.n=n; nomes=sorted({os.path.basename(f)[:-4] for f in glob.glob(f'{P}/{n}.png')+[f for f in glob.glob(f'{P}/{n}_*.png') if not f.endswith('_ref.png')] if '_nevoa' not in f and not re.search(r'_[a-z]\d\d\.png$',f)}) 
         s.e={x[len(n)+1:]:Estado(x) for x in nomes}
         m=cv2.imread(sorted(glob.glob(f'{P}/{n}_nevoa_*.png')+glob.glob(f'{P}/{n}_*_nevoa_*.png'))[-1],-1); m=m.astype(f32)/(65535. if m.dtype==np.uint16 else 255.); m=m if m.ndim==2 else m[...,0]
         z=np.maximum(cv2.resize(np.clip(m,0,1)**2.2*16,(W,H)),.35); inv=cv2.dilate(1/z,np.ones((9,9))); s.inv=cv2.GaussianBlur(inv,(0,0),7); s.foco=np.median(s.inv[H//3:2*H//3,W//3:2*W//3]); s.am=1./max(np.percentile(np.abs(s.inv-s.foco),97),1e-4)
