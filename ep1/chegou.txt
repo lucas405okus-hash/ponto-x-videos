@@ -1,0 +1,11 @@
+ZECA 27 s {'cv': (150360, 3), 'nv': (18984, 3), 'bv': (88586, 3), 'hX': (600000, 7, 3), 'bX': (550000, 7, 3)}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Time: 06:36.53 (Saving: 00:00.21)
+SOL do ceu elev 2.021484375 max 79.0 med 2.9603708
+TEMPO chegou 396.6 s
+Blender quit
+Fra:1 Mem:2340.82M (Peak 2443.65M) | Time:06:36.09 | Compositing
+chegou.txt
+chegou_cru.png
+chegou_nevoa_0001.png
+zeca_chegou.png

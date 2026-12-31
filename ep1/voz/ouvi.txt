@@ -1,0 +1,10 @@
+0.94 0.95 3.71s 1 | Todo dia, às cinco da tarde, o Zeca senta no mesmo portão. | Todo dia, às 5 da tarde, o Zeca senta no mesmo portão.
+1.00 0.95 1.62s 2 | Ele espera a Dona Cida. | Ele espera a dona cida.
+1.00 0.95 1.73s 3a | Ela se mudou faz um ano. | Ela se mudou faz um ano.
+1.00 0.95 2.52s 3b | Mas cachorro não entende de mudança. | Mas cachorro não entende de mudança.
+1.00 0.95 1.43s 4 | Choveu, e ele ficou. | Choveu e ele ficou.
+1.00 0.9 1.71s 5 | Fez frio... e ele ficou. | Fez frio e ele ficou.
+1.00 0.95 2.97s 6 | Até que hoje, ele ouviu um chinelo na rua de pedra. | Até que hoje, ele ouviu um chinelo na rua de pedra.
+1.00 0.95 1.79s 7 | Ele conhece aquele passo. | ele conhece aquele passo.
+1.00 0.98 1.39s 8a | Dona Cida voltou. | Dona Cida voltou.
+1.00 0.95 2.15s 8b | E, desta vez, com a chave de casa. | e desta vez com a chave de casa.
