@@ -127,7 +127,7 @@ def fluxo(p):
 def longe_rosto(p):
     q=L_(p); ok=np.ones(len(p),bool)
     for s in (1,-1): ok&=np.linalg.norm(q-EYE[s],axis=1)>ER*1.50
-    ok&=np.linalg.norm((q-V(0,-.82,-.10))/V(.33,.30,.44),axis=1)>1
+    ok&=np.linalg.norm((q-V(0,-.82,-.08))/V(.24,.30,.36),axis=1)>1
     return ok
 def fora_olho(P):
     q=L_(P)
@@ -145,10 +145,10 @@ n=normal(p); N=len(p); k=reg(p); q=L_(p); d=nrm(fluxo(p)+rng.normal(size=(N,3))*
 baixo=ss(2.4,1.0,p[:,2])
 L=(.27+.12*baixo)*(1-k)+.20*k; L*=1-.32*ss(-.3,-.8,q[:,1])*k; L*=rng.uniform(.8,1.2,N); Wd=L*(.52+.04*k)
 lift=np.full(N,.07)+rng.random(N)*.05; arr=rng.random(N)<.022; lift=np.where(arr,rng.uniform(.22,.42,N),lift); d=np.where(arr[:,None],nrm(d+rng.normal(size=(N,3))*.5),d)
-c=cor_ave(p); velho=(rng.random(N)<.05)&(k>.5); c=np.where(velho[:,None],mix(c,CINZA,.55),c)
+c=cor_ave(p); velho=(rng.random(N)<.05)&(k>.5); c=np.where(velho[:,None],mix(c,CINZA,.3),c)
 verde=(c[:,1]>c[:,0]*2)&(c[:,1]>c[:,2]*2)
 borda=np.where(verde,np.where((p[:,2]>2.0)&(q[:,1]>-.35),.80,.45),.10)
-i0=len(M.get('pena',[])); penas('pena',p-n*.004,d,n,L,Wd,c,lift,escuro=borda)
+i0=len(M.get('pena',[])); penas('pena',p-n*.004,d,n,L,Wd,c,lift,escuro=np.minimum(borda*1.15,.88))
 v_,f_,c_,u_=M['pena'][-1]; M['pena'][-1]=(fora_olho(v_).astype(np.float32),f_,c_,u_)
 # pele por baixo (verde escuro / amarelo), para nao abrir buraco
 peca('pele',bv,bt,cor_ave(bv)*.55)
@@ -161,8 +161,8 @@ def penugem(n_,p,L,cores,lev):
     X=fora_olho(X.reshape(-1,3)).reshape(X.shape); fios(n_,X,cores,.0016)
 i=rng.integers(0,len(bt),60000); a,b,c_=bv[bt[i,0]],bv[bt[i,1]],bv[bt[i,2]]; pp=(a+b+c_)/3+rng.normal(size=(60000,3))*.008
 pp=pp[longe_rosto(pp)&(reg(pp)>.4)]; penugem('penugem',pp,rng.uniform(.04,.13,len(pp)),cor_ave(pp)*rng.uniform(.8,1.5,(len(pp),1)),.35)
-i=rng.integers(0,len(bt),30000); pp=(bv[bt[i,0]]+bv[bt[i,1]]+bv[bt[i,2]])/3+rng.normal(size=(30000,3))*.01
-pp=pp[(reg(pp)<=.4)&(pp[:,2]>.35)]; pp=pp+normal(pp)*.012; penugem('penugem',pp,rng.uniform(.07,.17,len(pp)),cor_ave(pp)*rng.uniform(.9,1.6,(len(pp),1)),.3)
+i=rng.integers(0,len(bt),9000); pp=(bv[bt[i,0]]+bv[bt[i,1]]+bv[bt[i,2]])/3+rng.normal(size=(9000,3))*.01
+pp=pp[(reg(pp)<=.4)&(pp[:,2]>.35)]; pp=pp+normal(pp)*.012; penugem('penugem',pp,rng.uniform(.05,.12,len(pp)),cor_ave(pp)*rng.uniform(.9,1.5,(len(pp),1)),.3)
 for f in FALHAS:
     pp=f+rng.normal(size=(1100,3))*.10
     for _ in range(3): pp=pp-normal(pp)*amostra(G,pp)[:,None]
@@ -180,7 +180,7 @@ cau=np.where((np.abs(k)>.6)[:,None],VERDE*.8+VERM*.25,VERDE2*.8+AMAR*.06)
 longas(base,np.stack([.16*k,np.full(9,.40),np.full(9,-1)],-1),np.stack([.2*k,np.ones(9),np.full(9,.4)],-1),2.25-.45*np.abs(k)+rng.normal(size=9)*.08,np.full(9,.34),cau,.15)
 
 # ---- crista: tres penas de barbas soltas, uma torta
-def barbas(pts,w,cor,N=420):
+def barbas(pts,w,cor,N=750):
     s=rng.uniform(.0,1,N); P=spl(pts,s); T=nrm(spl(pts,np.minimum(s+.04,1))-spl(pts,np.maximum(s-.04,0))); lado=nrm(np.cross(T,V(*(V(1,0,.1)@RH.T))))*rng.choice([-1,1],N)[:,None]
     l=(w*np.sqrt(np.clip(1-((s-.45)/.57)**2,0,1))*rng.uniform(.7,1.15,N))[:,None,None]; t=np.linspace(0,1,5)[None,:,None]
     X=P[:,None]+(lado*.75+T*.9)[:,None]*t*l+rng.normal(size=(N,5,3))*.004*t; fios('penugem',X,cor*rng.uniform(.7,1.4,(N,1)),.0022)
@@ -188,7 +188,7 @@ def barbas(pts,w,cor,N=420):
 for pts,w,cor in (([(0,-.10,.74),(.00,.02,1.05),(.02,.22,1.24),(.03,.46,1.28)],.13,VERDE2),
                   ([(-.08,.02,.74),(-.18,.18,.95),(-.26,.40,1.02),(-.30,.58,.98)],.11,VERDE),
                   ([(.06,-.18,.75),(.09,-.22,1.08),(.15,-.20,1.32),(.40,-.34,1.34),(.60,-.52,1.16)],.13,AMAR*.8+VERDE2*.3)):
-    barbas(W_(np.array(pts)),w,cor)
+    barbas(W_(np.array(pts)),w*1.3,cor*.85)
 
 # ---- sobrancelhas de velho: fios, a do lado da camera bem arqueada
 for s,pts in ((1,[(.19,-.86,.37),(.42,-.80,.58),(.66,-.56,.60),(.84,-.24,.48)]),(-1,[(-.19,-.86,.38),(-.42,-.80,.41),(-.66,-.57,.39),(-.82,-.28,.33)])):
@@ -196,7 +196,7 @@ for s,pts in ((1,[(.19,-.86,.37),(.42,-.80,.58),(.66,-.56,.60),(.84,-.24,.48)]),
     B=C+rng.normal(size=(m_,3))*.020; nl=nrm(B*V(1,1,.4)); d=nrm(T+nl*.35+V(0,0,.25)+rng.normal(size=(m_,3))*.16)
     l=(rng.uniform(.09,.19,m_)*(1+.5*(t>.75)))[:,None,None]; u=np.linspace(0,1,5)[None,:,None]
     X=(B+nl*.035)[:,None]+d[:,None]*u*l+V(0,0,-.35)*u*u*l
-    cor=mix(np.tile(V(.012,.040,.032),(m_,1)),V(.62,.62,.54),(rng.random(m_)<.20)*.9); fios('penugem',W_(X),cor,.0030)
+    cor=mix(np.tile(V(.006,.022,.022),(m_,1)),V(.66,.66,.60),(rng.random(m_)<.17)*.95); fios('penugem',W_(X),cor,.0030)
 
 # ---- olhos
 def direcoes(n=140,m=200):
@@ -243,7 +243,7 @@ def cor_bico(t,sa):
     return mix(c,V(.30,.24,.15),(np.exp(-((t-.30)/.16)**2)[:,None]*np.clip(-sa,0,1)[None])*.7+np.exp(-((t-.36)/.2)**2)[:,None]*np.exp(-((np.abs(sa)[None]-.5)/.2)**2)*.45)
 mandibula('bico',[(0,-.64,.06),(0,-1.00,.14),(0,-1.30,.01),(0,-1.40,-.28),(0,-1.30,-.53),(0,-1.16,-.62)],
           [.31,.30,.23,.15,.08,.006],[.30,.27,.21,.14,.075,.006],[.25,.20,.11,.06,.035,.004],cor_bico)
-mandibula('bico',[(0,-.60,-.44),(0,-.82,-.68),(0,-1.02,-.73),(0,-1.13,-.63)],[.27,.23,.16,.085],[.06,.05,.045,.03],[.18,.16,.11,.04],lambda t,sa:cor_bico(t*.5+.35,sa))
+mandibula('bico',[(0,-.58,-.40),(0,-.82,-.65),(0,-1.02,-.69),(0,-1.13,-.58)],[.33,.27,.17,.085],[.08,.06,.05,.03],[.27,.21,.12,.04],lambda t,sa:cor_bico(t*.5+.35,sa))
 tubo('lingua',W_([(0,-.60,-.40),(0,-.85,-.55),(0,-1.00,-.58)]),[.12,.10,.065],V(.10,.055,.06),16,24,False)
 for s in (1,-1):
     peca_c=W_(V(.135*s,-.845,.305)); TH,FI=direcoes(16,24)

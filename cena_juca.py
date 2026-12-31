@@ -129,7 +129,7 @@ ponto(B(-3.1,3.6,-.1),5.*K,(1,.62,.26))                 # dentro da estufa
 for x,y,z in ((-6.5,11,4.5),(-1.2,12.5,5.6),(4.8,10,3.9)): ponto(B(x,y,z),5*K,(1,.55,.2))
 # pontos de brilho nos olhos (so a cornea ve)
 REC=bpy.data.collections.new('brilho'); [REC.objects.link(bpy.data.objects['cornea'])]
-bm=bpy.data.materials.new('br'); bm.use_nodes=True; t=bm.node_tree; t.nodes.clear(); em=no(t,'ShaderNodeEmission',_Strength=E('BRILHO',130.)); em.inputs[0].default_value=(1,.90,.76,1); t.links.new(em.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
+bm=bpy.data.materials.new('br'); bm.use_nodes=True; t=bm.node_tree; t.nodes.clear(); em=no(t,'ShaderNodeEmission',_Strength=E('BRILHO',260.)); em.inputs[0].default_value=(1,.90,.76,1); t.links.new(em.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
 for dx,dy,r in ((-.20,.22,.17),(.22,.0,.06)):
     ctr=cp+direita*dx+cima*dy+fw*.05; a=np.linspace(0,2*np.pi,24,endpoint=False); me=bpy.data.meshes.new('br'); me.from_pydata([(r*math.cos(x),r*math.sin(x),0) for x in a],[],[list(range(24))]); me.materials.append(bm); o=liga(bpy.data.objects.new('br',me)); o.location=ctr; o.rotation_euler=(ctr-H*S).to_track_quat('Z','Y').to_euler(); o.visible_camera=o.visible_diffuse=o.visible_shadow=o.visible_transmission=False; o.light_linking.receiver_collection=REC
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background']; bg.inputs[0].default_value=(.16,.095,.052,1); bg.inputs[1].default_value=1.
