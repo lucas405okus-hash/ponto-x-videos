@@ -306,6 +306,7 @@ func _opcao(nome: String, chave: String, opcoes: Array) -> void:
 func _aba_ajustes() -> void:
 	_opcao("Gráficos", "qualidade", [["Leve", 0], ["Médio", 1], ["Alto", 2]])
 	_opcao("Sensibilidade da mira", "sens", [["Lenta", 0.65], ["Média", 1.0], ["Rápida", 1.5]])
+	_opcao("Mira que gruda", "grude", [["Não", 0], ["Sim", 1]])
 	_opcao("Sons", "volume", [["Mudo", 0.0], ["Baixo", 0.4], ["Alto", 0.8]])
 	_opcao("Música", "musica", [["Sem", 0.0], ["Baixa", 0.5], ["Alta", 1.0]])
 	_opcao("Contador de quadros", "fps", [["Não", 0], ["Sim", 1]])

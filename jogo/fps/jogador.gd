@@ -71,6 +71,12 @@ const AJUDA_CONE := 7.0
 const AJUDA_FRACAO := 0.6
 const AJUDA_MAXIMO := 4.0
 const AJUDA_TEMPO := 0.18
+# mira que gruda: atirando, prende no peito; arrastar para cima sobe para a cabeça; arrastar de lado solta
+const GRUDE_CONE := 9.0
+const GRUDE_SOLTA := 18.0
+const GRUDE_FORCA := 13.0
+const GRUDE_PUXA := 105.0  # pixels de arrasto do peito à cabeça
+const GRUDE_FUGA := 130.0
 
 var vida := 100.0
 var colete := 50.0
@@ -115,6 +121,10 @@ var escalando := false
 var mirando_granada := false
 var ajuda_forcada := false  # testes: liga a ajuda de mira sem tela de toque
 var mira_alvo: Node3D  # inimigo visível sob a mira (só com a ajuda ligada)
+var grude: Node3D  # inimigo em que a mira está presa
+var puxa := 0.0  # 0 no peito, 1 na cabeça
+var _fuga := 0.0
+var _grude_espera := 0.0
 var coiote := 0.0
 var desliza_t := 0.0
 var desliza_espera := 0.0
@@ -371,6 +381,13 @@ func alternar() -> void:
 func olhar(v: Vector2) -> void:
 	var k := 0.0042 * float(Dados.d.sens) * camera.fov / 74.0
 	k *= lerpf(1.0, float(Dados.extra("jogador", "sens_mira", 0.8)), mira_t)
+	if is_instance_valid(grude):
+		puxa = clampf(puxa - v.y / GRUDE_PUXA, 0.0, 1.0)
+		_fuga += v.x
+		if absf(_fuga) < GRUDE_FUGA:
+			giro -= v.x * k * 0.15
+			return
+		_soltar_grude(0.45)
 	if is_instance_valid(mira_alvo) and ajuda_ligada():
 		k *= AJUDA_ATRITO
 	var d := -v * k
@@ -662,7 +679,7 @@ func dispersao() -> float:
 		mov = 1.4
 	elif not is_on_floor():
 		mov = 2.0
-	return lerpf(a.abre, a.abre_mira, mira_t) * (1.0 + espalha) * mov * (0.7 if agachado else 1.0)
+	return lerpf(a.abre, a.abre_mira, mira_t) * (1.0 + espalha) * mov * (0.7 if agachado else 1.0) * (0.5 if is_instance_valid(grude) else 1.0)
 
 func atirar() -> void:
 	var a: Dictionary = Dados.ARMAS[arma]
@@ -803,6 +820,41 @@ func _alvo(cone: float) -> Node3D:
 			menor = ang
 			melhor = r
 	return melhor
+
+func _cabeca(r: Node3D) -> Vector3:
+	return r.olho() if r.has_method("olho") else r.global_position + Vector3.UP * 1.62
+
+func _soltar_grude(espera_t: float) -> void:
+	grude = null
+	puxa = 0.0
+	_fuga = 0.0
+	_grude_espera = espera_t
+
+func _grudar(dt: float) -> void:
+	_grude_espera -= dt
+	_fuga = move_toward(_fuga, 0.0, dt * 160.0)
+	if not atirando or not ativo or recarga > 0.0 or escalando or not ajuda_ligada() or int(Dados.d.grude) == 0:
+		if grude or puxa > 0.0:
+			_soltar_grude(0.0)
+		return
+	if grude and (not is_instance_valid(grude) or grude.dead or not _ve(grude)):
+		_soltar_grude(0.08)
+	if grude == null:
+		if _grude_espera > 0.0:
+			return
+		grude = _alvo(deg_to_rad(GRUDE_CONE))
+		if grude == null:
+			return
+	var alto := _cabeca(grude)
+	var v := _centro(grude).lerp(alto, 0.35 + 0.65 * puxa) - camera.global_position
+	var falta := Vector2(wrapf(atan2(-v.x, -v.z) - giro, -PI, PI), atan2(v.y, Vector2(v.x, v.z).length()) - inclina)
+	if falta.length() > deg_to_rad(GRUDE_SOLTA):
+		_soltar_grude(0.3)
+		return
+	var f := 1.0 - exp(-dt * GRUDE_FORCA)
+	giro += falta.x * f
+	inclina = clampf(inclina + falta.y * f, -1.45, 1.45)
+	acumulado = Vector2.ZERO
 
 func _comecar_mira() -> void:
 	var r := _alvo(deg_to_rad(AJUDA_CONE))
@@ -1068,6 +1120,7 @@ func _process(dt: float) -> void:
 	recuo -= sobe
 	giro += sobe.x
 	inclina = clampf(inclina + sobe.y, -1.45, 1.45)
+	_grudar(dt)
 	# parte do recuo volta sozinha quando para de atirar
 	if desde_tiro > float(a.cad) + 0.1:
 		var volta := acumulado * (1.0 - exp(-dt * 7.0))

@@ -165,7 +165,7 @@ func desenhar(h: Control) -> void:
 	_radar(h)
 	_feed(h)
 	if not loja.visible:
-		h.txt(Vector2(h.size.x - h.margem.z - 96, h.margem.y + 56), "$ %d" % sq.eu.dinheiro, 28, Color(1.0, 0.82, 0.3), DIREITA)
+		h.txt(Vector2(h._area_troca().position.x - 18, h.margem.y + 56), "$ %d" % sq.eu.dinheiro, 28, Color(1.0, 0.82, 0.3), DIREITA)
 	var meio: Vector2 = h.size * 0.5
 	match sq.fase:
 		"compra":
@@ -253,28 +253,23 @@ func _nomes(h: Control) -> void:
 		h.barra(t + Vector2(-l * 0.5, 5), l, 5, m.vida() / 100.0, cor)
 
 func _radar(h: Control) -> void:
-	var c := Vector2(112 + h.margem.x, 112 + h.margem.y)
 	if h.so_camadas and sq.observado:
-		h._radar(c, 82.0)
+		h._radar()
 	elif h.so_camadas:
 		return
-	var o: Vector3 = sq.j.global_position
 	for m: RefCounted in sq.membros_de(0):
 		if m.corpo is Player or not m.vivo or m == sq.observado:
 			continue
-		var v: Vector3 = m.corpo.global_position - o
-		var p := c + (Vector2(v.x, v.z).rotated(sq.j.giro) * 82.0 / 45.0).limit_length(72.0)
+		var p: Vector2 = h.no_mapa(m.corpo.global_position)
 		if m.caido:
 			h.draw_arc(p, 6.0, 0, TAU, 14, Color(1.0, 0.72, 0.25), 3.0)
 		else:
 			h.draw_circle(p, 5.5, AZUL)
 	if sq.zona_t > 0.0:
-		var v: Vector3 = sq.zona_c - o
-		var p := c + (Vector2(v.x, v.z).rotated(sq.j.giro) * 82.0 / 45.0).limit_length(74.0)
-		h.draw_arc(p, 5.0, 0, TAU, 14, Color(1.0, 0.5, 0.15), 2.0)
+		h.draw_arc(h.no_mapa(sq.zona_c), 5.0, 0, TAU, 14, Color(1.0, 0.5, 0.15), 2.0)
 
 func _feed(h: Control) -> void:
-	var y: float = h.margem.y + 92.0
+	var y: float = h.margem.y + 158.0
 	for i in range(sq.feed.size() - 1, -1, -1):
 		var f: Dictionary = sq.feed[i]
 		var alfa := minf(f.t * 2.0, 1.0)

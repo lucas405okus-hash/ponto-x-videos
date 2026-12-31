@@ -36,7 +36,7 @@ var d := {
 	creditos = 800, xp = 0, primaria = "fuzil", compradas = ["pistola", "fuzil"], melhorias = {},
 	cor = 0, cores = [0], abates = 0, criticos = 0, ondas = 0, partidas = 0, vitorias = 0, recorde = 0,
 	coletadas = {"abates": 0, "criticos": 0, "ondas": 0},
-	sens = 1.0, volume = 0.8, musica = 0.5, qualidade = 1, ajuda = true, fps = false,
+	sens = 1.0, volume = 0.8, musica = 0.5, qualidade = 1, ajuda = true, grude = 1, fps = false,
 }
 
 func _ready() -> void:

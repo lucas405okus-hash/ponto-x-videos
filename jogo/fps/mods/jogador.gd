@@ -327,6 +327,33 @@ func _ajuda() -> void:
 		var antes := j.giro
 		j.olhar(Vector2(10, 0))
 		giros.append(absf(j.giro - antes))
+	# mira que gruda: prende no peito, arrastar para cima sobe para a cabeça, arrastar de lado solta
+	j.equipar("fuzil", true)
+	j.municao.fuzil = 30
+	_apontar(r, 5.0)
+	j.atirando = true
+	await t.seg(0.5)
+	var ponto := func() -> float: return (j.camera.global_position - j.camera.global_basis.z * j.camera.global_position.distance_to(r.global_position + Vector3.UP * 1.3)).y - r.global_position.y
+	var peito: float = ponto.call()
+	t.confere("gruda no inimigo (%.1f graus)" % _erro(r), j.grude == r and absf(_erro(r)) < 2.0)
+	for i in 6:
+		j.olhar(Vector2(0, -20))
+		await t.quadros(3)
+	await t.seg(0.25)
+	var topo: float = ponto.call()
+	print("DIAG grude: peito %.2f m, puxando %.2f m" % [peito, topo])
+	t.confere("puxar para cima vai para a cabeca", peito < 1.4 and topo > 1.45 and topo < 1.8)
+	for i in 8:
+		j.olhar(Vector2(40, 0))
+	t.confere("arrastar de lado solta", j.grude == null)
+	j.atirando = false
+	await t.seg(0.6)
+	_apontar(r, 30.0)
+	j.atirando = true
+	await t.seg(0.2)
+	t.confere("nao gruda em quem esta longe da mira", j.grude == null)
+	j.atirando = false
+	await t.seg(0.5)
 	print("DIAG atrito: sobre o alvo / fora = %.2f" % (giros[0] / giros[1]))
 	t.confere("atrito sobre o inimigo", absf(giros[0] / giros[1] - Player.AJUDA_ATRITO) < 0.02)
 	j.ajuda_forcada = false

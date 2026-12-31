@@ -16,6 +16,16 @@ const FORMAS := {"robo": [0, Color(1.0, 0.27, 0.18)], "blindado": [4, Color(1.0,
 const SEQUENCIAS := ["Abate", "Duplo", "Triplo", "Quádruplo", "Quíntuplo", "Imparável"]
 const JANELA_SEQ := 4.0
 const FOLGA := 1.28
+const MAPA := 170.0 # lado do minimapa
+const MAPA_METROS := 60.0
+# silhuetas das armas em retângulos, numa caixa de 120 x 40
+const SILHUETAS := {
+	"pistola": [[30, 8, 52, 11], [34, 19, 13, 18], [52, 19, 14, 5]],
+	"fuzil": [[0, 12, 26, 12], [26, 9, 50, 12], [76, 12, 30, 5], [106, 11, 12, 7], [30, 4, 30, 4], [34, 21, 9, 14], [54, 21, 11, 17]],
+	"metralhadora": [[0, 12, 24, 13], [24, 8, 54, 14], [78, 12, 40, 5], [46, 22, 24, 14], [30, 22, 8, 13], [96, 17, 3, 14], [104, 17, 3, 14]],
+	"escopeta": [[0, 13, 28, 11], [28, 10, 36, 10], [64, 10, 54, 5], [66, 17, 34, 7], [32, 20, 9, 13]],
+	"precisao": [[0, 13, 30, 12], [30, 12, 38, 9], [68, 14, 52, 4], [38, 3, 34, 6], [46, 9, 4, 3], [62, 9, 4, 3], [36, 21, 9, 13], [52, 21, 12, 9]],
+}
 
 var j: Player
 var jogo: Node
@@ -23,6 +33,9 @@ var dedos := {}
 var manche := -1
 var base := Vector2.ZERO
 var pino := Vector2.ZERO
+var corrida := false # corrida travada: corre sozinho até desligar
+var planta: ImageTexture # caminhos do mapa vistos de cima
+var planta_ini := Vector2.ZERO
 var textos: Array = []
 var marca := 0.0
 var marca_tipo := 0 # 0 acerto, 1 crítico, 2 abate
@@ -84,6 +97,7 @@ func ligar(p: Player) -> void:
 	if j.get_parent():
 		j.get_parent().child_entered_tree.connect(_novo_no)
 	if jogo:
+		_fazer_planta()
 		pontos_vis = jogo.pontos
 		if not jogo.inimigo_morreu.is_connected(_morreu):
 			jogo.inimigo_morreu.connect(_morreu)
@@ -169,11 +183,12 @@ func montar_botoes() -> void:
 	var w := size.x - margem.z
 	var h := size.y - margem.w
 	botoes = {
-		"tiro": [Vector2(w - 150, h - 175), 72.0], "tiro2": [Vector2(e + 96, h - 420), 46.0],
-		"mira": [Vector2(w - 78, h - 330), 48.0], "pulo": [Vector2(w - 62, h - 92), 44.0],
-		"agacha": [Vector2(w - 268, h - 66), 44.0], "recarga": [Vector2(w - 300, h - 190), 44.0],
-		"granada": [Vector2(w - 232, h - 300), 42.0], "kit": [Vector2(w - 392, h - 96), 40.0],
-		"troca": [Vector2(size.x * 0.5, h - 62), 0.0], "pausa": [Vector2(w - 48, margem.y + 48), 30.0],
+		"tiro": [Vector2(w - 215, h - 165), 76.0], "tiro2": [Vector2(e + 90, h - 410), 46.0],
+		"mira": [Vector2(w - 70, h - 330), 46.0], "pulo": [Vector2(w - 66, h - 205), 44.0],
+		"agacha": [Vector2(w - 66, h - 80), 44.0], "recarga": [Vector2(w - 345, h - 62), 40.0],
+		"granada": [Vector2(w - 365, h - 185), 42.0], "kit": [Vector2(size.x * 0.5 - 236, h - 52), 36.0],
+		"corre": [Vector2(e + 320, h - 350), 46.0],
+		"troca": [Vector2(w - 240, margem.y + 44), 0.0], "pausa": [Vector2(w - 48, margem.y + 48), 30.0],
 	}
 	for k: String in extras:
 		botoes[k] = extras[k].lugar.call(self)
@@ -211,6 +226,7 @@ func _input(e: InputEvent) -> void:
 		match e.physical_keycode:
 			KEY_SPACE: j.pulo = 0.15
 			KEY_C: j.agachado = not j.agachado
+			KEY_SHIFT: correr()
 			KEY_R: j.recarregar()
 			KEY_Q: j.alternar()
 			KEY_G: j.jogar_granada()
@@ -219,7 +235,7 @@ func _input(e: InputEvent) -> void:
 
 func _area_troca() -> Rect2:
 	var p: Vector2 = botoes.troca[0]
-	return Rect2(p.x - 140, p.y - 42, 280, 104)
+	return Rect2(p.x - 135, p.y - 30, 270, 128)
 
 func _toca(i: int, p: Vector2) -> void:
 	var achou := ""
@@ -252,8 +268,9 @@ func _toca(i: int, p: Vector2) -> void:
 		"recarga": j.recarregar()
 		"granada": j.jogar_granada()
 		"kit": j.curar()
+		"corre": correr()
 		"troca":
-			j.alternar()
+			_trocar_por(p)
 			dedos[i] = ""
 		"pausa":
 			dedos[i] = ""
@@ -261,6 +278,32 @@ func _toca(i: int, p: Vector2) -> void:
 		_:
 			if extras.has(achou):
 				extras[achou].acao.call()
+
+# embaixo ficam os dois espaços de arma: toque no que quiser; em cima, alterna
+func _trocar_por(p: Vector2) -> void:
+	var a := _area_troca()
+	var na_pistola := j.arma == "pistola"
+	if p.y < a.position.y + 68.0 or (p.x > a.get_center().x) != na_pistola:
+		j.alternar()
+
+func correr() -> void:
+	corrida = not corrida
+	if corrida:
+		j.agachado = false
+		j.mirando = false
+	elif manche < 0:
+		j.mover = Vector2.ZERO
+
+# com a corrida travada o jogador vai sozinho para a frente; o manche só desvia, e para trás solta
+func _seguir_correndo() -> void:
+	var v := pino / 85.0 if manche >= 0 else Vector2.ZERO
+	if v.y > 0.45 or j.agachado or not j.ativo:
+		corrida = false
+		j.mover = v
+	elif absf(v.x) > 0.7 and v.y > -0.3:
+		j.mover = v
+	else:
+		j.mover = Vector2(v.x * 0.35, -1.0).normalized()
 
 func _solta(i: int) -> void:
 	if i == manche:
@@ -277,6 +320,7 @@ func _segurado(k: String) -> bool:
 	return false
 
 func soltar_tudo() -> void:
+	corrida = false
 	dedos.clear()
 	toques.clear()
 	manche = -1
@@ -293,6 +337,8 @@ func _process(dt: float) -> void:
 		_margem_t = 0.5
 		if size != _tam or _margens() != margem:
 			montar_botoes()
+	if corrida:
+		_seguir_correndo()
 	marca -= dt
 	msg_t -= dt
 	titulo_t -= dt
@@ -400,7 +446,7 @@ func _draw() -> void:
 	_vida()
 	_arma(c)
 	_topo(c)
-	_radar(Vector2(112 + margem.x, 112 + margem.y), 82.0)
+	_radar()
 	_feed()
 	_sequencia(c)
 	if msg_t > 0.0:
@@ -436,6 +482,10 @@ func _traco(a: Vector2, b: Vector2, l := 2.0) -> void:
 	draw_line(a, b, Color(1, 1, 1, 0.95), l)
 
 func _mira(c: Vector2) -> void:
+	if is_instance_valid(j.grude):
+		var cor := AMARELO if j.puxa > 0.75 else VERMELHO
+		for v in DIAGONAIS:
+			draw_arc(c, abertura + 20.0, v.angle() - 0.28, v.angle() + 0.28, 6, cor, 3.0)
 	if j.mira_t >= 0.6:
 		if j.arma != "precisao":
 			draw_circle(c, 2.0, Color(VERMELHO, 0.8))
@@ -546,36 +596,52 @@ func _ultimos(c: Vector2) -> void:
 		txt(p - dir * 30.0 + Vector2(0, 7), "%d m" % roundi(j.global_position.distance_to(q.global_position)), 20, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _vida() -> void:
-	var x := 40.0 + margem.x
-	var h := size.y - margem.w
+	var l := 360.0
+	var x := size.x * 0.5 - l * 0.5
+	var y := size.y - margem.w - 50.0
 	var baixa := j.vida <= 35.0
-	draw_rect(Rect2(x - 16, h - 88, 344, 60), FUNDO)
-	draw_rect(Rect2(x - 16, h - 88, 4, 60), VERMELHO if baixa else CIANO)
-	txt(Vector2(x, h - 44), str(ceili(j.vida)), 40, VERMELHO if baixa else Color.WHITE)
-	var p := Vector2(x + 82, h - 76)
-	barra(p, 230, 16, 0.0, Color.WHITE)
-	draw_rect(Rect2(p, Vector2(230 * clampf(vida_atraso / 100.0, 0, 1), 16)), Color(1.0, 0.45, 0.2, 0.85))
-	draw_rect(Rect2(p, Vector2(230 * clampf(j.vida / 100.0, 0, 1), 16)), VERMELHO if baixa else Color(0.95, 0.96, 0.94))
-	p.y += 22
-	barra(p, 230, 9, 0.0, Color.WHITE)
-	draw_rect(Rect2(p, Vector2(230 * clampf(colete_atraso / 100.0, 0, 1), 9)), Color(1, 1, 1, 0.55))
-	draw_rect(Rect2(p, Vector2(230 * clampf(j.colete / 100.0, 0, 1), 9)), CIANO)
+	draw_rect(Rect2(x - 6, y - 18, l + 12, 48), FUNDO)
+	draw_rect(Rect2(x, y - 12, l, 8), Color(0, 0, 0, 0.5))
+	draw_rect(Rect2(x, y - 12, l * clampf(colete_atraso / 100.0, 0, 1), 8), Color(1, 1, 1, 0.55))
+	draw_rect(Rect2(x, y - 12, l * clampf(j.colete / 100.0, 0, 1), 8), CIANO)
+	draw_rect(Rect2(x, y, l, 24), Color(0, 0, 0, 0.5))
+	draw_rect(Rect2(x, y, l * clampf(vida_atraso / 100.0, 0, 1), 24), Color(1.0, 0.45, 0.2, 0.85))
+	draw_rect(Rect2(x, y, l * clampf(j.vida / 100.0, 0, 1), 24), VERMELHO if baixa else Color(0.93, 0.95, 0.93))
+	for i in [1, 2, 3]:
+		draw_rect(Rect2(x + l * i / 4.0 - 1, y, 2, 24), Color(0, 0, 0, 0.35))
+	var s := str(ceili(j.vida))
+	draw_string(FONTE, Vector2(x + 10, y + 20), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color.WHITE if baixa else Color(0.08, 0.1, 0.12))
 
-func _arma(c: Vector2) -> void:
+func _silhueta(k: String, p: Vector2, s: float, cor: Color) -> void:
+	for q: Array in SILHUETAS.get(k, []):
+		draw_rect(Rect2(p.x + q[0] * s, p.y + q[1] * s, q[2] * s, q[3] * s), cor)
+
+func _arma(_c: Vector2) -> void:
 	var a: Dictionary = Dados.ARMAS[j.arma]
 	var r := _area_troca()
-	var y := r.position.y + 8.0
-	draw_rect(Rect2(r.position.x, y, 280, 80), Color(FUNDO, 0.8) if toques.get("troca", 0.0) > 0.0 else FUNDO)
-	draw_rect(Rect2(r.position.x, y, 4, 80), LARANJA)
-	txt(Vector2(c.x - 124, y + 28), a.nome, 20, Color(1, 1, 1, 0.85))
-	txt(Vector2(c.x + 128, y + 28), "trocar", 20, Color(CIANO, 0.9), HORIZONTAL_ALIGNMENT_RIGHT)
+	var p := r.position
+	draw_rect(Rect2(p, Vector2(r.size.x, 62)), Color(FUNDO, 0.8) if toques.get("troca", 0.0) > 0.0 else FUNDO)
+	draw_rect(Rect2(p.x, p.y + 60, r.size.x, 2), LARANJA)
+	_silhueta(j.arma, p + Vector2(142, 12), 0.98, Color(1, 1, 1, 0.92))
 	if j.recarga > 0:
-		txt(Vector2(c.x - 124, y + 66), "RECARREGANDO", 24, LARANJA)
-		return
-	var n: int = j.municao[j.arma]
-	var s := str(n)
-	txt(Vector2(c.x - 124, y + 68), s, 40, LARANJA if n <= ceili(int(a.pente) * 0.25) else Color.WHITE)
-	txt(Vector2(c.x - 112 + FONTE.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x, y + 66), "/ " + str(j.reservas[j.arma]), 24, Color(1, 1, 1, 0.65))
+		txt(p + Vector2(12, 40), "Recarregando", 20, LARANJA)
+	else:
+		var n: int = j.municao[j.arma]
+		var s := str(n)
+		txt(p + Vector2(12, 46), s, 44, LARANJA if n <= ceili(int(a.pente) * 0.25) else Color.WHITE)
+		txt(p + Vector2(20 + FONTE.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 44).x, 45), "/" + str(j.reservas[j.arma]), 22, Color(1, 1, 1, 0.65))
+	var principal: String = j.primaria if j.primaria != "" else String(Dados.d.primaria)
+	var i := 0
+	for k: String in [principal, "pistola"]:
+		var q := Rect2(p.x + i * 137, p.y + 68, 133, 60)
+		var usa: bool = j.arma == k
+		draw_rect(q, Color(LARANJA, 0.28) if usa else FUNDO)
+		if usa:
+			draw_rect(q, LARANJA, false, 2.0)
+		_silhueta(k, q.position + Vector2(26, 6), 0.68, Color(1, 1, 1, 0.95 if usa else 0.55))
+		if i == 0 or k != principal:
+			txt(q.position + Vector2(8, 54), str(int(j.municao.get(k, 0)) + int(j.reservas.get(k, 0))), 17, Color(1, 1, 1, 0.8))
+		i += 1
 
 func _topo(c: Vector2) -> void:
 	if jogo == null or jogo.regra != null and "placar" in jogo.regra:
@@ -589,13 +655,13 @@ func _topo(c: Vector2) -> void:
 	if jogo.regra == null and resta == 0 and jogo.pausa_onda > 0.0 and jogo.pausa_onda <= 10.0:
 		txt(Vector2(c.x, t + 100), "Próxima onda em %d" % ceili(jogo.pausa_onda), 26, CIANO, HORIZONTAL_ALIGNMENT_CENTER)
 	var s := 1.0 + pulso * 0.25
-	draw_set_transform(Vector2(size.x - margem.z - 100, t + 56), 0.0, Vector2(s, s))
+	draw_set_transform(Vector2(_area_troca().position.x - 18, t + 56), 0.0, Vector2(s, s))
 	txt(Vector2.ZERO, str(roundi(pontos_vis)), 28, Color.WHITE.lerp(LARANJA, pulso), HORIZONTAL_ALIGNMENT_RIGHT)
 	draw_set_transform(Vector2.ZERO)
 
 func _feed() -> void:
 	var direita := size.x - margem.z - 18.0
-	var y := margem.y + 92.0
+	var y := margem.y + 158.0
 	for i in range(feed.size() - 1, -1, -1):
 		var f: Array = feed[i]
 		var alfa := minf(f[2] * 2.0, 1.0)
@@ -643,25 +709,69 @@ func _forma(p: Vector2, tipo: String, alfa := 1.0) -> void:
 		_:
 			draw_circle(p, 6.0, cor)
 
-func _radar(c: Vector2, r: float) -> void:
-	draw_circle(c, r, FUNDO)
-	draw_arc(c, r, 0, TAU, 48, Color(1, 1, 1, 0.35), 2.0)
-	draw_arc(c, r * 0.5, 0, TAU, 32, Color(1, 1, 1, 0.12), 1.0)
-	var t := Time.get_ticks_msec() * 0.002
-	draw_line(c, c + Vector2.from_angle(t) * r, Color(CIANO, 0.3), 2.0)
+# desenha uma vez os caminhos andáveis do mapa, vistos de cima (3 pixels por metro)
+func _fazer_planta() -> void:
+	planta = null
+	var grafo: AStar3D = jogo.grafo
+	var pts := grafo.get_point_ids()
+	if pts.is_empty():
+		return
+	var cx := Rect2(Vector2(INF, INF), Vector2.ZERO)
+	for i in pts:
+		var v := grafo.get_point_position(i)
+		cx = Rect2(Vector2(v.x, v.z), Vector2.ZERO) if cx.position.x == INF else cx.expand(Vector2(v.x, v.z))
+	cx = cx.grow(MAPA_METROS)
+	if maxf(cx.size.x, cx.size.y) > 600.0:
+		return
+	planta_ini = cx.position
+	var img := Image.create_empty(ceili(cx.size.x * 3.0), ceili(cx.size.y * 3.0), false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.07, 0.11, 0.13, 0.72))
+	for i in pts:
+		var a := grafo.get_point_position(i)
+		for k in grafo.get_point_connections(i):
+			if k < i:
+				continue
+			var b := grafo.get_point_position(k)
+			var n := maxi(ceili(a.distance_to(b)), 1)
+			for m in n + 1:
+				var v := (Vector2(a.x, a.z).lerp(Vector2(b.x, b.z), float(m) / n) - planta_ini) * 3.0
+				img.fill_rect(Rect2i(Vector2i(v) - Vector2i(3, 3), Vector2i(7, 7)), Color(0.42, 0.52, 0.55, 0.85))
+	planta = ImageTexture.create_from_image(img)
+
+func area_mapa() -> Rect2:
+	return Rect2(margem.x + 14.0, margem.y + 14.0, MAPA, MAPA)
+
+# posição do mundo no minimapa (norte em cima), presa na borda
+func no_mapa(p: Vector3) -> Vector2:
+	var r := area_mapa()
+	var v := Vector2(p.x - j.global_position.x, p.z - j.global_position.z) * MAPA / MAPA_METROS
+	return r.get_center() + v.clamp(-r.size * 0.5 + Vector2(9, 9), r.size * 0.5 - Vector2(9, 9))
+
+func _radar() -> void:
+	var r := area_mapa()
+	var c := r.get_center()
+	draw_rect(r, FUNDO)
+	if planta:
+		var de := (Vector2(j.global_position.x, j.global_position.z) - planta_ini - Vector2.ONE * MAPA_METROS * 0.5) * 3.0
+		draw_texture_rect_region(planta, r, Rect2(de, Vector2.ONE * MAPA_METROS * 3.0))
+	draw_rect(r, Color(1, 1, 1, 0.4), false, 2.0)
+	txt(Vector2(c.x, r.position.y + 18), "N", 16, Color(1, 1, 1, 0.8), HORIZONTAL_ALIGNMENT_CENTER)
+	# para onde o jogador olha
+	var f := Vector2(-sin(j.giro), -cos(j.giro))
+	var lado := f.orthogonal()
+	_triangulo(c, c + f * 46.0 + lado * 30.0, c + f * 46.0 - lado * 30.0, Color(1, 1, 1, 0.14))
 	for q in inimigos_vivos:
 		if not is_instance_valid(q):
 			continue
-		var v := q.global_position - j.global_position
-		var p := c + (Vector2(v.x, v.z).rotated(j.giro) * r / 45.0).limit_length(r - 10.0)
-		var tipo := String(q.get_meta("tipo", "robo"))
-		_forma(p, tipo)
+		var p := no_mapa(q.global_position)
+		_forma(p, String(q.get_meta("tipo", "robo")))
 		# seta ao lado: inimigo acima ou abaixo
-		if absf(v.y) > 2.5:
-			var s := -signf(v.y)
+		var sobe := q.global_position.y - j.global_position.y
+		if absf(sobe) > 2.5:
+			var s := -signf(sobe)
 			var b := p + Vector2(11, 0)
 			_triangulo(b + Vector2(0, 6 * s), b + Vector2(-5, -2 * s), b + Vector2(5, -2 * s), Color.WHITE)
-	_triangulo(c + Vector2(0, -9), c + Vector2(6, 7), c + Vector2(-6, 7), Color.WHITE)
+	_triangulo(c + f * 10.0, c - f * 7.0 + lado * 7.0, c - f * 7.0 - lado * 7.0, AMARELO)
 
 # desenha o fundo do botão e deixa a transformação pronta para o ícone (centro na origem)
 func _botao(k: String, cheio := false, cor := Color(0.02, 0.03, 0.04, 0.42)) -> void:
@@ -681,7 +791,7 @@ func _botao(k: String, cheio := false, cor := Color(0.02, 0.03, 0.04, 0.42)) -> 
 func _toques() -> void:
 	var b := Color(1, 1, 1, 0.92)
 	var p := base if manche >= 0 else Vector2(200 + margem.x, size.y - 230 - margem.w)
-	var corre := manche >= 0 and j.correndo
+	var corre := j.correndo
 	draw_circle(p, 85, Color(0.02, 0.03, 0.04, 0.28))
 	draw_arc(p, 85, 0, TAU, 48, Color(CIANO, 0.9) if corre else Color(1, 1, 1, 0.3), 4.0 if corre else 2.0)
 	draw_circle(p + pino, 36, Color(CIANO, 0.75) if corre else Color(1, 1, 1, 0.55 if manche >= 0 else 0.3))
@@ -696,6 +806,17 @@ func _toques() -> void:
 		for v in EIXOS:
 			draw_line(v * 14 * s, v * 34 * s, b, 5.0 * s)
 		draw_arc(Vector2.ZERO, 24 * s, 0, TAU, 32, b, 4.0 * s)
+	_botao("corre", corrida, Color(CIANO, 0.32))
+	draw_circle(Vector2(8, -22), 6.5, b)
+	draw_line(Vector2(5, -13), Vector2(-3, 4), b, 7.0)
+	draw_line(Vector2(4, -12), Vector2(17, -4), b, 4.5)
+	draw_line(Vector2(3, -11), Vector2(-12, -7), b, 4.5)
+	draw_line(Vector2(-3, 4), Vector2(11, 10), b, 5.0)
+	draw_line(Vector2(11, 10), Vector2(9, 24), b, 5.0)
+	draw_line(Vector2(-3, 4), Vector2(-9, 15), b, 5.0)
+	draw_line(Vector2(-9, 15), Vector2(-23, 15), b, 5.0)
+	if corrida:
+		draw_arc(Vector2.ZERO, botoes.corre[1] + 5.0, 0, TAU, 40, CIANO, 4.0)
 	_botao("mira", j.mirando)
 	draw_arc(Vector2.ZERO, 20, 0, TAU, 32, b, 3.0)
 	draw_circle(Vector2.ZERO, 4, b)

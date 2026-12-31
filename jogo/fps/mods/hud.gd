@@ -51,6 +51,7 @@ func testar(t) -> void:
 			_toque(7, h.botoes[k][0], false)
 			j.mirando = false
 			j.agachado = false
+			h.corrida = false
 		t.confere("%s cada botao responde" % tam, certos)
 		j.granadas = 3
 		j.kits = 2
@@ -59,7 +60,7 @@ func testar(t) -> void:
 	var jan := Vector2(get_window().size)
 	h.area_teste = Rect2(90, 0, jan.x - 150, jan.y - 20)
 	h.montar_botoes()
-	t.confere("area segura afasta botoes", h.margem.x > 50 and h.margem.z > 30 and h.botoes.tiro2[0].x > 96 + 50 and h.botoes.pausa[0].x < h.size.x - 48 - 30)
+	t.confere("area segura afasta botoes", h.margem.x > 50 and h.margem.z > 30 and h.botoes.tiro2[0].x > 90 + 50 and h.botoes.pausa[0].x < h.size.x - 48 - 30)
 	h.area_teste = Rect2()
 	h.montar_botoes()
 
@@ -75,6 +76,29 @@ func testar(t) -> void:
 	await t.seg(0.6)
 	t.confere("manche ate o fim: corre", j.correndo)
 	t.confere("jogador andou", p0.distance_to(j.global_position) > 1.0)
+
+	# corrida travada: um toque, sem segurar nada
+	_toque(0, ini, false)
+	await t.arena("robo", 9.0)
+	p0 = j.global_position
+	_toque(3, h.botoes.corre[0], true)
+	_toque(3, h.botoes.corre[0], false)
+	await t.seg(0.8)
+	t.confere("corre sem segurar", h.corrida and j.correndo and p0.distance_to(j.global_position) > 1.5)
+	await t.foto("correndo")
+	_toque(0, ini, true)
+	_arrasta(0, ini + Vector2(0, 90), Vector2(0, 90))
+	await t.seg(0.1)
+	t.confere("puxar para tras solta a corrida", not h.corrida and not j.correndo)
+	_toque(0, ini, false)
+	_toque(3, h.botoes.corre[0], true)
+	_toque(3, h.botoes.corre[0], false)
+	_toque(3, h.botoes.corre[0], true)
+	_toque(3, h.botoes.corre[0], false)
+	await t.seg(0.1)
+	t.confere("segundo toque para", not h.corrida and j.mover == Vector2.ZERO)
+	_toque(0, ini, true)
+	_arrasta(0, ini + Vector2(0, -100), Vector2(0, -100))
 
 	# segundo dedo olha enquanto anda
 	var g0 := j.giro
@@ -136,6 +160,21 @@ func testar(t) -> void:
 		raios[k] = h.abertura
 		await t.quadros(2)
 	t.confere("mira da escopeta maior que a do fuzil", raios.escopeta > raios.fuzil + 10.0)
+
+	# espaços de arma: cada um chama a sua
+	j.equipar("fuzil", true)
+	var a_t: Rect2 = h._area_troca()
+	_toque(0, a_t.end - Vector2(30, 20), true)
+	_toque(0, Vector2.ZERO, false)
+	t.confere("toque na pistola", j.arma == "pistola")
+	await t.seg(0.6)
+	_toque(0, a_t.end - Vector2(30, 20), true)
+	_toque(0, Vector2.ZERO, false)
+	t.confere("tocar na arma que já está na mão não troca", j.arma == "pistola")
+	_toque(0, a_t.position + Vector2(40, a_t.size.y - 20), true)
+	_toque(0, Vector2.ZERO, false)
+	t.confere("toque na principal", j.arma != "pistola")
+	await t.seg(0.6)
 
 	# recarga
 	j.equipar("fuzil", true)
