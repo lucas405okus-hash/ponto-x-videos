@@ -8,7 +8,7 @@ CFG=dict(
  chuva=dict(ABRE='2',PITCH='9',YAW='8',ROLL='4',ZYAW='6',PISCA='.12',OREL='.20',SOB='.06',SOL='0',REC='20',ENCH='.30',EXPO='.25'),
  manha=dict(ABRE='62',ABRE2='66',PITCH='-1',YAW='14',ROLL='-3',ZYAW='0',PISCA='.1',OREL='.05',SOL='3.2',REC='0',ENCH='.0',AZ='158',EL='13'),
  chegou=dict(ABRE='68',PITCH='3.5',YAW='-9',ROLL='-5',ZYAW='-4',OREL='-.38',SOB='.05'),
- abraco=dict(ABRE='68',PITCH='-3',YAW='-14',ROLL='-9',ZYAW='-4',PISCA='1',SOB='.045',AZ='20',EL='17',ENCH='1.25'),
+ abraco=dict(ABRE='68',PITCH='-3',YAW='-14',ROLL='-9',ZYAW='-4',PISCA='1',SOB='.045',AZ='20',EL='17',ENCH='1.2',REC='52'),
  fim=dict(ABRE='70',ABRE2='72',SOL='1.2',EL='7',ENCH='.45',REC='0',EXPO='.35')).get(PLANO,{})
 os.environ.update({k:v for k,v in CFG.items() if k not in os.environ}); QUENTE=PLANO in('close','portao','chegou','abraco') or PLANO.startswith('teste')
 PH=os.path.expanduser('~/ph'); D=np.load('/tmp/z.npz'); S=.1; rng=np.random.default_rng(3)
@@ -93,7 +93,7 @@ def mira(o,p,a): o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_q
 bpy.context.view_layer.update(); hc=cab.matrix_world.translation
 if PLANO=='close': cp=hc+Vector((E('CX',.42),-E('CY',1.02),.10)); mira(co,cp,hc+Vector((.015,-.05,-.022))); cam.lens=E('LENTE',70.); fs=2.0
 elif PLANO in ('noite','chuva','manha','chegou','abraco','fim'):
-    cp,al,le,fs=dict(noite=((-.95,-2.0,.62),(.30,0,.50),44.,1.8),chuva=((.98,-1.9,.34),(.20,0,.42),44.,2.),manha=((.10,2.35,.86),(.27,-.2,.50),41.,2.2),chegou=((-.03,-2.35,.15),(.13,0,.35),42.,3.0),abraco=((ZX+.24,-1.32,.61),(ZX-.065,-.05,.55),62.,4.0),fim=((.30,-2.7,.72),(.32,.6,.80),38.,4.))[PLANO]
+    cp,al,le,fs=dict(noite=((-.95,-2.0,.62),(.30,0,.50),44.,1.8),chuva=((.98,-1.9,.34),(.20,0,.42),44.,2.),manha=((.10,2.35,.86),(.27,-.2,.50),41.,2.2),chegou=((-.03,-2.35,.15),(.13,0,.35),42.,3.0),abraco=((ZX+.24,-1.32,.61),(ZX-.065,-.05,.55),62.,4.0),fim=((.30,-2.7,.72),(.32,.6,.80),38.,1.6))[PLANO]
     cp=Vector(cp); mira(co,cp,al); cam.lens=E('LENTEX',le)
 else: cp=Vector((.92,-2.0,.56)); mira(co,cp,(.17,0,.475)); cam.lens=E('LENTEP',46.); fs=1.6
 alvo=cp+Vector((-.02,0,.16)) if PLANO=='close' else {'noite':Vector((-1.2,-2.2,.2)),'chuva':Vector((-.9,-2.6,.5)),'manha':Vector((0,-4,.6)),'chegou':Vector((-.12,-1.5,1.1))}.get(PLANO,cp+Vector((-.1,0,.25)))
@@ -232,8 +232,8 @@ if PLANO in('noite','chuva','fim'):
     LX,LY,LZ=GX1+.125,.69,H+.23; LAT=simples('latao',(.03,.028,.026),.4,0,1); v,f=torno([(0,0),(.05,0),(.05,.012),(.014,.03),(.014,.09),(.05,.10),(.05,.11),(0,.11)]); Q('lb',v+[LX,LY,LZ],f,LAT); v,f=torno([(.075,.27),(.085,.265),(.05,.31),(.012,.34),(0,.36)]); Q('lt',v+[LX,LY,LZ],f,LAT)
     v,f=torno([(0,.112),(.045,.112),(.066,.19),(.070,.265),(0,.265)],24); GL=simples('gl',(0,0,0)); gb=GL.node_tree.nodes['Principled BSDF']; gb.inputs['Emission Color'].default_value=(1,.56,.22,1); gb.inputs['Emission Strength'].default_value=9.; Q('lg',v+[LX,LY,LZ],f,GL).visible_shadow=False
     l=bpy.data.lights.new('lamp','POINT'); l.energy={'noite':24.,'chuva':13.,'fim':16.}[PLANO]; l.color=(1,.60,.27); l.shadow_soft_size=.06; liga(bpy.data.objects.new('lamp',l)).location=(LX-.02,LY-.16,LZ+.2)
-    if PLANO=='noite': l=bpy.data.lights.new('poste','SPOT'); l.energy=62.; l.spot_size=1.1; l.spot_blend=.8; l.color=(1,.66,.34); l.shadow_soft_size=.12; o=liga(bpy.data.objects.new('poste',l)); mira(o,(-1.5,-.9,2.9),(ZX,0,.2))
-    l=bpy.data.lights.new('casa','AREA'); l.size=1.; l.energy=35.; l.color=(1,.6,.28); o=liga(bpy.data.objects.new('cs',l)); mira(o,(.31,HY-.2,1.5),(.31,1,0))
+    if PLANO=='noite': l=bpy.data.lights.new('poste','SPOT'); l.energy=88.; l.spot_size=1.1; l.spot_blend=.8; l.color=(1,.66,.34); l.shadow_soft_size=.12; o=liga(bpy.data.objects.new('poste',l)); mira(o,(-1.5,-.9,2.9),(ZX,0,.2))
+    l=bpy.data.lights.new('casa','AREA'); l.size=1.; l.energy=95. if PLANO=='fim' else 35.; l.color=(1,.6,.28); o=liga(bpy.data.objects.new('cs',l)); mira(o,(.31,HY-.2,1.5),(.31,1,0))
 if PLANO=='fim':
     caixa('vao',(-.08,HY-.10,.02),(.70,HY-.085,2.03),BRI,0); a=math.radians(80); caixa('pta',(-.13,HY-.85,.02),(-.09,HY-.10,2.03),MAD)
 if PLANO=='chuva':
@@ -259,15 +259,15 @@ if PLANO=='chegou':
     pano(-.125,-1.36,.155,.125,.262,.70,VES,11,.055,.17,abre=.10)
 if PLANO=='abraco':
     AV=tecido('avental','/tmp/avental.jpg'); VES=tecido('vestido','/tmp/vestido.jpg'); ax,ay=ZX-.345,.27
-    pano(ax,ay,.205,.155,.10,1.3,VES,9,.030,.17); pano(ax,ay,.217,.167,.12,1.3,AV,8,.045,.20,-2.55,.35,fase=1.)
+    pano(ax,ay,.195,.145,.10,1.3,VES,9,.020,.17); pano(ax,ay,.236,.186,.10,1.3,AV,8,.040,.17,-2.55,.35,fase=1.)
     for p_ in (D['mv'],): malha('mao',p_,D['mt'],PELEH,cab,cor=D['mc'])
     malha('unha',D['uv'],D['uq'],simples('unha',(.52,.27,.19),.28,.3),cab); LA=simples('la',(.50,.40,.27),.95); LA.node_tree.nodes['Principled BSDF'].inputs['Sheen Weight'].default_value=.5; malha('manga',D['sv'],D['sq'],LA,cab)
     pv=D['sv']; i=rng.integers(0,len(pv),16000); X=pv[i][:,None]+rng.normal(size=(16000,1,3))*np.linspace(0,1,4)[None,:,None]*.05+rng.normal(size=(16000,4,3))*.008; curvas('fla',X,np.tile((.55,.45,.31),(16000,1)),np.full(16000,.0011),PELO,cab,.5)
     # chave de casa pendurada no bolso, com fita
-    LT=simples('chave',(.62,.42,.16),.26,0,1); kx,ky,kz=ax+.158,ay-.150,.475; g=vazio('chv',(kx,ky,kz),rot=(math.radians(-4),math.radians(7),math.radians(12))); g.scale=(1.5,1.5,1.5); aa=np.linspace(0,2*np.pi,40,endpoint=False)
+    LT=simples('chave',(.62,.42,.16),.26,0,1); kx,ky,kz=ax+.112,ay-.196,.485; g=vazio('chv',(kx,ky,kz),rot=(math.radians(-4),math.radians(7),math.radians(12))); g.scale=(1.5,1.5,1.5); aa=np.linspace(0,2*np.pi,40,endpoint=False)
     PC=[tubo(np.stack([.0155*np.cos(aa)*(1+.18*np.cos(3*aa)),0*aa,-.022+.0155*np.sin(aa)*(1+.18*np.cos(3*aa))],-1),.0034,10,True),tubo([(0,0,-.038),(0,0,-.10)],.0034,12),tubo([(0,0,-.040),(0,0,-.045)],.0055,12),tubo([(0,0,-.094),(.017,0,-.094)],.0030,8),tubo([(0,0,-.082),(.013,0,-.082)],.0030,8),tubo([(.015,0,-.098),(.015,0,-.090)],.0030,8)]; v,f=junta(PC); Q('chv',v,f,LT,pai=g)
     FT=simples('fita',(.55,.03,.035),.6); z_=np.linspace(0,1,14)
-    for sx_ in (-1,1): Q('ft',np.concatenate([np.stack([sx_*(.004+.006*np.sin(z_*3))+o_,-.003*np.sin(z_*5)*sx_+0*z_,-.010+.075*z_],-1) for o_ in(-.0045,.0045)]),[(i,i+1,i+15,i+14) for i in range(13)],FT,pai=g)
+    for sx_ in (-1,1): Q('ft',np.concatenate([np.stack([sx_*(.003+.003*np.sin(z_*3))+o_,-.003*np.sin(z_*5)*sx_+0*z_,-.010+.060*z_],-1) for o_ in(-.0045,.0045)]),[(i,i+1,i+15,i+14) for i in range(13)],FT,pai=g)
     # bolso
     bx,bz=ax+.075,.345; 
 # ================= LUZ =================
@@ -292,7 +292,7 @@ if os.path.exists(PH+'/ceu.hdr'):
 else: bg.inputs[0].default_value=(1,.6,.35,1)
 # ================= RENDER =================
 if PLANO in('noite','chuva','manha','fim'):
-    lz,cm=dict(noite=((.055,.115,.32),(.012,.030,.095)),chuva=((.42,.50,.60),(.30,.36,.42)),manha=((.62,.70,.80),(.80,.80,.78)),fim=((.20,.17,.24),(.42,.22,.20)))[PLANO]
+    lz,cm=dict(noite=((.055,.115,.32),(.012,.030,.095)),chuva=((.42,.50,.60),(.30,.36,.42)),manha=((.62,.70,.80),(.80,.80,.78)),fim=((.20,.17,.24),(.46,.24,.17)))[PLANO]
     t=sc.world.node_tree
     for b_,c_ in ((bg,lz),(b2,cm)): [t.links.remove(k) for k in list(b_.inputs[0].links)]; b_.inputs[0].default_value=(*c_,1); b_.inputs[1].default_value=1.
     for o in bpy.data.objects:

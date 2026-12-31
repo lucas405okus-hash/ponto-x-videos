@@ -39,6 +39,6 @@ def malha_mao():
     for o,T,b,g,r in U_:
         a=np.linspace(-1,1,15); X,Y=np.meshgrid(a,a,indexing='ij'); k=1/np.maximum(1,(np.abs(X)**2.6+np.abs(Y)**2.6)**(1/2.6)); X,Y=X*k,Y*k
         P=o+T*(Y[...,None]*r*.80)+b*(X[...,None]*r*.70)+g*((r*(.97-.38*X**2-.16*Y**2))[...,None]); J=np.arange(225).reshape(15,15)+len(Q)*225; Q.append(P.reshape(-1,3)); I.append(np.stack([J[:-1,:-1],J[1:,:-1],J[1:,1:],J[:-1,1:]],-1).reshape(-1,4))
-    a=np.linspace(0,2*np.pi,48,endpoint=False); s=np.linspace(0,1,26); C=pun-dire*(.42+1.6*s)[:,None]+V(0,0,.03); rr=(.30+.10*s+.012*np.sin(s*60))[:,None]; u=nrm(np.cross(dire,V(0,0,1))); w=np.cross(u,dire)
+    a=np.linspace(0,2*np.pi,48,endpoint=False); s=np.linspace(0,1,26); C=pun-dire*(.36+1.6*s)[:,None]+V(0,0,.03); rr=(.238+.03*ss(0,.06,s)+.10*s+.012*np.sin(s*60))[:,None]; u=nrm(np.cross(dire,V(0,0,1))); w=np.cross(u,dire)
     M=C[:,None]+(u*np.cos(a)[None,:,None]+w*np.sin(a)[None,:,None])*(rr*(1+.05*np.sin(3*a+s[:,None]*9)))[...,None]; J=np.arange(26*48).reshape(26,48); mq=np.stack([J[:-1],J[1:],np.roll(J,-1,1)[1:],np.roll(J,-1,1)[:-1]],-1).reshape(-1,4)
     return v,t,c.astype(F),np.concatenate(Q).astype(F),np.concatenate(I).astype(np.int32),M.reshape(-1,3).astype(F),mq.astype(np.int32),f

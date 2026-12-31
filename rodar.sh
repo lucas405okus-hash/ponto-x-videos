@@ -1,5 +1,5 @@
 #!/bin/bash
-P=$1; O=/tmp/s; mkdir -p $O ~/bl; set -a; source qualidade.env; case $P in teste*|close|portao) ;; *) source ep1.env;; esac; case $P in chegou|rabo) POSE=pe;; chuva) MOLHADO=1;; abraco) MAO=1;; esac; set +a; exec > >(tee $O/$P.txt) 2>&1
+P=$1; O=/tmp/s; mkdir -p $O ~/bl; set -a; source qualidade.env; case $P in teste*|close|portao) ;; *) source ep1.env; [ $P = rabo ] && { ESCALA=67; AMOSTRAS=18; RUIDO=.08; RABO_N=12; } ;; esac; case $P in chegou|rabo) POSE=pe;; chuva) MOLHADO=1;; abraco) MAO=1;; esac; set +a; exec > >(tee $O/$P.txt) 2>&1
 sudo apt-get update -q >/dev/null; sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null 2>&1
 [ -x ~/bl/blender ] || for v in 4.5.4 4.5.3 4.5.0; do curl -fsSL --retry 5 --retry-all-errors --retry-delay 8 "https://download.blender.org/release/Blender4.5/blender-$v-linux-x64.tar.xz" | tar -xJ -C ~/bl --strip-components=1 && break; done
 pip install -q numpy scipy scikit-image pillow 2>&1 | tail -1

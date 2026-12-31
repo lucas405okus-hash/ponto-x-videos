@@ -6,7 +6,7 @@ jobs:
   cena:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    strategy: { fail-fast: false, max-parallel: 4, matrix: { plano: [abraco, chegou, noite, chuva, manha, fim] } }
+    strategy: { fail-fast: false, max-parallel: 4, matrix: { plano: [rabo, abraco, chegou, chuva, noite, manha, fim] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
