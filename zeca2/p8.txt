@@ -1,7 +1,25 @@
 GENTE ok
-ZECA 13 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (57630, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
-FEITO p8 5 s
-FEITO p8_s00 8 s
-FEITO p8_s09 11 s
-TEMPO p8 11 s
-6
+ZECA 21 s {'cv': (150360, 3), 'nv': (18984, 3), 'bv': (90347, 3), 'hX': (600000, 7, 3), 'bX': (550000, 7, 3)}
+FEITO p8 79 s
+FEITO p8_s00 120 s
+FEITO p8_s01 161 s
+FEITO p8_s02 202 s
+FEITO p8_s03 243 s
+FEITO p8_s04 284 s
+FEITO p8_s05 326 s
+FEITO p8_s06 368 s
+FEITO p8_s07 410 s
+FEITO p8_s08 452 s
+FEITO p8_s09 493 s
+FEITO p8_s10 534 s
+FEITO p8_s11 574 s
+FEITO p8_s12 615 s
+FEITO p8_s13 655 s
+FEITO p8_s14 696 s
+FEITO p8_s15 736 s
+FEITO p8_s16 776 s
+FEITO p8_s17 816 s
+FEITO p8_s18 856 s
+FEITO p8_s19 897 s
+TEMPO p8 897 s
+24
