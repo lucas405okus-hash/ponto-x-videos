@@ -6,7 +6,7 @@ from roteiro import *
 SR=48000; N=int(DUR*SR); rng=np.random.default_rng(11)
 def filt(x,f,t='low',o=2): return sosfilt(butter(o,f,t,fs=SR,output='sos'),x,axis=0)
 def poe(B,x,t,g=1.,pan=0.):
-    i=int(t*SR); 
+    i=max(0,int(t*SR))
     if i>=len(B): return
     x=x[:len(B)-i]; a=(pan+1)*np.pi/4; B[i:i+len(x),0]+=x*g*np.cos(a)*1.414; B[i:i+len(x),1]+=x*g*np.sin(a)*1.414
 hz=lambda m:440*2**((m-69)/12)
