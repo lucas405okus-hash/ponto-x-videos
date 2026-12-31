@@ -1,4 +1,4 @@
-JUCA ok {'pena': 236950, 'pele': 32760, 'penugem': 30849, 'olho': 56000, 'cornea': 56000, 'palpebra': 3360, 'borda': 1920, 'anel': 4480, 'bico': 8960, 'lingua': 384, 'narina': 768, 'cera': 800, 'pe': 7480, 'unha': 1600, 'poleiro': 2736, 'latao': 384, 'formica': 486, 'cromo': 486, 'madeira': 16326, 'piso': 486, 'azulejo': 486, 'inox': 4860, 'lampada': 486, 'vidro': 4, 'salgado': 13824, 'copo': 2304, 'cafe': 192, 'assento': 240, 'garrafa': 6216, 'bulbo': 3840, 'fio': 120}
-TEMPO close 391.0 s
-Fra:1 Mem:191.39M (Peak 557.07M) | Time:06:30.54 | Compositing
-MAQUINA close 440 s
+JUCA ok {'pena': 237930, 'pele': 32760, 'penugem': 29757, 'olho': 56000, 'cornea': 56000, 'palpebra': 3360, 'borda': 1920, 'anel': 4480, 'bico': 8960, 'lingua': 384, 'narina': 768, 'cera': 800, 'pe': 7480, 'unha': 1600, 'poleiro': 2736, 'latao': 384, 'formica': 486, 'cromo': 486, 'madeira': 16326, 'piso': 486, 'azulejo': 486, 'inox': 4860, 'lampada': 486, 'vidro': 4, 'salgado': 13824, 'copo': 2304, 'cafe': 192, 'assento': 240, 'garrafa': 6552, 'bulbo': 3840, 'fio': 120}
+TEMPO close 322.3 s
+Fra:1 Mem:190.87M (Peak 556.55M) | Time:05:21.96 | Compositing
+MAQUINA close 343 s
