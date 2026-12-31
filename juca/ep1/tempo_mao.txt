@@ -1,1 +1,1 @@
-MAQUINA mao vazio dedura 112 s
+MAQUINA mao vazio dedura 115 s
