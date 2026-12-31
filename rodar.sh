@@ -6,4 +6,5 @@ pip install -q numpy scipy scikit-image pillow 2>&1 | tail -1
 python3 poly.py; python3 flor.py; python3 sil.py; python3 gente.py /tmp/g.npz; python3 zeca.py /tmp/z.npz $QUALI $FIOS_CAB $FIOS_CORPO
 ~/bl/blender -b -P cena.py --python-exit-code 1 -- $P $O > /tmp/b.txt 2>&1 || { echo FALHOU; grep -B3 -A12 -E "Traceback|Error" /tmp/b.txt | head -60; }
 grep -E "^FEITO|^TEMPO|AVISO|FALTA" /tmp/b.txt
+grep -q "^TEMPO" /tmp/b.txt || { echo SEMRENDER; grep -vE "^Fra:" /tmp/b.txt | tail -30; }
 python3 pos.py $O; rm -f $O/lixo_*; ls $O | wc -l
