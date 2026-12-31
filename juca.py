@@ -139,7 +139,7 @@ def cabeca_dist(p):
     return (.080*(1-reg(p))+.064*reg(p)-.018*rosto)
 p=espalha(cabeca_dist); p=p[longe_rosto(p)&(p[:,2]>.33)]
 # despenado: falhas e penas arrepiadas
-FALHAS=[V(.70,-.55,1.75),W_(V(.35,.25,.76)),V(.95,.35,1.2)]
+FALHAS=[W_(V(.35,.25,.76)),V(.95,.35,1.2)]
 df=np.min([np.linalg.norm(p-f,axis=1) for f in FALHAS],axis=0); p=p[~((df<.24)&(rng.random(len(p))<.6))]
 n=normal(p); N=len(p); k=reg(p); q=L_(p); d=nrm(fluxo(p)+rng.normal(size=(N,3))*.13)
 baixo=ss(2.4,1.0,p[:,2])
@@ -166,7 +166,7 @@ pp=pp[(reg(pp)<=.4)&(pp[:,2]>.35)]; pp=pp+normal(pp)*.012; penugem('penugem',pp,
 for f in FALHAS:
     pp=f+rng.normal(size=(1100,3))*.10
     for _ in range(3): pp=pp-normal(pp)*amostra(G,pp)[:,None]
-    penugem('penugem',pp,rng.uniform(.06,.14,len(pp)),mix(cor_ave(pp),CINZA*.8,.3+.6*rng.random(len(pp))),.7)
+    penugem('penugem',pp,rng.uniform(.06,.14,len(pp)),mix(cor_ave(pp),CINZA*.45,.2+.4*rng.random(len(pp))),.6)
 
 # ---- penas longas: asa e cauda
 def longas(base,dire,fora,L,W,c,escuro=.3):
@@ -188,7 +188,7 @@ def barbas(pts,w,cor,N=750):
 for pts,w,cor in (([(0,-.10,.74),(.00,.02,1.05),(.02,.22,1.24),(.03,.46,1.28)],.13,VERDE2),
                   ([(-.08,.02,.74),(-.18,.18,.95),(-.26,.40,1.02),(-.30,.58,.98)],.11,VERDE),
                   ([(.06,-.18,.75),(.09,-.22,1.08),(.15,-.20,1.32),(.40,-.34,1.34),(.60,-.52,1.16)],.13,AMAR*.8+VERDE2*.3)):
-    barbas(W_(np.array(pts)),w*1.45,cor*.55)
+    barbas(W_(np.array(pts)),w*1.6,cor*.28)
 
 # ---- sobrancelhas de velho: fios, a do lado da camera bem arqueada
 for s,pts in ((1,[(.19,-.86,.37),(.42,-.80,.58),(.66,-.56,.60),(.84,-.24,.48)]),(-1,[(-.19,-.86,.38),(-.42,-.80,.41),(-.66,-.57,.39),(-.82,-.28,.33)])):
@@ -266,8 +266,8 @@ for s in (1,-1):
 
 # ===================== BOTECO =====================
 # poleiro: madeira roliça, poste e base
-tubo('poleiro',[(-1.65,PY,PZ),(-.5,PY,PZ),(.6,PY,PZ),(1.65,PY,PZ)],[PR]*4,(1,1,1),32,60,False)
-for x in (-1.65,1.65): torno('latao',[(0,-.03),(PR*1.12,-.03),(PR*1.12,.03),(0,.03)],V(0,0,0)); v,f,c,u=M['latao'].pop(); M['latao'].append((v[:,[2,0,1]]+V(x,PY,PZ).astype(np.float32),f,c,u))
+tubo('poleiro',[(-1.15,PY,PZ),(-.4,PY,PZ),(.4,PY,PZ),(1.15,PY,PZ)],[PR]*4,(1,1,1),32,60,False)
+for x in (-1.15,1.15): torno('latao',[(0,-.03),(PR*1.12,-.03),(PR*1.12,.03),(0,.03)],V(0,0,0)); v,f,c,u=M['latao'].pop(); M['latao'].append((v[:,[2,0,1]]+V(x,PY,PZ).astype(np.float32),f,c,u))
 TOPO=-2.25
 tubo('poleiro',[(0,PY,PZ-.15),(0,PY,-1.2),(0,PY,TOPO+.15)],[.14,.14,.14],(1,1,1),24,20,False)
 torno('poleiro',[(0,0),(.95,0),(.95,.10),(.88,.17),(.25,.22),(.17,.34),(0,.34)],V(0,PY,TOPO))
@@ -279,7 +279,7 @@ for x in np.arange(-16,16,1.05): bloco('madeira',B_(x,-1.85,TOPO-5.2),(1.0,.25,9
 bloco('piso',B_(0,0,-12.6),(60,60,.3),R=RB)
 bloco('azulejo',B_(0,15.6,1),(60,.4,30),R=RB,r=.02)
 # estufa de salgados
-EX,EY=-3.7,3.9
+EX,EY=-4.2,4.6
 def em(x,y,z): return B_(EX+x,EY+y,TOPO+z)
 bloco('inox',em(0,0,.22),(4.6,2.2,.44),R=RB,r=.08)
 for x in (-2.25,2.25):

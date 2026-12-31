@@ -125,7 +125,7 @@ def ponto(p,en,c,r=.03):
     l=bpy.data.lights.new('p','POINT'); l.energy=en; l.color=c; l.shadow_soft_size=r; liga(bpy.data.objects.new('p',l)).location=p
 a32=math.radians(32)
 def B(x,y,z): return Vector((x*math.cos(a32)-y*math.sin(a32),x*math.sin(a32)+y*math.cos(a32),z))*S
-ponto(B(-3.1,3.6,-.1),5.*K,(1,.62,.26))                 # dentro da estufa
+ponto(B(-4.2,4.3,-.1),16.*K,(1,.62,.26))                 # dentro da estufa
 for x,y,z in ((-6.5,11,4.5),(-1.2,12.5,5.6),(4.8,10,3.9)): ponto(B(x,y,z),5*K,(1,.55,.2))
 # pontos de brilho nos olhos (so a cornea ve)
 REC=bpy.data.collections.new('brilho'); [REC.objects.link(bpy.data.objects['cornea'])]
