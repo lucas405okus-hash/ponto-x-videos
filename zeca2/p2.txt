@@ -1,0 +1,15 @@
+TEX pedra cobblestone_floor_04
+TEX cal white_rough_plaster
+TEX telha clay_floor_001
+TEX terra brown_mud_leaves_01
+TEX madeira green_rough_planks
+CEU ['belfast_sunset_puresky', 'qwantani_sunset_puresky', 'kloofendal_43d_clear_puresky', 'alkantstrand_sunset', 'bambanani_sunset', 'belfast_sunset', 'cedar_bridge_sunset_1', 'cedar_bridge_sunset_2']
+OBJ 0 potted_plant_01
+OBJ 1 potted_plant_04
+OBJ 2 watering_can_metal_01
+GENTE ok
+ZECA 17 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (57630, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
+FEITO p2_off 18 s
+FEITO p2_on 35 s
+TEMPO p2 35 s
+5
