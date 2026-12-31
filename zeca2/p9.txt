@@ -1,11 +1,14 @@
 GENTE ok
-ZECA 16 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (56614, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
+ZECA 18 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (56614, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
 FEITO p9 17 s
 FEITO p9_r00 19 s
-FEITO p9_r07 21 s
-FEITO p9_m00 26 s
-FEITO p9_m03 30 s
-FEITO p9_w00 32 s
-FEITO p9_w07 34 s
-TEMPO p9 34 s
-12
+FEITO p9_r04 21 s
+FEITO p9_r07 23 s
+FEITO p9_m00 28 s
+FEITO p9_m02 33 s
+FEITO p9_m03 38 s
+FEITO p9_w00 41 s
+FEITO p9_w16 44 s
+FEITO p9_w31 46 s
+TEMPO p9 46 s
+15
