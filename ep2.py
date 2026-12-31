@@ -24,17 +24,12 @@ def mao_em(pulso,d,up,esp=1,esc=1.,pai=None):
         p=G[vn]-PUN; p=((p@DIRE)[:,None]*d+(p@l0)[:,None]*l*esp+(p@u0)[:,None]*up)*S*esc; f=G[tn] if esp==1 else G[tn][:,::-1]
         ob('mao',p,f,m,g,cor=G[cn] if cn else None)
     return g
-def sapatos(n,pos,rz,alto=.86,inteira=False,pe_=0.):
+def sapatos(n,pos,rz,alto=.86):
     g=vazio(n,pos,rot=(0,0,rz)); gs=[]
     for k,sx in enumerate((-1,1)):
         e=vazio('p',(sx*.062,pe_*sx,0),g,(0,0,-sx*.10)); gs.append(e)
         ob('sap',G['sv'],G['st'],COURO,e,cor=G['sc'],s=S); ob('sola',G['lv'],G['lt'],COURO,e,cor=G['lc'],s=S); ob('perna',G['pv'],G['pt'],PELEH,e,cor=G['pc'],s=S)
     o=pano(0,-.045,.112,.080,.36,alto,VES,11,.06,.17,abre=.12); o.parent=g; NOVOS.append(o)
-    if inteira:   # vista de costas: casaco, bracos e coque grisalho, sem rosto
-        casaco=np.tile((.30,.07,.07),(len(G['tv']),1)); ob('tr',G['tv']*(.78,.78,.80)+(0,-.4,14.6),G['tt'],PAN,g,cor=casaco,s=S)
-        cab_=np.where(((G['cv'][:,2]>-.55))[:,None],(.36,.34,.33),(.40,.20,.12)); ob('cb',G['cv']*(.95,.95,.95)+(0,-.4,14.7),G['ct'],PAN,g,cor=cab_,s=S)
-        ob('coque',G['cv']*.42+(0,-1.25,14.85),G['ct'],PAN,g,cor=np.tile((.33,.31,.30),(len(G['cv']),1)),s=S)
-        for sx in(-1,1): manga([(sx*.12,-.04,1.14),(sx*.165,-.05,.98),(sx*.17,-.03,.78),(sx*.155,.0,.66)],.042,.026,False,'braco').parent=g
     return g,gs
 # ---------- luz que o interruptor liga ----------
 def emis(n,v):
@@ -198,9 +193,9 @@ if PLANO=='p6':
     ESTADOS=[('off',lambda:acende(False)),('on',lambda:acende(True))]
     GRUPOS=[('m',4,coca,[g])]
 if PLANO=='p9':
-    sap,pes=sapatos('neide',(-.40,.0,.004),math.radians(90),.95,True)
+    sap,pes=sapatos('neide',(.02,.15,.004),math.radians(90),1.7)
     def anda(k):
-        sap.location.x=-.40-k*.028
+        sap.location.x=.02-k*.028
         for j,p in enumerate(pes):
             f=(k/4+j)%2; p.location.y=(.075-.15*f) if f<1 else (-.075+.15*(f-1)); p.location.z=.025*math.sin(math.pi*(f-1)) if f>=1 else 0
     anda(0)
@@ -241,7 +236,8 @@ if PLANO in('p1','p6','p9'):
         a=math.radians(36)*(-1+2*k/7); sel=peso(BX[:,0])>.15; P_=abana(BX[sel],BX[sel,0],a)[:,::3].reshape(-1,3)*S; pts+= [mw@Vector(p) for p in P_[::37].tolist()]
     GRUPOS=[('r',8,rabo,pts)]+GRUPOS
 if NOME=='p9x': GRUPOS=GRUPOS[:1]
-if os.environ.get('SOG'): GRUPOS=[g_ for g_ in GRUPOS if g_[0]==os.environ['SOG']]
+TODOS=GRUPOS
+if os.environ.get('SOG'): GRUPOS=[g_ for g_ in GRUPOS if g_[0] in os.environ['SOG']]
 def caixa_tela(objs,passo,n):
     xs=[];ys=[]
     for k in range(n):
@@ -263,7 +259,7 @@ t0=time.time(); SO=os.environ.get('SO','')
 for en,fe in ESTADOS:
     if SO and en!=SO: continue
     nome=NOME+('_'+en if en else ''); fo.file_slots[0].path=nome+'_nevoa_'
-    for g_ in GRUPOS: g_[2](0)
+    for g_ in TODOS: g_[2](0)
     if fe: fe()
     sc.render.use_border=False; renderiza(nome)
     for gn,n,passo,objs in GRUPOS:

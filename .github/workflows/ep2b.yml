@@ -1,12 +1,12 @@
 name: Zeca ep2 p9
 on: { push: { branches: [curta-ep2], paths: [.github/workflows/ep2b.yml] } }
 permissions: { contents: write }
-concurrency: { group: zeca2b, cancel-in-progress: false }
+concurrency: { group: zeca2b, cancel-in-progress: true }
 jobs:
   cena:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    strategy: { fail-fast: false, max-parallel: 3, matrix: { plano: [p9w] } }
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { plano: [p9p] } }
     steps:
       - uses: actions/checkout@v4
       - if: matrix.plano != 'voz'

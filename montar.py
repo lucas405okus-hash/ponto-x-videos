@@ -54,7 +54,7 @@ def poses(n,t):
     if n=='p4': d['c']=(t/.34)%3 if t>.5 else 0
     if n=='p6': d['m']=(t-.7)*7%3 if t>.7 else 0
     if n=='p8': d['s']=19*ss(.55,2.7,t)
-    if n=='p9': d['m']=ss(.9,1.25,t)+ss(1.6,2.0,t)+ss(2.7,3.2,t); d['w']=np.clip((t+.1)*11,0,31)
+    if n=='p9': d['m']=ss(.9,1.25,t)+ss(1.6,2.0,t)+ss(2.7,3.2,t); d['w']=np.clip((t+.1)*7,0,31)
     return d
 def fonte(c,t):
     n=c.n; ps=poses(n,t)
@@ -90,7 +90,7 @@ def texto(L,y,s=60):
 def leg(im,tx,al): y0,y1,a,c,sh=tx; r=im[y0:y1]; r*=1-sh*al; r+=(c-r)*a*al
 def dur(k): w=wave.open(f'{P}/voz/{k}.wav'); return w.getnframes()/w.getframerate()
 LEG=[(t-.12,t+dur(k)+.3,texto(L,1405 if len(L)==2 else 1450)) for k,(t,L) in FALAS.items()]
-FIM=texto(['Quem leva a fama','na sua rua?'],330,76)
+FIM=texto(['Quem leva a fama','na sua rua?'],1430,76)
 CS={n:Cena(n) for n,_,_ in CENAS}
 ESCURECE={'p3':.5,'p5':.5,'p9x':.8}   # passagem de tempo: apaga e acende
 def gerar(T):
