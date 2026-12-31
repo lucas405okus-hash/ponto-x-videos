@@ -2,7 +2,7 @@
 import bpy,sys,os,math,time
 import numpy as np
 from mathutils import Vector
-PLANO,OUT=sys.argv[sys.argv.index('--')+1:][:2]; E=lambda k,d:type(d)(os.environ.get(k,d))
+PLANO,POSE,MODO,OUT=sys.argv[sys.argv.index('--')+1:][:4]; E=lambda k,d:type(d)(os.environ.get(k,d))
 D=np.load('/tmp/j.npz'); S=.1; rng=np.random.default_rng(3)
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; col=sc.collection
 def liga(o): col.objects.link(o); return o
@@ -85,6 +85,12 @@ def azulejos(n=1024):
     g=rng.random((64,64)); g=np.kron(g,np.ones((16,16))); im*=(.88+.2*g)[...,None]
     I=bpy.data.images.new('azul',n,n,alpha=True); I.pixels.foreach_set(np.dstack([np.clip(im,0,1),np.ones((n,n))]).astype(np.float32).ravel()); I.pack(); return I
 m,t,b=mat('azulejo',rug=.18,coat=.25); i=no(t,'ShaderNodeTexImage'); i.image=azulejos(); mp=no(t,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/6,)*3; t.links.new(no(t,'ShaderNodeUVMap').outputs[0],mp.inputs[0]); t.links.new(mp.outputs[0],i.inputs[0]); t.links.new(i.outputs[0],b.inputs['Base Color']); bump(t,b,ruido(t,6.,3.),.3,.01); MT['azulejo']=m
+m,t,b=mat('folha',rug=.42,spec=.4); t.links.new(vcor(t),b.inputs['Base Color']); bump(t,b,ruido(t,1.,2.,no(t,'ShaderNodeUVMap').outputs[0],(9.,3.,1.)),.5,.004); b.inputs['Emission Strength'].default_value=.04; t.links.new(vcor(t),b.inputs['Emission Color']); MT['folha']=m
+m,t,b=mat('camisa',rug=.85,sheen=.3); t.links.new(vcor(t),b.inputs['Base Color']); bump(t,b,ruido(t,500.,2.),.4,.001); MT['camisa']=m
+m,t,b=mat('botao',rug=.3); t.links.new(vcor(t),b.inputs['Base Color']); MT['botao']=m
+m,t,b=mat('vaso',rug=.7); t.links.new(vcor(t),b.inputs['Base Color']); bump(t,b,ruido(t,60.,6.),.5,.003); MT['vaso']=m
+m,t,b=mat('pelemao',rug=.48,spec=.4); t.links.new(vcor(t),b.inputs['Base Color']); b.inputs['Subsurface Weight'].default_value=.25; b.inputs['Subsurface Scale'].default_value=.01; bump(t,b,ruido(t,140.,6.),.45,.0015); MT['pelemao']=m
+m,t,b=mat('esmalte',rug=.12,coat=.6); t.links.new(vcor(t),b.inputs['Base Color']); MT['esmalte']=m
 # ---------------- pecas ----------------
 for k in D.files:
     if not k.startswith('v:'): continue
@@ -92,23 +98,22 @@ for k in D.files:
     loops=[D[f'f{i}:{n}'] for i in (3,4) if f'f{i}:{n}' in D.files]
     idx=np.concatenate([f.ravel() for f in loops]).astype(np.int32); tot=np.concatenate([np.full(len(f),f.shape[1]) for f in loops])
     me=bpy.data.meshes.new(n); me.vertices.add(len(v)); me.vertices.foreach_set('co',(v*S).ravel()); me.loops.add(len(idx)); me.loops.foreach_set('vertex_index',idx); me.polygons.add(len(tot)); me.polygons.foreach_set('loop_start',np.r_[0,np.cumsum(tot)[:-1]].astype(np.int32)); me.update(calc_edges=True); me.validate()
-    me.polygons.foreach_set('use_smooth',np.full(len(me.polygons),n not in ('vidro','copo','cromo')))
+    me.polygons.foreach_set('use_smooth',np.full(len(me.polygons),n.split('.')[1] not in ('vidro','copo','cromo')))
     me.attributes.new('cor','FLOAT_COLOR','POINT').data.foreach_set('color',np.c_[c,np.ones(len(c))].astype(np.float32).ravel())
-    me.uv_layers.new(name='uv').data.foreach_set('uv',u[idx].astype(np.float32).ravel()); me.materials.append(MT[n]); o=liga(bpy.data.objects.new(n,me))
-    if n in ('cornea','vidro'): o.visible_shadow=False
+    me.uv_layers.new(name='uv').data.foreach_set('uv',u[idx].astype(np.float32).ravel()); me.materials.append(MT[n.split('.')[1]]); o=liga(bpy.data.objects.new(n,me))
+    if n.split('.')[1] in ('cornea','vidro'): o.visible_shadow=False
 # penugem em fios
 m=bpy.data.materials.new('pelo'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); h=no(t,'ShaderNodeBsdfHairPrincipled'); h.model='CHIANG'; h.parametrization='COLOR'; h.inputs['Roughness'].default_value=.35; h.inputs['Radial Roughness'].default_value=.45; t.links.new(vcor(t),h.inputs['Color']); t.links.new(h.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
-X=D['X:penugem']; N,K,_=X.shape; cu=bpy.data.hair_curves.new('pen'); cu.add_curves([K]*N); cu.attributes['position'].data.foreach_set('vector',(X*S).astype(np.float32).ravel())
-r=(D['R:penugem'][:,None]*S*(1-.85*np.linspace(0,1,K)**2)[None]).astype(np.float32); (cu.attributes.get('radius') or cu.attributes.new('radius','FLOAT','POINT')).data.foreach_set('value',r.ravel())
-cu.attributes.new('cor','FLOAT_COLOR','CURVE').data.foreach_set('color',np.c_[D['C:penugem'],np.ones(N)].astype(np.float32).ravel()); cu.materials.append(m); liga(bpy.data.objects.new('pen',cu))
+X=D['X:ave.penugem']; N,K,_=X.shape; cu=bpy.data.hair_curves.new('pen'); cu.add_curves([K]*N); cu.attributes['position'].data.foreach_set('vector',(X*S).astype(np.float32).ravel())
+r=(D['R:ave.penugem'][:,None]*S*(1-.85*np.linspace(0,1,K)**2)[None]).astype(np.float32); (cu.attributes.get('radius') or cu.attributes.new('radius','FLOAT','POINT')).data.foreach_set('value',r.ravel())
+cu.attributes.new('cor','FLOAT_COLOR','CURVE').data.foreach_set('color',np.c_[D['C:ave.penugem'],np.ones(N)].astype(np.float32).ravel()); cu.materials.append(m); liga(bpy.data.objects.new('ave.pen',cu))
 # ---------------- camera ----------------
-H=Vector(D['H']); camd=Vector(D['camd'])
-al,el,dist,lens,fs=(H+Vector((-.10,-.32,-.27)),4,11.0,70.,2.0) if PLANO=='close' else (Vector((0,0,.20)),8,21.,58.,.9)
+H=Vector(D['H']); camd=Vector(D['camd']); al=Vector(D['al']); el,dist,lens,fs=map(float,D['cam'])
 e=math.radians(el); cp=(al+dist*(camd*math.cos(e)+Vector((0,0,math.sin(e)))))*S; al=al*S
 cam=bpy.data.cameras.new('cam'); co=liga(bpy.data.objects.new('cam',cam)); sc.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.clip_start=.02; cam.lens=lens
 def mira(o,p,a): o.location=p; o.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler()
 mira(co,cp,al); fw=(al-cp).normalized(); direita=fw.cross(Vector((0,0,1))).normalized(); cima=direita.cross(fw)
-olho=Vector(D['olhos'][0])*S+camd*.02; cam.dof.use_dof=True; cam.dof.focus_distance=(olho-cp).dot(fw); cam.dof.aperture_fstop=fs; cam.dof.aperture_blades=0
+olho=al if PLANO=='vazio' else Vector(D['olhos'][0])*S+camd*.02; cam.dof.use_dof=True; cam.dof.focus_distance=(olho-cp).dot(fw); cam.dof.aperture_fstop=fs; cam.dof.aperture_blades=0
 # ---------------- luz (posicoes no referencial da camera: direita, cima, frente) ----------------
 def pos(r,u,f): return (direita*r+Vector((0,0,1))*u+Vector((fw.x,fw.y,0)).normalized()*f)*S
 alvo=H*S+Vector((0,0,-.1))
@@ -128,7 +133,7 @@ def B(x,y,z): return Vector((x*math.cos(a32)-y*math.sin(a32),x*math.sin(a32)+y*m
 ponto(B(-4.2,4.3,-.1),16.*K,(1,.62,.26))                 # dentro da estufa
 for x,y,z in ((-6.5,11,4.5),(-1.2,12.5,5.6),(4.8,10,3.9)): ponto(B(x,y,z),5*K,(1,.55,.2))
 # pontos de brilho nos olhos (so a cornea ve)
-REC=bpy.data.collections.new('brilho'); [REC.objects.link(bpy.data.objects['cornea'])]
+REC=bpy.data.collections.new('brilho'); [REC.objects.link(bpy.data.objects['ave.cornea'])]
 bm=bpy.data.materials.new('br'); bm.use_nodes=True; t=bm.node_tree; t.nodes.clear(); em=no(t,'ShaderNodeEmission',_Strength=E('BRILHO',260.)); em.inputs[0].default_value=(1,.90,.76,1); t.links.new(em.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0])
 for dx,dy,r in ((-.20,.22,.17),(.22,.0,.06)):
     ctr=cp+direita*dx+cima*dy+fw*.05; a=np.linspace(0,2*np.pi,24,endpoint=False); me=bpy.data.meshes.new('br'); me.from_pydata([(r*math.cos(x),r*math.sin(x),0) for x in a],[],[list(range(24))]); me.materials.append(bm); o=liga(bpy.data.objects.new('br',me)); o.location=ctr; o.rotation_euler=(ctr-H*S).to_track_quat('Z','Y').to_euler(); o.visible_camera=o.visible_diffuse=o.visible_shadow=o.visible_transmission=False; o.light_linking.receiver_collection=REC
@@ -138,7 +143,21 @@ sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=E('AMOSTRAS',6
 sc.cycles_curves.shape='RIBBONS'; sc.cycles_curves.subdivisions=2
 sc.render.resolution_x,sc.render.resolution_y=1080,1920; sc.render.resolution_percentage=E('ESCALA',50)
 sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=E('EXPO',.0)
-w.mist_settings.start,w.mist_settings.depth=(1.5,3) if PLANO=='close' else (2.4,3); w.mist_settings.falloff='LINEAR'; bpy.context.view_layer.use_pass_mist=True
-sc.use_nodes=True; t=sc.node_tree; t.nodes.clear(); rl=no(t,'CompositorNodeRLayers'); t.links.new(rl.outputs['Image'],no(t,'CompositorNodeComposite').inputs[0]); fo=no(t,'CompositorNodeOutputFile',base_path=OUT); fo.format.file_format='PNG'; fo.format.color_mode='BW'; fo.format.color_depth='16'; fo.file_slots[0].path=PLANO+'_nevoa_'; t.links.new(rl.outputs['Mist'],fo.inputs[0])
-sc.render.image_settings.file_format='PNG'; sc.render.filepath=f'{OUT}/{PLANO}_cru.png'; t0=time.time()
-bpy.ops.render.render(write_still=True); print('TEMPO',PLANO,round(time.time()-t0,1),'s')
+w.mist_settings.start,w.mist_settings.depth=dist*S+.35,3; w.mist_settings.falloff='LINEAR'; bpy.context.view_layer.use_pass_mist=True
+esconde=dict(mao=['mao'],vazio=['ave','pol']).get(PLANO,[])
+if MODO=='layer':
+    g={'mao':'mao','vazio':'pol'}[PLANO]; sc.render.film_transparent=True; sc.render.image_settings.color_mode='RGBA'
+    for o in bpy.data.objects:
+        if o.type in ('MESH','CURVES') and not o.name.startswith(g+'.'): o.visible_camera=False
+else:
+    for o in bpy.data.objects:
+        if o.name.split('.')[0] in esconde: o.hide_render=True
+    sc.render.image_settings.color_mode='RGB'
+if MODO in ('boca','olhos'):     # so o retangulo que muda; o resto vem da pose base
+    from bpy_extras.object_utils import world_to_camera_view
+    bpy.context.view_layer.update(); q=np.array([world_to_camera_view(sc,co,Vector(p)*S) for p in D['bx_'+MODO]])[:,:2]; x0,y0=np.clip(q.min(0),0,1); x1,y1=np.clip(q.max(0),0,1)
+    sc.render.use_border=True; sc.render.use_crop_to_border=False; sc.render.border_min_x,sc.render.border_max_x,sc.render.border_min_y,sc.render.border_max_y=x0,x1,y0,y1
+    open(f'{OUT}/{PLANO}_{POSE}.box','w').write(f'{x0} {1-y1} {x1} {1-y0}')
+sc.use_nodes=MODO not in ('boca','olhos','layer'); sc.use_nodes=True; t=sc.node_tree; t.nodes.clear(); sc.use_nodes=MODO not in ('boca','olhos','layer'); rl=no(t,'CompositorNodeRLayers'); t.links.new(rl.outputs['Image'],no(t,'CompositorNodeComposite').inputs[0]); fo=no(t,'CompositorNodeOutputFile',base_path=OUT); fo.format.file_format='PNG'; fo.format.color_mode='BW'; fo.format.color_depth='16'; fo.file_slots[0].path=PLANO+'_nevoa_'; t.links.new(rl.outputs['Mist'],fo.inputs[0])
+sc.render.image_settings.file_format='PNG'; sc.render.filepath=f'{OUT}/{PLANO}_{POSE}_cru.png'; t0=time.time()
+bpy.ops.render.render(write_still=True); print('TEMPO',PLANO,POSE,round(time.time()-t0,1),'s')

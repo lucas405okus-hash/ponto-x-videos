@@ -5,12 +5,12 @@ concurrency: { group: juca, cancel-in-progress: true }
 jobs:
   cena:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    strategy: { fail-fast: false, max-parallel: 2, matrix: { plano: [close, boteco] } }
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 2, matrix: { planos: [close boteco calado, mao vazio dedura] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with: { path: ~/bl, key: juca-bl-1 }
-      - run: bash rodar.sh ${{ matrix.plano }}
-      - run: bash subir.sh ${{ matrix.plano }}
+      - run: bash rodar.sh ${{ matrix.planos }}
+      - run: bash subir.sh "${{ matrix.planos }}"
         env: { TOKEN: "${{ github.token }}" }
