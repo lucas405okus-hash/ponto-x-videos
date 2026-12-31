@@ -7,7 +7,7 @@ CFG=dict(
  noite=dict(ABRE='2',PITCH='6',YAW='-14',ROLL='-6',ZYAW='-10',PISCA='.20',OREL='.14',SOB='.05',SOL='0',REC='5',ENCH='.55',EXPO='.35'),
  chuva=dict(ABRE='2',PITCH='9',YAW='8',ROLL='4',ZYAW='6',PISCA='.12',OREL='.20',SOB='.06',SOL='0',REC='20',ENCH='.30',EXPO='.25'),
  manha=dict(ABRE='62',ABRE2='66',PITCH='-1',YAW='14',ROLL='-3',ZYAW='0',PISCA='.1',OREL='.05',SOL='3.2',REC='0',ENCH='.0',AZ='158',EL='13'),
- chegou=dict(ABRE='68',PITCH='3.5',YAW='-9',ROLL='-5',ZYAW='-4',OREL='-.38',SOB='.05'),
+ chegou=dict(ABRE='68',PITCH='2',YAW='23',ROLL='-5',ZYAW='-36',OREL='-.38',SOB='.07'),
  abraco=dict(ABRE='68',PITCH='-3',YAW='-14',ROLL='-9',ZYAW='-4',PISCA='1',SOB='.045',AZ='20',EL='17',ENCH='1.2',REC='52'),
  fim=dict(ABRE='70',ABRE2='72',SOL='1.2',EL='7',ENCH='.45',REC='0',EXPO='.35')).get(PLANO,{})
 os.environ.update({k:v for k,v in CFG.items() if k not in os.environ}); QUENTE=PLANO in('close','portao','chegou','abraco') or PLANO.startswith('teste')
@@ -331,7 +331,7 @@ if E('RABO_N',0):
         w=np.clip((root[:,2]-3.1)/2.2,0,1)*((root[:,1]>2.9)&(root[:,2]>3.0)); q=X-RP[0]; al=(a*w**.8)[(...,)+(None,)*(X.ndim-2)]*np.ones(X.shape[:-1]); Y=X.copy(); Y[...,0]=q[...,0]*np.cos(al)+(q[...,2]*.8-q[...,1]*.6)*np.sin(al)*1.0; k=(q[...,2]*.8-q[...,1]*.6)*(np.cos(al)-1)-q[...,0]*np.sin(al); Y[...,2]+=k*.8; Y[...,1]-=k*.6; return Y
     ob_=bpy.data.objects['corpo']; oh_=bpy.data.objects['pcorpo']; BV,BX=D['bv'].astype(float),D['bX'].astype(float); N_=E('RABO_N',0)
     for q in range(N_):
-        a=math.radians(30)*math.sin(2*math.pi*q/N_); ob_.data.vertices.foreach_set('co',(abana(BV,BV,a)*S).astype(np.float32).ravel()); ob_.data.update(); oh_.data.attributes['position'].data.foreach_set('vector',(abana(BX,BX[:,0],a)*S).astype(np.float32).ravel()); oh_.data.update_tag()
+        a=math.radians(34)*math.sin(2*math.pi*q/N_); ob_.data.vertices.foreach_set('co',(abana(BV,BV,a)*S).astype(np.float32).ravel()); ob_.data.update(); oh_.data.attributes['position'].data.foreach_set('vector',(abana(BX,BX[:,0],a)*S).astype(np.float32).ravel()); oh_.data.update_tag()
         sc.frame_set(q); fo.file_slots[0].path='nev_'; sc.render.filepath=f'{OUT}/r{q:02d}_cru.png'; bpy.ops.render.render(write_still=True)
     print('TEMPO rabo',time.time()-t0); sys.exit(0)
 bpy.ops.render.render(write_still=True); print('TEMPO',PLANO,round(time.time()-t0,1),'s')

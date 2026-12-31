@@ -36,7 +36,7 @@ def poeira(im,T,f=1.,c=(1.,.80,.48)):
     for x,y,v,p,vel,k in POE: soma(im,k*f*(.55+.45*np.sin(T*1.3*v+p)),(x+vel*T*1.2+14*np.sin(T*.6+p))%(W+80)-40,(y-vel*T*.8+10*np.sin(T*.8*v+p))%(H+80)-40,c)
 def chuva(im,T,z):
     fr=int(T*FPS); r=np.random.default_rng(fr)
-    for n,L,gw,al,bl in ((190,46,1,.16,.6),(80,95,2,.20,1.0),(16,190,4,.15,2.6)):
+    for n,L,gw,al,bl in ((300,50,1,.26,.55),(130,105,2,.32,.9),(22,210,5,.24,2.8)):
         m=np.zeros((H,W),f32)
         for _ in range(n): x,y=r.integers(-60,W+60),r.integers(-200,H); l=int(L*r.uniform(.6,1.3)); cv2.line(m,(int(x),int(y)),(int(x-l*.075),int(y+l)),float(r.uniform(.4,1)),gw,cv2.LINE_AA)
         m=cv2.GaussianBlur(m,(0,0),bl)[...,None]*al; im+=(1-im)*m*np.array([.80,.88,1.],f32)
@@ -65,8 +65,9 @@ def clima(c,im,t,T):
         poeira(im,T,.35,(1,.72,.4)); im*=1+.018*np.sin(T*13)*np.sin(T*5.3)
     else: poeira(im,T,{'portao':1.,'abraco':1.05,'fim':.8}.get(n,.9))
 FONTE=lambda s,b='Bold':ImageFont.truetype(glob.glob(f'/usr/share/fonts/**/Inter-{b}.otf',recursive=True)[0],s)
-def texto(L,y,s=66,b='Bold'):
+def texto(L,y,s=63,b='Bold'):
     im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); so=Image.new('L',(W,H),0); ds=ImageDraw.Draw(so); f=FONTE(s,b)
+    while max(f.getlength(l) for l in L)>890: s-=1; f=FONTE(s,b)
     for i,l in enumerate(L):
         for q,kw in((ds,dict(fill=255,stroke_width=3)),(d,dict(fill=(255,253,247,255)))): q.text((W/2,y+i*s*1.24),l,font=f,anchor='mm',**kw)
     a=np.asarray(im).astype(f32)/255; k=np.asarray(so).astype(f32)/255; sh=np.clip(cv2.GaussianBlur(k,(0,0),5)*.65+cv2.GaussianBlur(k,(0,0),22)*.75,0,.80); ys=np.where(sh.max(1)>.003)[0]; y0,y1=ys[0],ys[-1]+1
@@ -76,7 +77,7 @@ import json,wave
 DU={}
 for k in FALAS: w=wave.open(f'{P}/voz/{k}.wav'); DU[k]=w.getnframes()/w.getframerate()
 LEG=[(t-.12,t+DU[k]+.35,texto(L,1405 if len(L)==2 else 1446)) for k,(t,L) in FALAS.items()]
-FIM=texto(['E você, quem esperaria','por você no portão?'],640,72)
+FIM=texto(['E você, quem esperaria','por você no portão?'],405,72)
 CS={n:Cena(n) for n,_,_ in CENAS if os.path.exists(f"{P}/zeca_{ {'ouve':'close'}.get(n,n)}.png")}
 TESTE=sorted(glob.glob(f'{TT}/zeca_q*.png')); cache={}
 def qt(i):
