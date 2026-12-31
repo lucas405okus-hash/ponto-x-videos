@@ -1,0 +1,24 @@
+name: Zeca ep2
+on: { push: { branches: [curta-ep2], paths: [ep2.env, .github/workflows/ep2.yml] } }
+permissions: { contents: write }
+concurrency: { group: zeca2, cancel-in-progress: false }
+jobs:
+  cena:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy: { fail-fast: false, max-parallel: 3, matrix: { plano: [voz, p1, p2, p3, p4, p5, p6, p7, p8, p9] } }
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.plano != 'voz'
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/bl
+            ~/ph
+          key: curta-1
+      - if: matrix.plano != 'voz'
+        run: bash rodar.sh ${{ matrix.plano }}
+      - if: matrix.plano == 'voz'
+        run: sudo apt-get install -yq espeak-ng >/dev/null 2>&1; pip install -q kokoro-onnx faster-whisper soundfile && python voz.py
+      - run: bash subir.sh ${{ matrix.plano }}
+        env: { TOKEN: "${{ github.token }}" }

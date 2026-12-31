@@ -309,8 +309,8 @@ def tudo(q=1.,nc=420000,nb=420000):
     D['bv'],D['bt'],D['bn']=malha(sdf_corpo,(-1.7,-1.45,-.02),((1.7,4.4,5.9) if PE else (2.6,2.75,5.45)),.03/q)
     pes=lambda P:peso_orelha(P)
     D['cc']=pele(D['cv']); D['cvo'],D['cvl']=pes(D['cv']); D['hX'],D['hC'],D['hR']=cabeca_pelo(D['cv'],D['ct'],D['cn'],nc)
-    if os.environ.get('MAO')=='1':
-        import mao; D['mv'],D['mt'],D['mc'],D['uv'],D['uq'],D['sv'],D['sq'],fm=mao.malha_mao(); X=D['hX']; k=ss(-.02,.16,fm(X[:,0]))*.92+.08; D['hX']=(X[:,:1]+(X-X[:,:1])*k[:,None,None]).astype(F)
+    if os.environ.get("MAO") in ("1","2"):
+        import mao; D['mv'],D['mt'],D['mc'],D['uv'],D['uq'],D['sv'],D['sq'],fm=mao.malha_mao(); X=D['hX']; k=ss(-.02,.16,fm(X[:,0]*(V(-1,1,1) if os.environ["MAO"]=="2" else 1)))*.92+.08; D['hX']=(X[:,:1]+(X-X[:,:1])*k[:,None,None]).astype(F)
     D['hXo'],D['hXl']=pes(D['hX'][:,0])
     D['bX'],D['bC'],D['bR']=corpo_pelo(D['bv'],D['bt'],D['bn'],nb); D['wX']=bigodes()
     D['lv'],D['lq'],D['lu'],D['kv'],D['kq'],D['ku']=lenco(); D['ov'],D['ko'],D['oq']=olho_malha(); D['tv'],D['tq']=lagrima()
