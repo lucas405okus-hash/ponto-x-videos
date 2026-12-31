@@ -1,0 +1,15 @@
+total 11568
+drwxr-xr-x  3 runner runner    4096 Dec 31 16:16 .
+drwxrwxrwt 23 root   root      4096 Dec 31 16:38 ..
+-rw-r--r--  1 runner runner 1701301 Dec 31 16:16 ceu.hdr
+-rw-r--r--  1 runner runner  770307 Dec 31 16:16 metal_nor.jpg
+-rw-r--r--  1 runner runner  775206 Dec 31 16:16 metal_rough.jpg
+drwxr-xr-x  8 runner runner    4096 Dec 31 16:16 obj
+-rw-r--r--  1 runner runner  670268 Dec 31 16:16 objeto_0.glb
+-rw-r--r--  1 runner runner  406160 Dec 31 16:16 objeto_1.glb
+-rw-r--r--  1 runner runner  572816 Dec 31 16:16 objeto_2.glb
+-rw-r--r--  1 runner runner 2086568 Dec 31 16:16 objeto_3.glb
+-rw-r--r--  1 runner runner 2117044 Dec 31 16:16 objeto_4.glb
+-rw-r--r--  1 runner runner 1390928 Dec 31 16:16 objeto_5.glb
+-rw-r--r--  1 runner runner  828071 Dec 31 16:16 tecido_nor.jpg
+-rw-r--r--  1 runner runner  488744 Dec 31 16:16 tecido_rough.jpg
