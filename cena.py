@@ -259,7 +259,7 @@ if PLANO=='chegou':
     pano(-.125,-1.36,.155,.125,.262,.70,VES,11,.055,.17,abre=.10)
 if PLANO=='abraco':
     AV=tecido('avental','/tmp/avental.jpg'); VES=tecido('vestido','/tmp/vestido.jpg'); ax,ay=ZX-.345,.27
-    pano(ax,ay,.195,.145,.10,1.3,VES,9,.020,.17); pano(ax,ay,.236,.186,.10,1.3,AV,8,.040,.17,-2.55,.35,fase=1.)
+    pano(ax,ay,.195,.145,.10,1.3,VES,9,.020,.17); pano(ax,ay,.236,.186,.10,.78,AV,8,.040,.17,-1.42,-.66,fase=1.); pano(ax,ay,.214,.164,.755,.79,AV,8,.012,.17,-2.55,.35)  # avental ate a cintura, vestido azul em volta
     for p_ in (D['mv'],): malha('mao',p_,D['mt'],PELEH,cab,cor=D['mc'])
     malha('unha',D['uv'],D['uq'],simples('unha',(.52,.27,.19),.28,.3),cab); LA=simples('la',(.50,.40,.27),.95); LA.node_tree.nodes['Principled BSDF'].inputs['Sheen Weight'].default_value=.5; malha('manga',D['sv'],D['sq'],LA,cab)
     pv=D['sv']; i=rng.integers(0,len(pv),16000); X=pv[i][:,None]+rng.normal(size=(16000,1,3))*np.linspace(0,1,4)[None,:,None]*.05+rng.normal(size=(16000,4,3))*.008; curvas('fla',X,np.tile((.55,.45,.31),(16000,1)),np.full(16000,.0011),PELO,cab,.5)
