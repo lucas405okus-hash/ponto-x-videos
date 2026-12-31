@@ -235,8 +235,8 @@ for s in (1,-1):
         el=e0[:,None]+(cima*1.45-e0[:,None])*tt[None]
         D=(np.cos(el)*np.sin(uu)[:,None])[...,None]*u+np.sin(el)[...,None]*v+(np.cos(el)*np.cos(uu)[:,None])[...,None]*g
         rr=ER*raio*(1+.018*np.sin(tt*16)[None]*np.ones((60,1)))
-        peca('palpebra',W_(e+D*rr[...,None]),grade(60,14) if cima>0 else grade(60,14)[:,::-1],mix(np.tile(V(.30,.24,.13) if OLHO=='fechado' else V(.19,.17,.14),(840,1)),V(.34,.24,.04) if OLHO=='fechado' else V(.11,.12,.08),np.tile(tt,60)))
-        tubo('borda',W_(e+D[:,0]*ER*(raio+.005)),[.008,.018,.018,.008],V(.045,.035,.028),8,60)
+        peca('palpebra',W_(e+D*rr[...,None]),grade(60,14) if cima>0 else grade(60,14)[:,::-1],mix(np.tile(V(.55,.40,.14) if OLHO=='fechado' else V(.19,.17,.14),(840,1)),V(.62,.42,.06) if OLHO=='fechado' else V(.11,.12,.08),np.tile(tt,60)))
+        tubo('borda',W_(e+D[:,0]*ER*(raio+.005)),[.008,.018,.018,.008] if OLHO!='fechado' or cima<0 else [.015,.034,.034,.015],V(.045,.035,.028) if OLHO!='fechado' else V(.012,.008,.005),8,60)
     up,lo,inc=dict(normal=(.43 if s>0 else .33,-.60,.13),fechado=(-.14,-.12,.05),arregalado=(.78,-.80,.05),alto=(.58 if s>0 else .50,-.62,.12))[OLHO]
     lid(1,up,inc,1.10); lid(-1,lo,-.04,1.075)
     # anel de pele pelada e enrugada
@@ -267,9 +267,9 @@ up_=spl([(0,-.56,-.20),(0,-.74,-.24),(0,-.92,-.30),(0,-1.08,-.40)],np.linspace(0
 lw_=jaw(spl([(0,-.56,-.42),(0,-.76,-.58),(0,-.94,-.66),(0,-1.08,-.64)],np.linspace(0,1,20)))
 for x in (-1,1):
     wd=np.interp(np.linspace(0,1,20),[0,.5,1],[.25,.17,.03])*x; j=np.linspace(0,1,8)[None,:,None]
-    a_=up_+wd[:,None]*V(1,0,0); b_=lw_+wd[:,None]*V(1,0,0); peca('narina',W_(a_[:,None]*(1-j)+b_[:,None]*j),grade(20,8),V(.012,.0015,.002))
+    a_=up_+wd[:,None]*V(1,0,0); b_=lw_+wd[:,None]*V(1,0,0); g_=a_[:,None]*(1-j)+b_[:,None]*j; g_[...,0]*=1-.6*np.sin(PI*j[...,0]); g_[...,1]+=.10*np.sin(PI*j[...,0]); peca('boca',W_(g_[:13]),grade(13,8),V(.010,.0012,.0015))
 for x in (up_,lw_): pass
-peca('narina',W_(np.stack([up_[0]+V(.25,0,0),up_[0]-V(.25,0,0),lw_[0]-V(.25,0,0),lw_[0]+V(.25,0,0)])),[[0,1,2,3]],V(.008,.001,.001))
+peca('boca',W_(np.stack([up_[0]+V(.25,0,0),up_[0]-V(.25,0,0),lw_[0]-V(.25,0,0),lw_[0]+V(.25,0,0)])),[[0,1,2,3]],V(.008,.001,.001))
 # penugem que cobre a raiz da mandibula
 i_=300; t_=rng.random(i_); a_=rng.uniform(-1,1,i_); base_=np.stack([a_*.30,-.66-.10*t_,-.50-.20*t_+.10*a_*a_],-1)
 d_=nrm(np.stack([a_*.3,-np.ones(i_),-.4*np.ones(i_)],-1)+rng.normal(size=(i_,3))*.3); uu=np.linspace(0,1,5)[None,:,None]
@@ -352,16 +352,16 @@ for x,y,z in ((-6.5,11,5.0),(-1.2,12.5,6.1),(4.8,10,4.4),(9,13,6.0),(-11,13,6.5)
 
 if CENA=='dedura':
     GRUPO='bar'; rd=V(np.cos(AZC),np.sin(AZC),0); fd=V(-np.sin(AZC),np.cos(AZC),0); A=lambda x,y,z: rd*x+fd*y+V(0,0,z)
-    PX,PY_=-3.05,4.6; CAMISA=V(.004,.035,.22)
+    PX,PY_=-3.05,4.6; CAMISA=V(.0015,.016,.12)
     def camisa(prof,c0,ach,cor,m=64):
         pr=np.array(prof,float); a=np.linspace(0,2*PI,m,endpoint=False); Z=np.interp(np.linspace(0,1,50),np.linspace(0,1,len(pr)),pr[:,1]); R_=np.interp(Z,pr[:,1],pr[:,0])
-        r=R_[:,None]*(1+.035*np.sin(a*5+Z[:,None]*4)+.02*np.sin(a*11-Z[:,None]*7)); v=rd*(r*np.cos(a))[...,None]+fd*(r*np.sin(a)*ach)[...,None]+V(0,0,1)*np.repeat(Z[:,None],m,1)[...,None]+c0; peca('camisa',v,grade(50,m,True),cor)
+        r=R_[:,None]*(1+.035*np.sin(a*5+Z[:,None]*4)+.02*np.sin(a*11-Z[:,None]*7)); v=rd*(r*np.cos(a))[...,None]+fd*(r*np.sin(a)*ach)[...,None]+V(0,0,1)*np.repeat(Z[:,None],m,1)[...,None]+c0; xad=1+1.6*(np.sin(a*22)>.7)[None,:]+1.6*(np.sin(Z*13)>.7)[:,None]; peca('camisa',v,grade(50,m,True),(cor*xad[...,None]).reshape(-1,3))
     camisa([(1.25,-4),(1.15,-1.5),(1.45,.9),(1.70,1.9),(1.35,2.5),(.55,2.8),(.05,2.85)],A(PX,PY_+1.0,0),.55,CAMISA)
     for sx in (-1,1): tubo('camisa',[A(PX+1.45*sx,PY_+1.0,2.1),A(PX+1.95*sx,PY_+.9,.6),A(PX+1.75*sx,PY_+.6,-1.2)],[.48,.40,.30],CAMISA,20,30,False)
     for z in np.arange(-1.2,2.3,.55): massa('botao',A(PX,PY_+1.0-.55*np.interp(z,[-1.5,.9,1.9,2.5],[1.15,1.45,1.70,1.35])-.05,z),.085,'',V(.8,.8,.75),0)
     for sx in (-1,1): g_=[A(PX,PY_+.02,2.05),A(PX+.75*sx,PY_+.25,2.75),A(PX+.15*sx,PY_+.4,2.8)]; peca('camisa',g_,[[0,1,2]],CAMISA*1.9)
     torno('vaso',[(0,0),(.85,0),(1.15,1.35),(1.27,1.4),(1.27,1.62),(1.05,1.6),(0,1.5)],A(PX,PY_-.25,TOPO),V(.45,.13,.05))
-    nf=150; base=np.zeros((nf,3)); d=np.zeros((nf,3))
+    nf=140; base=np.zeros((nf,3)); d=np.zeros((nf,3))
     for i in range(nf):
         alto=i<140; x=PX+rng.uniform(-1.9,1.9)*(1 if alto else .9); z=rng.uniform(3.0,6.0) if alto else rng.uniform(-1.5,-.9); y=PY_+rng.uniform(-.7,.2)
         base[i]=A(x,y,z); d[i]=A((x-PX)*.5+rng.normal()*.5,-.15+rng.normal()*.2,rng.uniform(-.5,.9))

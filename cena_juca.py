@@ -85,6 +85,7 @@ def azulejos(n=1024):
     g=rng.random((64,64)); g=np.kron(g,np.ones((16,16))); im*=(.88+.2*g)[...,None]
     I=bpy.data.images.new('azul',n,n,alpha=True); I.pixels.foreach_set(np.dstack([np.clip(im,0,1),np.ones((n,n))]).astype(np.float32).ravel()); I.pack(); return I
 m,t,b=mat('azulejo',rug=.18,coat=.25); i=no(t,'ShaderNodeTexImage'); i.image=azulejos(); mp=no(t,'ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1/6,)*3; t.links.new(no(t,'ShaderNodeUVMap').outputs[0],mp.inputs[0]); t.links.new(mp.outputs[0],i.inputs[0]); t.links.new(i.outputs[0],b.inputs['Base Color']); bump(t,b,ruido(t,6.,3.),.3,.01); MT['azulejo']=m
+MT['boca']=mat('boca',(.006,.001,.001),1.,spec=0.)[0]
 m,t,b=mat('folha',rug=.42,spec=.4); t.links.new(vcor(t),b.inputs['Base Color']); bump(t,b,ruido(t,1.,2.,no(t,'ShaderNodeUVMap').outputs[0],(9.,3.,1.)),.5,.004); MT['folha']=m
 m,t,b=mat('camisa',rug=.85,sheen=.3); t.links.new(vcor(t),b.inputs['Base Color']); bump(t,b,ruido(t,500.,2.),.4,.001); MT['camisa']=m
 m,t,b=mat('botao',rug=.3); t.links.new(vcor(t),b.inputs['Base Color']); MT['botao']=m
