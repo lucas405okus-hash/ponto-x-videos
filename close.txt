@@ -1,0 +1,13 @@
+ZECA 34 s {'cv': (150360, 3), 'nv': (18984, 3), 'bv': (90347, 3), 'hX': (650000, 7, 3), 'bX': (600000, 7, 3)}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Time: 29:36.44 (Saving: 00:00.26)
+
+SOL do ceu elev 2.021484375 max 79.0 med 2.9603708
+TEMPO close 1776.5 s
+
+Blender quit
+Fra:1 Mem:2439.53M (Peak 2542.36M) | Time:29:36.01 | Compositing
+close.txt
+close_cru.png
+close_nevoa_0001.png
+zeca_close.png

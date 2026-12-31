@@ -1,0 +1,33 @@
+ZECA 17 s {'cv': (150360, 3), 'nv': (18984, 3), 'bv': (90347, 3), 'hX': (380000, 7, 3), 'bX': (220000, 7, 3)}
+
+Time: 01:13.84 (Saving: 00:00.07)
+
+Time: 01:12.54 (Saving: 00:00.07)
+
+Time: 01:12.75 (Saving: 00:00.07)
+
+Time: 01:13.18 (Saving: 00:00.07)
+
+Time: 01:13.50 (Saving: 00:00.07)
+
+Time: 01:15.36 (Saving: 00:00.08)
+
+Time: 01:17.36 (Saving: 00:00.07)
+
+Time: 01:17.12 (Saving: 00:00.07)
+
+Time: 01:14.76 (Saving: 00:00.07)
+
+Time: 01:15.11 (Saving: 00:00.07)
+
+Time: 01:16.80 (Saving: 00:00.08)
+
+SOL do ceu elev 2.021484375 max 79.0 med 2.9603708
+TEMPO POR QUADRO 75.0 s 18
+Fra:68 Mem:1459.12M (Peak 1504.83M) | Time:01:16.69 | Compositing
+
+teste0.txt
+zeca_q000.png
+zeca_q004.png
+zeca_q008.png
+zeca_q012.png

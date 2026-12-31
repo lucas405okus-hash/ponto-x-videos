@@ -1,0 +1,13 @@
+ZECA 27 s {'cv': (150360, 3), 'nv': (18984, 3), 'bv': (90347, 3), 'hX': (650000, 7, 3), 'bX': (600000, 7, 3)}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Time: 12:27.88 (Saving: 00:00.22)
+
+SOL do ceu elev 2.021484375 max 79.0 med 2.9603708
+TEMPO portao 747.9 s
+
+Blender quit
+Fra:1 Mem:2567.22M (Peak 2670.05M) | Time:12:27.52 | Compositing
+portao.txt
+portao_cru.png
+portao_nevoa_0001.png
+zeca_portao.png
