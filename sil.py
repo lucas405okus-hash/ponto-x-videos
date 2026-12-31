@@ -6,8 +6,8 @@ x=np.linspace(0,1,W)[None]; y=np.linspace(0,1,H)[:,None]
 dobra=.82+.13*np.sin(x*62+1.5*np.sin(x*17))+.05*np.sin(x*147)
 luz=np.exp(-((x-.5)/.62)**2-((y-.42)/.75)**2)
 base=np.stack([250*np.ones((H,W)),176*np.ones((H,W)),88*np.ones((H,W))],-1)*(dobra*(.55+.5*luz))[...,None]
-for k in range(10):
-    u=k/9; m=Image.new('L',(W*2,H*2),0); d=ImageDraw.Draw(m); S=lambda *p:[v*2 for v in p]
+for k in range(20):
+    u=k/19; m=Image.new('L',(W*2,H*2),0); d=ImageDraw.Draw(m); S=lambda *p:[v*2 for v in p]
     d.ellipse(S(232,150,372,318),fill=255); d.ellipse(S(222,218,246,262),fill=255); d.ellipse(S(358,218,382,262),fill=255)
     d.rectangle(S(272,290,332,350),fill=255); d.ellipse(S(158,326,446,520),fill=255); d.rectangle(S(158,420,446,600),fill=255)
     for a,b in (((276,158),(262,108)),((300,152),(306,98)),((326,158),(350,112))): d.line(S(*a,*b),fill=255,width=10)

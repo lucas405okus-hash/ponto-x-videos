@@ -113,11 +113,11 @@ if PLANO in('p7','p8'):
     caixa('mol7',(x0-.09,HY-.05,z0-.09),(x1+.09,HY+.02,z1+.09),MOL2)
     def tex(k):
         m=bpy.data.materials.new('cort%d'%k); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); e=no(t,'ShaderNodeEmission',_Strength=1.25); i=no(t,'ShaderNodeTexImage'); i.image=bpy.data.images.load(f'/tmp/sil{k}.png'); t.links.new(i.outputs[0],e.inputs[0]); t.links.new(e.outputs[0],no(t,'ShaderNodeOutputMaterial').inputs[0]); return m
-    TX=[tex(k) for k in range(10)]
+    TX=[tex(k) for k in range(20)]
     jan=Q('cortina',[(x0,HY-.07,z0),(x1,HY-.07,z0),(x1,HY-.07,z1),(x0,HY-.07,z1)],[(0,1,2,3)],TX[0],uv=[(0,0),(1,0),(1,1),(0,1)],liso=False)
     for a,b in (((x0-.02,z0-.05),(x1+.02,z0)),((x0-.02,z1),(x1+.02,z1+.04)),((x0-.04,z0),(x0,z1)),((x1,z0),(x1+.04,z1))): caixa('esq7',(a[0],HY-.11,a[1]),(b[0],HY-.06,b[1]),MAD,.006)
     for a in (x0-.56,x1+.08): caixa('ven7',(a,HY-.11,z0),(a+.46,HY-.05,z1),MAD)
-    if PLANO=='p8': GRUPOS=[('s',10,lambda k:jan.data.materials.__setitem__(0,TX[k]),[jan])]
+    if PLANO=='p8': GRUPOS=[('s',20,lambda k:jan.data.materials.__setitem__(0,TX[k]),[jan])]
 if PLANO=='p4':
     for o in list(bpy.data.objects):
         if o.type in('MESH','CURVES','LIGHT'): o.hide_render=True
@@ -191,9 +191,9 @@ if PLANO=='p6':
 if PLANO=='p9':
     sap,pes=sapatos('neide',(-1.2,.10,.004),math.radians(90))
     def anda(k):
-        sap.location.x=-1.45+k*.085
+        sap.location.x=-1.50+k*.032
         for j,p in enumerate(pes):
-            f=(k/8*2+j)%2; p.location.y=(.075-.15*f) if f<1 else (-.075+.15*(f-1)); p.location.z=.025*math.sin(math.pi*(f-1)) if f>=1 else 0
+            f=(k/4+j)%2; p.location.y=(.075-.15*f) if f<1 else (-.075+.15*(f-1)); p.location.z=.025*math.sin(math.pi*(f-1)) if f>=1 else 0
     anda(0)
     pt=pote((.02,.645,.62),True); pt.scale=(.85,.85,.85)
     BOLO=bpy.data.materials['bolo']; CROS=bpy.data.materials['crosta']
@@ -207,9 +207,17 @@ if PLANO=='p9':
         for _ in range(10): Qb[1:-1]=(Qb[:-2]+Qb[1:-1]*2+Qb[2:])/4
         V,_f=tubo(Qb,1.,48); V=V.reshape(40,48,3); rr=.033+.045*u; rr[:3]*=1.15; V=Qb[:,None]+(V-Qb[:,None])*rr[:,None,None]; br.data.vertices.foreach_set('co',V.astype(np.float32).ravel()); br.data.update()
     serve(0)
-    GRUPOS=[('m',4,serve,[mg,br,pc]),('w',8,anda,[sap])]
+    GRUPOS=[('m',4,serve,[mg,br,pc]),('w',32,anda,[sap])]
 if PLANO in('p1','p2','p7','p8','p9'):
     ESTADOS=[('off',lambda:acende(False)),('on',lambda:acende(True))] if PLANO in('p1','p2') else [('',lambda:acende(True))]
+if PLANO=='p1':   # chinelo que passa longe
+    VM=simples('chinelo',(.33,.04,.035),.45,.3); ch_=vazio('chinelo',(0,0,-3))
+    ob('csola',G['lv'],G['lt'],simples('sola_ch',(.55,.34,.18),.6),ch_,cor=None,s=S)
+    for sx in(-1,1): v,f=tubo([(0,.070,.022),(sx*.022,.035,.044),(sx*.043,-.015,.022)],.0075,10); Q('tira_ch',v,f,VM,pai=ch_)
+    def voa(k):
+        if k==0: ch_.location=(0,0,-3); return
+        u=(k-1)/6; ch_.location=(.62-.95*u,1.15-1.0*u,.66+.20*math.sin(math.pi*u)); ch_.rotation_euler=(.5+4.5*u,.4,1.0+2.5*u); ch_.scale=(.85,.85,.85)
+    voa(0); GRUPOS=[('f',8,voa,[ch_])]
 # ---------- rabo batendo ----------
 if PLANO in('p1','p6','p9'):
     RP=np.array((0,3.35,3.35)); BV,BX=D['bv'].astype(float),D['bX'].astype(float); corpo,pc_=bpy.data.objects['corpo'],bpy.data.objects['pcorpo']
@@ -242,13 +250,15 @@ def renderiza(nome):
 t0=time.time(); SO=os.environ.get('SO','')
 for en,fe in ESTADOS:
     nome=PLANO+('_'+en if en else ''); fo.file_slots[0].path=nome+'_nevoa_'
+    for g_ in GRUPOS: g_[2](0)
     if fe: fe()
     sc.render.use_border=False; renderiza(nome)
     for gn,n,passo,objs in GRUPOS:
         cx=caixa_tela(objs,passo,n); sc.render.use_border=True; sc.render.use_crop_to_border=False
         sc.render.border_min_x,sc.render.border_min_y,sc.render.border_max_x,sc.render.border_max_y=cx
         json.dump(cx,open(f'{OUT}/{nome}_{gn}.json','w')); fo.file_slots[0].path='lixo_'
-        ks=range(n) if not E('PREVIA',0) else (0,n-1)
+        ks=range(n) if not E('PREVIA',0) else sorted({0,n//2,n-1})
         for k in ks: passo(k); renderiza(f'{nome}_{gn}{k:02d}')
         passo(0)
+    pass
 print('TEMPO',PLANO,round(time.time()-t0),'s')
