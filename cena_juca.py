@@ -120,7 +120,7 @@ def pos(r,u,f): return (direita*r+Vector((0,0,1))*u+Vector((fw.x,fw.y,0)).normal
 alvo=H*S+Vector((0,0,-.1))
 def area(p,a,tam,en,c,spec=1.):
     l=bpy.data.lights.new('a','AREA'); l.size=tam*S; l.energy=en; l.color=c; l.specular_factor=spec; o=liga(bpy.data.objects.new('a',l)); mira(o,p,a); return o
-K=E('LUZ',1.)*(.65 if PLANO=='dedura' else 1.)
+K=E('LUZ',1.)*(.85 if PLANO=='dedura' else 1.)
 area(pos(9,8,-10),alvo,7,12.*K,(1.,.80,.56))              # principal quente
 area(pos(-12,2,-8),alvo,10,2.2*K,(.80,.85,1.))           # enchimento frio
 area(pos(-6,7,6),alvo,3,17.*K,(1.,.56,.22))               # contraluz
@@ -143,7 +143,7 @@ w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes['
 sc.render.engine='CYCLES'; c=sc.cycles; c.device='CPU'; c.samples=E('AMOSTRAS',64); c.use_adaptive_sampling=True; c.adaptive_threshold=E('RUIDO',.03); c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=10; c.diffuse_bounces=3; c.glossy_bounces=3; c.transmission_bounces=8; c.transparent_max_bounces=16; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False
 sc.cycles_curves.shape='RIBBONS'; sc.cycles_curves.subdivisions=2
 sc.render.resolution_x,sc.render.resolution_y=1080,1920; sc.render.resolution_percentage=E('ESCALA',50)
-sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=E('EXPO',.0)-(.25 if PLANO=='dedura' else 0)
+sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=E('EXPO',.0)-(.15 if PLANO=='dedura' else 0)
 w.mist_settings.start,w.mist_settings.depth=dist*S+.35,3; w.mist_settings.falloff='LINEAR'; bpy.context.view_layer.use_pass_mist=True
 esconde=dict(mao=['mao'],vazio=['ave','pol']).get(PLANO,[])
 if MODO=='layer':

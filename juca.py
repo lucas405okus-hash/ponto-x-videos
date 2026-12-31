@@ -52,7 +52,7 @@ H=V(0,-.28,3.12); RH=rot(E('YAW',17.),E('PITCH',6.),E('ROLL',13.))
 W_=lambda q: H+np.asarray(q)@RH.T; L_=lambda p:(p-H)@RH
 # camera por cena: alvo, elevacao, distancia, lente, abertura, azimute
 CAMS=dict(close=(H+V(-.10,-.32,-.27),4,11.,70,2.0,40),calado=(H+V(-.05,-.30,-.20),2,10.,75,2.0,30),boteco=(V(0,0,.20),8,21,58,.9,40),
-          vazio=(V(0,0,-.45),10,18.,60,1.4,40),mao=(H+V(.05,-.20,-1.05),6,17.,65,1.6,40),dedura=(V(-.9,0,1.75),5,19.,62,3.2,18))
+          vazio=(V(0,0,-.45),10,18.,60,1.4,40),mao=(H+V(.05,-.20,-1.05),6,17.,65,1.6,40),dedura=(V(-1.2,0,1.75),5,19.,62,3.0,18))
 CAM=CAMS[CENA]; AZC=np.radians(CAM[5]); CAMD=V(np.sin(AZC),-np.cos(AZC),0)
 EYE={s:V(.535*s,-.50,.13) for s in (1,-1)}; ER=.228
 def sdf(p):
@@ -352,22 +352,22 @@ for x,y,z in ((-6.5,11,5.0),(-1.2,12.5,6.1),(4.8,10,4.4),(9,13,6.0),(-11,13,6.5)
 
 if CENA=='dedura':
     GRUPO='bar'; rd=V(np.cos(AZC),np.sin(AZC),0); fd=V(-np.sin(AZC),np.cos(AZC),0); A=lambda x,y,z: rd*x+fd*y+V(0,0,z)
-    PX,PY_=-3.05,4.6; CAMISA=V(.0015,.016,.12)
+    PX,PY_=-3.05,4.6; CAMISA=V(.006,.075,.40)
     def camisa(prof,c0,ach,cor,m=64):
         pr=np.array(prof,float); a=np.linspace(0,2*PI,m,endpoint=False); Z=np.interp(np.linspace(0,1,50),np.linspace(0,1,len(pr)),pr[:,1]); R_=np.interp(Z,pr[:,1],pr[:,0])
-        r=R_[:,None]*(1+.035*np.sin(a*5+Z[:,None]*4)+.02*np.sin(a*11-Z[:,None]*7)); v=rd*(r*np.cos(a))[...,None]+fd*(r*np.sin(a)*ach)[...,None]+V(0,0,1)*np.repeat(Z[:,None],m,1)[...,None]+c0; xad=1+1.6*(np.sin(a*22)>.7)[None,:]+1.6*(np.sin(Z*13)>.7)[:,None]; peca('camisa',v,grade(50,m,True),(cor*xad[...,None]).reshape(-1,3))
+        r=R_[:,None]*(1+.035*np.sin(a*5+Z[:,None]*4)+.02*np.sin(a*11-Z[:,None]*7)); v=rd*(r*np.cos(a))[...,None]+fd*(r*np.sin(a)*ach)[...,None]+V(0,0,1)*np.repeat(Z[:,None],m,1)[...,None]+c0; xad=1+.45*(np.sin(a*22)>.7)[None,:]+.45*(np.sin(Z*13)>.7)[:,None]; peca('camisa',v,grade(50,m,True),(cor*xad[...,None]).reshape(-1,3))
     camisa([(1.25,-4),(1.15,-1.5),(1.45,.9),(1.70,1.9),(1.35,2.5),(.55,2.8),(.05,2.85)],A(PX,PY_+1.0,0),.55,CAMISA)
     for sx in (-1,1): tubo('camisa',[A(PX+1.45*sx,PY_+1.0,2.1),A(PX+1.95*sx,PY_+.9,.6),A(PX+1.75*sx,PY_+.6,-1.2)],[.48,.40,.30],CAMISA,20,30,False)
     for z in np.arange(-1.2,2.3,.55): massa('botao',A(PX,PY_+1.0-.55*np.interp(z,[-1.5,.9,1.9,2.5],[1.15,1.45,1.70,1.35])-.05,z),.085,'',V(.8,.8,.75),0)
     for sx in (-1,1): g_=[A(PX,PY_+.02,2.05),A(PX+.75*sx,PY_+.25,2.75),A(PX+.15*sx,PY_+.4,2.8)]; peca('camisa',g_,[[0,1,2]],CAMISA*1.9)
-    torno('vaso',[(0,0),(.85,0),(1.15,1.35),(1.27,1.4),(1.27,1.62),(1.05,1.6),(0,1.5)],A(PX,PY_-.25,TOPO),V(.45,.13,.05))
+    torno('vaso',[(0,0),(.60,0),(.80,.95),(.90,1.0),(.90,1.18),(.74,1.16),(0,1.1)],A(PX-1.15,PY_-.5,TOPO),V(.45,.13,.05))
     nf=140; base=np.zeros((nf,3)); d=np.zeros((nf,3))
     for i in range(nf):
         alto=i<140; x=PX+rng.uniform(-1.9,1.9)*(1 if alto else .9); z=rng.uniform(3.0,6.0) if alto else rng.uniform(-1.5,-.9); y=PY_+rng.uniform(-.7,.2)
         base[i]=A(x,y,z); d[i]=A((x-PX)*.5+rng.normal()*.5,-.15+rng.normal()*.2,rng.uniform(-.5,.9))
     nl=nrm(np.tile(A(0,-1,.35),(nf,1))+rng.normal(size=(nf,3))*.35)
     penas('folha',base,d,nl,rng.uniform(.9,1.6,nf),rng.uniform(.55,.95,nf),mix(np.tile(V(.012,.09,.018),(nf,1)),V(.07,.22,.02),rng.random(nf)),.03,False,escuro=0.)
-    for i in range(0,nf,5): tubo('folha',[A(PX,PY_-.25,TOPO+1.4),(base[i]+A(PX,PY_,0))/2,base[i]],[.05,.035,.02],V(.03,.08,.01),6,12,False)
+    for i in range(0,nf,12): tubo('folha',[A(PX-1.15,PY_-.5,TOPO+1.0),(base[i]+A(PX-.9,PY_-.2,0))/2,base[i]],[.05,.035,.02],V(.03,.08,.01),6,12,False)
 
 # ---------- mao de mulher com amendoim (no referencial da camera) ----------
 if CENA=='mao':
