@@ -1,0 +1,11 @@
+ZECA 36 s {'cv': (150360, 3), 'nv': (18984, 3), 'bv': (90347, 3), 'hX': (600000, 7, 3), 'bX': (550000, 7, 3)}
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+Time: 08:49.27 (Saving: 00:00.20)
+SOL do ceu elev 2.021484375 max 79.0 med 2.9603708
+TEMPO abraco 529.3 s
+Blender quit
+Fra:1 Mem:2372.79M (Peak 2475.63M) | Time:08:48.85 | Compositing
+abraco.txt
+abraco_cru.png
+abraco_nevoa_0001.png
+zeca_abraco.png
