@@ -1,0 +1,13 @@
+GENTE ok
+ZECA 39 s {'cv': (150360, 3), 'nv': (18984, 3), 'bv': (88586, 3), 'hX': (600000, 7, 3), 'bX': (550000, 7, 3)}
+FEITO p1_off 424 s
+FEITO p1_off_r00 490 s
+FEITO p1_off_r01 557 s
+FEITO p1_off_r02 624 s
+FEITO p1_off_r03 689 s
+FEITO p1_off_r04 754 s
+FEITO p1_off_r05 819 s
+FEITO p1_off_r06 885 s
+FEITO p1_off_r07 953 s
+TEMPO p1 953 s
+12
