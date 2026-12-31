@@ -1,0 +1,34 @@
+{
+ "serie": "Turma",
+ "titulo": "PERDI MEU CELULAR!",
+ "falas": [
+  {
+   "voz": "alex",
+   "t": "Juca, socorro! Perdi meu celular!"
+  },
+  {
+   "voz": "santa",
+   "t": "Calma! Quando foi a última vez que você usou?"
+  },
+  {
+   "voz": "alex",
+   "t": "Agora! Tava falando com você!"
+  },
+  {
+   "voz": "santa",
+   "t": "E você tá falando comigo por onde?"
+  },
+  {
+   "voz": "alex",
+   "t": "Pelo celular, ué! Para de me enrolar e me ajuda a procurar!"
+  },
+  {
+   "voz": "santa",
+   "t": "Tá escuro aí? Acende a lanterna do celular."
+  },
+  {
+   "voz": "alex",
+   "t": "Boa ideia! Achei a lanterna! Agora só falta o celular!"
+  }
+ ]
+}

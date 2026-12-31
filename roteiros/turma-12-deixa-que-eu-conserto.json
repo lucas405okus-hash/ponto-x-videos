@@ -1,0 +1,38 @@
+{
+ "serie": "Turma",
+ "titulo": "DEIXA QUE EU CONSERTO",
+ "falas": [
+  {
+   "voz": "santa",
+   "t": "Tonhão, a torneira tá pingando."
+  },
+  {
+   "voz": "alex",
+   "t": "Deixa comigo! Eu vi um vídeo."
+  },
+  {
+   "voz": "santa",
+   "t": "Você viu o vídeo inteiro?"
+  },
+  {
+   "voz": "alex",
+   "t": "Vi a metade."
+  },
+  {
+   "voz": "santa",
+   "t": "E o que tinha na outra metade?"
+  },
+  {
+   "voz": "alex",
+   "t": "Acho que era: primeiro, feche o registro."
+  },
+  {
+   "voz": "faber",
+   "t": "Parabéns. A cozinha agora é uma piscina."
+  },
+  {
+   "voz": "santa",
+   "t": "Sabe que ficou bom? Deixa assim."
+  }
+ ]
+}

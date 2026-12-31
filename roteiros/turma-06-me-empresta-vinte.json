@@ -1,0 +1,34 @@
+{
+ "serie": "Turma",
+ "titulo": "ME EMPRESTA VINTE?",
+ "falas": [
+  {
+   "voz": "alex",
+   "t": "Juca, me empresta vinte reais?"
+  },
+  {
+   "voz": "santa",
+   "t": "Só tenho dez."
+  },
+  {
+   "voz": "alex",
+   "t": "Então me dá os dez e fica me devendo dez."
+  },
+  {
+   "voz": "santa",
+   "t": "Fechado! Obrigado, viu?"
+  },
+  {
+   "voz": "faber",
+   "t": "Juca, você acabou de pagar pra ficar devendo."
+  },
+  {
+   "voz": "santa",
+   "t": "Peraí. Tonhão!"
+  },
+  {
+   "voz": "alex",
+   "t": "Amanhã eu cobro! Com juros!"
+  }
+ ]
+}

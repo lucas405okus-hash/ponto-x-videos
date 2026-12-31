@@ -1,0 +1,38 @@
+{
+ "serie": "Turma",
+ "titulo": "A SENHA DO WI-FI",
+ "falas": [
+  {
+   "voz": "alex",
+   "t": "Juca, qual é a senha do uai fai?"
+  },
+  {
+   "voz": "santa",
+   "t": "Come primeiro."
+  },
+  {
+   "voz": "alex",
+   "t": "Obrigado, já almocei. Qual é a senha?"
+  },
+  {
+   "voz": "santa",
+   "t": "Come primeiro!"
+  },
+  {
+   "voz": "alex",
+   "t": "Tá bom! Comi um pastel, uma coxinha e a sua marmita. E agora?"
+  },
+  {
+   "voz": "santa",
+   "t": "Agora digita. A senha é come primeiro, tudo junto."
+  },
+  {
+   "voz": "alex",
+   "t": "Ah! Entrou!"
+  },
+  {
+   "voz": "santa",
+   "t": "Peraí. A minha marmita?"
+  }
+ ]
+}

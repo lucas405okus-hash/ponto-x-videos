@@ -1,0 +1,42 @@
+{
+ "serie": "Turma",
+ "titulo": "A OUTRA FILA SEMPRE ANDA",
+ "falas": [
+  {
+   "voz": "alex",
+   "t": "Essa fila não anda. Vou pra outra."
+  },
+  {
+   "voz": "santa",
+   "t": "Tonhão, a sua andou."
+  },
+  {
+   "voz": "alex",
+   "t": "O quê? Então vou voltar!"
+  },
+  {
+   "voz": "santa",
+   "t": "Agora andou a outra."
+  },
+  {
+   "voz": "alex",
+   "t": "Isso é perseguição!"
+  },
+  {
+   "voz": "faber",
+   "t": "Caixa cinco livre!"
+  },
+  {
+   "voz": "alex",
+   "t": "É minha! Sai da frente!"
+  },
+  {
+   "voz": "faber",
+   "t": "Caixa cinco fechado."
+  },
+  {
+   "voz": "santa",
+   "t": "Já paguei. Quer carona?"
+  }
+ ]
+}

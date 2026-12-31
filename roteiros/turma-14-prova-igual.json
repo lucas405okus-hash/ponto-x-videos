@@ -1,0 +1,34 @@
+{
+ "serie": "Turma",
+ "titulo": "A PROVA ESTÁ IGUAL",
+ "falas": [
+  {
+   "voz": "faber",
+   "t": "Juca, a sua prova está igual à do Tonhão."
+  },
+  {
+   "voz": "santa",
+   "t": "Coincidência, professor."
+  },
+  {
+   "voz": "faber",
+   "t": "Na questão cinco, ele escreveu: não sei."
+  },
+  {
+   "voz": "santa",
+   "t": "E daí?"
+  },
+  {
+   "voz": "faber",
+   "t": "Você escreveu: eu também não."
+  },
+  {
+   "voz": "alex",
+   "t": "Você copiou até isso, Juca?"
+  },
+  {
+   "voz": "faber",
+   "t": "E onde era pra colocar o nome, ele colocou: Tonhão."
+  }
+ ]
+}

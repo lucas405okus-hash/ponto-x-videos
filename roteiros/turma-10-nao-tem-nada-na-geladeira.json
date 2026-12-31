@@ -1,0 +1,38 @@
+{
+ "serie": "Turma",
+ "titulo": "NÃO TEM NADA NA GELADEIRA",
+ "falas": [
+  {
+   "voz": "santa",
+   "t": "Nada. Não tem nada nessa geladeira."
+  },
+  {
+   "voz": "faber",
+   "t": "Juca, é a quinta vez que você abre. Não nasceu nada."
+  },
+  {
+   "voz": "santa",
+   "t": "Só tô conferindo."
+  },
+  {
+   "voz": "faber",
+   "t": "Tem ovo, tem arroz, tem salada."
+  },
+  {
+   "voz": "santa",
+   "t": "Então. Nada."
+  },
+  {
+   "voz": "faber",
+   "t": "Tinha um pudim."
+  },
+  {
+   "voz": "santa",
+   "t": "Tinha? Como assim, tinha?"
+  },
+  {
+   "voz": "alex",
+   "t": "Que pudim? Não vi pudim nenhum."
+  }
+ ]
+}

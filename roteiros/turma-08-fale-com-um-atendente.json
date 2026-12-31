@@ -1,0 +1,34 @@
+{
+ "serie": "Turma",
+ "titulo": "FALE COM UM ATENDENTE",
+ "falas": [
+  {
+   "voz": "faber",
+   "t": "Para falar com um atendente, diga atendente."
+  },
+  {
+   "voz": "alex",
+   "t": "Atendente!"
+  },
+  {
+   "voz": "faber",
+   "t": "Entendi. Você quer três linhas novas."
+  },
+  {
+   "voz": "alex",
+   "t": "Não! Eu quero falar com uma pessoa!"
+  },
+  {
+   "voz": "faber",
+   "t": "Transferindo para o nosso especialista."
+  },
+  {
+   "voz": "santa",
+   "t": "Alô? É meu primeiro dia. Que botão é esse aqui?"
+  },
+  {
+   "voz": "alex",
+   "t": "Volta pro robô! Volta pro robô!"
+  }
+ ]
+}

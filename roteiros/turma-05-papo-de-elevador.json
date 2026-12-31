@@ -1,0 +1,34 @@
+{
+ "serie": "Turma",
+ "titulo": "PAPO DE ELEVADOR",
+ "falas": [
+  {
+   "voz": "santa",
+   "t": "Calor, né?"
+  },
+  {
+   "voz": "alex",
+   "t": "É."
+  },
+  {
+   "voz": "santa",
+   "t": "Mas disse que vai chover."
+  },
+  {
+   "voz": "alex",
+   "t": "Disse."
+  },
+  {
+   "voz": "santa",
+   "t": "Pronto. Acabou meu assunto, e a gente tá no segundo andar."
+  },
+  {
+   "voz": "faber",
+   "t": "Elevador parado. Conserto em três horas."
+  },
+  {
+   "voz": "santa",
+   "t": "E esse calor, hein?"
+  }
+ ]
+}

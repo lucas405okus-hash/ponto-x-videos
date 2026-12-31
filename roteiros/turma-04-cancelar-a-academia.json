@@ -1,0 +1,38 @@
+{
+ "serie": "Turma",
+ "titulo": "CANCELAR A ACADEMIA",
+ "falas": [
+  {
+   "voz": "faber",
+   "t": "Bem-vindo, Tonhão! Faz onze meses que você não aparece."
+  },
+  {
+   "voz": "alex",
+   "t": "Vim cancelar a academia."
+  },
+  {
+   "voz": "faber",
+   "t": "Claro. O cancelamento é no décimo andar. De escada."
+  },
+  {
+   "voz": "alex",
+   "t": "Dez andares? Ai, minhas asas."
+  },
+  {
+   "voz": "faber",
+   "t": "Parabéns! Treino concluído."
+  },
+  {
+   "voz": "alex",
+   "t": "Cadê o papel pra eu assinar?"
+  },
+  {
+   "voz": "faber",
+   "t": "Ficou lá embaixo."
+  },
+  {
+   "voz": "alex",
+   "t": "Vocês são bons nisso."
+  }
+ ]
+}

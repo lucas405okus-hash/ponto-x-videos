@@ -1,0 +1,38 @@
+{
+ "serie": "Turma",
+ "titulo": "SÓ MAIS 5 MINUTINHOS",
+ "falas": [
+  {
+   "voz": "faber",
+   "t": "Seis horas. Hora de acordar."
+  },
+  {
+   "voz": "alex",
+   "t": "Só mais cinco minutinhos."
+  },
+  {
+   "voz": "faber",
+   "t": "Tonhão, você é um galo."
+  },
+  {
+   "voz": "alex",
+   "t": "E daí?"
+  },
+  {
+   "voz": "faber",
+   "t": "Quem acorda a cidade inteira é você."
+  },
+  {
+   "voz": "alex",
+   "t": "E quem acordou o pessoal hoje?"
+  },
+  {
+   "voz": "faber",
+   "t": "Ninguém. Todo mundo perdeu a hora."
+  },
+  {
+   "voz": "alex",
+   "t": "Então ninguém tá atrasado. Boa noite."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "serie": "Turma",
+ "titulo": "ÁUDIO DE 8 MINUTOS",
+ "falas": [
+  {
+   "voz": "alex",
+   "t": "Juca, te mandei um áudio. Ouviu?"
+  },
+  {
+   "voz": "santa",
+   "t": "Tinha oito minutos, Tonhão!"
+  },
+  {
+   "voz": "alex",
+   "t": "Ouviu ou não ouviu?"
+  },
+  {
+   "voz": "santa",
+   "t": "Ouvi. Sete minutos de: é, então, peraí."
+  },
+  {
+   "voz": "alex",
+   "t": "E o final?"
+  },
+  {
+   "voz": "santa",
+   "t": "No final você fala: deixa pra lá, depois eu explico."
+  },
+  {
+   "voz": "alex",
+   "t": "Pois é. Expliquei no outro."
+  },
+  {
+   "voz": "santa",
+   "t": "O outro tem vinte e dois minutos!"
+  }
+ ]
+}

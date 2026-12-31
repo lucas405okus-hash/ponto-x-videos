@@ -1,0 +1,30 @@
+{
+ "serie": "Turma",
+ "titulo": "REUNIÃO DE EMERGÊNCIA",
+ "falas": [
+  {
+   "voz": "faber",
+   "t": "Reunião de emergência. O problema é: temos reunião demais."
+  },
+  {
+   "voz": "santa",
+   "t": "Verdade. Essa já é a sexta de hoje."
+  },
+  {
+   "voz": "alex",
+   "t": "Ideia! E se a gente fizer menos reunião?"
+  },
+  {
+   "voz": "faber",
+   "t": "Genial. Vamos marcar uma reunião pra falar disso."
+  },
+  {
+   "voz": "alex",
+   "t": "Isso podia ser um e-mail!"
+  },
+  {
+   "voz": "faber",
+   "t": "Ótimo. Quinta-feira, reunião sobre o e-mail."
+  }
+ ]
+}

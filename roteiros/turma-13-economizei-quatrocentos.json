@@ -1,0 +1,38 @@
+{
+ "serie": "Turma",
+ "titulo": "ECONOMIZEI 400 REAIS",
+ "falas": [
+  {
+   "voz": "santa",
+   "t": "Economizei quatrocentos reais!"
+  },
+  {
+   "voz": "faber",
+   "t": "Que orgulho. Como?"
+  },
+  {
+   "voz": "santa",
+   "t": "A televisão era mil, paguei seiscentos!"
+  },
+  {
+   "voz": "faber",
+   "t": "E você tinha seiscentos reais?"
+  },
+  {
+   "voz": "santa",
+   "t": "Não. Parcelei em doze vezes."
+  },
+  {
+   "voz": "alex",
+   "t": "Juca, corre! A geladeira tá pela metade do preço!"
+  },
+  {
+   "voz": "santa",
+   "t": "Vamos economizar mais!"
+  },
+  {
+   "voz": "faber",
+   "t": "Nesse ritmo de economia, vocês quebram na sexta."
+  }
+ ]
+}

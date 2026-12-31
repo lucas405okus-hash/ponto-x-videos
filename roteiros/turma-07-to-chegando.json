@@ -1,0 +1,34 @@
+{
+ "serie": "Turma",
+ "titulo": "TÔ CHEGANDO!",
+ "falas": [
+  {
+   "voz": "alex",
+   "t": "Juca, cadê você? A festa já começou!"
+  },
+  {
+   "voz": "santa",
+   "t": "Tô chegando! Já tô no carro!"
+  },
+  {
+   "voz": "alex",
+   "t": "Que ronco é esse?"
+  },
+  {
+   "voz": "santa",
+   "t": "É o motor."
+  },
+  {
+   "voz": "alex",
+   "t": "Engraçado. Eu tô aqui na porta do seu quarto."
+  },
+  {
+   "voz": "santa",
+   "t": "Ué. Se você tá aqui e eu também, quem é que tá na festa?"
+  },
+  {
+   "voz": "faber",
+   "t": "Parabéns pra mim. Nesta data querida."
+  }
+ ]
+}
