@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q faster-whisper
+      - run: pip install -q faster-whisper; which ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
       - run: python ouvir.py ${{ matrix.n }}
       - name: guardar
         run: |
