@@ -1,8 +1,8 @@
 GENTE ok
-ZECA 17 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (57630, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
-FEITO p5_a_off 12 s
-FEITO p5_a_on 23 s
-FEITO p5_b_off 33 s
-FEITO p5_b_on 44 s
-TEMPO p5 44 s
+ZECA 11 s {'cv': (95804, 3), 'nv': (12136, 3), 'bv': (57630, 3), 'hX': (220000, 7, 3), 'bX': (200000, 7, 3)}
+FEITO p5_a_off 9 s
+FEITO p5_a_on 19 s
+FEITO p5_b_off 27 s
+FEITO p5_b_on 36 s
+TEMPO p5 36 s
 9
