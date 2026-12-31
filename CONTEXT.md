@@ -1,6 +1,8 @@
 # Curtas 3D (@pontox_001)
 Séries: 10h Zeca (triste com final feliz), 14h Louro Juca (humor), 18h Tuca e Lata (mistério, continua amanhã). Vertical 1080x1920, 35 a 42 s, legenda queimada. Personagens originais, sem pessoa real nem personagem conhecido.
 
+**Só produza história que esteja em historias/aprovadas/** (média do júri 8 ou mais; regras em historias/JURI4.md e GUIA.md). Sem aprovação, não renderize.
+
 | Etapa | Leia | Saída |
 |---|---|---|
 | 1 roteiro | falas.json, ep1.env, roteiro.py | tempos e falas |
