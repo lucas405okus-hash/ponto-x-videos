@@ -21,3 +21,9 @@ poly.py, flor.py, mov.py e pos.py são apoio: abra só se der erro neles. Mudar 
 4. Quem planeja e confere é o modelo principal; construção vai para Sonnet; tarefa miúda e repetitiva vai para Haiku. Um ou dois ajudantes por vez.
 5. Relatório de ajudante: até 10 linhas, sem colar código nem registro.
 
+
+## Velocidade (o dono reclamou da demora em 31/12)
+- Até 8 tarefas do Actions em paralelo; nenhuma acima de 25 min: divida por pose.
+- Plano principal em qualidade final; poses (rabo, bico, mão, piscada) só na região recortada, com menos amostras.
+- Uma rodada de prévia de todos os planos juntos, uma rodada final. Conserto só do que estiver errado de verdade.
+- Reaproveite cenário, câmera e pose que já existem antes de criar outro. Na escolha das histórias, no máximo 2 cenários e 2 objetos novos.
