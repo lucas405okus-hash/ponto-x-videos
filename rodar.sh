@@ -7,7 +7,7 @@ pip install -q numpy scipy scikit-image pillow 2>&1 | tail -1
 r(){ # cena pose modo variaveis...
   local c=$1 p=$2 m=$3; shift 3
   env CENA=$c "$@" python3 juca.py /tmp/j.npz >/dev/null || exit 1
-  ~/bl/blender -b -P cena_juca.py --python-exit-code 1 -- $c $p $m $O > /tmp/b.txt 2>&1 || { echo FALHOU $c $p; tail -30 /tmp/b.txt; exit 1; }
+  ~/bl/blender -b --python-exit-code 1 -P cena_juca.py -- $c $p $m $O > /tmp/b.txt 2>&1 || { echo FALHOU $c $p; tail -30 /tmp/b.txt; exit 1; }
   grep TEMPO /tmp/b.txt; python3 pos.py ${c}_$p $O || exit 1; }
 for c in "$@"; do
   case $c in
