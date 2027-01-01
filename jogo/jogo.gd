@@ -1231,7 +1231,8 @@ func brilhos() -> void:
 			elif p.k == 3:
 				sp(p.p, p.r, Color(lum.r*1.5+.05,lum.g*1.1+.03,lum.b*.9+.02,.20*minf(1,p.t*5)*(1-q)), 0, p.s+p.t*.3, p.s)
 			else:
-				sp(p.p, p.r, Color(lum.r,lum.g,lum.b,.26*minf(1,p.t*6)*(1-q)), 0, p.s+p.t*.4, p.s)
+				var lz: float = (.50 if mundo.amb.dia < .5 else .8)*clampf(1.15-p.p.y*.30,.35,1)*(.7+.3*sin(p.s*7)) # mais escura no alto, com volume
+				sp(p.p, p.r, Color(lum.r*lz,lum.g*lz,lum.b*lz,.19*minf(1,p.t*6)*(1-q)*(1-q*.4)), 0, p.s+p.t*.4, p.s)
 	fum = fum.filter(func(p): return p.t < p.d)
 	if fum.size() > 260:
 		fum = fum.slice(fum.size()-260)
