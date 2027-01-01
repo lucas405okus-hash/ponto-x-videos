@@ -176,12 +176,12 @@ def folha(m, p, d, c, w, queda, mt='folha', n=4): # lâmina curva
     for i in range(n+1): t = i/n; e = l*(w*(1-t)**.7*(.35+.65*min(1, t*4))); vs += [tuple(q+e), tuple(q-e)]; q = q + (d*(c/n)); d = (d + Vector((0,-queda/n,0))).normalized()
     m.soma(vs, [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(n)], mt)
 def cana(m):
-    for k in range(7):
-        x, z = rnd.uniform(-.7,.7), rnd.uniform(-.75,.75); h = rnd.uniform(1.9,2.7); dx, dz = rnd.uniform(-.15,.15), rnd.uniform(-.15,.15); m.tubo([(x,0,z),(x+dx,h,z+dz)], .018, 'folha', 4)
-        for i in range(7): a = rnd.uniform(0, 6.28); f = .35+.65*i/7; folha(m, (x+dx*f,h*f,z+dz*f), (math.cos(a)*.6,1.1,math.sin(a)*.6), rnd.uniform(1.0,1.6), .06, 1.7)
+    for k in range(5):
+        x, z = rnd.uniform(-.8,.8), rnd.uniform(-.9,.9); h = rnd.uniform(1.9,2.7); dx, dz = rnd.uniform(-.15,.15), rnd.uniform(-.15,.15); m.tubo([(x,0,z),(x+dx,h,z+dz)], .022, 'folha', 3)
+        for i in range(6): a = rnd.uniform(0, 6.28); f = .3+.7*i/6; folha(m, (x+dx*f,h*f,z+dz*f), (math.cos(a)*.6,1.1,math.sin(a)*.6), rnd.uniform(1.0,1.7), .075, 1.7, 'folha', 3)
 peca('cana', cana, 80)
 def capim(m):
-    for i in range(16): a = rnd.uniform(0,6.28); r = rnd.uniform(0,.22); folha(m, (math.cos(a)*r,0,math.sin(a)*r), (math.cos(a)*.35,1,math.sin(a)*.35), rnd.uniform(.3,.75), .012, .8, 'folha', 3)
+    for i in range(13): a = rnd.uniform(0,6.28); r = rnd.uniform(0,.25); folha(m, (math.cos(a)*r,0,math.sin(a)*r), (math.cos(a)*.35,1,math.sin(a)*.35), rnd.uniform(.35,.8), .022, .8, 'folha', 2)
 peca('capim', capim, 80)
 def arvore(sem):
     R_ = random.Random(sem)
@@ -193,7 +193,7 @@ def arvore(sem):
             if nv < 3:
                 for k in range(3 if nv else 4): a = R_.uniform(0,6.28); b = Vector(pts[R_.randint(2,4)]); galho(b, d*.5+Vector((math.cos(a),R_.uniform(.15,.7),math.sin(a))), c*.62, r*.5, nv+1)
             if nv >= 2:
-                for k in range(26): b = Vector(pts[R_.randint(1,4)])+Vector((R_.gauss(0,.32),R_.gauss(.1,.2),R_.gauss(0,.32))); a = R_.uniform(0,6.28); folha(m, b, (math.cos(a),R_.uniform(-.2,.8),math.sin(a)), R_.uniform(.3,.5), .13, .5, 'folha', 1)
+                for k in range(18): b = Vector(pts[R_.randint(1,4)])+Vector((R_.gauss(0,.32),R_.gauss(.1,.2),R_.gauss(0,.32))); a = R_.uniform(0,6.28); folha(m, b, (math.cos(a),R_.uniform(-.2,.8),math.sin(a)), R_.uniform(.3,.5), .13, .5, 'folha', 1)
         galho((0,0,0), (.1,1,.05), 2.1, .17, 0)
     return f
 peca('arvore1', arvore(3), 80); peca('arvore2', arvore(8), 80)

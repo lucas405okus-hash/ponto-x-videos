@@ -53,13 +53,14 @@ func fecha() -> void:
 		if c[0].begins_with("gente"):
 			o.layers = 2
 			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if c[0] in ["cana","capim","arvore1","arvore2","rocha1","rocha2","morro","cerca","fiacao"]:
+			o.layers = 2 # fora do reflexo do asfalto
 		if perto:
 			o.visibility_range_end = 190
 		if c[0] == "fiacao":
 			o.visibility_range_end = 420
 		if c[0] in ["cana","capim","cadeira","mesa","churras","gerador"]:
-			o.visibility_range_end = {"cana":230,"capim":130}.get(c[0], 90)
-			o.layers = 2 if c[0] == "capim" else 1
+			o.visibility_range_end = {"cana":135,"capim":70}.get(c[0], 70)
 	lotes.clear()
 
 func neon(t: String, cor: Color, p: Vector3, yaw: float, alt := 1.0) -> void:
@@ -210,8 +211,8 @@ func pista(ch: String, d: int) -> Mundo: # estrada rural: acampamento atrás da 
 					poe("capim", Vector3(s*(b+R.randf()*6-1.5),0,z+R.randf()*5), R.randf()*6, verde(R), Vector3(e,e,e))
 			match ch:
 				"canavial":
-					if z < 420:
-						for l in 3:
+					if z < 330:
+						for l in 2:
 							for q in 3:
 								poe("cana", Vector3(s*(b+1.6+l*1.5+R.randf()*.4),0,z+q*1.55+R.randf()*.5), R.randf()*6, verde(R), Vector3.ONE*R.randf_range(.95,1.3))
 				"pedreira":

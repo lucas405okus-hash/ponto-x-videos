@@ -73,7 +73,7 @@ func foto(n: String, q := 4) -> void:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("user://%s.png" % n)
-	print("FOTO ", n, " ", Engine.get_frames_per_second())
+	print("FOTO ", n, " ", Time.get_ticks_msec()/1000, " s, ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME), " primitivas, ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " desenhos ", Engine.get_frames_per_second())
 	if not RenderingServer.get_rendering_device(): # só no OpenGL do teste local, com --fixed-fps
 		RenderingServer.render_loop_enabled = false
 

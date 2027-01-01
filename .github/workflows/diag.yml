@@ -7,7 +7,7 @@ jobs:
   d:
     runs-on: ubuntu-latest
     timeout-minutes: 14
-    strategy: { fail-fast: false, matrix: { v: [base, semesq, pisoantigo, semavatar, semmsaa] } }
+    strategy: { fail-fast: false, matrix: { v: [base, semfolha, semluz, pisoantigo, semgente] } }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 8 }
@@ -15,15 +15,15 @@ jobs:
           set +e
           sudo apt-get update -q && sudo apt-get install -yq gdb xvfb mesa-vulkan-drivers libxcursor1 libxinerama1 libxi6 libxrandr2 libxkbcommon0 >/dev/null
           case ${{ matrix.v }} in
-            semesq) sed -i 's/	malha.layers = 2/	malha.skeleton = NodePath("")\n	malha.layers = 2/' jogo/pessoa.gd;;
+            semfolha) sed -i 's/^func poe(.*/&\n	if n in ["cana","capim","arvore1","arvore2"]:\n		return/' jogo/mundo.gd;;
+            semluz) sed -i 's/^		add_child(l)$/		if false: add_child(l)/; s/^	add_child(l)$/	if false: add_child(l)/' jogo/mundo.gd;;
             pisoantigo) git show efb04a1:jogo/sombra/asfalto.gdshader > jogo/sombra/asfalto.gdshader;;
-            semavatar) sed -i 's/	avatar.visible = tela in.*/	avatar.visible = false/' jogo/jogo.gd;;
-            semmsaa) sed -i 's/msaa_3d=2/msaa_3d=0/' jogo/project.godot;;
+            semgente) sed -i 's/^func poe(.*/&\n	if n.begins_with("gente"):\n		return/' jogo/mundo.gd;;
           esac
           mkdir -p /tmp/g /tmp/o jogo/modelos jogo/texturas jogo/fontes; curl -fsSL -o /tmp/g.zip "https://github.com/godotengine/godot/releases/download/$V-stable/Godot_v$V-stable_linux.x86_64.zip" && unzip -q /tmp/g.zip -d /tmp/g && mv /tmp/g/Godot_v* /tmp/g/godot
           git clone -q --depth 1 -b racha-modelos "https://github.com/$GITHUB_REPOSITORY" /tmp/m; cp /tmp/m/*.glb jogo/modelos/; cp /tmp/m/{trovao,bravo,caixote,carcara,ronin}.json jogo/modelos/; cp /tmp/m/*.jpg /tmp/m/*.hdr jogo/texturas/; cp /tmp/m/*.ttf jogo/fontes/
           cd jogo; timeout 300 /tmp/g/godot --headless --import . >/dev/null 2>&1
-          (timeout 300 xvfb-run -a -s "-screen 0 1000x1000x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 1000x450 --audio-driver Dummy --fixed-fps 60 -- --fotos so=menu > /tmp/o/${{ matrix.v }}.txt 2>&1; echo "saida $?" >> /tmp/o/${{ matrix.v }}.txt) &
+          (timeout 300 xvfb-run -a -s "-screen 0 1000x1000x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 1000x450 --audio-driver Dummy --fixed-fps 60 -- --fotos so=rp > /tmp/o/${{ matrix.v }}.txt 2>&1; echo "saida $?" >> /tmp/o/${{ matrix.v }}.txt) &
           sleep 100; P=$(pgrep -x godot | head -1); [ ${{ matrix.v }} = base ] && { sudo gdb -p $P -batch -ex "thread apply all bt 14" 2>/dev/null | grep -E "^Thread|^#" | cut -c1-170 | head -150 > /tmp/o/pilha.txt; top -H -b -n1 -p $P | head -25 >> /tmp/o/pilha.txt; }; wait
           ls ~/.local/share/godot/app_userdata/*/*.png >> /tmp/o/${{ matrix.v }}.txt 2>&1
       - uses: actions/upload-artifact@v4
