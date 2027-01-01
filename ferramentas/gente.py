@@ -144,6 +144,8 @@ PESSOAS = [
   P0('p_caipira', 0., B_, .65, 'male_casualsuit02', 'shoes01', 'short04', 'eyebrow010', 'middleage_caucasian_male', peso=.8, chapeu='fedora_cocked', tri=15000),
   P0('p_pardal', 0., N_, .5, 'male_casualsuit03', 'shoes05', 'short02', 'eyebrow011', 'young_african_male', alt=.35, peso=.4, tri=15000),
   P0('p_neide', 1., M_, .75, 'female_casualsuit01', 'shoes01', 'bob01', 'eyebrow006', 'old_caucasian_female', peso=.8, alt=.35, tri=15000),
+  P0('p_fumaca', 0., M_, .6, 'male_casualsuit04', 'shoes01', 'short03', 'eyebrow009', 'middleage_caucasian_male', peso=.65, tri=15000),
+  P0('p_faisca', 0., M_, .45, 'male_casualsuit04', 'shoes04', 'short02', 'eyebrow011', 'young_caucasian_male2', musc=.7, tri=15000),
   *[P0(n, f, e, i, ro, sa, ca, so_, pe, tri=4200, tam=512, clipes=['parado','espera','fala','torce','ri'], **k) for n, f, e, i, ro, sa, ca, so_, pe, k in (
     ('g1', 0., M_, .5, 'male_casualsuit04', 'shoes04', 'short03', 'eyebrow004', 'young_caucasian_male2', {}), ('g2', 1., N_, .5, 'female_casualsuit01', 'shoes02', 'ponytail01', 'eyebrow005', 'young_african_female', {}),
     ('g3', 0., B_, .65, 'male_casualsuit02', 'shoes01', 'short01', 'eyebrow008', 'middleage_caucasian_male', dict(peso=.75)), ('g4', 0., N_, .6, 'male_casualsuit05', 'shoes04', 'short04', 'eyebrow003', 'middleage_african_male', {}),
@@ -155,5 +157,5 @@ if __name__ == '__main__':
     for i, a in enumerate(PESSOAS):
         if so and a['nome'] not in so: continue
         try:
-            o, r = pessoa(**a, seed=i); z = (o.bound_box[1][2]); retrato(o, r, f"{SAI}/r_{a['nome']}.png", 'fala', 20, (.35,z-.05,1.5), (0,z-.27,0), 50, (420,420)); retrato(o, r, f"{SAI}/c_{a['nome']}.png", ['anda','parado','torce','corre'][i%4], 10, (1.4,1.3,4.4), (0,.95,0), 48, (420,640))
+            o, r = pessoa(**a, seed=i); z = (o.bound_box[1][2]); retrato(o, r, f"{SAI}/r_{a['nome']}.png", 'fala', 20, (.35,z-.05,1.5), (0,z-.27,0), 50, (420,420)); a['nome'][0] == 'p' and retrato(o, r, f"{SAI}/c_{a['nome']}.png", ['anda','parado','torce','corre'][i%4], 10, (1.4,1.3,4.4), (0,.95,0), 48, (420,640))
         except Exception: traceback.print_exc()

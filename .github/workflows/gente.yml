@@ -1,6 +1,6 @@
 name: Racha, gente (Blender)
 on:
-  push: { branches: [racha], paths: ['ferramentas/gente.py', 'ferramentas/gente.sh', 'ferramentas/mocap.py', 'ferramentas/estampas.py', '.github/workflows/gente.yml'] }
+  push: { branches: [racha], paths: ['ferramentas/gente.py', 'ferramentas/gente.sh', 'ferramentas/mocap.py', 'ferramentas/estampas.py', 'ferramentas/encolhe.py', '.github/workflows/gente.yml'] }
 permissions: { contents: write }
 concurrency: { group: racha-gente, cancel-in-progress: true }
 jobs:
@@ -16,4 +16,5 @@ jobs:
       - run: |
           set +e; mkdir -p /tmp/s; sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null
           bash ferramentas/gente.sh > /tmp/s/gente_log.txt 2>&1
+          python3 ferramentas/encolhe.py /tmp/s >> /tmp/s/gente_log.txt 2>&1
           cd /tmp/s && git init -q -b racha-gente && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Gente" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" racha-gente
