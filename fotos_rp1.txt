@@ -1,0 +1,46 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+
+OK   modelo trovao
+OK   modelo bravo
+OK   modelo caixote
+OK   modelo carcara
+OK   modelo ronin
+OK   peça mureta
+OK   peça poste
+OK   peça container
+OK   peça predio1
+OK   peça predio6
+OK   peça solta_capo
+OK   peça solta_caco
+OK   peça carreta
+OK   peça reboque
+OK   peça tenda
+OK   peça lanche
+OK   peça cana
+OK   peça capim
+OK   peça arvore1
+OK   peça cerca
+OK   peça defensa
+OK   peça rocha1
+OK   peça morro
+OK   peça guindaste
+OK   peça tambor
+FOTO rp_canavial_0dir 44 s, 509531 primitivas, 329 desenhos 1.0
+FOTO rp_canavial_1 66 s, 536676 primitivas, 287 desenhos 1.0
+FOTO rp_canavial_2 74 s, 266053 primitivas, 156 desenhos 1.0
+FOTO rp_fogueira 80 s, 205911 primitivas, 91 desenhos 1.0
+FOTO rp_policia 86 s, 211681 primitivas, 93 desenhos 1.0
+FOTO rp_fuga 100 s, 213396 primitivas, 110 desenhos 1.0
+FOTO rp_canavial_3papo 109 s, 309692 primitivas, 105 desenhos 1.0
+FOTO rp_pedreira_0dir 161 s, 523301 primitivas, 347 desenhos 1.0
+FOTO rp_pedreira_1 181 s, 519342 primitivas, 281 desenhos 1.0
+FOTO rp_pedreira_2 186 s, 306255 primitivas, 165 desenhos 1.0
+FOTO rp_pedreira_3papo 193 s, 288974 primitivas, 96 desenhos 1.0
+FOTO rp_cerrado_0dir 213 s, 647744 primitivas, 435 desenhos 1.0
+FOTO rp_cerrado_1 230 s, 612485 primitivas, 316 desenhos 1.0
+FOTO rp_cerrado_2 235 s, 502053 primitivas, 230 desenhos 1.0
+FOTO rp_cerrado_3papo 244 s, 327140 primitivas, 108 desenhos 1.0
+FOTO 00_piloto 251 s, 209274 primitivas, 178 desenhos 1.0
+RESULTADO falhas=0
+Killed

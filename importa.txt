@@ -1,0 +1,502 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (10 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Carro[39m[0m
+[   9% ] [90m[1mupdate_scripts_classes[22m | Dados[39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | Hud[39m[0m
+[  27% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  36% ] [90m[1mupdate_scripts_classes[22m | Mundo[39m[0m
+[  45% ] [90m[1mupdate_scripts_classes[22m | Pecas[39m[0m
+[  54% ] [90m[1mupdate_scripts_classes[22m | Pessoa[39m[0m
+[  63% ] [90m[1mupdate_scripts_classes[22m | RP[39m[0m
+[  72% ] [90m[1mupdate_scripts_classes[22m | Som[39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (85 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | adesivos.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | Barlow-SemiBold.ttf[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | BarlowCondensed-Bold.ttf[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | BarlowCondensed-ExtraBoldItalic.ttf[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | g1.glb[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | g2.glb[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | g3.glb[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | g4.glb[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | g5.glb[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | g6.glb[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | g7.glb[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | g8.glb[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | p_baiana.glb[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | p_caipira.glb[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | p_cida.glb[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | p_coronel.glb[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | p_doutor.glb[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | p_eu_h.glb[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | p_eu_m.glb[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | p_eu_n.glb[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | p_faisca.glb[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | p_fumaca.glb[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | p_magrao.glb[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | p_neide.glb[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | p_pardal.glb[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | p_tiao.glb[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | p_turbina.glb[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | p_viuva.glb[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | bravo.glb[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | caixote.glb[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | carcara.glb[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | cenario.glb[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | jogador_b.glb[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | jogador_h.glb[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | jogador_m.glb[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | ronin.glb[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | trovao.glb[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | alivio.wav[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | batida.wav[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | chuva.wav[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | clique.wav[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | grilo.wav[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | motor_alto.wav[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | motor_lento.wav[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | motor_meio.wav[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | nitro.wav[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | passo.wav[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | peca.wav[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | pneu.wav[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | povo.wav[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | sirene.wav[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | trilha.wav[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | troca.wav[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | turbo.wav[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | vento.wav[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | asfalto_cor.jpg[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | asfalto_nor.jpg[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | asfalto_rug.jpg[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | campo.hdr[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | chapa_cor.jpg[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | chapa_nor.jpg[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | chapa_rug.jpg[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | concreto_cor.jpg[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | concreto_nor.jpg[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | concreto_rug.jpg[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | grama_cor.jpg[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | grama_nor.jpg[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | grama_rug.jpg[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | noite.hdr[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | oficina.hdr[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | piso_cor.jpg[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | piso_nor.jpg[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | piso_rug.jpg[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | porto.hdr[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | reboco_cor.jpg[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | reboco_nor.jpg[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | reboco_rug.jpg[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | tarde.hdr[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | terra_cor.jpg[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | terra_nor.jpg[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | terra_rug.jpg[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | tijolo_cor.jpg[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | tijolo_nor.jpg[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | tijolo_rug.jpg[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | icone.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (85 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   1% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   2% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  11% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  15% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  17% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  19% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  23% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  24% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  26% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  34% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  36% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  38% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  44% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  46% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  47% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  52% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  53% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  61% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  69% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  73% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  76% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  79% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  80% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  82% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  84% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  88% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  89% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  90% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  94% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  97% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | Barlow-SemiBold.ttf[39m[0m
+[   1% ] [90m[1mreimport[22m | BarlowCondensed-Bold.ttf[39m[0m
+[   2% ] [90m[1mreimport[22m | BarlowCondensed-ExtraBoldItalic.ttf[39m[0m
+[   3% ] [90m[1mreimport[22m | Barlow-SemiBold.ttf[39m[0m
+[   4% ] [90m[1mreimport[22m | BarlowCondensed-Bold.ttf[39m[0m
+[   5% ] [90m[1mreimport[22m | BarlowCondensed-ExtraBoldItalic.ttf[39m[0m
+[   6% ] [90m[1mreimport[22m | oficina.hdr[39m[0m
+[   8% ] [90m[1mreimport[22m | noite.hdr[39m[0m
+[   9% ] [90m[1mreimport[22m | grama_rug.jpg[39m[0m
+[  10% ] [90m[1mreimport[22m | grama_nor.jpg[39m[0m
+[  11% ] [90m[1mreimport[22m | grama_cor.jpg[39m[0m
+[  12% ] [90m[1mreimport[22m | concreto_rug.jpg[39m[0m
+[  13% ] [90m[1mreimport[22m | concreto_nor.jpg[39m[0m
+WARNING: Ignoring unsupported header information in HDR: GAMMA=1.
+     at: load_image (modules/hdr/image_loader_hdr.cpp:47)
+WARNING: Ignoring unsupported header information in HDR: PRIMARIES=0 0 0 0 0 0 0 0.
+     at: load_image (modules/hdr/image_loader_hdr.cpp:47)
+[  15% ] [90m[1mreimport[22m | concreto_cor.jpg[39m[0m
+[  16% ] [90m[1mreimport[22m | chapa_rug.jpg[39m[0m
+[  17% ] [90m[1mreimport[22m | chapa_nor.jpg[39m[0m
+[  18% ] [90m[1mreimport[22m | chapa_cor.jpg[39m[0m
+[  19% ] [90m[1mreimport[22m | campo.hdr[39m[0m
+[  20% ] [90m[1mreimport[22m | asfalto_rug.jpg[39m[0m
+[  22% ] [90m[1mreimport[22m | asfalto_nor.jpg[39m[0m
+WARNING: Ignoring unsupported header information in HDR: GAMMA=1.
+     at: load_image (modules/hdr/image_loader_hdr.cpp:47)
+WARNING: Ignoring unsupported header information in HDR: PRIMARIES=0 0 0 0 0 0 0 0.
+     at: load_image (modules/hdr/image_loader_hdr.cpp:47)
+[  23% ] [90m[1mreimport[22m | asfalto_cor.jpg[39m[0m
+[  24% ] [90m[1mreimport[22m | piso_cor.jpg[39m[0m
+[  25% ] [90m[1mreimport[22m | piso_nor.jpg[39m[0m
+[  26% ] [90m[1mreimport[22m | piso_rug.jpg[39m[0m
+[  27% ] [90m[1mreimport[22m | porto.hdr[39m[0m
+[  29% ] [90m[1mreimport[22m | reboco_cor.jpg[39m[0m
+[  30% ] [90m[1mreimport[22m | reboco_nor.jpg[39m[0m
+[  31% ] [90m[1mreimport[22m | reboco_rug.jpg[39m[0m
+[  32% ] [90m[1mreimport[22m | tarde.hdr[39m[0m
+[  33% ] [90m[1mreimport[22m | terra_cor.jpg[39m[0m
+[  34% ] [90m[1mreimport[22m | terra_nor.jpg[39m[0m
+[  36% ] [90m[1mreimport[22m | terra_rug.jpg[39m[0m
+[  37% ] [90m[1mreimport[22m | tijolo_cor.jpg[39m[0m
+[  38% ] [90m[1mreimport[22m | tijolo_nor.jpg[39m[0m
+[  39% ] [90m[1mreimport[22m | Barlow-SemiBold.ttf[39m[0m
+[  40% ] [90m[1mreimport[22m | BarlowCondensed-Bold.ttf[39m[0m
+[  41% ] [90m[1mreimport[22m | BarlowCondensed-ExtraBoldItalic.ttf[39m[0m
+[  43% ] [90m[1mreimport[22m | oficina.hdr[39m[0m
+[  44% ] [90m[1mreimport[22m | noite.hdr[39m[0m
+[  45% ] [90m[1mreimport[22m | grama_rug.jpg[39m[0m
+[  46% ] [90m[1mreimport[22m | grama_nor.jpg[39m[0m
+[  47% ] [90m[1mreimport[22m | grama_cor.jpg[39m[0m
+[  48% ] [90m[1mreimport[22m | concreto_rug.jpg[39m[0m
+[  50% ] [90m[1mreimport[22m | concreto_nor.jpg[39m[0m
+[  51% ] [90m[1mreimport[22m | concreto_cor.jpg[39m[0m
+[  52% ] [90m[1mreimport[22m | chapa_rug.jpg[39m[0m
+[  53% ] [90m[1mreimport[22m | chapa_nor.jpg[39m[0m
+[  54% ] [90m[1mreimport[22m | chapa_cor.jpg[39m[0m
+[  55% ] [90m[1mreimport[22m | campo.hdr[39m[0m
+[  56% ] [90m[1mreimport[22m | asfalto_rug.jpg[39m[0m
+[  58% ] [90m[1mreimport[22m | asfalto_nor.jpg[39m[0m
+[  59% ] [90m[1mreimport[22m | asfalto_cor.jpg[39m[0m
+[  60% ] [90m[1mreimport[22m | p_eu_n.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  61% ] [90m[1mreimport[22m | p_eu_m.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  62% ] [90m[1mreimport[22m | p_eu_h.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  63% ] [90m[1mreimport[22m | p_doutor.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  65% ] [90m[1mreimport[22m | p_coronel.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  66% ] [90m[1mreimport[22m | p_cida.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  67% ] [90m[1mreimport[22m | p_caipira.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  68% ] [90m[1mreimport[22m | p_baiana.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  69% ] [90m[1mreimport[22m | g8.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  70% ] [90m[1mreimport[22m | g7.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  72% ] [90m[1mreimport[22m | g6.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  73% ] [90m[1mreimport[22m | g5.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  74% ] [90m[1mreimport[22m | g4.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  75% ] [90m[1mreimport[22m | g1.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  76% ] [90m[1mreimport[22m | g2.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  77% ] [90m[1mreimport[22m | g3.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  79% ] [90m[1mreimport[22m | jogador_h.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  80% ] [90m[1mreimport[22m | jogador_m.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  81% ] [90m[1mreimport[22m | ronin.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  82% ] [90m[1mreimport[22m | trovao.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  83% ] [90m[1mreimport[22m | jogador_b.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  84% ] [90m[1mreimport[22m | cenario.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  86% ] [90m[1mreimport[22m | carcara.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  87% ] [90m[1mreimport[22m | caixote.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  88% ] [90m[1mreimport[22m | bravo.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  89% ] [90m[1mreimport[22m | p_viuva.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  90% ] [90m[1mreimport[22m | p_turbina.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  91% ] [90m[1mreimport[22m | p_tiao.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  93% ] [90m[1mreimport[22m | p_pardal.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  94% ] [90m[1mreimport[22m | p_neide.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  95% ] [90m[1mreimport[22m | p_magrao.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  96% ] [90m[1mreimport[22m | p_fumaca.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  97% ] [90m[1mreimport[22m | p_faisca.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  98% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (85 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
