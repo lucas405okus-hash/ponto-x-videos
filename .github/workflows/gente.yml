@@ -1,6 +1,6 @@
 name: Racha, gente (Blender)
 on:
-  push: { branches: [racha], paths: ['ferramentas/gente.py', 'ferramentas/gente.sh', 'ferramentas/mocap.py', '.github/workflows/gente.yml'] }
+  push: { branches: [racha], paths: ['ferramentas/gente.py', 'ferramentas/gente.sh', 'ferramentas/mocap.py', 'ferramentas/estampas.py', '.github/workflows/gente.yml'] }
 permissions: { contents: write }
 concurrency: { group: racha-gente, cancel-in-progress: true }
 jobs:

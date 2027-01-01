@@ -23,13 +23,13 @@ def le(mhmat):
         q = l.split()
         if len(q) > 1: d[q[0]] = ' '.join(q[1:])
     return d
-def mate(nome, mhmat, tam, alfa=False, rug=.8, cor=None):
+def mate(nome, mhmat, tam, alfa=False, rug=.8, troca=None):
     m = bpy.data.materials.get(nome)
     if m: return m
     d = le(mhmat); pa = os.path.dirname(mhmat); m = bpy.data.materials.new(nome); m.use_fake_user = True; m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = rug; b.inputs['Specular IOR Level'].default_value = .35
-    a = d.get('diffuseTexture')
-    if a and os.path.exists(f'{pa}/{a}'):
-        n = t.nodes.new('ShaderNodeTexImage'); n.image = img(f'{pa}/{a}', tam); t.links.new(n.outputs[0], b.inputs['Base Color'])
+    a = d.get('diffuseTexture'); a = troca if troca and os.path.exists(troca) else f'{pa}/{a}' if a else None
+    if a and os.path.exists(a):
+        n = t.nodes.new('ShaderNodeTexImage'); n.image = img(a, tam); t.links.new(n.outputs[0], b.inputs['Base Color'])
         if alfa: t.links.new(n.outputs[1], b.inputs['Alpha']); m.blend_method = 'CLIP'
     a = d.get('normalmapTexture')
     if a and os.path.exists(f'{pa}/{a}'):
@@ -90,13 +90,13 @@ def pessoa(nome, fem, raca, idade, roupa, sapato, cabelo, sobr, pele, olho='brow
     def veste(cam, tipo, mat):
         a0 = set(bpy.data.objects); ativa(o); HS.add_mhclo_asset(cam, o, asset_type=tipo, subdiv_levels=0, material_type='MAKESKIN'); q = [x for x in set(bpy.data.objects)-a0 if x.type == 'MESH'][0]; q.data.materials.clear(); q.data.materials.append(mat); partes.append(q); return q
     g = lambda c: glob.glob(D+c)[0]
-    veste(g(f'clothes/{roupa}/*.mhclo'), 'Clothes', mate('roupa_'+roupa, g(f'clothes/{roupa}/*.mhmat'), 1024 if tam < 1500 else 2048, True, .85))
+    veste(g(f'clothes/{roupa}/*.mhclo'), 'Clothes', mate('roupa_'+nome, g(f'clothes/{roupa}/*.mhmat'), tam, True, .85, os.path.expanduser(f'~/mh/var/{nome}.png')))
     veste(g(f'clothes/{sapato}/*.mhclo'), 'Clothes', mate('sapato_'+sapato, g(f'clothes/{sapato}/*.mhmat'), 512, False, .6))
     if cabelo: veste(g(f'hair/{cabelo}/*.mhclo'), 'Hair', mate('cabelo_'+cabelo, g(f'hair/{cabelo}/*.mhmat'), 1024, True, .6))
     if chapeu: veste(g(f'clothes/{chapeu}/*.mhclo'), 'Clothes', mate('chapeu_'+chapeu, g(f'clothes/{chapeu}/*.mhmat'), 512, False, .8))
     veste(g(f'eyebrows/{sobr}/*.mhclo'), 'Eyebrows', mate('cabelo_'+sobr, g(f'eyebrows/{sobr}/*.mhmat'), 256, True, .7)); veste(g('eyelashes/eyelashes02/*.mhclo'), 'Eyelashes', mate('cabelo_cilio', g('eyelashes/eyelashes02/*.mhmat'), 256, True, .7))
     veste(g('eyes/low-poly/*.mhclo'), 'Eyes', mate('olho_'+olho, g(f'eyes/materials/{olho}.mhmat'), 256, True, .08))
-    o.data.materials.clear(); o.data.materials.append(mate('pele_'+pele, g(f'skins/{pele}/*.mhmat'), 2048 if tam > 1500 else 1024, False, .55))
+    o.data.materials.clear(); o.data.materials.append(mate('pele_'+pele, g(f'skins/{pele}/*.mhmat'), tam, False, .55))
     for p in o.data.polygons: p.material_index = 0
     for q in [o]+partes:
         ativa(q)
@@ -144,6 +144,11 @@ PESSOAS = [
   P0('p_caipira', 0., B_, .65, 'male_casualsuit02', 'shoes01', 'short04', 'eyebrow010', 'middleage_caucasian_male', peso=.8, chapeu='fedora_cocked', tri=15000),
   P0('p_pardal', 0., N_, .5, 'male_casualsuit03', 'shoes05', 'short02', 'eyebrow011', 'young_african_male', alt=.35, peso=.4, tri=15000),
   P0('p_neide', 1., M_, .75, 'female_casualsuit01', 'shoes01', 'bob01', 'eyebrow006', 'old_caucasian_female', peso=.8, alt=.35, tri=15000),
+  *[P0(n, f, e, i, ro, sa, ca, so_, pe, tri=4200, tam=512, clipes=['parado','espera','fala','torce','ri'], **k) for n, f, e, i, ro, sa, ca, so_, pe, k in (
+    ('g1', 0., M_, .5, 'male_casualsuit04', 'shoes04', 'short03', 'eyebrow004', 'young_caucasian_male2', {}), ('g2', 1., N_, .5, 'female_casualsuit01', 'shoes02', 'ponytail01', 'eyebrow005', 'young_african_female', {}),
+    ('g3', 0., B_, .65, 'male_casualsuit02', 'shoes01', 'short01', 'eyebrow008', 'middleage_caucasian_male', dict(peso=.75)), ('g4', 0., N_, .6, 'male_casualsuit05', 'shoes04', 'short04', 'eyebrow003', 'middleage_african_male', {}),
+    ('g5', 1., B_, .5, 'female_casualsuit02', 'shoes05', 'long01', 'eyebrow006', 'young_caucasian_female', {}), ('g6', 0., M_, .5, 'male_casualsuit04', 'shoes05', 'afro01', 'eyebrow001', 'young_african_male', dict(alt=.65)),
+    ('g7', 0., M_, .7, 'male_casualsuit06', 'shoes01', 'short04', 'eyebrow009', 'middleage_caucasian_male', dict(peso=.8, chapeu='fedora_cocked')), ('g8', 0., A_, .5, 'male_casualsuit04', 'shoes04', 'short02', 'eyebrow011', 'young_asian_male', {}))],
   P0('p_cida', 1., M_, .5, 'female_sportsuit01', 'shoes02', 'long01', 'eyebrow005', 'young_caucasian_female2', tri=15000)]
 if __name__ == '__main__':
     so = os.environ.get('SO', '').split(',') if os.environ.get('SO') else None
