@@ -46,8 +46,12 @@ func dirige() -> void:
 				j.botao()
 
 func espera(f: Callable, lim := 3000) -> bool:
+	j.tela_fx.visible = false
 	for i in lim:
+		if i % 300 == 299:
+			print("  quadro %d, %.0f s reais, tela %s, fase %s" % [i+1, Time.get_ticks_msec()/1000.0, j.tela, j.R.fase if j.R else "-"])
 		if f.call():
+			j.tela_fx.visible = true
 			return true
 		await get_tree().process_frame
 	return false
@@ -180,9 +184,12 @@ func cliques() -> void:
 			await foto("batida_"+x[0], 2)
 			v.disable_3d = true
 			j.espelho.render_target_update_mode = SubViewport.UPDATE_DISABLED
-		await espera(func(): return j.tela == "res")
+	if quer.call("replay"):
+		var v := get_viewport()
 		ver_replay = true
 		prepara("trovao", 4, 5)
+		v.disable_3d = true
+		j.espelho.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		j.iniciar()
 		for x in [["1",.5],["2",1.35],["3",2.5]]:
 			await espera(func(): return j.R and j.R.fase == "replay" and j.R.rt > x[1])
