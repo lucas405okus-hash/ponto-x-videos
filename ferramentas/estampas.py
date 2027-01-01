@@ -28,7 +28,7 @@ for nome, (peca, cor, deb, txt, ct) in E.items():
         for i, l in enumerate(txt): d.text((450, 260+(i-(len(txt)-1)/2)*tam*.95), l, font=ImageFont.truetype(FT, tam), fill=255, anchor='mm')
         lg = .165 if rot else .20; t = t.resize((int(lg*w), int(lg*w*520/900)), Image.LANCZOS).rotate(rot, expand=True); q = np.asarray(t).astype(np.float32)/255; ph, pw = q.shape; x0, y0 = int(c[0]*w-pw/2), int((c[1]+(.0 if rot else .01))*h-ph/2)
         g = np.random.default_rng(3).random((ph//6+1, pw//6+1)).repeat(6, 0).repeat(6, 1)[:ph, :pw]; q = q*(.72+.28*(g > .12)) # desgaste de lavagem
-        z = a[y0:y0+ph, x0:x0+pw]; z[..., :3] = z[..., :3]*(1-q[..., None])+np.array(ct, np.float32)*q[..., None]; z[..., 3] = np.where(q > .4, 255, z[..., 3])
+        z = a[y0:y0+ph, x0:x0+pw]; z[..., :3] = z[..., :3]*(1-q[..., None])+np.array(ct, np.float32)*q[..., None]; z[..., 3] = np.where(q > .4, 208 if nome[:4] == 'p_eu' else 255, z[..., 3])
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(f'{S}/{nome}.png'); print('ESTAMPA', nome, im.size)
 # camiseta branca sem logotipo
 im = Image.open(glob.glob(f'{D}/clothes/male_casualsuit06/*diffuse*.png')[0]).convert('RGBA'); a = np.asarray(im).copy(); h, w = a.shape[:2]
