@@ -46,6 +46,9 @@ func fecha() -> void:
 		add_child(o)
 		var perto: bool = c[0] in ["mureta","cone","pneus","tambor","ferramentas","caixas"] or c[0].begins_with("gente")
 		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if perto or c[0] in ["poste","refletor"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if c[0].begins_with("gente"):
+			o.layers = 2
+			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if perto:
 			o.visibility_range_end = 190
 		if c[0].begins_with("predio") or c[0] in ["fiacao","container"]:

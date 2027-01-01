@@ -10,7 +10,8 @@ var farol: SpotLight3D
 
 func _init() -> void:
 	tinta.shader = load("res://sombra/pintura.gdshader")
-	lant = Pecas.mat("lanterna").duplicate()
+	tinta.set_shader_parameter("arte", load("res://arte/adesivos.png"))
+	lant = Pecas.mat_carro("lanterna").duplicate()
 	add_child(giro)
 	giro.add_child(corpo)
 	for i in 4:
@@ -22,6 +23,7 @@ func monta(k_: String, cor: Color, cor2 := Color.WHITE, faixa := 0) -> Carro:
 	tinta.set_shader_parameter("cor", cor)
 	tinta.set_shader_parameter("cor2", cor2)
 	tinta.set_shader_parameter("faixa", float(faixa))
+	conserta()
 	if k == k_:
 		return self
 	k = k_
@@ -29,9 +31,11 @@ func monta(k_: String, cor: Color, cor2 := Color.WHITE, faixa := 0) -> Carro:
 	var d := Pecas.malhas(k)
 	corpo.mesh = d.corpo
 	for i in d.corpo.get_surface_count():
-		var n: String = d.corpo.surface_get_material(i).resource_name if not d.corpo.surface_get_material(i) is ShaderMaterial else ""
-		corpo.set_surface_override_material(i, tinta if d.corpo.surface_get_material(i) == Pecas.mat("pintura") or n.begins_with("pintura") else lant if d.corpo.surface_get_material(i) == Pecas.mat("lanterna") else null)
-	tinta.set_shader_parameter("portas", Vector4(m.g0, m.g1, m.g2, m.g3))
+		var n := Pecas.nome(d.corpo.surface_get_material(i))
+		corpo.set_surface_override_material(i, tinta if n == "pintura" else lant if n == "lanterna" else Pecas.mat_carro(n) if n else null)
+	var ja: float = m.g1-(m.g1-m.g0)*.25
+	var jb: float = m.g3-(m.g3-m.g2)*.2
+	tinta.set_shader_parameter("portas", Vector4(lerpf(ja, jb, .36), jb, m.g0, m.g3))
 	giro.position = Vector3(0, m.RR, m.zr)
 	corpo.position = -giro.position
 	for i in 4:
@@ -66,3 +70,17 @@ func pose(empina: float, inclina: float, gira_d: float, gira_t: float, volante: 
 
 func freio(e: float) -> void:
 	lant.set_shader_parameter("forca", e)
+
+func numero(n: int) -> void:
+	tinta.set_shader_parameter("numero", float(n))
+	tinta.set_shader_parameter("patro", float(absi(n) % 4))
+
+func amassa(p: Vector3, dir: Vector3, raio: float) -> void:
+	corpo.set_instance_shader_parameter("golpe", Vector4(p.x, p.y, p.z, raio))
+	corpo.set_instance_shader_parameter("empurra", Vector4(dir.x, dir.y, dir.z, 1))
+
+func conserta() -> void:
+	corpo.set_instance_shader_parameter("golpe", Vector4.ZERO)
+	corpo.set_instance_shader_parameter("empurra", Vector4.ZERO)
+	for r in rodas:
+		r.visible = true

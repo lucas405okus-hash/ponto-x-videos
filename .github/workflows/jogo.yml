@@ -46,8 +46,8 @@ jobs:
           gh release upload a-lista /tmp/apk/ALista.apk --clobber
       - name: Fotografar
         run: |
-          cd jogo; for r in 432x900; do X="so=menu,distrito,porto,marginal"; rm -f ~/.local/share/godot/app_userdata/*/*.png
-          timeout 900 xvfb-run -a -s "-screen 0 1000x1000x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution $r --audio-driver Dummy --fixed-fps 60 -- --fotos $X > /tmp/fotos_$r.txt 2>&1 || true
+          cd jogo; for r in 432x900; do X="so=menu,distrito,marginal,batida"; rm -f ~/.local/share/godot/app_userdata/*/*.png
+          timeout 1300 xvfb-run -a -s "-screen 0 1000x1000x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution $r --audio-driver Dummy --fixed-fps 60 -- --fotos $X > /tmp/fotos_$r.txt 2>&1 || true
           mkdir -p /tmp/f/$r; cp ~/.local/share/godot/app_userdata/*/*.png /tmp/f/$r/ || true; grep -E "FOTO|ERROR|Vulkan|RESULT" /tmp/fotos_$r.txt | head -30; done
       - name: Publicar fotos e registros
         if: always()

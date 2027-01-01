@@ -3,7 +3,7 @@
 |---|---|
 | carro | ferramentas/carros.py |
 | cenário e gente | ferramentas/cenario.py |
-| jogo | jogo/ |
+| jogo | jogo/jogo.gd (fluxo, batida, replay), carro.gd, mundo.gd |
 | APK | .github/workflows/jogo.yml |
 
 Ramos: `racha` (código), `racha-modelos` (GLB, texturas e fotos do Blender), `racha-fotos` (registro e fotos do jogo). Mudança em `ferramentas/` refaz os modelos.

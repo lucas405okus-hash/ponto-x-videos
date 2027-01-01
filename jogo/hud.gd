@@ -115,6 +115,11 @@ func _draw() -> void:
 		texto(titulo, Vector2(vs().x/2, ty), 80, tinta, F, 16)
 	if sub:
 		texto(sub, Vector2(vs().x/2, ty+62), 30, tinta, FB, 10)
+	if r.bat or r.fase in ["replay","fim"]: # cena limpa na batida, na chegada e no replay
+		if r.fase == "replay":
+			bloco(R.meio, esc)
+			texto(bs, R.meio.get_center(), 48, tinta)
+		return
 	for n in ["esq","dir"]:
 		bloco(R[n], esc.lightened(.25) if aperta(n) else esc)
 		var m: Vector2 = R[n].get_center()

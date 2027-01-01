@@ -41,6 +41,19 @@ static func mat(n: String) -> Material:
 				s.set_shader_parameter("escala", t[1])
 	mats[n] = s
 	return s
+static func mat_carro(n: String) -> Material: # igual ao comum, mas amassa na batida
+	var k := "carro_"+n
+	if not mats.has(k):
+		var s: ShaderMaterial = mat(n).duplicate()
+		if s.shader.resource_path.ends_with("comum.gdshader"):
+			s.shader = load("res://sombra/comum_carro.gdshader")
+		mats[k] = s
+	return mats[k]
+static func nome(m: Material) -> String:
+	for n in CONHECIDOS:
+		if mats.get(n) == m:
+			return n
+	return ""
 static func veste(m: Mesh, troca := {}) -> void:
 	for i in m.get_surface_count():
 		var o := m.surface_get_material(i)

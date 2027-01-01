@@ -145,7 +145,7 @@ def pessoa(nome, pose, fem=0., raca=(.3,.4,.3), peso=.5, musc=.55, alt=.5, idade
     def mira(osso, dr):
         bpy.context.view_layer.update(); p = pb[osso]; M = p.matrix.copy(); q = M.col[1].xyz.normalized().rotation_difference(P(dr).normalized()); N = (q.to_matrix() @ M.to_3x3()).to_4x4(); N.translation = M.translation; p.matrix = N
     for s, l, c in ((1, 'l', pose[0]), (-1, 'r', pose[1])):
-        u, f = POSES[c]; k = .06 if c == 'cruz' and s < 0 else 0; mira('upperarm_'+l, (s*u[0], u[1], u[2]+k)); mira('lowerarm_'+l, (s*f[0], f[1]+k*2, f[2])); c != 'cruz' and mira('hand_'+l, (s*f[0]*.6, f[1], f[2])); mira('thigh_'+l, (s*.11, -1, .03)); mira('calf_'+l, (s*.06, -1, -.05)); mira('foot_'+l, (s*.3, -.62, 1))
+        u, f = POSES[c]; k = .06 if c == 'cruz' and s < 0 else 0; mira('upperarm_'+l, (s*u[0], u[1], u[2]+k)); mira('lowerarm_'+l, (s*f[0], f[1]+k*2, f[2])); c != 'cruz' and mira('hand_'+l, (s*f[0]*.6, f[1], f[2])); mira('thigh_'+l, (s*.06, -1, .03)); mira('calf_'+l, (s*.035, -1, -.05)); mira('foot_'+l, (s*.3, -.62, 1))
     bpy.context.view_layer.update(); aplica(o); me = o.data; bpy.data.objects.remove(r)
     ez = (olho['l'].z+olho['r'].z)/2; ey = (olho['l'].y+olho['r'].y)/2; quad = max(rb_z for rb_z in [v.z for v, n in zip(rep, dom) if n == 'pelvis']); nk = [v for v, n in zip(rep, dom) if n.startswith('neck')]; nz = min(v.z for v in nk)
     ua = {}
@@ -169,7 +169,7 @@ def pessoa(nome, pose, fem=0., raca=(.3,.4,.3), peso=.5, musc=.55, alt=.5, idade
     me.update(); nn = [v.normal.copy() for v in me.vertices]; cor = []
     for i, v in enumerate(me.vertices):
         g, p0 = reg[i], rep[i]; c = {'R': (1,0,0), 'G': (0,1,0), 'B': (0,0,1), 'K': (0,0,0)}[g]
-        if g in 'RG': z = v.co; dobra = noise.noise(Vector((z.x*9, z.y*9, z.z*22)))*.007+noise.noise(z*5)*.008; v.co += nn[i]*((.02 if g == 'R' else .017)+dobra)
+        if g in 'RG': z = v.co; dobra = noise.noise(Vector((z.x*9, z.y*9, z.z*22)))*.007+noise.noise(z*5)*.008; v.co += nn[i]*((.02+.016*max(0, 1-(p0.z-(quad-.07))/.10) if g == 'R' else .017+.022*max(0, min(1, (.42-p0.z)/.34)))+dobra)
         elif g == 'K': v.co += nn[i]*.014; v.co.z = max(v.co.z, .004)
         elif dom[i] == 'head':
             tr = p0.y-ey # para trás é +y

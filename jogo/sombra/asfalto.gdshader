@@ -1,7 +1,7 @@
 shader_type spatial;
 #include "luz.gdshaderinc"
 uniform sampler2D cor:source_color,repeat_enable,filter_linear_mipmap_anisotropic;uniform sampler2D nor:hint_normal,repeat_enable,filter_linear_mipmap_anisotropic;uniform sampler2D rug:repeat_enable,filter_linear_mipmap;
-uniform sampler2D piso:source_color,repeat_enable,filter_linear_mipmap_anisotropic;uniform sampler2D reflexo:repeat_disable,filter_linear;uniform float chegada=201.;uniform float chuva=0.;uniform vec4 carro1=vec4(99.,99.,0.,2.);uniform vec4 carro2=vec4(99.,99.,0.,2.);uniform float esp=1.;
+uniform sampler2D piso:source_color,repeat_enable,filter_linear_mipmap_anisotropic;uniform sampler2D reflexo:repeat_disable,filter_linear;uniform float chegada=201.;uniform float chuva=0.;uniform vec2 marca=vec2(-99.);uniform vec4 carro1=vec4(99.,99.,0.,2.);uniform vec4 carro2=vec4(99.,99.,0.,2.);uniform float esp=1.;
 varying vec3 P;
 void vertex(){P=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 float sombra(vec4 k){vec2 e=P.xz-k.xy;float c=cos(k.z),s=sin(k.z);e=vec2(e.x*c-e.y*s,e.x*s+e.y*c);vec2 q=max(abs(e)-vec2(.70,k.w-.3),0.);return 1.-.9*exp(-dot(q,q)*9.);}
@@ -11,7 +11,7 @@ void fragment(){vec3 v=normalize(CAMERA_POSITION_WORLD-P);float d=length(CAMERA_
     c*=.75+.5*big;float rem=step(.72,ns(floor(q/vec2(3.1,7.3))*3.7))*step(ax,5.1);c*=1.-.35*rem;
     if(ax>6.4){c=texture(piso,q*.3).rgb*.5*(1.-.5*smoothstep(.97,1.,fract(P.z/2.)));}
     c=mix(c,vec3(.55,.34,.03),smoothstep(.07,.05,abs(ax-.14))*gasto*.9);c=mix(c,vec3(.55),smoothstep(.08,.06,abs(ax-5.3))*gasto*.85);
-    float tm=smoothstep(.19,.1,abs(abs(ax-2.4)-.74))*step(-16.,P.z)*smoothstep(120.,0.,P.z)*(.5+.5*ns(vec2(P.x*30.,P.z*.4)));c*=1.-.85*tm;r=mix(r,.4,tm*.6);
+    float tm=smoothstep(.19,.1,abs(abs(ax-2.4)-.74))*step(-16.,P.z)*smoothstep(120.,0.,P.z)*(.5+.5*ns(vec2(P.x*30.,P.z*.4)));float nv=smoothstep(.2,.13,abs(abs(ax-2.4)-.74))*step(-14.,P.z)*smoothstep(0.,6.,(P.x<0.?marca.x:marca.y)-P.z)*(.75+.25*ns(vec2(P.x*44.,P.z*.9)));tm=max(tm,nv*1.1);c*=1.-.85*min(tm,1.1);r=mix(r,.4,tm*.6);
     if(ax<5.2){float s=step(abs(P.z-2.45),.09);s=max(s,step(abs(P.z-chegada),.5)*step(.5,fract((floor(P.x/.5)+floor((P.z-chegada)/.5))*.5)));c=mix(c,vec3(.6),s*(.45+.55*gasto));}
     poc=mix(.06,.34,g_molhado)+g_molhado*.62*smoothstep(.50,.60,big+.1*(mid-.5))-.12*tm;poc*=ax>6.4?.5:1.;c*=mix(1.,.55,clamp(poc*1.6,0.,1.));b.xy*=1.-.85*smoothstep(.4,.8,poc);
     if(chuva>.5){vec2 k=floor(q*3.),f=fract(q*3.)-.5;float a=fract(TIME*1.6+h1(k)*9.);float l=length(f);b.xy+=normalize(f+.001)*sin((l-a*.5)*60.)*smoothstep(.06,.0,abs(l-a*.5))*(1.-a)*det*.7;}}

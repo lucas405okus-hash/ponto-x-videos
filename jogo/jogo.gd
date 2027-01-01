@@ -19,6 +19,8 @@ var pista: Mundo
 var meu := Carro.new()
 var rival := Carro.new()
 var lanterneiro := MeshInstance3D.new()
+var piloto_r := MeshInstance3D.new()
+var soltas: Array = []
 var cam := Camera3D.new()
 var we := WorldEnvironment.new()
 var espelho := SubViewport.new()
@@ -76,6 +78,8 @@ func _ready() -> void:
 	add_child(lanterneiro)
 	lanterneiro.position = Vector3(0,0,6.5)
 	lanterneiro.rotation.y = PI
+	lanterneiro.set_instance_shader_parameter("quem", Vector4(.55,.9,.2,0))
+	add_child(piloto_r)
 	for l in [luz_lant, luz_nit]:
 		add_child(l)
 		l.omni_range = 11
@@ -143,6 +147,11 @@ func area() -> Rect2:
 		return Rect2(Vector2.ZERO, v)
 	var k := v/w
 	return Rect2(s.position*k, s.size*k).intersection(Rect2(Vector2.ZERO, v))
+
+func limpa_soltas() -> void:
+	for s in soltas:
+		s.n.queue_free()
+	soltas.clear()
 
 func troca_mundo(m: Mundo) -> void:
 	if mundo == m:
@@ -486,11 +495,15 @@ func ui_neg() -> void:
 func visual(c: Carro, k: String, r = null) -> void:
 	if r:
 		c.monta(r.k, r.cor, r.get("cor2", Color.WHITE), r.faixa)
+		c.numero(0 if r.get("treino") else ordem().find(ordem().filter(func(o): return o and o.nome == r.nome)[0])+1)
 	else:
 		var g = G.cars.get(k)
 		c.monta(k, Dados.CORES[int(g.cor) if g else [0,2,5,7,9][Dados.LOJA.find(Dados.carro(k))]], Color(.9,.9,.9), 1 if k in ["bravo","trovao"] else 0)
+		c.numero(int(G.pos))
 
 func cena_menu() -> void:
+	limpa_soltas()
+	piloto_r.visible = tela == "neg"
 	if tela in ["ini","gar","lista"]:
 		troca_mundo(oficina)
 		var r = proximo() if tela == "lista" else null
@@ -510,6 +523,10 @@ func cena_menu() -> void:
 		visual(rival, "", alvo)
 		rival.visible = true
 		lanterneiro.visible = false
+		piloto_r.mesh = Pecas.peca("piloto_m" if alvo.nome in ["Viúva","Dona Turbina","Baiana Veloz"] else "piloto_h")
+		piloto_r.position = Vector3(.1,0,2.5)
+		var h := absi(hash(alvo.nome))
+		piloto_r.set_instance_shader_parameter("quem", Vector4((h%10)/10.0, (h%7)/9.0, (h%5)/5.0, 0))
 		fum.clear()
 		R = null
 		var i := 0
@@ -536,10 +553,12 @@ func iniciar() -> void:
 	visual(rival, "", alvo)
 	rival.visible = true
 	lanterneiro.visible = true
+	piloto_r.visible = false
+	limpa_soltas()
 	meu.luz(true)
 	rival.luz(true)
 	fum.clear()
-	R = {"f":f,"c":Dados.Motor.new(f, G.corte/100.0),"aposta":minf(alvo.aposta, G.din),"fase":"intro","t":0.0,"zc":-13.0,"x":-2.4,"yaw":0.0,"vl":0.0,"gd":0.0,"gt":0.0,"emp":0.0,"bs":0.0,"luz":false,"tl":0.0,"arma":0.0,"D":float(alvo.dist),"tv":0.0,"tm":0.0,"bat":false,"queimou":false,"reac":-1.0,"venci":false,"et":0.0,"vf":0.0,"dif":0.0,"ruido":randf()*99,"zs":-13.0,
+	R = {"f":f,"c":Dados.Motor.new(f, G.corte/100.0),"aposta":minf(alvo.aposta, G.din),"fase":"intro","t":0.0,"zc":-13.0,"x":-2.4,"yaw":0.0,"vl":0.0,"gd":0.0,"gt":0.0,"emp":0.0,"bs":0.0,"luz":false,"tl":0.0,"arma":0.0,"D":float(alvo.dist),"tv":0.0,"tm":0.0,"bat":false,"queimou":false,"reac":-1.0,"venci":false,"et":0.0,"vf":0.0,"dif":0.0,"ruido":randf()*99,"rol":0.0,"giro":0.0,"sobe":0.0,"v0":0.0,"lado":1.0,"rec":[],"rt":0.0,"mk":-99.0,"omk":-99.0,"zs":-13.0,
 		"oz":-13.0,"ox":2.4,"ov":0.0,"ogd":0.0,"ogt":0.0,"orpm":1200.0,"obs":0.0,"oemp":0.0,"oet":Dados.et_de(alvo)*(1+randf_range(-.009,.009)),"ore":.12+randf()*.16,"osai":-1.0,"ofim":-1.0}
 	R.c.temp = .25
 	hud.bs = "Pular"
@@ -555,6 +574,8 @@ func botao() -> void:
 		return
 	var c: Dados.Motor = R.c
 	match R.fase:
+		"replay":
+			resultado()
 		"intro":
 			fase("burn")
 		"burn":
@@ -664,29 +685,23 @@ func corre(gas: bool, nitro: bool, vol: float) -> void:
 		var r0 := minf(1, c.v/8)
 		R.vl += ((-vol*3.3+n*tr*2.1-(R.x+2.4)*(1-tr)*.4)*r0-R.vl)*minf(1, dt*4)
 		R.x += R.vl*dt
-		R.yaw += (clampf(R.vl/maxf(c.v,11)*1.1+n*tr*.07*r0,-.3,.3)-R.yaw)*minf(1,dt*7)
+		if not R.bat:
+			R.yaw += (clampf(R.vl/maxf(c.v,11)*1.1+n*tr*.07*r0,-.3,.3)-R.yaw)*minf(1,dt*7)
 		if not R.bat and (R.x < -5.15 or R.x > 5.15 or (R.x > -.75 and absf(R.x-R.ox) < 1.95 and absf(c.x-R.oz) < 4.6)):
-			R.bat = true
-			treme = 2.5
-			som.toca("batida")
-			Input.vibrate_handheld(250)
-			msg("Bateu!", "", 9)
-			for i in 46:
-				faisca(Vector3(R.x-.8,.4,c.x), 5)
+			bate()
 		if R.bat:
-			c.v = maxf(0, c.v-26*dt)
-			c.w = c.v
-			R.yaw *= 1-dt*2
-			R.x = clampf(R.x,-5.15, 5.15 if R.x > 0 else -.4)
-			if randf() < .5:
-				faisca(Vector3(R.x-.9,.3,c.x), 3)
+			rola_batida()
 		R.gd += c.v/.315*dt
 		R.gt += c.w/.36*dt
 		R.emp += ((clampf((c.a-9.2)*.028,0,.16) if c.v < 34 else 0.0)+c.a*.0022-R.emp)*dt*5
 		R.zc = c.x
+		grava()
 		hud.bs_ok = c.g < 4 and c.rpm > Dados.RED*.9
 	# adversário
-	if R.fase in ["intro","burn"]:
+	if R.fase == "replay":
+		if not toca_replay():
+			return
+	elif R.fase in ["intro","burn"]:
 		var k := 1.0 if R.fase == "burn" and R.t < 4.5 else 0.0
 		R.ogt += k*60*dt
 		R.obs = k
@@ -725,8 +740,8 @@ func corre(gas: bool, nitro: bool, vol: float) -> void:
 		R.orpm += (1500-R.orpm)*dt
 		R.oemp *= .95
 		R.obs = 0.0
-	if R.fase == "vai" and (c.x >= R.D or (R.bat and c.v < 1) or (R.ofim > 0 and T-R.ofim > 4)):
-		var ch: bool = c.x >= R.D
+	if R.fase == "vai" and ((c.x >= R.D and not R.bat) or (R.bat and c.v < 1) or (R.ofim > 0 and T-R.ofim > 4)):
+		var ch: bool = c.x >= R.D and not R.bat
 		R.venci = ch and not R.queimou and not R.bat and R.ofim < 0
 		R.et = R.tv-(c.x-R.D)/maxf(c.v,1) if ch else 0.0
 		R.vf = c.v
@@ -739,16 +754,27 @@ func corre(gas: bool, nitro: bool, vol: float) -> void:
 		c.w = c.v
 		c.x += c.v*dt
 		R.zc = c.x
-		R.x += (-2.4-R.x)*dt*.8
-		R.yaw *= 1-minf(1,dt*3)
+		if not R.bat:
+			R.x += (-2.4-R.x)*dt*.8
+			R.yaw *= 1-minf(1,dt*3)
 		R.gd += c.v/.315*dt
 		R.gt += c.v/.36*dt
 		R.bs = 0.0
 		R.emp += (-.012-R.emp)*dt*4
 		c.rpm += (1500-c.rpm)*dt*1.5
-		if R.t > 3.2:
-			resultado()
-			return
+		if R.t < .5:
+			grava()
+		if R.t > (3.4 if R.bat else 2.4):
+			if R.rec.size() > 60 and not R.bat:
+				fase("replay")
+				R.rt = 0.0
+				fum.clear()
+				hud.bs = "Pular"
+				msg("Replay")
+				R.tm = 99.0
+			else:
+				resultado()
+				return
 	for q in [[R.x,R.zc+meu.m.zr,R.bs,c.v],[R.ox,R.oz+rival.m.zr,R.obs,R.ov]]:
 		if q[2] > .05:
 			for s in [-1,1]:
@@ -763,13 +789,128 @@ func corre(gas: bool, nitro: bool, vol: float) -> void:
 	som.vol("vento", clampf(c.v/90,0,1)*.5)
 	som.vol("turbo", c.turbo*minf(1,R.f.turbo*.35)*.07, .8+c.turbo*2.0)
 	var j_: float = sin(T*90)*.004*R.bs
-	meu.position = Vector3(R.x,absf(j_),R.zc)
-	meu.rotation.y = R.yaw
-	meu.pose(R.emp, clampf(-R.vl*.012,-.05,.05)+j_, R.gd, R.gt, clampf(-R.yaw*1.1-vol*.12,-.4,.4))
+	if R.bs > .15 and R.fase == "vai":
+		R.mk = R.zc+meu.m.zr
+	if R.obs > .15 and R.osai > 0:
+		R.omk = maxf(R.omk, R.oz+rival.m.zr)
+	piso.set_shader_parameter("marca", Vector2(R.mk, R.omk))
+	var quique: float = (sin(T*23+R.zc*.9)+sin(T*37))*.0035*clampf(c.v/40,0,1)
+	meu.position = Vector3(R.x,absf(j_)+R.sobe,R.zc)
+	meu.rotation = Vector3(0,R.yaw,R.rol)
+	meu.pose(R.emp+quique, clampf(-R.vl*.012,-.05,.05)+j_, R.gd, R.gt, clampf(-R.yaw*1.1-vol*.12,-.4,.4))
 	rival.position = Vector3(R.ox,0,R.oz)
 	rival.pose(R.oemp,0,R.ogd,R.ogt,0)
 	meu.freio(3.2 if R.fase == "fim" else .7 if R.fase == "vai" else 2.0)
 	rival.freio(3.2 if R.ofim > 0 else .7)
+
+func grava() -> void:
+	var c: Dados.Motor = R.c
+	R.rec.append([R.tv+(R.t if R.fase == "fim" else 0.0), R.x, c.x, R.yaw, R.emp, R.gd, R.gt, R.bs, c.rpm, c.v, R.ox, R.oz, R.oemp, R.ogd, R.ogt, R.obs, R.ov])
+
+func toca_replay() -> bool: # largada e chegada em câmera lenta
+	var r: Array = R.rec
+	var fim: float = r[-1][0]
+	R.rt += dt*.62
+	var t: float = R.rt if R.rt < 1.7 else fim-1.55+(R.rt-1.7)*.8
+	if t >= fim:
+		resultado()
+		return false
+	var i: int = r.bsearch_custom([t], func(a, b): return a[0] < b[0])
+	i = clampi(i, 1, r.size()-1)
+	var k := clampf((t-r[i-1][0])/maxf(r[i][0]-r[i-1][0], .0001), 0, 1)
+	var q := []
+	for n in r[i].size():
+		q.append(lerpf(r[i-1][n], r[i][n], k))
+	var c: Dados.Motor = R.c
+	R.x = q[1]; c.x = q[2]; R.zc = q[2]; R.yaw = q[3]; R.emp = q[4]; R.gd = q[5]; R.gt = q[6]; R.bs = q[7]; c.rpm = q[8]; c.v = q[9]
+	R.ox = q[10]; R.oz = q[11]; R.oemp = q[12]; R.ogd = q[13]; R.ogt = q[14]; R.obs = q[15]; R.ov = q[16]
+	return true
+
+func solta(malha: Mesh, p: Vector3, v: Vector3, alt := .06, tinta: Material = null) -> void:
+	var n := MeshInstance3D.new()
+	n.mesh = malha
+	if tinta:
+		for i in malha.get_surface_count():
+			if malha.surface_get_material(i) == Pecas.mat("pintura") or (malha.surface_get_material(i) and malha.surface_get_material(i).resource_name.begins_with("pintura")):
+				n.set_surface_override_material(i, tinta)
+	add_child(n)
+	n.position = p
+	n.rotation = Vector3(randf()*6, randf()*6, randf()*6)
+	soltas.append({"n":n,"v":v,"w":Vector3(randf_range(-9,9),randf_range(-6,6),randf_range(-9,9)),"h":alt})
+
+func bate() -> void:
+	var c: Dados.Motor = R.c
+	var no_rival: bool = R.x > -.8 and R.x < 5
+	R.bat = true
+	R.v0 = c.v
+	R.lado = 1.0 if R.x > -1.2 else -1.0
+	R.giro = -R.lado*randf_range(1.2,2.2)
+	R.vl = -R.lado*(2.5+c.v*.06)
+	treme = 2.5
+	som.toca("batida")
+	Input.vibrate_handheld(300)
+	msg("Bateu!", "", 99)
+	var f := clampf(c.v/45, .35, 1.15)
+	var m: Dictionary = meu.m
+	meu.amassa(Vector3(R.lado*m.wF*.75,.62,m.F-.15), Vector3(-R.lado*.34,-.10,-.72)*f, 1.15+.75*f)
+	var b := Basis(Vector3.UP, R.yaw)
+	var p: Vector3 = Vector3(R.x,0,c.x)
+	var v := Vector3(0,0,c.v*.8)
+	var voa := func(ix: float, iy: float) -> Vector3: return v*randf_range(.55,1.05)+Vector3(-R.lado*randf_range(0,ix), randf_range(iy*.5,iy), 0)
+	solta(Pecas.peca("solta_capo"), p+b*Vector3(0,1.05,m.F-1.0), voa.call(4,9), .08, meu.tinta)
+	solta(Pecas.peca("solta_choque"), p+b*Vector3(0,.4,m.F+.2), voa.call(5,4), .07)
+	for i in 9:
+		solta(Pecas.peca("solta_caco"), p+b*Vector3(R.lado*randf()*m.wF,.3+randf()*.6,m.F-randf()*.8), voa.call(7,7), .03, meu.tinta)
+	if c.v > 26:
+		var r := 2 if R.lado > 0 else 3
+		meu.rodas[r].visible = false
+		solta(meu.rodas[r].mesh, p+b*Vector3(R.lado*m.xF,.4,m.zf), voa.call(4,7)+v*.25, m.RF)
+	if no_rival:
+		rival.amassa(Vector3(-rival.m.wB*.8,.6,rival.m.B+.3), Vector3(.3,0,.3), 1.1)
+	for i in 70:
+		faisca(Vector3(R.x+R.lado*.8,.3+randf()*.5,c.x+m.F-.3), 6)
+
+func rola_batida() -> void: # gira, capota se vier rápido e para
+	var c: Dados.Motor = R.c
+	c.v = maxf(0, c.v-(13.0 if c.v > 14 else 9.0)*dt)
+	c.w = c.v
+	R.yaw += R.giro*dt*clampf(c.v/20,0,1)
+	if absf(R.x) > 5.0:
+		R.x = signf(R.x)*5.0
+		if absf(R.vl) > .8:
+			som.toca("batida", .5, 1.2)
+			treme = maxf(treme, 1.0)
+			for i in 16:
+				faisca(Vector3(R.x+signf(R.x)*.8,.4,c.x), 5)
+		R.vl *= -.45
+	var alvo_r := signf(-R.lado)*roundf(absf(R.rol)/PI)*PI
+	if R.v0 > 38 and c.v > 11:
+		R.rol -= R.lado*dt*clampf(c.v*.13, 1.5, 6.0)
+	else:
+		R.rol += (alvo_r-R.rol)*minf(1, dt*5)
+	var baixo := 0.0
+	for x in [-.95,.95]:
+		for y in [0.0,1.28]:
+			baixo = minf(baixo, x*sin(R.rol)+y*cos(R.rol))
+	R.sobe = -baixo
+	if c.v > 3 and randf() < .7:
+		faisca(Vector3(R.x+randf_range(-.9,.9),.08,c.x+randf_range(-2,2)), 3.5)
+
+func anda_soltas() -> void:
+	for s in soltas:
+		s.v.y -= 9.8*dt
+		s.n.position += s.v*dt
+		if s.w.length() > .01:
+			s.n.global_rotate(s.w.normalized(), s.w.length()*dt)
+		if s.n.position.y < s.h and s.v.y < 0:
+			s.n.position.y = s.h
+			if s.v.length() > 6 and randf() < .5:
+				faisca(s.n.position, 2.5)
+			s.v = Vector3(s.v.x*.72, -s.v.y*.38 if s.v.y < -1 else 0.0, s.v.z*.78)
+			s.w *= .6
+		if absf(s.n.position.x) > 5.9 and s.n.position.y < 1:
+			s.n.position.x = signf(s.n.position.x)*5.9
+			s.v.x *= -.4
 
 func faisca(p: Vector3, f: float) -> void:
 	fum.append({"p":p,"v":Vector3(randf_range(-.3,.7)*f,randf()*f*.8,randf_range(-.2,.8)*f*2.5),"r":.05,"g":0.0,"t":0.0,"d":.5+randf()*.4,"k":1,"s":0.0})
@@ -857,6 +998,26 @@ func camera() -> void:
 			e = Vector3(x-2.7+sin(T*.4)*.3,1.0,z+(6.8 if ret else 5.2))
 			a = Vector3(x+.45,.65,z-1.2)
 			k = 99
+		elif R.fase == "replay":
+			k = 99
+			if R.rt < 1.0:
+				ch += "r1"
+				e = Vector3(x-2.2,.55,z+meu.m.zr-3.1)
+				a = Vector3(x+.1,.5,z+.6)
+			elif R.rt < 1.7:
+				ch += "r2"
+				e = Vector3(x-2.9,.5,z+5.5)
+				a = Vector3(x+.9,.55,z)
+			else:
+				ch += "r3"
+				e = Vector3(-5.4,.75,R.D+5.5)
+				a = Vector3(-.4,.7,minf(maxf(z,R.oz), R.D+1))
+				f *= .8
+		elif R.bat and R.fase == "vai":
+			ch += "g"
+			e = Vector3(clampf(x-R.lado*4.6,-4.6,4.6),1.15,z+6.2)
+			a = Vector3(x,.75,z)
+			k = 99
 		elif R.fase == "fim" or tela == "res":
 			var s: float = R.t
 			k = 99
@@ -889,7 +1050,7 @@ func camera() -> void:
 	var rola := 0.0
 	if tela == "hud" and R:
 		s = treme*.05+(R.c.v*.00016+(.008 if R.c.nit else 0.0) if R.fase == "vai" else R.bs*.006)
-		rola = R.yaw*.12
+		rola = 0.0 if R.bat or R.fase == "replay" else R.yaw*.12
 	var j := func(n: float) -> float: return (sin(T*n)+sin(T*n*1.7+2))*s
 	cam.look_at_from_position(olho+Vector3(j.call(47),absf(j.call(53))*.7,0), mira+Vector3(j.call(41)*1.5,j.call(59)*1.5,0), Vector3(sin(rola),cos(rola),0))
 	cam.fov = clampf(fov,20,110)
@@ -921,11 +1082,11 @@ func brilhos() -> void:
 				sp(Vector3(s*(a.lx-1.78),a.lh-.1,z), 1.5, L*q)
 				if a.dia < .5:
 					sp(Vector3(s*(a.lx-1.78),a.lh*.5,z), 3.1, L*(.07*q), 2, 0, a.lh*.5/3.1)
-		for c in [meu, rival]:
+		for c in ([rival] if R and R.bat else [meu, rival]):
 			for s in [-1,1]:
 				var x: float = s*c.m.wF*.76
-				sp(c.to_global(Vector3(x,c.m.yFarol,c.m.F+.2)), .36, Color(.8,.74,.62,0)*(.9 if tela == "hud" else .6))
-				sp(c.to_global(Vector3(s*c.m.wB*.7,c.m.yLant,c.m.B-.2)), .34, Color(.35,.02,.01,0)*(2.5 if R and R.fase != "vai" else .8))
+				sp(c.giro.to_global(Vector3(x,c.m.yFarol,c.m.F+.2)-c.giro.position), .36, Color(.8,.74,.62,0)*(.9 if tela == "hud" else .6))
+				sp(c.giro.to_global(Vector3(s*c.m.wB*.7,c.m.yLant,c.m.B-.2)-c.giro.position), .34, Color(.35,.02,.01,0)*(2.5 if R and R.fase != "vai" else .8))
 		for p in mundo.parados:
 			if p[1] and absf(p[0].position.z-ez) < 70:
 				for s in [-1,1]:
@@ -935,6 +1096,17 @@ func brilhos() -> void:
 				sp(Vector3(s*9.0,5.35,z), 1.5, Color(.8,.78,.7,0)*(.7 if a.dia < .5 else .25))
 	luz_lant.visible = false
 	luz_nit.visible = false
+	if R and R.fase in ["alinha","vai","fim","replay"]: # flashes dos celulares
+		for i in 2:
+			if randf() < .22:
+				sp(Vector3((1 if randf() < .5 else -1)*randf_range(7.3,10), 1.5, randf_range(-20,28) if R.zc < R.D*.6 else R.D+randf_range(-8,12)), randf_range(.25,.6), Color(2.6,2.8,3.2,0))
+	if R and R.bat:
+		var mo: Vector3 = meu.to_global(Vector3(0,.95,meu.m.F-.9))
+		if randf() < dt*22:
+			fum.append({"p":mo,"v":Vector3(randf_range(-.4,.4),1.6+randf(),R.c.v*.5),"r":.3,"g":1.2,"t":0.0,"d":2.4,"k":2,"s":randf()*6})
+		if R.v0 > 34:
+			for i in 3:
+				sp(mo+Vector3(randf_range(-.3,.3),randf()*.45,randf_range(-.3,.3)), randf_range(.25,.5), Color(2.4,.9,.18,0))
 	if R and tela == "hud":
 		var p := Vector3(-.26,2.0,6.36)
 		lanterneiro.visible = R.zc < 3.2
@@ -958,7 +1130,7 @@ func brilhos() -> void:
 	var lum := Color(a.horiz.srgb_to_linear())*1.1+L*.16+Color(.10,.10,.10,0)
 	for p in fum:
 		p.t += dt
-		if p.k:
+		if p.k == 1:
 			p.v.y -= 9*dt
 		else:
 			p.v *= Vector3(1-dt*1.4,1-dt*.5,1-dt*1.4)
@@ -967,8 +1139,10 @@ func brilhos() -> void:
 		p.p.y = maxf(p.p.y,.03)
 		var q: float = p.t/p.d
 		if q < 1:
-			if p.k:
+			if p.k == 1:
 				sp(p.p, p.r, Color(6*(1-q),3*(1-q),1,0))
+			elif p.k == 2:
+				sp(p.p, p.r, Color(.03,.03,.032,.4*minf(1,p.t*5)*(1-q)), 0, p.s+p.t*.5, p.s)
 			else:
 				sp(p.p, p.r, Color(lum.r,lum.g,lum.b,.26*minf(1,p.t*6)*(1-q)), 0, p.s+p.t*.4, p.s)
 	fum = fum.filter(func(p): return p.t < p.d)
@@ -1009,7 +1183,7 @@ var piloto = null
 
 func _process(d: float) -> void:
 	dt = minf(d,.05)
-	if R and R.fase == "fim" and R.t < .9:
+	if R and ((R.fase == "fim" and R.t < .9 and not R.bat) or (R.fase == "vai" and R.bat and R.c.v > R.v0-9)):
 		dt *= .4
 	T += dt
 	if tela == "hud" and R:
@@ -1019,6 +1193,7 @@ func _process(d: float) -> void:
 			corre(hud.aperta("gas"), hud.aperta("nitro"), (1.0 if hud.aperta("dir") else 0.0)-(1.0 if hud.aperta("esq") else 0.0))
 	if DisplayServer.get_name() == "headless":
 		return
+	anda_soltas()
 	camera()
 	brilhos()
 	if teste:
@@ -1032,9 +1207,9 @@ func _process(d: float) -> void:
 			v.scaling_3d_scale = maxf(.5, v.scaling_3d_scale*.87)
 			if v.scaling_3d_scale < .7:
 				v.msaa_3d = Viewport.MSAA_2X
-			elif media < 17.2 and v.scaling_3d_scale < 1:
-				v.scaling_3d_scale = minf(1, v.scaling_3d_scale*1.05)
-				nq = -200
+		elif media < 17.2 and v.scaling_3d_scale < 1:
+			v.scaling_3d_scale = minf(1, v.scaling_3d_scale*1.05)
+			nq = -200
 
 func _notification(w: int) -> void:
 	if w == NOTIFICATION_WM_GO_BACK_REQUEST:

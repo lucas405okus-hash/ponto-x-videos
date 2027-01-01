@@ -3,6 +3,7 @@ extends Node
 var j
 var falhas := 0
 var conta := -1
+var ver_replay := false
 
 func ok(b: bool, t: String) -> void:
 	print("OK   " if b else "FALHA ", t)
@@ -18,6 +19,9 @@ func dirige() -> void:
 	var R = j.R
 	var c: Dados.Motor = R.c
 	match R.fase:
+		"replay":
+			if not ver_replay:
+				j.botao()
 		"intro":
 			if R.t > 1.2:
 				j.botao()
@@ -60,11 +64,14 @@ func prepara(car: String, n: int, i: int) -> void:
 	j.ir("neg")
 
 func foto(n: String, q := 4) -> void:
+	RenderingServer.render_loop_enabled = true
 	for i in q:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png("user://%s.png" % n)
 	print("FOTO ", n, " ", Engine.get_frames_per_second())
+	if not RenderingServer.get_rendering_device(): # só no OpenGL do teste local, com --fixed-fps
+		RenderingServer.render_loop_enabled = false
 
 func _ready() -> void:
 	j.piloto = dirige
@@ -73,7 +80,7 @@ func _ready() -> void:
 	for k in ["trovao","bravo","caixote","carcara","ronin"]:
 		var m := Pecas.malhas(k)
 		ok(m.has("corpo") and m.has("roda_d") and m.has("roda_t"), "modelo "+k)
-	for n in ["mureta","poste","container","predio1","predio6","gente1","gente8","lanterneiro","viaduto","guindaste","tambor"]:
+	for n in ["mureta","poste","container","predio1","predio6","gente1","gente8","lanterneiro","piloto_h","piloto_m","solta_capo","solta_caco","viaduto","guindaste","tambor"]:
 		ok(Pecas.peca(n) != null, "peça "+n)
 	if fotos:
 		await cliques()
@@ -99,6 +106,14 @@ func _ready() -> void:
 	ok(j.R.queimou, "queima a largada antes da lanterna")
 	await espera(func(): return j.tela == "res")
 	ok(not j.R.venci, "quem queima não vence")
+	prepara("bravo", 4, 4)
+	j.iniciar()
+	await espera(func(): return j.R.fase == "vai" and j.R.c.v > 45)
+	j.R.x = -5.2
+	await get_tree().process_frame
+	ok(j.R.bat and j.soltas.size() >= 11, "batida solta peças (%d)" % j.soltas.size())
+	ok(await espera(func(): return j.tela == "res"), "batida termina a corrida")
+	ok(not j.R.venci and absf(j.meu.rotation.z) < 40, "quem bate não vence")
 	var d: float = j.G.din
 	j.vit = "caixote"
 	j.ir("gar")
@@ -147,5 +162,29 @@ func cliques() -> void:
 		await espera(func(): return j.tela == "res")
 		liga.call(true)
 		await foto(c[0]+"_7resultado")
+	if quer.call("batida"):
+		prepara("bravo", 4, 4)
+		await foto("batida_0acordo")
+		var v := get_viewport()
+		v.disable_3d = true
+		j.iniciar()
+		for x in [["1",.35],["2",1.3],["3",9.0]]:
+			if x[0] == "1":
+				await espera(func(): return j.R.fase == "vai" and j.R.c.v > 48)
+				j.R.x = -5.2
+			var t0: float = j.T
+			await espera(func(): return j.T-t0 > x[1] or j.R.c.v < .5)
+			v.disable_3d = false
+			await foto("batida_"+x[0], 2)
+			v.disable_3d = true
+		await espera(func(): return j.tela == "res")
+		ver_replay = true
+		prepara("trovao", 4, 5)
+		j.iniciar()
+		for x in [["1",.5],["2",1.35],["3",2.5]]:
+			await espera(func(): return j.R and j.R.fase == "replay" and j.R.rt > x[1])
+			v.disable_3d = false
+			await foto("replay_"+x[0], 2)
+			v.disable_3d = true
 	print("RESULTADO falhas=", falhas)
 	get_tree().quit()

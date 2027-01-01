@@ -13,3 +13,12 @@ vec3 difusa(vec3 P,vec3 N){vec3 c=vec3(0.);
     if(g_gar>.5)L=vec3(s*1.7,g_lamp.z,i>1?1.7:-1.7)-P;else L=vec3(s*(g_lamp.x-1.78),g_lamp.z,(floor(P.z/g_lamp.y)+float(i>>1))*g_lamp.y)-P;
     float d=dot(L,L);L/=sqrt(d);c+=g_lampc*max(dot(N,L)*.85+.15,0.)*pow(max(L.y,0.),1.4)*(g_gar>.5?9.:52.)/(6.+d);}
   return c;}
+#ifdef AMASSA
+// Batida: afunda e enruga a lataria perto do golpe (valores por carro)
+instance uniform vec4 golpe=vec4(0.);instance uniform vec4 empurra=vec4(0.);
+float perto(vec3 v){return golpe.w>0.?smoothstep(golpe.w,0.,distance(v,golpe.xyz))*empurra.w:0.;}
+vec3 amassa(vec3 v){float k=perto(v);if(k<=0.)return v;vec3 r=vec3(ns(v.yz*6.),ns(v.xz*6.+4.),ns(v.xy*6.+9.))-.5;return v+empurra.xyz*k*(.65+.9*ns(v.xz*3.+v.y*4.))+r*.22*k;}
+#else
+float perto(vec3 v){return 0.;}
+vec3 amassa(vec3 v){return v;}
+#endif
