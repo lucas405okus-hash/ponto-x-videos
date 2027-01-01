@@ -1,0 +1,16 @@
+CEU noite cobblestone_street_night
+CEU campo moonless_golf
+CEU porto shanghai_bund
+CEU tarde venice_sunset
+CEU oficina autoshop_01
+MATERIAL asfalto asphalt_02
+MATERIAL concreto concrete_wall_006
+MATERIAL tijolo red_brick_03
+MATERIAL reboco plastered_wall_02
+MATERIAL piso garage_floor
+MATERIAL terra red_laterite_soil_stones
+MATERIAL grama leafy_grass
+MATERIAL chapa corrugated_iron_02
+OBJETO tambor Barrel_01
+OBJETO ferramentas metal_tool_chest
+OBJETO caixas cardboard_box_01

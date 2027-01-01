@@ -1,0 +1,18 @@
+Blender 4.5.4 LTS (hash b3efe983cc58 built 2025-10-28 01:32:34)
+INFO Draco mesh compression is available, use library at /home/runner/bl/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.so
+14:23:54 | INFO: Starting glTF 2.0 export
+14:23:54 | INFO: Extracting primitive: corpo
+14:23:54 | INFO: Primitives created: 13
+14:23:54 | INFO: Extracting primitive: roda_d
+14:23:54 | INFO: Primitives created: 6
+14:23:54 | INFO: Extracting primitive: roda_t
+14:23:54 | INFO: Primitives created: 6
+14:23:54 | INFO: Finished glTF 2.0 export in 0.07640457153320312 s
+
+EXPORTOU /tmp/s/carcara.glb {'corpo': 22462, 'roda_d': 3860, 'roda_t': 3860}
+Time: 00:32.34 (Saving: 00:00.13)
+
+Time: 00:32.27 (Saving: 00:00.05)
+
+
+Blender quit

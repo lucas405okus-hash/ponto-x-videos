@@ -1,0 +1,60 @@
+14:22:44 | INFO: Extracting primitive: cardboard_box_01
+14:22:44 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+14:22:44 | INFO: Primitives created: 1
+14:22:44 | INFO: Extracting primitive: solta_capo
+14:22:44 | INFO: Primitives created: 2
+14:22:44 | INFO: Extracting primitive: solta_porta
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: solta_choque
+14:22:44 | INFO: Primitives created: 1
+14:22:44 | INFO: Extracting primitive: solta_caco
+14:22:44 | INFO: Primitives created: 1
+14:22:44 | INFO: Extracting primitive: gente1
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: gente2
+14:22:44 | INFO: Primitives created: 4
+14:22:44 | INFO: Extracting primitive: gente3
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: gente4
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: gente5
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: gente6
+14:22:44 | INFO: Primitives created: 4
+14:22:44 | INFO: Extracting primitive: gente7
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: gente8
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: lanterneiro
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: piloto_h
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Extracting primitive: piloto_m
+14:22:44 | INFO: Primitives created: 3
+14:22:44 | INFO: Finished glTF 2.0 export in 0.6756880283355713 s
+
+EXPORTOU /tmp/s/cenario.glb {'mureta': 592, 'poste': 620, 'fiacao': 1932, 'cone': 268, 'container': 2292, 'guindaste': 3788, 'viaduto': 3940, 'refletor': 1240, 'pneus': 2600, 'predio1': 5716, 'predio2': 7902, 'predio3': 8318, 'predio4': 5494, 'predio5': 6760, 'predio6': 7568, 'carreta': 5456, 'reboque': 3444, 'tenda': 1164, 'mesa': 1228, 'cadeira': 376, 'lanche': 3636, 'churras': 848, 'latao': 436, 'gerador': 436, 'cana': 220, 'capim': 52, 'arvore1': 4266, 'arvore2': 4266, 'cerca': 152, 'defensa': 352, 'rocha1': 1280, 'rocha2': 1280, 'morro': 1352, 'placa_r': 244, 'tambor': 2682, 'ferramentas': 3999, 'caixas': 4000, 'solta_capo': 256, 'solta_porta': 364, 'solta_choque': 116, 'solta_caco': 108, 'gente1': 2832, 'gente2': 3044, 'gente3': 2940, 'gente4': 2940, 'gente5': 2924, 'gente6': 2952, 'gente7': 2832, 'gente8': 2940, 'lanterneiro': 9324, 'piloto_h': 9232, 'piloto_m': 9324}
+OBJ import of 'base.obj' took 13.86 ms
+OBJ import of 'base.obj' took 13.50 ms
+OBJ import of 'base.obj' took 13.14 ms
+OBJ import of 'base.obj' took 14.43 ms
+OBJ import of 'base.obj' took 14.67 ms
+OBJ import of 'base.obj' took 14.03 ms
+OBJ import of 'base.obj' took 14.78 ms
+OBJ import of 'base.obj' took 15.04 ms
+OBJ import of 'base.obj' took 13.57 ms
+OBJ import of 'base.obj' took 13.65 ms
+OBJ import of 'base.obj' took 14.36 ms
+OBJ import of 'base.obj' took 14.99 ms
+OBJ import of 'base.obj' took 13.81 ms
+OBJ import of 'base.obj' took 14.22 ms
+Time: 00:19.85 (Saving: 00:00.16)
+
+Time: 00:12.61 (Saving: 00:00.05)
+
+Time: 00:37.55 (Saving: 00:00.05)
+
+Time: 01:03.75 (Saving: 00:00.10)
+
+
+Blender quit
