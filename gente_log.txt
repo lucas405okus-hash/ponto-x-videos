@@ -1,0 +1,197 @@
+INDICE cmu-mocap-index-text.txt 68392
+AVISO cmu-mocap-index-spreadsheet.csv HTTP Error 404: Not Found
+INDICE README.md 512
+BAIXOU 137_28
+BAIXOU 40_10
+BAIXOU 18_10
+BAIXOU 14_25
+BAIXOU 13_14
+ESTAMPA p_eu_h (2048, 2048)
+ESTAMPA p_eu_m (2048, 2048)
+ESTAMPA p_baiana (2048, 2048)
+ESTAMPA p_turbina (2048, 2048)
+ESTAMPA p_caipira (2048, 2048)
+ESTAMPA p_neide (2048, 2048)
+ESTAMPA p_cida (2048, 2048)
+ESTAMPA p_fumaca (2048, 2048)
+ESTAMPA p_faisca (2048, 2048)
+ESTAMPA g1 (2048, 2048)
+ESTAMPA g2 (2048, 2048)
+ESTAMPA g3 (2048, 2048)
+ESTAMPA g5 (2048, 2048)
+ESTAMPA g6 (2048, 2048)
+ESTAMPA g8 (2048, 2048)
+OBJ import of 'eyebrow003.obj' took 0.22 ms
+OBJ import of 'eyelashes02.obj' took 0.33 ms
+OBJ import of 'low-poly.obj' took 0.21 ms
+Time: 00:04.18 (Saving: 00:00.02)
+
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+LACO 137_28 (0.03783011436462402, 786, 906)
+LACO 40_10 (0.010614395141601562, 0, 132)
+LACO 18_08 (0.003080129623413086, 261, 474)
+LACO 14_25 (0.051481664180755615, 7, 97)
+LACO 13_14 (0.0910080075263977, 356, 473)
+15:14:39 | INFO: Starting glTF 2.0 export
+15:14:39 | INFO: Extracting primitive: g5
+15:14:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:39 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:39 | INFO: Primitives created: 7
+15:14:39 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+15:14:40 | INFO: Finished glTF 2.0 export in 1.2901561260223389 s
+
+PESSOA g5 4834 7.0 MB {'parado': {'dur': 4.0, 'vel': 0.068}, 'espera': {'dur': 4.4, 'vel': 0.005}, 'fala': {'dur': 7.1, 'vel': 0.001}, 'torce': {'dur': 3.0, 'vel': 0.028}, 'ri': {'dur': 3.9, 'vel': 0.109}}
+OBJ import of 'base.obj' took 14.92 ms
+OBJ import of 'female_casualsuit02.obj' took 2.57 ms
+OBJ import of 'shoes05.obj' took 1.68 ms
+OBJ import of 'long01.obj' took 2.35 ms
+OBJ import of 'eyebrow006.obj' took 0.27 ms
+OBJ import of 'eyelashes02.obj' took 0.34 ms
+OBJ import of 'low-poly.obj' took 0.21 ms
+Time: 00:05.15 (Saving: 00:00.02)
+
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+LACO 137_28 (0.03783011436462402, 786, 906)
+LACO 40_10 (0.010614395141601562, 0, 132)
+LACO 18_08 (0.003080129623413086, 261, 474)
+LACO 14_25 (0.051481664180755615, 7, 97)
+LACO 13_14 (0.0910080075263977, 356, 473)
+15:14:48 | INFO: Starting glTF 2.0 export
+15:14:48 | INFO: Extracting primitive: g6
+15:14:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:48 | INFO: Primitives created: 7
+15:14:48 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+15:14:49 | INFO: Finished glTF 2.0 export in 1.3133888244628906 s
+
+PESSOA g6 4812 6.08 MB {'parado': {'dur': 4.0, 'vel': 0.087}, 'espera': {'dur': 4.4, 'vel': 0.007}, 'fala': {'dur': 7.1, 'vel': 0.001}, 'torce': {'dur': 3.0, 'vel': 0.036}, 'ri': {'dur': 3.9, 'vel': 0.138}}
+OBJ import of 'base.obj' took 16.26 ms
+OBJ import of 'male_casualsuit04.obj' took 1.73 ms
+OBJ import of 'shoes05.obj' took 1.68 ms
+OBJ import of 'afro01.obj' took 1.57 ms
+OBJ import of 'eyebrow001.obj' took 0.22 ms
+OBJ import of 'eyelashes02.obj' took 0.32 ms
+OBJ import of 'low-poly.obj' took 0.19 ms
+Time: 00:04.82 (Saving: 00:00.02)
+
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('displacementmapIntensity', 'displacementMapIntensity')
+[ERROR] services.nodeservice ...................: File does not exist: /home/runner/mh/data/clothes/fedora_cocked/fedora_displacement.png
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+LACO 137_28 (0.03783011436462402, 786, 906)
+LACO 40_10 (0.010614395141601562, 0, 132)
+LACO 18_08 (0.003080129623413086, 261, 474)
+LACO 14_25 (0.051481664180755615, 7, 97)
+LACO 13_14 (0.0910080075263977, 356, 473)
+15:14:57 | INFO: Starting glTF 2.0 export
+15:14:57 | INFO: Extracting primitive: g7
+15:14:57 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:57 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:57 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:57 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:57 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:14:57 | INFO: Primitives created: 8
+15:14:57 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+15:14:59 | INFO: Finished glTF 2.0 export in 1.3131883144378662 s
+
+PESSOA g7 4828 4.47 MB {'parado': {'dur': 4.0, 'vel': 0.077}, 'espera': {'dur': 4.4, 'vel': 0.006}, 'fala': {'dur': 7.1, 'vel': 0.001}, 'torce': {'dur': 3.0, 'vel': 0.032}, 'ri': {'dur': 3.9, 'vel': 0.122}}
+OBJ import of 'base.obj' took 15.01 ms
+OBJ import of 'male_casualsuit06.obj' took 3.14 ms
+OBJ import of 'shoes01.obj' took 1.84 ms
+OBJ import of 'short04.obj' took 0.81 ms
+OBJ import of 'fedora_cocked.obj' took 0.73 ms
+OBJ import of 'eyebrow009.obj' took 0.20 ms
+OBJ import of 'eyelashes02.obj' took 0.32 ms
+OBJ import of 'low-poly.obj' took 0.19 ms
+Time: 00:05.01 (Saving: 00:00.02)
+
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+LACO 137_28 (0.03783011436462402, 786, 906)
+LACO 40_10 (0.010614395141601562, 0, 132)
+LACO 18_08 (0.003080129623413086, 261, 474)
+LACO 14_25 (0.051481664180755615, 7, 97)
+LACO 13_14 (0.0910080075263977, 356, 473)
+15:15:06 | INFO: Starting glTF 2.0 export
+15:15:06 | INFO: Extracting primitive: g8
+15:15:06 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:06 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:06 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:06 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:06 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:06 | INFO: Primitives created: 7
+15:15:06 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+15:15:08 | INFO: Finished glTF 2.0 export in 1.2634291648864746 s
+
+PESSOA g8 4816 3.0 MB {'parado': {'dur': 4.0, 'vel': 0.071}, 'espera': {'dur': 4.4, 'vel': 0.006}, 'fala': {'dur': 7.1, 'vel': 0.001}, 'torce': {'dur': 3.0, 'vel': 0.03}, 'ri': {'dur': 3.9, 'vel': 0.113}}
+OBJ import of 'base.obj' took 15.67 ms
+OBJ import of 'male_casualsuit04.obj' took 1.75 ms
+OBJ import of 'shoes04.obj' took 1.75 ms
+OBJ import of 'short02.obj' took 1.90 ms
+OBJ import of 'eyebrow011.obj' took 0.23 ms
+OBJ import of 'eyelashes02.obj' took 0.34 ms
+OBJ import of 'low-poly.obj' took 0.19 ms
+Time: 00:04.76 (Saving: 00:00.02)
+
+[WARN ] material.mhmaterial ....................: Patching input material line to cater for non-normalized key ('bumpTexture', 'bumpmapTexture')
+LACO 07_01 (0.004049360752105713, 13, 46)
+LACO 35_17 (0.012154638767242432, 12, 35)
+LACO 137_28 (0.03783011436462402, 786, 906)
+LACO 40_10 (0.010614395141601562, 0, 132)
+LACO 18_08 (0.003080129623413086, 261, 474)
+LACO 18_10 (0.07392370700836182, 21, 192)
+LACO 14_25 (0.051481664180755615, 7, 97)
+LACO 13_14 (0.0910080075263977, 356, 473)
+15:15:16 | INFO: Starting glTF 2.0 export
+15:15:16 | INFO: Extracting primitive: p_cida
+15:15:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:15:16 | INFO: Primitives created: 7
+15:15:16 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized).
+15:15:18 | INFO: Finished glTF 2.0 export in 2.0591845512390137 s
+
+PESSOA p_cida 15362 4.61 MB {'anda': {'dur': 1.1, 'vel': 1.287}, 'corre': {'dur': 0.7666666666666667, 'vel': 2.723}, 'parado': {'dur': 4.0, 'vel': 0.068}, 'espera': {'dur': 4.4, 'vel': 0.005}, 'fala': {'dur': 7.1, 'vel': 0.001}, 'briga': {'dur': 5.7, 'vel': 0.029}, 'torce': {'dur': 3.0, 'vel': 0.028}, 'ri': {'dur': 3.9, 'vel': 0.109}}
+OBJ import of 'base.obj' took 15.09 ms
+OBJ import of 'female_sportsuit01.obj' took 1.87 ms
+OBJ import of 'shoes02.obj' took 1.67 ms
+OBJ import of 'long01.obj' took 2.28 ms
+OBJ import of 'eyebrow005.obj' took 0.28 ms
+OBJ import of 'eyelashes02.obj' took 0.34 ms
+OBJ import of 'low-poly.obj' took 0.19 ms
+Time: 00:04.98 (Saving: 00:00.02)
+
+Time: 00:04.96 (Saving: 00:00.03)
+
+
+Blender quit
+ENCOLHE g1 3730 -> 1069 KB
+ENCOLHE g2 4180 -> 1099 KB
+ENCOLHE g3 3933 -> 1113 KB
+ENCOLHE g4 3526 -> 852 KB
+ENCOLHE g5 6835 -> 1093 KB
+ENCOLHE g6 5932 -> 1074 KB
+ENCOLHE g7 4369 -> 1023 KB
+ENCOLHE g8 2934 -> 990 KB
+ENCOLHE p_baiana 5577 -> 2882 KB
+ENCOLHE p_caipira 6117 -> 2641 KB
+ENCOLHE p_cida 4503 -> 1879 KB
+ENCOLHE p_coronel 5034 -> 1875 KB
+ENCOLHE p_doutor 5057 -> 1844 KB
+ENCOLHE p_eu_h 10010 -> 3034 KB
+ENCOLHE p_eu_m 11436 -> 3328 KB
+ENCOLHE p_eu_n 9207 -> 2757 KB
+ENCOLHE p_faisca 5425 -> 2509 KB
+ENCOLHE p_fumaca 5434 -> 2520 KB
+ENCOLHE p_magrao 5758 -> 1750 KB
+ENCOLHE p_neide 5956 -> 2759 KB
+ENCOLHE p_pardal 7779 -> 2052 KB
+ENCOLHE p_tiao 5902 -> 1864 KB
+ENCOLHE p_turbina 4266 -> 1963 KB
+ENCOLHE p_viuva 5159 -> 1797 KB
