@@ -77,7 +77,7 @@ def oclusao(objs, dist=.5, am=48, piso=True):
     if g: bpy.data.objects.remove(g)
 def exporta(arq, objs):
     ativa(*objs); bpy.ops.export_scene.gltf(filepath=arq, export_format='GLB', use_selection=True, export_yup=True, export_apply=True, export_vertex_color='ACTIVE', export_animations=False, export_image_format='JPEG', export_jpeg_quality=85)
-    print('EXPORTOU', arq, {o.name: sum(len(p.vertices)-2 for p in o.data.polygons) for o in objs}, flush=True)
+    print('EXPORTOU', arq, {o.name: sum(len(p.vertices)-2 for p in o.data.polygons) for o in objs if o.type == 'MESH'}, flush=True)
 def foto(arq, olho, alvo, lente=50, am=40, hdr=None, res=(960, 540)):
     sc = bpy.context.scene; c = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); bpy.context.collection.objects.link(c); c.location = P(olho); c.rotation_euler = (P(alvo) - P(olho)).to_track_quat('-Z', 'Y').to_euler(); c.data.lens = lente; sc.camera = c
     sc.render.engine = 'CYCLES'; sc.cycles.samples = am; sc.cycles.use_denoising = True; sc.render.resolution_x, sc.render.resolution_y = res; sc.render.filepath = arq

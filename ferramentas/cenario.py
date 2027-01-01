@@ -105,6 +105,123 @@ def predio(nome, w, nz, and_, prof, tipo):
     return peca(nome, f)
 CORES['vitrine'] = (.9,.7,.4,0,.3)
 predio('predio1', 14, 5, 2, 12, 'alv'); predio('predio2', 18, 6, 4, 14, 'alv'); predio('predio3', 12, 4, 7, 13, 'alv'); predio('predio4', 20, 7, 1, 15, 'alv'); predio('predio5', 16, 6, 9, 15, 'vidro'); predio('predio6', 15, 5, 5, 12, 'alv')
+# --- acampamento e estrada de terra ---
+CORES.update(folha=(.08,.16,.04,0,.8), rocha=(.3,.22,.17,0,.95), tronco=(.12,.08,.05,0,.95), lona=(.5,.5,.5,0,.8))
+def roda_r(m, x, y, z, r=.36, w=.11): m.torno((x,y,z), [(-w,.001),(-w,r*.6),(-w*1.0,r*.9),(-w*.7,r),(w*.7,r),(w,r*.9),(w,r*.62)], 'borracha', 22); m.torno((x,y,z), [(w*.9,r*.62),(w*.6,r*.5),(w*.75,r*.2),(w*.8,.001)], 'aluminio', 16); m.torno((x,y,z), [(-w*.9,r*.62),(-w*.6,r*.5),(-w*.8,.001)], 'aluminio', 12)
+def carreta(m): # fechada, traseira em -z com rampa aberta
+    L, W, H = 3.9, 1.22, 1.25; y0 = .62
+    m.caixa((0,y0,0), (W,.07,L), 'aluminio', .02); m.caixa((0,y0+2*H,0), (W,.05,L), 'container', .04, seg=3); m.caixa((0,y0+H,L-.03), (W,H,.05), 'container', .04, seg=3); m.caixa((0,y0+H*.9,L+.12), (W*.8,H*.75,.14), 'container', .12, seg=4)
+    for s in (-1, 1):
+        m.caixa((s*(W-.03),y0+H,0), (.035,H,L), 'container', .012); m.caixa((s*W,y0+.12,0), (.02,.1,L), 'aluminio', .008); m.caixa((s*W,y0+2*H-.06,0), (.02,.05,L), 'aluminio', .008)
+        for z in (-L+.04, L-.04): m.caixa((s*(W-.01),y0+H,z), (.04,H,.05), 'aluminio', .015)
+        for i in range(7): m.caixa((s*(W+.004),y0+H,-L+.9+i*.95), (.004,H-.18,.008), 'aluminio', 0)
+        for z in (-.95, -.15): roda_r(m, s*(W+.02), .36, z)
+        m.caixa((s*(W+.05),.80,-.55), (.15,.02,.95), 'aluminio', .015); m.caixa((s*.9,y0+2*H-.3,-L-.01), (.07,.045,.02), 'lanterna', .01)
+        m.caixa((s*.75,y0+2*H-.1,-1), (.05,.02,1.6), 'lampada', .01)
+    m.caixa((W+.012,y0+H*.93,1.7), (.012,H*.8,.42), 'branco', .01); m.caixa((W+.03,y0+H*.9,1.38), (.015,.06,.02), 'cromo', .008); m.caixa((W+.25,.32,1.7), (.22,.02,.4), 'aluminio', .01)
+    m.caixa((0,.33,-L-1.15), (W-.04,.035,1.2), 'aluminio', .012, rot=(0,-.265,0)); [m.caixa((0,.375+(i-4)*-.0665*-1*.0+(.245*(1.0-i/4.5))*-.0,-L-.2-i*.24), (W-.1,.006,.02), 'preto', 0) for i in range(0)]
+    m.tubo([(0,.55,L),(0,.5,L+1.5)], .06, 'aluminio'); m.tubo([(-.8,.55,L),(0,.5,L+1.2)], .045, 'aluminio'); m.tubo([(.8,.55,L),(0,.5,L+1.2)], .045, 'aluminio'); m.tubo([(0,.5,L+.9),(0,.03,L+.9)], .035, 'aluminio'); m.caixa((0,.02,L+.9), (.12,.02,.12), 'aluminio')
+    for i, (x, z) in enumerate(((-.8,2.9),(-.8,2.2),(.85,3.1))): m.caixa((x,y0+.5,z), (.25,.42,.3), ('vermelho','preto','vermelho')[i], .03)
+    vs = [(W,y0+2*H-.1,-1.6),(W+2.5,y0+2*H-.5,-1.6),(W+2.5,y0+2*H-.5,1.1),(W,y0+2*H-.1,1.1)]; m.soma(vs, [(0,1,2,3)], 'toldo'); m.soma([(x,y-.02,z) for x,y,z in vs], [(3,2,1,0)], 'toldo'); m.caixa((W+2.5,y0+2*H-.56,-.25), (.015,.09,1.35), 'branco', .005)
+    for z in (-1.55, 1.05): m.tubo([(W+2.45,0,z),(W+2.45,y0+2*H-.5,z)], .022, 'aluminio')
+peca('carreta', carreta, 35)
+def reboque(m):
+    for s in (-1, 1):
+        m.caixa((s*.68,.52,0), (.24,.025,2.4), 'aluminio', .008); m.caixa((s*1.0,.47,0), (.05,.07,2.45), 'poste', .01); m.caixa((s*1.12,.78,-.3), (.13,.015,.85), 'poste', .01); m.caixa((s*.68,.26,-2.95), (.2,.02,.6), 'aluminio', .008, rot=(0,-.42,0))
+        for z in (-.7, .1): roda_r(m, s*1.12, .33, z, .33, .1)
+    for i in range(7): m.caixa((0,.44,-2.2+i*.73), (1.0,.04,.04), 'poste', .008)
+    m.tubo([(-.95,.47,2.4),(0,.47,3.7)], .05, 'poste'); m.tubo([(.95,.47,2.4),(0,.47,3.7)], .05, 'poste'); m.tubo([(0,.5,3.3),(0,.03,3.3)], .03, 'aluminio'); m.caixa((0,.62,2.7), (.2,.14,.14), 'vermelho', .03)
+peca('reboque', reboque)
+def tenda(m):
+    k = 1.55; h = 2.15; n = 6; vs = []; fs = []
+    for i in range(n+1):
+        for j in range(n+1): a, b = i/n*2-1, j/n*2-1; r = max(abs(a), abs(b)); vs.append((a*k, h+.75*(1-r)**.85-.05*(1-max(abs(abs(a)-1), abs(abs(b)-1)))*(r > .9), b*k))
+    fs = [(i*(n+1)+j, (i+1)*(n+1)+j, (i+1)*(n+1)+j+1, i*(n+1)+j+1) for i in range(n) for j in range(n)]; m.soma(vs, fs, 'lona'); m.soma([(x,y-.015,z) for x,y,z in vs], [f[::-1] for f in fs], 'lona')
+    for s in (-1, 1): m.caixa((0,h-.12,s*k), (k,.13,.008), 'lona', 0); m.caixa((s*k,h-.12,0), (.008,.13,k), 'lona', 0)
+    for x in (-1, 1):
+        for z in (-1, 1): m.caixa((x*(k-.04),h/2,z*(k-.04)), (.022,h/2,.022), 'branco', .004); m.caixa((x*(k-.04),.01,z*(k-.04)), (.07,.01,.07), 'aluminio')
+    m.caixa((0,h+.02,0), (.5,.02,.05), 'lampada', .01)
+peca('tenda', tenda, 30)
+def garrafa(m, x, y, z, mt='folha'): m.torno((x,y,z), [(0,.001),(0,.032),(.15,.032),(.19,.013),(.25,.013),(.25,.001)], mt, 10, 'y')
+def mesa(m):
+    m.caixa((0,.72,0), (.75,.02,.38), 'branco', .012)
+    for s in (-1, 1): m.tubo([(s*.6,.71,-.32),(s*.66,0,-.34)], .014, 'aluminio', 6); m.tubo([(s*.6,.71,.32),(s*.66,0,.34)], .014, 'aluminio', 6)
+    m.caixa((-.35,.90,0), (.24,.16,.17), 'vermelho', .03); m.caixa((-.35,1.07,0), (.25,.02,.18), 'branco', .015)
+    for i, (x, z) in enumerate(((.1,.1),(.2,-.12),(.42,.05),(.55,-.2),(.3,.24))): garrafa(m, x, .74, z, ('tronco','folha','tronco')[i%3])
+    m.caixa((.58,.78,.2), (.1,.04,.07), 'preto', .01); m.caixa((1.15,.2,.1), (.3,.2,.2), 'caixadagua', .03); m.caixa((1.15,.42,.1), (.31,.025,.21), 'branco', .015)
+peca('mesa', mesa)
+def cadeira(m):
+    m.caixa((0,.42,0), (.25,.012,.22), 'lona', .008, rot=(0,.08,0)); m.caixa((0,.72,-.25), (.25,.26,.012), 'lona', .008, rot=(0,-.2,0))
+    for s in (-1, 1): m.tubo([(s*.25,0,.22),(s*.25,.42,-.2)], .011, 'preto', 6); m.tubo([(s*.25,0,-.25),(s*.25,.6,.2)], .011, 'preto', 6); m.tubo([(s*.26,.6,.2),(s*.26,.62,-.2)], .016, 'preto', 6); m.tubo([(s*.24,.4,-.19),(s*.24,.97,-.31)], .011, 'preto', 6)
+peca('cadeira', cadeira)
+def lanche(m): # janela aberta para +x
+    L, W = 2.2, 1.05; m.caixa((0,.5,0), (W,.06,L), 'aluminio', .02); m.caixa((0,2.75,0), (W+.03,.06,L+.03), 'container', .05, seg=3); m.caixa((-W+.03,1.6,0), (.04,1.15,L), 'container', .02)
+    for s in (-1, 1): m.caixa((0,1.6,s*(L-.03)), (W,1.15,.04), 'container', .02); m.caixa((W-.03,1.6,s*(L-.25)), (.04,1.15,.25), 'container', .02); roda_r(m, s*(W+.0), .33, -.3, .33, .1); m.caixa((.0,2.6,s*.9), (.08,.02,.5), 'lampada', .01)
+    m.caixa((W-.03,1.0,0), (.04,.45,L-.45), 'container', .02); m.caixa((W-.03,2.6,0), (.04,.15,L-.45), 'container', .02); m.caixa((W+.18,1.47,0), (.24,.02,L-.4), 'aluminio', .012)
+    m.caixa((-.6,1.1,0), (.3,.5,L-.3), 'aluminio', .02); m.caixa((-.9,2.0,-.8), (.06,.28,.55), 'branco', .01); m.caixa((-.6,1.66,.8), (.25,.06,.4), 'preto', .01)
+    for i in range(8):
+        z = -L+.5+i*.457+.0; m.soma([(W,2.72,z-.23),(W+1.0,2.42,z-.23),(W+1.0,2.42,z+.23),(W,2.72,z+.23)], [(0,1,2,3),(3,2,1,0)], 'toldo' if i%2 else 'branco')
+    for i in range(5): garrafa(m, W+.15, 1.49, -1.2+i*.17, 'vermelho' if i%2 else 'laranja')
+    m.tubo([(0,.5,L),(0,.5,L+.9)], .05, 'poste')
+    for z in (-1.1, .2, 1.3): m.torno((W+.95,0,z), [(0,.17),(.02,.17),(.03,.03),(.68,.03),(.69,.17),(.73,.17),(.74,.001)], 'vermelho', 16, 'y')
+peca('lanche', lanche)
+def churras(m): m.caixa((0,.78,0), (.42,.13,.24), 'preto', .03); m.caixa((0,.92,0), (.40,.01,.22), 'aluminio', .004); [m.tubo([(a*.36,.7,b*.2),(a*.42,0,b*.25)], .015, 'preto', 6) for a in (-1,1) for b in (-1,1)]; m.caixa((0,.905,0), (.36,.006,.18), 'brasa', 0); [m.caixa((-.25+i*.13,.955,0), (.035,.022,.13), 'tronco', .015) for i in range(5)]
+CORES['brasa'] = (1,.3,.05,0,.5); peca('churras', churras)
+def latao(m): m.torno((0,0,0), [(0,.27),(.28,.285),(.30,.275),(.58,.285),(.60,.275),(.86,.285),(.86,.262),(.55,.262),(.55,.001)], 'tronco', 22, 'y'); m.torno((0,.6,0), [(0,.25),(.02,.001)], 'brasa', 12, 'y'); [m.tubo([(math.cos(a)*.15,.5,math.sin(a)*.15),(math.cos(a+1.8)*.24,1.02,math.sin(a+1.8)*.24)], .03, 'tronco', 6) for a in (0,2,4.1)]
+peca('latao', latao)
+def gerador(m): m.caixa((0,.3,0), (.34,.2,.24), 'vermelho', .03); m.caixa((0,.53,0), (.25,.05,.17), 'preto', .02); [m.tubo([(-.38,.05,s*.27),(-.38,.58,s*.27),(.38,.58,s*.27),(.38,.05,s*.27),(-.38,.05,s*.27)], .016, 'poste', 6) for s in (-1,1)]; m.caixa((.35,.32,0), (.01,.1,.12), 'aluminio', .004)
+peca('gerador', gerador)
+def folha(m, p, d, c, w, queda, mt='folha', n=4): # lâmina curva
+    d = Vector(d).normalized(); l = Vector((-d.z, 0, d.x)).normalized() if abs(d.y) < .99 else Vector((1,0,0)); vs = []; q = Vector(p)
+    for i in range(n+1): t = i/n; e = l*(w*(1-t)**.7*(.35+.65*min(1, t*4))); vs += [tuple(q+e), tuple(q-e)]; q = q + (d*(c/n)); d = (d + Vector((0,-queda/n,0))).normalized()
+    m.soma(vs, [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(n)], mt)
+def cana(m):
+    for k in range(7):
+        x, z = rnd.uniform(-.7,.7), rnd.uniform(-.75,.75); h = rnd.uniform(1.9,2.7); dx, dz = rnd.uniform(-.15,.15), rnd.uniform(-.15,.15); m.tubo([(x,0,z),(x+dx,h,z+dz)], .018, 'folha', 4)
+        for i in range(7): a = rnd.uniform(0, 6.28); f = .35+.65*i/7; folha(m, (x+dx*f,h*f,z+dz*f), (math.cos(a)*.6,1.1,math.sin(a)*.6), rnd.uniform(.9,1.4), .035, 1.7)
+peca('cana', cana, 80)
+def capim(m):
+    for i in range(16): a = rnd.uniform(0,6.28); r = rnd.uniform(0,.22); folha(m, (math.cos(a)*r,0,math.sin(a)*r), (math.cos(a)*.35,1,math.sin(a)*.35), rnd.uniform(.3,.75), .012, .8, 'folha', 3)
+peca('capim', capim, 80)
+def arvore(sem):
+    R_ = random.Random(sem)
+    def f(m):
+        def galho(p, d, c, r, nv):
+            pts = [tuple(p)]; q = Vector(p); d = Vector(d).normalized()
+            for i in range(4): d = (d + Vector((R_.uniform(-.35,.35), R_.uniform(-.1,.22), R_.uniform(-.35,.35)))).normalized(); q = q + d*(c/4); pts.append(tuple(q))
+            m.tubo(pts, [r*(1-.14*i) for i in range(5)], 'tronco', 7 if nv < 2 else 5)
+            if nv < 3:
+                for k in range(3 if nv else 4): a = R_.uniform(0,6.28); b = Vector(pts[R_.randint(2,4)]); galho(b, d*.5+Vector((math.cos(a),R_.uniform(.15,.7),math.sin(a))), c*.62, r*.5, nv+1)
+            if nv >= 2:
+                for k in range(26): b = Vector(pts[R_.randint(1,4)])+Vector((R_.gauss(0,.32),R_.gauss(.1,.2),R_.gauss(0,.32))); a = R_.uniform(0,6.28); folha(m, b, (math.cos(a),R_.uniform(-.2,.8),math.sin(a)), R_.uniform(.16,.28), .055, .5, 'folha', 1)
+        galho((0,0,0), (.1,1,.05), 2.1, .17, 0)
+    return f
+peca('arvore1', arvore(3), 80); peca('arvore2', arvore(8), 80)
+def cerca(m):
+    for z in (-5,-2.5,0,2.5): h = rnd.uniform(1.25,1.4); m.tubo([(rnd.uniform(-.04,.04),0,z),(rnd.uniform(-.06,.06),h,z)], .055, 'tronco', 7)
+    for y in (.35,.65,.95,1.2): m.tubo([(0,y,-5),(0,y-.03,0),(0,y,5)], .006, 'aluminio', 3)
+peca('cerca', cerca)
+def defensa(m):
+    q = [(0,.45),(.045,.50),(.045,.56),(0,.61),(0,.65),(.045,.70),(.045,.76),(0,.81)]; n = len(q); m.soma([(-x,y,z) for z in (-2,2) for x,y in q], [(i,i+1,n+i+1,n+i) for i in range(n-1)], 'aluminio'); m.soma([(-x+.006,y,z) for z in (-2,2) for x,y in q], [(n+i,n+i+1,i+1,i) for i in range(n-1)], 'aluminio')
+    for z in (-1, 1): m.caixa((.09,.4,z), (.05,.42,.035), 'poste', .006)
+    m.caixa((-.05,.63,0), (.006,.03,.03), 'laranja', .002)
+peca('defensa', defensa)
+def rocha(sem):
+    def f(m):
+        b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=4, radius=1)
+        for v in b.verts: p = v.co.copy(); k = 1+.38*noise.noise(p*1.1+Vector((sem,0,0)))+.16*noise.noise(p*3+Vector((0,sem,0)))+.05*noise.noise(p*9); w = p*k; w.y = round(w.y*5)/5*.55+w.y*.45 if abs(p.y) < .9 else w.y; w.y = max(w.y, -.25); v.co = w
+        m.bm(b, 'rocha')
+    return f
+from mathutils import noise
+peca('rocha1', rocha(1.7), 32, .5); peca('rocha2', rocha(5.3), 32, .5)
+def morro(m):
+    n = 26; vs = []
+    for i in range(n+1):
+        for j in range(n+1): a, b = i/n*2-1, j/n*2-1; r = min(1, math.hypot(a, b)); vs.append((a*120, 34*(1-r*r)**1.6*(.75+.5*noise.noise(Vector((a*2.2,b*2.2,3))))+(-2 if r >= .98 else 0), b*120))
+    m.soma(vs, [(i*(n+1)+j, i*(n+1)+j+1, (i+1)*(n+1)+j+1, (i+1)*(n+1)+j) for i in range(n) for j in range(n)], 'mato')
+CORES['mato'] = (.1,.11,.06,0,1); peca('morro', morro, 60)
+def placa_r(m): m.tubo([(0,0,0),(0,2.9,0)], .04, 'madeira'); m.caixa((0,2.5,-.05), (.75,.38,.012), 'placaverde', .01); m.caixa((0,2.5,-.045), (.78,.41,.006), 'branco', .01)
+peca('placa_r', placa_r)
 # --- objetos Poly Haven ---
 for n in ('tambor', 'ferramentas', 'caixas'):
     a = f'/tmp/ph/obj/{n}/m.gltf'
@@ -132,7 +249,7 @@ def mp(mod, n):
         if a.endswith(mod): return getattr(importlib.import_module(a), n)
     raise RuntimeError('sem ' + mod)
 POSES = {'baixo': ((.24,-1,-.05),(.12,-1,.28)), 'alto': ((.5,.85,.15),(-.08,1,.2)), 'celular': ((.28,-.85,.42),(-.42,.55,.8)), 'cruz': ((.3,-.95,.28),(-.95,.16,.5)), 'bolso': ((.42,-.9,-.25),(-.2,-.9,.3)), 'boca': ((.4,-.45,.75),(-.5,.8,-.05)), 'aponta': ((.35,.02,.95),(.08,.1,1)), 'cintura': ((.75,-.75,-.25),(-.75,-.5,.35))}
-def pessoa(nome, pose, fem=0., raca=(.3,.4,.3), peso=.5, musc=.55, alt=.5, idade=.5, cab=0, manga=True, tri=2600):
+def pessoa(nome, pose, fem=0., raca=(.3,.4,.3), peso=.5, musc=.55, alt=.5, idade=.5, cab=0, manga=True, tri=2600, rig=False):
     HS, TS = mp('mpfb.services.humanservice', 'HumanService'), mp('mpfb.services.targetservice', 'TargetService')
     d = TS.get_default_macro_info_dict(); d.update(gender=1.-fem, age=idade, muscle=musc, weight=peso, height=alt, proportions=.6); d['race'] = dict(asian=raca[0], caucasian=raca[1], african=raca[2])
     o = HS.create_human(macro_detail_dict=d); r = HS.add_builtin_rig(o, 'game_engine'); ativa(o); TS.bake_targets(o); nomes = [g.name for g in o.vertex_groups]; me = o.data
@@ -144,9 +261,13 @@ def pessoa(nome, pose, fem=0., raca=(.3,.4,.3), peso=.5, musc=.55, alt=.5, idade
     dom = [max(((x.weight, nomes[x.group]) for x in v.groups if nomes[x.group] in rb), default=(0, 'head'))[1] for v in me.vertices]; rep = [v.co.copy() for v in me.vertices]
     def mira(osso, dr):
         bpy.context.view_layer.update(); p = pb[osso]; M = p.matrix.copy(); q = M.col[1].xyz.normalized().rotation_difference(P(dr).normalized()); N = (q.to_matrix() @ M.to_3x3()).to_4x4(); N.translation = M.translation; p.matrix = N
-    for s, l, c in ((1, 'l', pose[0]), (-1, 'r', pose[1])):
+    for s, l, c in () if rig else ((1, 'l', pose[0]), (-1, 'r', pose[1])):
         u, f = POSES[c]; k = .06 if c == 'cruz' and s < 0 else 0; mira('upperarm_'+l, (s*u[0], u[1], u[2]+k)); mira('lowerarm_'+l, (s*f[0], f[1]+k*2, f[2])); c != 'cruz' and mira('hand_'+l, (s*f[0]*.6, f[1], f[2])); mira('thigh_'+l, (s*.06, -1, .03)); mira('calf_'+l, (s*.035, -1, -.05)); mira('foot_'+l, (s*.3, -.62, 1))
-    bpy.context.view_layer.update(); aplica(o); me = o.data; bpy.data.objects.remove(r)
+    bpy.context.view_layer.update(); ossos = [b.name for b in rb]
+    if rig: [o.modifiers.remove(m) for m in list(o.modifiers)]
+    else: aplica(o)
+    me = o.data
+    zp = [v.z for v, n in zip(rep, dom) if n == 'pelvis']
     ez = (olho['l'].z+olho['r'].z)/2; ey = (olho['l'].y+olho['r'].y)/2; quad = max(rb_z for rb_z in [v.z for v, n in zip(rep, dom) if n == 'pelvis']); nk = [v for v, n in zip(rep, dom) if n.startswith('neck')]; nz = min(v.z for v in nk)
     ua = {}
     for s in 'lr': q = [abs(v.x) for v, n in zip(rep, dom) if n == 'upperarm_'+s]; ua[s] = (min(q), max(q))
@@ -179,6 +300,7 @@ def pessoa(nome, pose, fem=0., raca=(.3,.4,.3), peso=.5, musc=.55, alt=.5, idade
         cor.append(c)
     a = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
     for i, c in enumerate(cor): a.data[i].color = (*c, 1)
+    if not rig: bpy.data.objects.remove(r)
     for x in [x for x in me.color_attributes if x.name != 'Col']: me.color_attributes.remove(x)
     me.color_attributes.active_color = me.color_attributes['Col']; me.materials.clear(); me.materials.append(material('gente'))
     for p in me.polygons: p.material_index = 0
@@ -196,11 +318,17 @@ def pessoa(nome, pose, fem=0., raca=(.3,.4,.3), peso=.5, musc=.55, alt=.5, idade
         if c == 'celular':
             ms = [v.co for v, n in zip(me.vertices, range(10**9)) if v.co.x*s > -.05 and v.co.z > 1.2 and v.co.y < -.28]
             if ms: h = J(sum(ms, Vector())/len(ms)); x.caixa((h[0],h[1]+.05,h[2]+.03), (.037,.076,.005), 'preto', .004); x.caixa((h[0],h[1]+.05,h[2]+.0235), (.033,.071,.0015), 'tela', 0)
-    e = x.objeto('x', 60, False); e.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ativa(o, e); bpy.ops.object.join(); suaviza(o, 70); o.name = nome; o.data.name = nome; todos.append(o); print('GENTE', nome, len(o.data.polygons), flush=True)
+    e = x.objeto('x', 60, False); e.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); 
+    if rig:
+        e.vertex_groups.new(name='head').add(list(range(len(e.data.vertices))), 1, 'REPLACE'); [o.vertex_groups.remove(g) for g in list(o.vertex_groups) if g.name not in ossos]
+    ativa(o, e); bpy.ops.object.join(); suaviza(o, 70); o.name = nome; o.data.name = nome
+    if rig:
+        o.parent = r; o.matrix_parent_inverse.identity(); a = o.modifiers.new('arm', 'ARMATURE'); a.object = r; r.name = 'esqueleto'; r.data.name = 'esqueleto'; print('OSSOS', nome, ossos, tuple(r.scale), tuple(r.location), flush=True); ativa(o, r); exporta(f'{SAI}/{nome}.glb', [o, r]); bpy.data.objects.remove(o); bpy.data.objects.remove(r); return
+    todos.append(o); print('GENTE', nome, len(o.data.polygons), flush=True)
 CORES['tela'] = (.6,.8,1,0,.3); CORES['olho'] = (.7,.68,.64,0,.2)
 B_, N_, A_, M_ = (.1,.8,.1), (.05,.1,.85), (.9,.05,.05), (.25,.4,.35)
 for a in [dict(nome='gente1', pose=('baixo','bolso'), raca=M_, cab=0), dict(nome='gente2', pose=('celular','baixo'), fem=1., raca=B_, peso=.45, cab=2, manga=False), dict(nome='gente3', pose=('alto','alto'), raca=N_, cab=1, manga=False, musc=.65), dict(nome='gente4', pose=('cruz','cruz'), raca=M_, peso=.72, alt=.6, cab=1, idade=.6), dict(nome='gente5', pose=('alto','cintura'), fem=1., raca=N_, cab=2, manga=False), dict(nome='gente6', pose=('bolso','celular'), raca=A_, alt=.45), dict(nome='gente7', pose=('boca','boca'), fem=1., raca=M_, cab=0), dict(nome='gente8', pose=('aponta','bolso'), raca=B_, peso=.65, cab=1, manga=False, idade=.7),
-          dict(nome='lanterneiro', pose=('alto','alto'), fem=1., raca=M_, peso=.42, musc=.6, cab=2, manga=False, tri=9000), dict(nome='piloto_h', pose=('cruz','cruz'), raca=M_, peso=.6, alt=.6, cab=0, tri=9000), dict(nome='piloto_m', pose=('cintura','cintura'), fem=1., raca=M_, cab=2, tri=9000)]:
+          dict(nome='lanterneiro', pose=('alto','alto'), fem=1., raca=M_, peso=.42, musc=.6, cab=2, manga=False, tri=9000), dict(nome='piloto_h', pose=('cruz','cruz'), raca=M_, peso=.6, alt=.6, cab=0, tri=9000), dict(nome='piloto_m', pose=('cintura','cintura'), fem=1., raca=M_, cab=2, tri=9000), dict(nome='jogador_h', pose=('baixo','baixo'), raca=M_, alt=.58, cab=0, tri=8000, rig=True), dict(nome='jogador_b', pose=('baixo','baixo'), raca=M_, peso=.7, alt=.55, cab=1, tri=6500, manga=False, idade=.6, rig=True), dict(nome='jogador_m', pose=('baixo','baixo'), fem=1., raca=M_, cab=2, tri=8000, manga=False, rig=True)]:
     try: pessoa(**a)
     except Exception: traceback.print_exc()
 exporta(f'{SAI}/cenario.glb', todos)
@@ -215,3 +343,5 @@ foto(f'{SAI}/c_gente.png', (0,1.3,8.2), (0,1.0,0), 36, 40, res=(1400,560)); foto
 for i in range(1, 7): por(f'predio{i}', 9, 40+i*17, 0)
 por('poste', -2, 42); por('container', -9, 50); por('mureta', 3, 42); por('fiacao', 6, 44); por('refletor', 0, 44); por('cone', 1, 40); por('pneus', 2, 40); por('tambor', 0, 41.5); por('ferramentas', -1, 41); por('viaduto', 0, 165); por('guindaste', -36, 90)
 foto(f'{SAI}/c_rua.png', (-6,3.5,30), (4,5,70), 24, 40)
+for i, (n, x, z, y) in enumerate((('carreta',0,-60,.5),('reboque',-5,-58,.3),('tenda',5.5,-58,0),('mesa',5.5,-57.5,0),('cadeira',4.6,-55.5,.4),('lanche',11,-60,-1.3),('churras',7.8,-56,0),('latao',2.9,-54,0),('gerador',-2.5,-54.5,.4),('cana',-11,-62,0),('cana',-12.6,-61,1),('capim',-7.5,-55,0),('arvore1',17,-68,0),('arvore2',-16,-70,0),('cerca',-9,-66,1.5),('defensa',-9,-54,1.5),('rocha1',15,-57,0),('placa_r',8.8,-63,0),('morro',60,-320,0))): por(n, x, z, y)
+foto(f'{SAI}/c_acampa.png', (1,3.2,-43), (1,1.2,-60), 26, 48, hdr=HDR, res=(1400,700))
