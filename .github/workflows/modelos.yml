@@ -1,0 +1,33 @@
+name: Racha, modelos (Blender)
+on:
+  push: { branches: [racha], paths: ['ferramentas/**', '.github/workflows/modelos.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: racha-modelos, cancel-in-progress: true }
+jobs:
+  blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: { fail-fast: false, matrix: { nome: [trovao, bravo, caixote, carcara, ronin, cenario] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/bl, key: blender-45 }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq libsm6 libxi6 libxkbcommon0 libgl1 libegl1 libxxf86vm1 libxfixes3 >/dev/null
+          bash ferramentas/blender.sh > /tmp/prep.txt 2>&1 || (tail -20 /tmp/prep.txt; exit 1)
+          mkdir -p /tmp/s; python3 ferramentas/polyhaven.py /tmp/ph ${{ matrix.nome }} > /tmp/s/ph_${{ matrix.nome }}.txt 2>&1 || true
+          if [ ${{ matrix.nome }} = cenario ]; then cp /tmp/ph/*.* /tmp/s/; S=cenario.py; else S=carros.py; fi
+          ~/bl/blender -b -P ferramentas/$S --python-exit-code 1 -- ${{ matrix.nome }} /tmp/s /tmp/ph/noite.hdr > /tmp/log.txt 2>&1 || true
+          grep -vE "^Fra:|^Saved|^Info|Sample " /tmp/log.txt | tail -60 | tee /tmp/s/log_${{ matrix.nome }}.txt; ls -la /tmp/s
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.nome }}", path: /tmp/s, retention-days: 7 }
+  juntar:
+    needs: blender
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: s, merge-multiple: true }
+      - run: |
+          cd s && git init -q -b racha-modelos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Modelos do Blender" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" racha-modelos
