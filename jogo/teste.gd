@@ -167,6 +167,7 @@ func cliques() -> void:
 		await foto("batida_0acordo")
 		var v := get_viewport()
 		v.disable_3d = true
+		j.espelho.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		j.iniciar()
 		for x in [["1",.35],["2",1.3],["3",9.0]]:
 			if x[0] == "1":
@@ -175,8 +176,10 @@ func cliques() -> void:
 			var t0: float = j.T
 			await espera(func(): return j.T-t0 > x[1] or j.R.c.v < .5)
 			v.disable_3d = false
+			j.espelho.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 			await foto("batida_"+x[0], 2)
 			v.disable_3d = true
+			j.espelho.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		await espera(func(): return j.tela == "res")
 		ver_replay = true
 		prepara("trovao", 4, 5)
@@ -184,7 +187,9 @@ func cliques() -> void:
 		for x in [["1",.5],["2",1.35],["3",2.5]]:
 			await espera(func(): return j.R and j.R.fase == "replay" and j.R.rt > x[1])
 			v.disable_3d = false
+			j.espelho.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 			await foto("replay_"+x[0], 2)
 			v.disable_3d = true
+			j.espelho.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	print("RESULTADO falhas=", falhas)
 	get_tree().quit()

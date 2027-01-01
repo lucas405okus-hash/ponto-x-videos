@@ -46,7 +46,7 @@ jobs:
       - name: Fotografar
         run: |
           cd jogo; mkdir -p /tmp/f/432x900; rm -f ~/.local/share/godot/app_userdata/*/*.png
-          for c in menu distrito marginal batida; do for t in 1 2 3; do
+          set +e; for c in ${CENAS:-batida}; do for t in 1 2 3; do
             timeout 480 xvfb-run -a -s "-screen 0 1000x1000x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 432x900 --audio-driver Dummy --fixed-fps 60 -- --fotos so=$c > /tmp/fotos_$c$t.txt 2>&1; S=$?
             cp ~/.local/share/godot/app_userdata/*/*.png /tmp/f/432x900/ 2>/dev/null || true; echo "$c tentativa $t saida $S fotos $(ls /tmp/f/432x900 | wc -l)" | tee -a /tmp/tentativas.txt; [ $S != 124 ] && break; done; done; true
       - name: Publicar fotos e registros
