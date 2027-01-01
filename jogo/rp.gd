@@ -286,8 +286,8 @@ func alvo_pos() -> Vector3:
 func tick(dt: float) -> void:
 	aviso_t -= dt
 	var noite: bool = j.pista.amb.dia < .5
-	luz.position = j.olho+Vector3(0,.7,0)
-	luz.light_energy = (.95 if conversa else .5) if noite else .35
+	luz.position = j.olho+Vector3(0,.15,0)
+	luz.light_energy = (.62 if conversa else .4) if noite else .35
 	for g in gente:
 		g.rot.visible = not conversa
 	if dir and not conversa:
@@ -628,7 +628,8 @@ class Painel extends Control:
 		var w := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
 		p.y += tam*.34
 		p.x -= w*onde*.5
-		draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 8, Color(0,0,0,.62*c.a))
+		if c.v > .3:
+			draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 8, Color(0,0,0,.62*c.a))
 		draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, c)
 		return w
 	func bl(r: Rect2, c: Color) -> void:

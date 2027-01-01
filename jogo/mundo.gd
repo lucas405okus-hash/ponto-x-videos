@@ -184,7 +184,7 @@ func povo(p: Vector3, yaw: float, vivo: bool, clipes: Array) -> void:
 	var m := "g%d" % rnd.randi_range(1,8)
 	var c: String = clipes[rnd.randi() % clipes.size()]
 	if not vivo:
-		poe("gente|%s|%s|%.1f" % [m, c, rnd.randi_range(0,2)*.9+.2], p, yaw, Color(0,0,0,0), Vector3.ONE*rnd.randf_range(.95,1.05))
+		poe("gente|%s|%s|%.1f" % [m, c, rnd.randi_range(0,2)*.9+.2], p-Vector3(0,Pessoa.DESCE.get(c,.06),0), yaw, Color(0,0,0,0), Vector3.ONE*rnd.randf_range(.95,1.05))
 		return
 	var q := Pessoa.new()
 	add_child(q)

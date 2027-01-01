@@ -15,6 +15,9 @@ var ocioso := "parado"
 var gesto := "fala"
 var atual := ""
 var lado := 0
+var raiz: Node3D
+var pes: Array = []
+const DESCE := {"anda":.067,"briga":.060,"corre":.028,"espera":.045,"fala":.092,"parado":.055,"ri":.075,"torce":.080} # a captura deixa o pé acima do chão
 
 static func material(o: Material) -> Material: # troca o material importado pelo sombreador do jogo, guardando as texturas
 	var n := o.resource_name
@@ -45,9 +48,11 @@ func monta(m: String) -> Pessoa:
 		info[m] = JSON.parse_string(FileAccess.get_file_as_string("res://gente/%s.json" % m))
 	var r: Node = cenas[m].instantiate()
 	add_child(r)
+	raiz = r
 	esq = r.find_children("*", "Skeleton3D", true, false)[0]
 	tocador = r.find_children("*", "AnimationPlayer", true, false)[0]
 	malhas = r.find_children("*", "MeshInstance3D", true, false)
+	pes = [esq.find_bone("LeftToeBase"), esq.find_bone("RightToeBase")]
 	for o in malhas:
 		for i in o.mesh.get_surface_count():
 			o.set_surface_override_material(i, material(o.mesh.surface_get_material(i)))
@@ -67,10 +72,16 @@ func toca(a: String, mistura := .3, v := 1.0) -> void:
 	tocador.speed_scale = v
 	if a != atual:
 		atual = a
+		if mistura == 0:
+			raiz.position.y = -DESCE.get(a, .06)
 		tocador.play(a, mistura)
 
-func anima(_dt: float, vel: float) -> void:
+func anima(dt: float, vel: float) -> void:
 	pisou = false
+	var y: float = DESCE.get(atual, .06)
+	if not atual in ["anda","corre"]:
+		y = minf(esq.get_bone_global_pose(pes[0]).origin.y, esq.get_bone_global_pose(pes[1]).origin.y)-.027
+	raiz.position.y = lerpf(raiz.position.y, -y, minf(1, dt*12))
 	if vel > .15:
 		var a := "corre" if vel > 2.3 else "anda"
 		var i: Dictionary = info[modelo].get(a, {"vel":1.5})

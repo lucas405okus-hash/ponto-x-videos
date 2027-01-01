@@ -23,5 +23,5 @@ void fragment(){vec3 v=normalize(CAMERA_POSITION_WORLD-P);float d=length(CAMERA_
   poc=clamp(poc,0.,1.);float so=sombra(carro1)*sombra(carro2);vec3 n=normalize(vec3(b.x*.35,1.,-b.y*.35));NORMAL=normalize((VIEW_MATRIX*vec4(n,0.)).xyz);
   ALBEDO=c;ROUGHNESS=mix(r,.25,poc);SPECULAR=.35;AO=so;AO_LIGHT_AFFECT=.8;
   float F=mix(.05,1.,pow(1.-max(v.y,0.),4.2));vec2 uv=vec2(esp>.5?1.-SCREEN_UV.x:SCREEN_UV.x,SCREEN_UV.y);float sp=mix(.030,.005,poc)*(g_gar>.5?.6:1.);vec2 of=b.xy*mix(.05,.022,poc);vec3 e=vec3(0.);float ws=0.;
-  for(int i=0;i<7;i++){float k=float(i)-3.;float w=exp(-k*k*.12);e+=texture(reflexo,uv+of+vec2(0.,k*sp)).rgb*w;ws+=w;}
+  for(int i=0;i<7;i++){float k=float(i)-3.;float w=exp(-k*k*.12);e+=min(texture(reflexo,uv+of+vec2(0.,k*sp)).rgb,vec3(1.6))*w;ws+=w;}
   EMISSION=c*difusa(vec3(P.x,0.,P.z),n)*.32*so+e/ws*F*mix(.25,1.25,poc)*mix(so,1.,.5);}
