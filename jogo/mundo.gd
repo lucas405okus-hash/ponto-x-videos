@@ -2,9 +2,9 @@ class_name Mundo extends Node3D
 # Monta pista e garagem com as peças do Blender, em lotes por trecho (MultiMesh)
 const AMB := {
  "garagem":{"lampc":Vector3(.62,.67,.75),"topo":Color(.02,.02,.02),"horiz":Color(.03,.03,.03),"sol":Color(.9,.95,1),"solf":.5,"dir":Vector3(.3,1,-.25),"nev":Color(.01,.01,.012),"nevf":.0,"hdr":"oficina","amb":.75,"lx":1.7,"ls":10.0,"lh":3.62,"molhado":.5,"dia":0.0,"astro":Vector3(0,1,0),"exp":1.25},
- "canavial":{"nome":"Estrada do Canavial","lugar":"Km 42, depois da usina","lampc":Vector3(1.5,1.32,1.05),"topo":Color(.07,.10,.19),"horiz":Color(.17,.19,.27),"sol":Color(.58,.70,1),"solf":.62,"dir":Vector3(-.35,.8,.5),"nev":Color(.13,.15,.2),"nevf":.0048,"hdr":"campo","amb":.95,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.3,"dia":0.0,"astro":Vector3(-.35,.5,1),"exp":1.6,"rural":true,"tomt":Color(.80,.72,.64),"tomg":Color(.60,.62,.42)},
+ "canavial":{"nome":"Estrada do Canavial","lugar":"Km 42, depois da usina","lampc":Vector3(1.5,1.32,1.05),"topo":Color(.060,.075,.115),"horiz":Color(.165,.175,.205),"sol":Color(.70,.79,1),"solf":.55,"dir":Vector3(-.35,.8,.5),"nev":Color(.135,.145,.17),"nevf":.0048,"hdr":"campo","amb":.95,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.3,"dia":0.0,"astro":Vector3(-.35,.5,1),"exp":1.6,"rural":true,"tomt":Color(.80,.72,.64),"tomg":Color(.60,.62,.42)},
  "pedreira":{"nome":"Estrada da Pedreira","lugar":"Acesso velho da pedreira, chovendo","lampc":Vector3(1.15,1.4,1.55),"topo":Color(.07,.11,.135),"horiz":Color(.19,.235,.26),"sol":Color(.6,.78,1),"solf":.5,"dir":Vector3(.4,1,-.3),"nev":Color(.17,.21,.235),"nevf":.0085,"hdr":"porto","amb":.95,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":1.0,"dia":0.0,"astro":Vector3(.4,.4,1),"exp":1.6,"chuva":true,"rural":true,"tomt":Color(.7,.62,.55),"tomg":Color(.5,.55,.45)},
- "cerrado":{"nome":"Retão do Cerrado","lugar":"Estrada sem saída, fim de tarde","lampc":Vector3(.9,.7,.45),"topo":Color(.30,.38,.58),"horiz":Color(.93,.58,.40),"sol":Color(1,.66,.38),"solf":1.7,"dir":Vector3(.42,.34,.8),"nev":Color(.82,.55,.43),"nevf":.0022,"hdr":"tarde","amb":.85,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.12,"dia":1.0,"astro":Vector3(.28,.10,1),"exp":1.0,"rural":true,"tomt":Color(.98,.86,.74),"tomg":Color(1,.86,.5)}}
+ "cerrado":{"nome":"Retão do Cerrado","lugar":"Estrada sem saída, fim de tarde","lampc":Vector3(.9,.7,.45),"topo":Color(.30,.38,.58),"horiz":Color(.90,.64,.48),"sol":Color(1,.73,.50),"solf":1.7,"dir":Vector3(.42,.34,.8),"nev":Color(.78,.60,.50),"nevf":.0022,"hdr":"tarde","amb":.85,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.12,"dia":1.0,"astro":Vector3(.28,.10,1),"exp":1.0,"rural":true,"tomt":Color(.98,.86,.74),"tomg":Color(1,.86,.5)}}
 const NEON := [["BORRACHARIA",Color(1,.25,.3)],["AUTO PEÇAS",Color(.3,.88,1)],["LANCHE 24H",Color(1,.83,.25)],["OFICINA DO TIÃO",Color(.5,1,.42)],["HOTEL",Color(1,.38,.83)],["RETÍFICA",Color(1,.55,.2)],["BAR DO LELÉ",Color(.38,.55,1)]]
 var obst: Array = [] # [centro xz, raio] para o personagem não atravessar
 var vagas: Array = []
@@ -176,7 +176,7 @@ func aplica() -> void:
 func verde(R: RandomNumberGenerator) -> Color:
 	var k := R.randf_range(.7,1.25)
 	match chave:
-		"canavial": return Color(.16*k,.24*k,.07*k,1)
+		"canavial": return Color(.17*k,.215*k,.085*k,1)
 		"pedreira": return Color(.10*k,.15*k,.07*k,1)
 	return Color(.30*k,.27*k,.10*k,1)
 
@@ -426,27 +426,26 @@ func garagem() -> Mundo:
 	for s in [-1,1]:
 		caixa(Vector3(s*1.7,3.66,0), Vector3(.10,.025,3.1), t)
 		caixa(Vector3(s*1.7,3.74,0), Vector3(.17,.05,3.2), Pecas.mat("poste"))
-		neon("A LISTA", Color(1,.16,.16), Vector3(0,3.05,s*9.38), PI if s > 0 else 0.0, 1.35)
+		neon("OFICINA DO TIÃO", Color(1,.80,.55), Vector3(-3.4*s,3.25,s*9.38), PI if s > 0 else 0.0, .7)
 	for s in [-1,1]:
 		for q in 3:
 			var z := -5.2+q*4.6
 			poe("pneus", Vector3(s*7.3,0,z))
 			poe("ferramentas", Vector3(s*7.4,0,z+1.9), -s*PI/2)
 			poe("tambor", Vector3(s*7.3,0,z+3.1))
-			neon(NEON[q+(0 if s > 0 else 3)][0], NEON[q+(0 if s > 0 else 3)][1], Vector3(s*7.9,3.2,z+1.6), -s*PI/2, .55)
 			poe("cone", Vector3(s*6.6,0,z+.5))
 		for q in 3:
 			caixa(Vector3(s*7.75,1.9,-3.4+q*4.6), Vector3(.25,.025,1.1), Pecas.mat("aluminio"))
 			for u in 7:
-				caixa(Vector3(s*7.75,2.03+rnd.randf()*.03,-4.3+q*4.6+u*.3), Vector3(.08,.11+rnd.randf()*.05,.09), [Pecas.mat("vermelho"),Pecas.mat("laranja"),Pecas.mat("branco"),Pecas.mat("caixadagua")][rnd.randi()%4])
+				caixa(Vector3(s*7.75,2.03+rnd.randf()*.03,-4.3+q*4.6+u*.3), Vector3(.08,.11+rnd.randf()*.05,.09), [Pecas.mat("vermelho"),Pecas.mat("preto"),Pecas.mat("branco"),Pecas.mat("poste")][rnd.randi()%4])
 		for q in 2:
 			if s > 0:
 				povo(Vector3(-5.6+q*11, 0, -6.9), .3-q*.6, true, ["parado","espera"])
 	for z in [7.0,-7.0]:
 		var l := OmniLight3D.new()
 		l.position = Vector3(0,2.9,z)
-		l.light_color = Color(1,.15,.12)
-		l.light_energy = 1.3
+		l.light_color = Color(1,.72,.46)
+		l.light_energy = 1.1
 		l.omni_range = 9
 		add_child(l)
 	fecha()

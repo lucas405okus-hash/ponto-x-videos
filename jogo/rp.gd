@@ -286,7 +286,7 @@ func tick(dt: float) -> void:
 	aviso_t -= dt
 	var noite: bool = j.pista.amb.dia < .5
 	luz.position = j.olho+Vector3(0,.7,0)
-	luz.light_energy = (1.7 if conversa else .9) if noite else .35
+	luz.light_energy = (.95 if conversa else .5) if noite else .35
 	for g in gente:
 		g.rot.visible = not conversa
 	if dir and not conversa:
@@ -522,7 +522,8 @@ func camera() -> Array: # [olho, mira, fov, rapidez, corte]
 		var d := (eu.position-p)*Vector3(1,0,1)
 		d = d.normalized()
 		var l := Vector3(d.z,0,-d.x)
-		return [p+d*1.75+l*.42+Vector3(0,1.56,0), p+Vector3(0,1.40,0)-l*.10, 38.0, 7.0, "papo"]
+		var h: float = conversa.p.esq.get_bone_global_pose(conversa.p.esq.find_bone("Head")).origin.y+p.y
+		return [p+d*1.75+l*.42+Vector3(0,h+.06,0), p+Vector3(0,h-.15,0)+l*.24, 38.0, 7.0, "papo"]
 	var f := Vector3(sin(giro)*cos(incl),-sin(incl),cos(giro)*cos(incl))
 	var c := eu.position+Vector3(0,1.5,0)
 	var l := Vector3(-f.z,0,f.x)
@@ -645,7 +646,7 @@ class Painel extends Control:
 		if not foge:
 			t("%s     Moral %d     %dº da lista" % [rp.j.dinheiro(rp.j.G.din), rp.j.G.rep, rp.j.G.pos], o+Vector2(0,34), 23, Color(CLARO,.66))
 		if rp.aviso_t > 0:
-			t(rp.aviso, Vector2(vs().x/2, a.end.y-(160 if rp.dir else 52)), 27, Color(CLARO,minf(1,rp.aviso_t)), null, 1)
+			t(rp.aviso, Vector2(vs().x/2, a.position.y+152), 26, Color(CLARO,minf(1,rp.aviso_t)), null, 1)
 		if not foge:
 			t("Pular viagem" if rp.dir else "Garagem", Vector2(a.end.x-36, sai().get_center().y), 26, Color(CLARO,.8), null, 2)
 		var cj := centro if mao >= 0 else Vector2(a.position.x+150, a.end.y-150)
@@ -675,5 +676,5 @@ class Painel extends Control:
 		if d.length() > 6:
 			var g := wrapf(atan2(d.x,d.z)-(rp.dir.cam if rp.dir else rp.giro), -PI, PI)
 			var x := vs().x/2-clampf(g/1.2,-1,1)*vs().x*.3
-			t("%d m" % d.length(), Vector2(x, a.position.y+34), 25, CLARO, null, 1)
-			draw_colored_polygon(PackedVector2Array([Vector2(x-7,a.position.y+52),Vector2(x+7,a.position.y+52),Vector2(x,a.position.y+62)]), CLARO)
+			t("%d m" % d.length(), Vector2(x, a.position.y+96), 24, CLARO, null, 1)
+			draw_colored_polygon(PackedVector2Array([Vector2(x-7,a.position.y+112),Vector2(x+7,a.position.y+112),Vector2(x,a.position.y+122)]), CLARO)

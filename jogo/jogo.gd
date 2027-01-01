@@ -51,7 +51,7 @@ func _ready() -> void:
 	FB = load("res://fontes/Barlow-SemiBold.ttf") if ResourceLoader.exists("res://fontes/Barlow-SemiBold.ttf") else ThemeDB.fallback_font
 	FC = load("res://fontes/BarlowCondensed-Bold.ttf") if ResourceLoader.exists("res://fontes/BarlowCondensed-Bold.ttf") else FB
 	teste = "--fotos" in OS.get_cmdline_user_args() or "--teste" in OS.get_cmdline_user_args()
-	G = {"din":1500.0,"pos":11,"car":"caixote","corte":85.0,"cars":{"caixote":{"cor":0,"up":Dados.zerado()}},"rec":{},"rep":0,"lanche":false,"pers":{"novo":true,"m":"p_eu_h","c":0}}
+	G = {"din":1500.0,"pos":11,"car":"caixote","corte":85.0,"cars":{"caixote":{"cor":0,"up":Dados.zerado()}},"rec":{},"rep":0,"lanche":false,"pers":{"novo":true,"m":"p_eu_h","c":1}}
 	if not teste and FileAccess.file_exists(arquivo):
 		var s = JSON.parse_string(FileAccess.get_file_as_string(arquivo))
 		if s is Dictionary and s.has("cars") and s.cars.has(s.get("car","")):
@@ -99,8 +99,8 @@ func _ready() -> void:
 		add_child(l)
 		l.omni_range = 11
 		l.visible = false
-	luz_lant.light_color = Color(.8,1,.5)
-	luz_lant.light_energy = 5
+	luz_lant.light_color = Color(.88,1,.7)
+	luz_lant.light_energy = 2.4
 	luz_nit.light_color = Color(.4,.65,1)
 	var q := QuadMesh.new()
 	q.size = Vector2(2,2)
@@ -289,6 +289,22 @@ func base(topo: Array, baixo: Array, escuro := 0.0) -> void:
 		f.set_anchors_preset(Control.PRESET_FULL_RECT)
 		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui.add_child(f)
+	for h in [0,1]: # escurece as bordas para o texto respirar
+		var gr := Gradient.new()
+		gr.colors = PackedColorArray([Color(.01,.012,.016,.72),Color(0,0,0,0)])
+		var tx := GradientTexture2D.new()
+		tx.gradient = gr
+		tx.fill_to = Vector2(1-h,h)
+		var t := TextureRect.new()
+		t.texture = tx
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.set_anchors_preset(Control.PRESET_FULL_RECT)
+		if h:
+			t.anchor_bottom = .42
+		else:
+			t.anchor_right = .6
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui.add_child(t)
 	var v := get_viewport().get_visible_rect().size
 	var a := area()
 	var pai := MarginContainer.new()
@@ -341,12 +357,17 @@ func ir(t: String) -> void:
 	som.vol("trilha", .30 if t in ["ini","gar","lista","pers"] else 0.0)
 	match t:
 		"ini":
-			base([lab("A Lista", 130, F), lab("Longe da cidade, sem lei e sem plateia oficial, dez nomes mandam na estrada. Você é o décimo primeiro.", 32)], [])
+			var q := lab("Longe da cidade, sem lei. Dez nomes mandam na estrada. Você é o décimo primeiro.", 30, FC)
+			q.custom_minimum_size.x = 520
+			q.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 			var e := Control.new()
 			e.size_flags_vertical = Control.SIZE_EXPAND_FILL
-			var c := ui.get_child(ui.get_child_count()-1).get_child(0)
-			c.add_child(e)
-			c.add_child(bot("Criar seu piloto" if G.pers.get("novo") else "Continuar", func(): ir("pers" if G.pers.get("novo") else "gar"), true, 100))
+			var b := bot("Criar seu piloto" if G.pers.get("novo") else "Continuar", func(): ir("pers" if G.pers.get("novo") else "gar"), true, 88)
+			b.custom_minimum_size.x = 360
+			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			var g := Control.new()
+			g.custom_minimum_size.y = 26
+			base([e, lab("A Lista", 170, F, CLARO), q, g, b], [])
 		"gar":
 			ui_gar()
 		"lista":
@@ -546,6 +567,20 @@ func cena_menu() -> void:
 	if tela == "rp":
 		rp.entra(pegos, antes_res)
 		pegos = false
+		return
+	if tela == "ini": # abertura na beira da estrada
+		alvo = proximo().duplicate()
+		prepara_pista()
+		troca_mundo(pista)
+		visual(meu, vit)
+		meu.position = Vector3(-1.1,0,-37.5)
+		meu.rotation = Vector3(0,PI-.42,0)
+		meu.pose(0,0,0,0,.3)
+		meu.luz(true)
+		rp.veste_eu(avatar)
+		avatar.position = Vector3(-3.0,0,-39.2)
+		avatar.rotation.y = PI+.25
+		avatar.anima(0, 0)
 		return
 	troca_mundo(oficina)
 	visual(meu, vit, proximo() if tela == "lista" else null)
@@ -985,7 +1020,11 @@ func camera() -> void:
 	var f := 57.0 if ret else 41.0
 	var k := 9.0
 	var ch := tela
-	if tela in ["ini","gar","lista"]:
+	if tela == "ini":
+		e = Vector3(-.5+.35*sin(T*.13),.95+.1*sin(T*.1),-45.2)
+		a = Vector3(1.5,1.25,-38)
+		f = 42.0
+	elif tela in ["gar","lista"]:
 		var g := T*.16+.6
 		var d := 8.2 if ret else 6.6
 		e = Vector3(clampf(sin(g)*d*.9,-6.3,6.3),1.35+.3*sin(T*.11),cos(g)*d)
@@ -994,8 +1033,8 @@ func camera() -> void:
 		if not ret:
 			a += Vector3(cos(g),0,-sin(g))*1.5
 	elif tela == "pers":
-		e = Vector3(0,1.35,7.4)
-		a = Vector3(.95,.95,3.6)
+		e = Vector3(.2,1.3,7.1)
+		a = Vector3(.95,1.02,3.6)
 		f = 38.0
 	elif tela == "rp":
 		var c: Array = rp.camera()
@@ -1139,7 +1178,7 @@ func brilhos() -> void:
 		lanterneiro.visible = R.zc < 3.2
 		if lanterneiro.visible:
 			if R.luz:
-				sp(p, 1.0, Color(1.3,2,.6,0))
+				sp(p, .40, Color(1.5,2,.9,0))
 				luz_lant.visible = true
 				luz_lant.position = p
 			else:
