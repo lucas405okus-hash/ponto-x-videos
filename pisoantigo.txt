@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.354 - Forward Mobile - Using Device #0: Unknown - llvmpipe (LLVM 22.1.2, 256 bits)
+
+OK   modelo trovao
+OK   modelo bravo
+OK   modelo caixote
+OK   modelo carcara
+OK   modelo ronin
+OK   peça mureta
+OK   peça poste
+OK   peça container
+OK   peça predio1
+OK   peça predio6
+OK   peça gente1
+OK   peça gente8
+OK   peça lanterneiro
+OK   peça solta_capo
+OK   peça solta_caco
+OK   peça carreta
+OK   peça reboque
+OK   peça tenda
+OK   peça lanche
+OK   peça cana
+OK   peça capim
+OK   peça arvore1
+OK   peça cerca
+OK   peça defensa
+OK   peça rocha1
+OK   peça morro
+OK   peça guindaste
+OK   peça tambor
+FOTO rp_canavial_1 76 s, 461828 primitivas, 220 desenhos 1.0
+FOTO rp_canavial_2 80 s, 247433 primitivas, 136 desenhos 1.0
+FOTO rp_fogueira 85 s, 172475 primitivas, 79 desenhos 1.0
+FOTO rp_policia 89 s, 202539 primitivas, 84 desenhos 1.0
+FOTO rp_canavial_3papo 96 s, 234962 primitivas, 96 desenhos 1.0
+FOTO rp_pedreira_1 109 s, 440420 primitivas, 210 desenhos 1.0
+FOTO rp_pedreira_2 111 s, 258225 primitivas, 134 desenhos 1.0
+FOTO rp_pedreira_3papo 115 s, 245544 primitivas, 90 desenhos 1.0
+FOTO rp_cerrado_1 123 s, 504646 primitivas, 231 desenhos 1.0
+FOTO rp_cerrado_2 125 s, 419443 primitivas, 183 desenhos 1.0
+FOTO rp_cerrado_3papo 129 s, 278734 primitivas, 98 desenhos 1.0
+FOTO 00_piloto 134 s, 174300 primitivas, 180 desenhos 1.0
+RESULTADO falhas=0
+saida 124
+/home/runner/.local/share/godot/app_userdata/A Lista/00_piloto.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_canavial_1.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_canavial_2.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_canavial_3papo.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_cerrado_1.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_cerrado_2.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_cerrado_3papo.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_fogueira.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_pedreira_1.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_pedreira_2.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_pedreira_3papo.png
+/home/runner/.local/share/godot/app_userdata/A Lista/rp_policia.png
