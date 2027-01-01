@@ -60,7 +60,7 @@ def recorta(arq, mi, ma, de=0, ate=1e9): # acha o trecho que fecha em laço
 def anima(r, nome, arq, mi, ma, de=0, ate=1e9, laco=True):
     Q, dire, hs, _ = fonte(arq); a, b = recorta(arq, mi, ma, de, ate); nq = b-a; bs = r.data.bones; rest = {x.name: x.matrix_local.to_quaternion() for x in bs}; td = {x.name: (x.tail_local-x.head_local).normalized() for x in bs}
     esc = (bs['Hips'].head_local.z)/hs; A = {}
-    for x in bs: A[x.name] = Quaternion() if x.name not in dire or any(k in x.name for k in ('Foot','Toe','Hand','Finger','Thumb','Hips','HipJoint','Head','Neck')) else td[x.name].rotation_difference(dire[x.name])
+    for x in bs: A[x.name] = Quaternion() if x.name not in dire or any(k in x.name for k in ('Foot','Toe','Hand','Finger','Thumb','Hips','HipJoint','Head','Neck','Shoulder')) else td[x.name].rotation_difference(dire[x.name])
     for l in ('Left','Right'):
         for k in ('Hand','FingerBase','HandFinger1','HandIndex1','Thumb','HandThumb'): A[l+k] = A.get(l+'ForeArm', Quaternion())
     yaws = [q[0]['Hips'].to_euler('ZXY').z for q in Q[a:b]]; sx, sy = sum(math.cos(y) for y in yaws), sum(math.sin(y) for y in yaws); H = Quaternion((0,0,1), -math.atan2(sy, sx)); ac = bpy.data.actions.new(nome); r.animation_data_create(); r.animation_data.action = ac
