@@ -19,8 +19,10 @@ var pista: Mundo
 var meu := Carro.new()
 var rival := Carro.new()
 var lanterneiro := MeshInstance3D.new()
-var piloto_r := MeshInstance3D.new()
+var rp: RP
+var avatar := Pessoa.new()
 var soltas: Array = []
+var pegos := false
 var cam := Camera3D.new()
 var we := WorldEnvironment.new()
 var espelho := SubViewport.new()
@@ -46,7 +48,7 @@ func _ready() -> void:
 	F = load("res://fontes/BarlowCondensed-ExtraBoldItalic.ttf") if ResourceLoader.exists("res://fontes/BarlowCondensed-ExtraBoldItalic.ttf") else ThemeDB.fallback_font
 	FB = load("res://fontes/Barlow-SemiBold.ttf") if ResourceLoader.exists("res://fontes/Barlow-SemiBold.ttf") else ThemeDB.fallback_font
 	teste = "--fotos" in OS.get_cmdline_user_args() or "--teste" in OS.get_cmdline_user_args()
-	G = {"din":1500.0,"pos":11,"car":"caixote","corte":85.0,"cars":{"caixote":{"cor":0,"up":Dados.zerado()}},"rec":{}}
+	G = {"din":1500.0,"pos":11,"car":"caixote","corte":85.0,"cars":{"caixote":{"cor":0,"up":Dados.zerado()}},"rec":{},"rep":0,"lanche":false,"pers":{"novo":true,"m":"jogador_h","c":[.05,.1,.65]}}
 	if not teste and FileAccess.file_exists(arquivo):
 		var s = JSON.parse_string(FileAccess.get_file_as_string(arquivo))
 		if s is Dictionary and s.has("cars") and s.cars.has(s.get("car","")):
@@ -54,7 +56,7 @@ func _ready() -> void:
 	vit = G.car
 	add_child(som)
 	piso.shader = load("res://sombra/asfalto.gdshader")
-	for p in [["cor","asfalto_cor"],["nor","asfalto_nor"],["rug","asfalto_rug"],["piso","piso_cor"]]:
+	for p in [["cor","asfalto_cor"],["nor","asfalto_nor"],["rug","asfalto_rug"],["piso","piso_cor"],["terra","terra_cor"],["terran","terra_nor"],["grama","grama_cor"]]:
 		if Pecas.tex(p[1]):
 			piso.set_shader_parameter(p[0], Pecas.tex(p[1]))
 	espelho.size = Vector2i(256,256)
@@ -79,7 +81,9 @@ func _ready() -> void:
 	lanterneiro.position = Vector3(0,0,6.5)
 	lanterneiro.rotation.y = PI
 	lanterneiro.set_instance_shader_parameter("quem", Vector4(.55,.9,.2,0))
-	add_child(piloto_r)
+	add_child(avatar)
+	rp = RP.new(self)
+	add_child(rp)
 	for l in [luz_lant, luz_nit]:
 		add_child(l)
 		l.omni_range = 11
@@ -125,8 +129,9 @@ func _ready() -> void:
 	hud.visible = false
 	c2.add_child(hud)
 	hud.acao.connect(botao)
+	c2.add_child(rp.painel)
 	oficina = Mundo.new(F, piso).garagem()
-	get_viewport().size_changed.connect(func(): if tela != "hud": ir(tela))
+	get_viewport().size_changed.connect(func(): if not tela in ["hud","rp","res"]: ir(tela))
 	ir("ini")
 	if teste:
 		var t = load("res://teste.gd").new()
@@ -305,25 +310,27 @@ func num(a: Array) -> HBoxContainer:
 func ir(t: String) -> void:
 	tela = t
 	hud.visible = t == "hud"
-	ui.visible = t != "hud"
+	ui.visible = not t in ["hud","rp"]
+	rp.visible = t == "rp"
+	rp.painel.visible = t == "rp"
 	if t != "hud":
 		som.cala()
 		hud.dedos.clear()
-	som.vol("trilha", .30 if t in ["ini","gar","lista"] else 0.0)
+	som.vol("trilha", .30 if t in ["ini","gar","lista","pers"] else 0.0)
 	match t:
 		"ini":
-			base([lab("A Lista", 130, F), lab("Dez nomes mandam na rua. Você é o décimo primeiro.", 32)], [])
+			base([lab("A Lista", 130, F), lab("Longe da cidade, sem lei e sem plateia oficial, dez nomes mandam na estrada. Você é o décimo primeiro.", 32)], [])
 			var e := Control.new()
 			e.size_flags_vertical = Control.SIZE_EXPAND_FILL
 			var c := ui.get_child(ui.get_child_count()-1).get_child(0)
 			c.add_child(e)
-			c.add_child(bot("Entrar na garagem", func(): ir("gar"), true, 100))
+			c.add_child(bot("Criar seu piloto" if G.pers.get("novo") else "Continuar", func(): ir("pers" if G.pers.get("novo") else "gar"), true, 100))
 		"gar":
 			ui_gar()
 		"lista":
 			ui_lista()
-		"neg":
-			ui_neg()
+		"pers":
+			ui_pers()
 	cena_menu()
 
 func ui_gar() -> void:
@@ -394,8 +401,8 @@ func ui_gar() -> void:
 	var b := bot(("Este é o seu carro" if vit == G.car else "Usar este carro") if c else "Comprar por "+dinheiro(l.preco), usa_carro.bind(c, l))
 	b.disabled = vit == G.car if c else G.din < l.preco
 	b.size_flags_stretch_ratio = 4
-	var tr := bot("Treino", treino)
-	var li := bot("Defender o topo" if G.pos == 1 else "Ver a lista", func(): ir("lista"), true)
+	var tr := bot("A lista", func(): ir("lista"))
+	var li := bot("Ir pro encontro", func(): ir("rp"), true)
 	tr.disabled = vit != G.car
 	li.disabled = vit != G.car
 	ns.append_array([lin([bot("<", gira.bind(-1)), b, bot(">", gira.bind(1))]), lin([tr, li])])
@@ -410,11 +417,31 @@ func usa_carro(c, l: Dictionary) -> void:
 	salvar()
 	ir("gar")
 
-func treino() -> void:
+func prepara_treino(r = null) -> void:
 	var f := Dados.ficha(Dados.carro(G.car), G.cars[G.car].up)
-	alvo = Dados.LISTA.pick_random().duplicate()
-	alvo.merge({"nome":"Racha de treino","treino":true,"et":maxf(5.8, 8.7-log(f.hp/f.kg*f.mu/.283)*1.75),"aposta":0,"dist":201,"pista":["distrito","porto","marginal"].pick_random(),"fala":"Aqui não vale posição. Só pra esquentar, e quem ganha leva um troco."}, true)
-	ir("neg")
+	alvo = (r if r else Dados.LISTA.pick_random()).duplicate()
+	acordo = 0
+	alvo.merge({"treino":true,"et":maxf(5.8, 8.7-log(f.hp/f.kg*f.mu/.283)*1.75),"aposta":0,"dist":pista.dist if pista else 201,"pista":pista.chave if pista else "canavial"}, true)
+
+func prepara_pista() -> void:
+	if pista and pista.chave == alvo.pista and pista.dist == alvo.dist:
+		return
+	if pista:
+		if pista == mundo:
+			troca_mundo(oficina)
+		pista.queue_free()
+	pista = Mundo.new(F, piso).pista(alvo.pista, alvo.dist)
+
+func ui_pers() -> void:
+	var p: Dictionary = G.pers
+	var muda := func(i: int, n: int): p.c[i] = fposmod(p.c[i]+1.0/n, 1.0); ir("pers")
+	var ms := []
+	for m in [["jogador_h","Magro"],["jogador_b","Forte"],["jogador_m","Mulher"]]:
+		var b := bot(m[1], func(): p.m = m[0]; ir("pers"))
+		if p.m == m[0]:
+			b.add_theme_stylebox_override("normal", caixa_cor(Color(.3,.4,.1)))
+		ms.append(b)
+	base([lab("Quem é você na estrada?", 56, F)], [lin(ms), lin([bot("Trocar camisa", muda.bind(0, 10)), bot("Trocar calça", muda.bind(1, 5))]), bot("Trocar tom de pele", muda.bind(2, 5)), bot("Esse sou eu", func(): p.erase("novo"); salvar(); ir("gar"), true)])
 
 func ui_lista() -> void:
 	var v := VBoxContainer.new()
@@ -426,7 +453,7 @@ func ui_lista() -> void:
 	for i in 11:
 		var r = o[i]
 		var eu := r == null
-		var b := bot("", func(): if r and r.nome == px.nome: alvo = r; ir("neg"), false, 86)
+		var b := bot("", func(): if r and r.nome == px.nome: ir("rp"), false, 86)
 		b.disabled = not eu and r.nome != px.nome
 		var cr := Color(.05,.07,.02) if eu else Color(.95,.96,.94, 1.0 if not b.disabled else .6)
 		if eu:
@@ -459,38 +486,10 @@ func ui_lista() -> void:
 	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	s.add_child(v)
-	base([lab("Quem manda na rua", 58, F), s, lin([bot("Voltar", func(): ir("gar")), bot("Desafiar "+px.nome, func(): alvo = px; ir("neg"), true)])], [], .55)
+	base([lab("Quem manda na rua", 58, F), s, lin([bot("Voltar", func(): ir("gar")), bot("Desafiar "+px.nome, func(): ir("rp"), true)])], [], .55)
 	await get_tree().process_frame
 	if is_instance_valid(foco) and is_instance_valid(s):
 		s.ensure_control_visible(foco)
-
-func ui_neg() -> void:
-	if not pista or pista.chave != alvo.pista or pista.dist != alvo.dist:
-		if pista and pista != mundo:
-			pista.queue_free()
-		elif pista:
-			troca_mundo(oficina)
-			pista.queue_free()
-		pista = Mundo.new(F, piso).pista(alvo.pista, alvo.dist)
-	var h := []
-	for i in 3:
-		var b := bot(Dados.ACORDOS[i][0]+"\nprêmio ×"+str(Dados.ACORDOS[i][1]).replace(".0","").replace(".",","), func(): acordo = i; ir("neg"), false, 104)
-		b.add_theme_font_size_override("font_size", 28)
-		if i == acordo:
-			for e in ["normal","hover"]:
-				b.add_theme_stylebox_override(e, caixa_cor(Color(.79,1,.24), 6))
-				b.add_theme_color_override("font_color", Color(.05,.07,.02))
-				b.add_theme_color_override("font_hover_color", Color(.05,.07,.02))
-		h.append(b)
-	var l := lab("Força na largada: %d%%" % G.corte, 25)
-	var s := HSlider.new()
-	s.min_value = 55
-	s.max_value = 100
-	s.step = 5
-	s.value = G.corte
-	s.custom_minimum_size.y = 56
-	s.value_changed.connect(func(v): G.corte = v; l.text = "Força na largada: %d%%" % v; salvar())
-	base([lab(alvo.nome, 72, F), lab("“"+alvo.fala+"”", 30)], [lab("%s, %d metros. %s" % [Mundo.AMB[alvo.pista].nome, alvo.dist, "Vale R$ 600" if alvo.get("treino") else "Aposta de "+dinheiro(minf(alvo.aposta, G.din))], 27), lin(h), l, s, lin([bot("Voltar", func(): ir("gar" if alvo.get("treino") else "lista")), bot("Fechado, vamos", iniciar, true)])])
 
 func visual(c: Carro, k: String, r = null) -> void:
 	if r:
@@ -503,41 +502,25 @@ func visual(c: Carro, k: String, r = null) -> void:
 
 func cena_menu() -> void:
 	limpa_soltas()
-	piloto_r.visible = tela == "neg"
-	if tela in ["ini","gar","lista"]:
-		troca_mundo(oficina)
-		var r = proximo() if tela == "lista" else null
-		visual(meu, vit, r)
-		meu.position = Vector3.ZERO
-		meu.rotation = Vector3.ZERO
-		meu.pose(0,0,0,0,.35)
-		meu.freio(.9)
-		meu.luz(false)
-		rival.visible = false
-		lanterneiro.visible = false
-		fum.clear()
-		R = null
-	elif tela == "neg":
-		troca_mundo(pista)
-		visual(meu, G.car)
-		visual(rival, "", alvo)
-		rival.visible = true
-		lanterneiro.visible = false
-		piloto_r.mesh = Pecas.peca("piloto_m" if alvo.nome in ["Viúva","Dona Turbina","Baiana Veloz"] else "piloto_h")
-		piloto_r.position = Vector3(.1,0,2.5)
-		var h := absi(hash(alvo.nome))
-		piloto_r.set_instance_shader_parameter("quem", Vector4((h%10)/10.0, (h%7)/9.0, (h%5)/5.0, 0))
-		fum.clear()
-		R = null
-		var i := 0
-		for c in [meu, rival]:
-			var s := -1.0 if i == 0 else 1.0
-			c.position = Vector3(s*1.55,0,0)
-			c.rotation = Vector3(0,s*.32,0)
-			c.pose(0,0,0,0,-s*.3)
-			c.luz(false)
-			c.freio(.6)
-			i += 1
+	avatar.visible = tela in ["pers","gar","ini"]
+	fum.clear()
+	R = null
+	rival.visible = false
+	lanterneiro.visible = false
+	if tela == "rp":
+		rp.entra(pegos)
+		pegos = false
+		return
+	troca_mundo(oficina)
+	visual(meu, vit, proximo() if tela == "lista" else null)
+	meu.position = Vector3.ZERO
+	meu.rotation = Vector3.ZERO
+	meu.pose(0,0,0,0,.35)
+	meu.freio(.9)
+	meu.luz(false)
+	rp.veste_eu(avatar)
+	avatar.position = Vector3(0,0,3.6) if tela == "pers" else Vector3(2.1,0,.9)
+	avatar.rotation.y = 0.0 if tela == "pers" else .8
 # ---------- corrida ----------
 
 func msg(a: String, b := "", t := 0.0) -> void:
@@ -553,7 +536,9 @@ func iniciar() -> void:
 	visual(rival, "", alvo)
 	rival.visible = true
 	lanterneiro.visible = true
-	piloto_r.visible = false
+	prepara_pista()
+	troca_mundo(pista)
+	avatar.visible = false
 	limpa_soltas()
 	meu.luz(true)
 	rival.luz(true)
@@ -683,7 +668,7 @@ func corre(gas: bool, nitro: bool, vol: float) -> void:
 		var tr: float = R.bs
 		var n: float = sin(T*2.1+R.ruido)+.7*sin(T*4.7+R.ruido*2)
 		var r0 := minf(1, c.v/8)
-		R.vl += ((-vol*3.3+n*tr*2.1-(R.x+2.4)*(1-tr)*.4)*r0-R.vl)*minf(1, dt*4)
+		R.vl += ((-vol*3.3+n*tr*(1.5 if G.get("lanche") else 2.1)-(R.x+2.4)*(1-tr)*.4)*r0-R.vl)*minf(1, dt*4)
 		R.x += R.vl*dt
 		if not R.bat:
 			R.yaw += (clampf(R.vl/maxf(c.v,11)*1.1+n*tr*.07*r0,-.3,.3)-R.yaw)*minf(1,dt*7)
@@ -940,13 +925,16 @@ func resultado() -> void:
 	if R.et > 0 and not R.queimou and not R.bat and R.D == 201 and R.et < G.rec.get(G.car, 99.0):
 		G.rec[G.car] = R.et
 		tx += " Novo recorde do carro!"
+	G.lanche = false
+	G.rep = maxi(0, int(G.rep)+(1 if R.venci else 0))
+	pegos = not teste and randf() < .35
 	salvar()
 	var v: bool = R.venci
 	tela = "res"
 	hud.visible = false
 	ui.visible = true
 	som.cala()
-	base([lab("Vitória" if v else "Derrota", 120, F), lab(tx, 31)], [num([[vg(R.et) if R.et > 0 else "–","tempo (s)"],[vg(R.reac,3) if R.reac >= 0 else "queimou","reação (s)"],[str(roundi(R.vf*3.6)),"km/h no fim"],[("+" if pr >= 0 else "−")+dinheiro(absf(pr)).substr(3),"reais"]]), lin([bot("Próximo" if v and not alvo.get("treino") else "Revanche", func(): ir("lista" if v and not alvo.get("treino") else "neg")), bot("Garagem", func(): vit = G.car; ir("gar"), true)])])
+	base([lab("Vitória" if v else "Derrota", 120, F), lab(tx, 31)], [num([[vg(R.et) if R.et > 0 else "–","tempo (s)"],[vg(R.reac,3) if R.reac >= 0 else "queimou","reação (s)"],[str(roundi(R.vf*3.6)),"km/h no fim"],[("+" if pr >= 0 else "−")+dinheiro(absf(pr)).substr(3),"reais"]]), lin([bot("Garagem", func(): vit = G.car; ir("gar")), bot("Voltar pro encontro", func(): ir("rp"), true)])])
 # ---------- câmera, partículas e reflexo ----------
 
 func longe() -> bool:
@@ -968,12 +956,17 @@ func camera() -> void:
 		f = 57+21*absf(sin(g)) if ret else 42.0
 		if not ret:
 			a += Vector3(cos(g),0,-sin(g))*1.5
-	elif tela == "neg":
-		var g := sin(T*.25)*.35-.15
-		var d := 11.0 if ret else 8.2
-		e = Vector3(sin(g)*d,1.05,cos(g)*d)
-		a = Vector3(0,.1,0) if ret else Vector3(1.6,.3,0)
-		f = 57.0 if ret else 40.0
+	elif tela == "pers":
+		e = Vector3(0,1.35,7.4)
+		a = Vector3(.95,.95,3.6)
+		f = 38.0
+	elif tela == "rp":
+		var c: Array = rp.camera()
+		e = c[0]
+		a = c[1]
+		f = c[2]
+		k = c[3]
+		ch = c[4]
 	elif R:
 		var z: float = R.zc
 		var x: float = R.x
@@ -1074,15 +1067,13 @@ func brilhos() -> void:
 	var L := Color(a.lampc.x,a.lampc.y,a.lampc.z,0)
 	var ez := olho.z
 	if mundo != oficina:
-		var c0 := roundi(ez/a.ls)
-		for i in range(-1,9):
+		for z in [1.0, mundo.dist+1.0]:
 			for s in [-1,1]:
-				var z: float = (c0+i)*a.ls
 				var q: float = (.5 if a.dia < .5 else .22)/(1+maxf(0,z-ez)*.03)
 				sp(Vector3(s*(a.lx-1.78),a.lh-.1,z), 1.5, L*q)
 				if a.dia < .5:
 					sp(Vector3(s*(a.lx-1.78),a.lh*.5,z), 3.1, L*(.07*q), 2, 0, a.lh*.5/3.1)
-		for c in ([rival] if R and R.bat else [meu, rival]):
+		for c in ([] if tela == "rp" else [rival] if R and R.bat else [meu, rival]):
 			for s in [-1,1]:
 				var x: float = s*c.m.wF*.76
 				sp(c.giro.to_global(Vector3(x,c.m.yFarol,c.m.F+.2)-c.giro.position), .36, Color(.8,.74,.62,0)*(.9 if tela == "hud" else .6))
@@ -1091,9 +1082,8 @@ func brilhos() -> void:
 			if p[1] and absf(p[0].position.z-ez) < 70:
 				for s in [-1,1]:
 					sp(p[0].to_global(Vector3(s*.62,p[0].m.yFarol,p[0].m.F+.2)), .5, Color(.7,.62,.5,0))
-		for z in [-3.0, mundo.dist+5.0]:
-			for s in [-1,1]:
-				sp(Vector3(s*9.0,5.35,z), 1.5, Color(.8,.78,.7,0)*(.7 if a.dia < .5 else .25))
+		if tela == "rp":
+			rp.brilhos()
 	luz_lant.visible = false
 	luz_nit.visible = false
 	if R and R.fase in ["alinha","vai","fim","replay"]: # flashes dos celulares
@@ -1191,6 +1181,10 @@ func _process(d: float) -> void:
 			piloto.call()
 		if R:
 			corre(hud.aperta("gas"), hud.aperta("nitro"), (1.0 if hud.aperta("dir") else 0.0)-(1.0 if hud.aperta("esq") else 0.0))
+	if tela == "rp":
+		rp.tick(dt)
+	elif avatar.visible:
+		avatar.anima(dt, 0)
 	if DisplayServer.get_name() == "headless":
 		return
 	anda_soltas()
@@ -1213,7 +1207,7 @@ func _process(d: float) -> void:
 
 func _notification(w: int) -> void:
 	if w == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if tela in ["lista","neg","res"]:
+		if tela in ["lista","rp","res"]:
 			ir("gar")
 		elif tela in ["ini","gar"]:
 			get_tree().quit()

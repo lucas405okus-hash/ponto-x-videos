@@ -178,7 +178,7 @@ def folha(m, p, d, c, w, queda, mt='folha', n=4): # lâmina curva
 def cana(m):
     for k in range(7):
         x, z = rnd.uniform(-.7,.7), rnd.uniform(-.75,.75); h = rnd.uniform(1.9,2.7); dx, dz = rnd.uniform(-.15,.15), rnd.uniform(-.15,.15); m.tubo([(x,0,z),(x+dx,h,z+dz)], .018, 'folha', 4)
-        for i in range(7): a = rnd.uniform(0, 6.28); f = .35+.65*i/7; folha(m, (x+dx*f,h*f,z+dz*f), (math.cos(a)*.6,1.1,math.sin(a)*.6), rnd.uniform(.9,1.4), .035, 1.7)
+        for i in range(7): a = rnd.uniform(0, 6.28); f = .35+.65*i/7; folha(m, (x+dx*f,h*f,z+dz*f), (math.cos(a)*.6,1.1,math.sin(a)*.6), rnd.uniform(1.0,1.6), .06, 1.7)
 peca('cana', cana, 80)
 def capim(m):
     for i in range(16): a = rnd.uniform(0,6.28); r = rnd.uniform(0,.22); folha(m, (math.cos(a)*r,0,math.sin(a)*r), (math.cos(a)*.35,1,math.sin(a)*.35), rnd.uniform(.3,.75), .012, .8, 'folha', 3)
@@ -193,7 +193,7 @@ def arvore(sem):
             if nv < 3:
                 for k in range(3 if nv else 4): a = R_.uniform(0,6.28); b = Vector(pts[R_.randint(2,4)]); galho(b, d*.5+Vector((math.cos(a),R_.uniform(.15,.7),math.sin(a))), c*.62, r*.5, nv+1)
             if nv >= 2:
-                for k in range(26): b = Vector(pts[R_.randint(1,4)])+Vector((R_.gauss(0,.32),R_.gauss(.1,.2),R_.gauss(0,.32))); a = R_.uniform(0,6.28); folha(m, b, (math.cos(a),R_.uniform(-.2,.8),math.sin(a)), R_.uniform(.16,.28), .055, .5, 'folha', 1)
+                for k in range(26): b = Vector(pts[R_.randint(1,4)])+Vector((R_.gauss(0,.32),R_.gauss(.1,.2),R_.gauss(0,.32))); a = R_.uniform(0,6.28); folha(m, b, (math.cos(a),R_.uniform(-.2,.8),math.sin(a)), R_.uniform(.3,.5), .13, .5, 'folha', 1)
         galho((0,0,0), (.1,1,.05), 2.1, .17, 0)
     return f
 peca('arvore1', arvore(3), 80); peca('arvore2', arvore(8), 80)

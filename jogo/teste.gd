@@ -65,7 +65,7 @@ func prepara(car: String, n: int, i: int) -> void:
 		u[k] = n
 	j.G.cars[car] = {"cor":Dados.LOJA.find(Dados.carro(car))*2+1,"up":u}
 	j.alvo = Dados.LISTA[i]
-	j.ir("neg")
+	j.prepara_pista()
 
 func foto(n: String, q := 4) -> void:
 	RenderingServer.render_loop_enabled = true
@@ -84,7 +84,7 @@ func _ready() -> void:
 	for k in ["trovao","bravo","caixote","carcara","ronin"]:
 		var m := Pecas.malhas(k)
 		ok(m.has("corpo") and m.has("roda_d") and m.has("roda_t"), "modelo "+k)
-	for n in ["mureta","poste","container","predio1","predio6","gente1","gente8","lanterneiro","piloto_h","piloto_m","solta_capo","solta_caco","viaduto","guindaste","tambor"]:
+	for n in ["mureta","poste","container","predio1","predio6","gente1","gente8","lanterneiro","solta_capo","solta_caco","carreta","reboque","tenda","lanche","cana","capim","arvore1","cerca","defensa","rocha1","morro","guindaste","tambor"]:
 		ok(Pecas.peca(n) != null, "peça "+n)
 	if fotos:
 		await cliques()
@@ -102,7 +102,7 @@ func _ready() -> void:
 			ganhas += 1 if r.venci else 0
 			ok(r.et > 4 and not r.bat, "corrida completa")
 	ok(ganhas >= 8, "dá para vencer a lista (%d de 10)" % ganhas)
-	j.treino()
+	j.prepara_treino()
 	j.iniciar()
 	j.fase("alinha")
 	j.R.c.rpm = 4000.0
@@ -118,6 +118,7 @@ func _ready() -> void:
 	ok(j.R.bat and j.soltas.size() >= 11, "batida solta peças (%d)" % j.soltas.size())
 	ok(await espera(func(): return j.tela == "res"), "batida termina a corrida")
 	ok(not j.R.venci and absf(j.meu.rotation.z) < 40, "quem bate não vence")
+	await rp_regras()
 	var d: float = j.G.din
 	j.vit = "caixote"
 	j.ir("gar")
@@ -127,12 +128,103 @@ func _ready() -> void:
 	print("RESULTADO falhas=", falhas)
 	get_tree().quit(1 if falhas else 0)
 
+func rp_regras() -> void:
+	j.G.pos = 11
+	j.G.din = 3000.0
+	j.ir("rp")
+	var rp: RP = j.rp
+	ok(rp.gente.size() == 7, "acampamento com 7 personagens (%d)" % rp.gente.size())
+	var z0: float = rp.eu.position.z
+	rp.joy = Vector2(0, -1)
+	await espera(func(): return false, 60)
+	ok(rp.eu.position.z < z0-2, "anda para a frente (%.1f m)" % (z0-rp.eu.position.z))
+	rp.joy = Vector2.ZERO
+	for q in 400: # anda a esmo e nunca atravessa carro, carreta ou tenda
+		rp.joy = Vector2.from_angle(randf()*TAU)
+		rp.tick(.05)
+	rp.joy = Vector2.ZERO
+	rp.tick(.01)
+	var dentro := 0
+	for o in j.pista.obst:
+		if Vector2(rp.eu.position.x, rp.eu.position.z).distance_to(o[0]) < o[1]-.1:
+			dentro += 1
+	ok(dentro == 0, "não atravessa obstáculos")
+	for g in rp.gente:
+		rp.eu.position = g.p.position*Vector3(1,0,1)+Vector3(sin(g.yaw),0,cos(g.yaw))*1.9
+		rp.tick(.016)
+		rp.age()
+		ok(rp.conversa != null and rp.perto != null, "conversa com "+g.n)
+		rp.fecha()
+	rp.eu.position = rp.gente[0].p.position+Vector3(1.2,0,0)
+	rp.tick(.016)
+	rp.papo(rp.gente[0])
+	rp.provoca(rp.gente[0])
+	ok(j.alvo.aposta == 1800, "provocar aumenta a aposta (%d)" % j.alvo.aposta)
+	rp.fechou(rp.gente[0], 0, "ok")
+	rp.fecha()
+	rp.eu.position = j.meu.position+Vector3(-3,0,2)
+	rp.tick(.016)
+	ok(rp.perto != null and rp.perto.papel == "carro", "combinado libera o carro")
+	rp.age()
+	ok(j.tela == "hud" and j.R != null, "entrar no carro começa o racha")
+	j.ir("rp")
+	rp.alarme()
+	rp.eu.position = j.meu.position+Vector3(-3,0,2)
+	rp.tick(.016)
+	rp.age()
+	ok(rp.pol < 0 and rp.conversa != null, "foge da polícia")
+	rp.alarme()
+	var din: float = j.G.din
+	await espera(func(): return rp.pol < 0, 2000)
+	ok(j.G.din < din, "ser pego custa multa")
+	rp.fecha()
+
 func cliques() -> void:
 	var so := ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("so="):
 			so = a.substr(3)
 	var quer := func(n: String) -> bool: return so == "" or n in so.split(",")
+	if quer.call("rp"):
+		for c in [["canavial",11],["pedreira",9],["cerrado",8]]:
+			j.G.pos = c[1]
+			j.pegos = false
+			j.ir("rp")
+			var rp: RP = j.rp
+			for q in 30:
+				rp.tick(.016)
+			await foto("rp_"+c[0]+"_1", 3)
+			rp.eu.position = Vector3(1,0,-56)
+			rp.giro = PI+.5
+			rp.incl = .1
+			j.corte_cam = ""
+			rp.joy = Vector2(.2,-1)
+			for q in 20:
+				rp.tick(.016)
+			await foto("rp_"+c[0]+"_2", 2)
+			rp.joy = Vector2.ZERO
+			if c[0] == "canavial":
+				rp.eu.position = Vector3(-7.4,0,-77)
+				rp.giro = -2.2
+				j.corte_cam = ""
+				await foto("rp_fogueira", 2)
+				rp.alarme()
+				rp.pol = 5.0
+				rp.giro = PI
+				j.corte_cam = ""
+				await foto("rp_policia", 2)
+				rp.pol = -1.0
+				rp.viatura.visible = false
+			rp.eu.position = rp.gente[0].p.position+Vector3(1.9,0,.3)
+			rp.papo(rp.gente[0])
+			for q in 40:
+				rp.tick(.03)
+			j.corte_cam = ""
+			await foto("rp_"+c[0]+"_3papo", 3)
+			rp.fecha()
+		j.G.pos = 11
+		j.ir("pers")
+		await foto("00_piloto")
 	if quer.call("menu"):
 		j.T = 0.0
 		await foto("01_inicio")
@@ -146,7 +238,7 @@ func cliques() -> void:
 			j.T = k[1]
 			j.ir("gar")
 			await foto("04_"+k[0])
-	for c in [["distrito","caixote",1,9],["porto","bravo",4,1],["marginal","ronin",4,0]]:
+	for c in [["canavial","caixote",1,9],["pedreira","bravo",4,1],["cerrado","ronin",4,0]]:
 		if not quer.call(c[0]):
 			continue
 		var r: Viewport = get_viewport()

@@ -2,10 +2,14 @@ class_name Mundo extends Node3D
 # Monta pista e garagem com as peças do Blender, em lotes por trecho (MultiMesh)
 const AMB := {
  "garagem":{"lampc":Vector3(.62,.67,.75),"topo":Color(.02,.02,.02),"horiz":Color(.03,.03,.03),"sol":Color(.9,.95,1),"solf":.5,"dir":Vector3(.3,1,-.25),"nev":Color(.01,.01,.012),"nevf":.0,"hdr":"oficina","amb":.75,"lx":1.7,"ls":10.0,"lh":3.62,"molhado":.5,"dia":0.0,"astro":Vector3(0,1,0),"exp":1.25},
- "distrito":{"nome":"Distrito Industrial","lampc":Vector3(1,.50,.19),"topo":Color(.085,.13,.2),"horiz":Color(.25,.245,.28),"sol":Color(.55,.68,1),"solf":.22,"dir":Vector3(.35,1,-.3),"nev":Color(.25,.215,.205),"nevf":.0040,"hdr":"noite","amb":.75,"lx":7.6,"ls":26.0,"lh":8.78,"molhado":.62,"dia":0.0,"astro":Vector3(-.35,.5,1),"exp":1.45},
- "porto":{"nome":"Cais do Porto","lampc":Vector3(.55,.85,1),"topo":Color(.08,.14,.165),"horiz":Color(.22,.285,.305),"sol":Color(.6,.8,1),"solf":.2,"dir":Vector3(-.3,1,-.2),"nev":Color(.2,.265,.285),"nevf":.0085,"hdr":"porto","amb":.75,"lx":7.6,"ls":26.0,"lh":8.78,"molhado":1.0,"dia":0.0,"astro":Vector3(.4,.4,1),"exp":1.45,"chuva":true},
- "marginal":{"nome":"Marginal, fim de tarde","lampc":Vector3(1,.6,.28),"topo":Color(.30,.36,.55),"horiz":Color(.90,.56,.42),"sol":Color(1,.68,.42),"solf":1.5,"dir":Vector3(.42,.42,.8),"nev":Color(.78,.52,.44),"nevf":.0016,"hdr":"tarde","amb":.85,"lx":7.6,"ls":30.0,"lh":8.78,"molhado":.25,"dia":1.0,"astro":Vector3(.28,.10,1),"exp":1.0}}
+ "canavial":{"nome":"Estrada do Canavial","lugar":"Km 42, depois da usina","lampc":Vector3(1.5,1.32,1.05),"topo":Color(.07,.10,.19),"horiz":Color(.17,.19,.27),"sol":Color(.58,.70,1),"solf":.62,"dir":Vector3(-.35,.8,.5),"nev":Color(.13,.15,.2),"nevf":.0048,"hdr":"campo","amb":.95,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.3,"dia":0.0,"astro":Vector3(-.35,.5,1),"exp":1.6,"rural":true,"tomt":Color(.86,.62,.47),"tomg":Color(.62,.72,.42)},
+ "pedreira":{"nome":"Estrada da Pedreira","lugar":"Acesso velho da pedreira, chovendo","lampc":Vector3(1.15,1.4,1.55),"topo":Color(.07,.11,.135),"horiz":Color(.19,.235,.26),"sol":Color(.6,.78,1),"solf":.5,"dir":Vector3(.4,1,-.3),"nev":Color(.17,.21,.235),"nevf":.0085,"hdr":"porto","amb":.95,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":1.0,"dia":0.0,"astro":Vector3(.4,.4,1),"exp":1.6,"chuva":true,"rural":true,"tomt":Color(.7,.62,.55),"tomg":Color(.5,.55,.45)},
+ "cerrado":{"nome":"Retão do Cerrado","lugar":"Estrada sem saída, fim de tarde","lampc":Vector3(.9,.7,.45),"topo":Color(.30,.38,.58),"horiz":Color(.93,.58,.40),"sol":Color(1,.66,.38),"solf":1.7,"dir":Vector3(.42,.34,.8),"nev":Color(.82,.55,.43),"nevf":.0022,"hdr":"tarde","amb":.85,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.12,"dia":1.0,"astro":Vector3(.28,.10,1),"exp":1.0,"rural":true,"tomt":Color(1,.68,.5),"tomg":Color(1,.86,.5)}}
 const NEON := [["BORRACHARIA",Color(1,.25,.3)],["AUTO PEÇAS",Color(.3,.88,1)],["LANCHE 24H",Color(1,.83,.25)],["OFICINA DO TIÃO",Color(.5,1,.42)],["HOTEL",Color(1,.38,.83)],["RETÍFICA",Color(1,.55,.2)],["BAR DO LELÉ",Color(.38,.55,1)]]
+var obst: Array = [] # [centro xz, raio] para o personagem não atravessar
+var vagas: Array = []
+var luzes: Array = []
+var fogo := Vector3.ZERO
 var chave := ""
 var dist := 0
 var amb := {}
@@ -45,14 +49,17 @@ func fecha() -> void:
 		o.multimesh = mm
 		add_child(o)
 		var perto: bool = c[0] in ["mureta","cone","pneus","tambor","ferramentas","caixas"] or c[0].begins_with("gente")
-		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if perto or c[0] in ["poste","refletor"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if perto or c[0] in ["refletor","carreta","tenda","lanche","reboque","mesa","cadeira","arvore1","arvore2"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if c[0].begins_with("gente"):
 			o.layers = 2
 			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if perto:
 			o.visibility_range_end = 190
-		if c[0].begins_with("predio") or c[0] in ["fiacao","container"]:
-			o.visibility_range_end = 620
+		if c[0] == "fiacao":
+			o.visibility_range_end = 420
+		if c[0] in ["cana","capim","cadeira","mesa","churras","gerador"]:
+			o.visibility_range_end = {"cana":230,"capim":130}.get(c[0], 90)
+			o.layers = 2 if c[0] == "capim" else 1
 	lotes.clear()
 
 func neon(t: String, cor: Color, p: Vector3, yaw: float, alt := 1.0) -> void:
@@ -108,7 +115,7 @@ func prepara_luz() -> void:
 		sm.set_shader_parameter(p, a[p])
 	sm.set_shader_parameter("luz", Color(a.lampc.x, a.lampc.y, a.lampc.z))
 	sm.set_shader_parameter("gar", 1.0 if chave == "garagem" else 0.0)
-	sm.set_shader_parameter("forca", {"garagem":.8,"marginal":.9}.get(chave, .75))
+	sm.set_shader_parameter("forca", {"garagem":.8,"cerrado":.9,"canavial":1.5}.get(chave, .8))
 	s.sky_material = sm
 	s.radiance_size = Sky.RADIANCE_SIZE_128
 	s.process_mode = Sky.PROCESS_MODE_QUALITY
@@ -155,12 +162,25 @@ func aplica() -> void:
 	R.global_shader_parameter_set("g_lamp", Vector3(amb.lx, amb.ls, amb.lh))
 	R.global_shader_parameter_set("g_gar", 1.0 if chave == "garagem" else 0.0)
 	R.global_shader_parameter_set("g_molhado", amb.molhado)
+	R.global_shader_parameter_set("g_rural", 1.0 if amb.get("rural") else 0.0)
+	piso.set_shader_parameter("tomt", amb.get("tomt", Color.WHITE))
+	piso.set_shader_parameter("tomg", amb.get("tomg", Color.WHITE))
 	piso.set_shader_parameter("chegada", float(dist))
 	piso.set_shader_parameter("chuva", 1.0 if amb.get("chuva") else 0.0)
 	Pecas.mat("lampada").set_shader_parameter("luz", Color(amb.lampc.x, amb.lampc.y, amb.lampc.z).lerp(Color.WHITE, .25))
 	Pecas.mat("lampada").set_shader_parameter("forca", 1.2 if amb.dia else 3.2)
 
-func pista(ch: String, d: int) -> Mundo:
+func verde(R: RandomNumberGenerator) -> Color:
+	var k := R.randf_range(.7,1.25)
+	match chave:
+		"canavial": return Color(.16*k,.24*k,.07*k,1)
+		"pedreira": return Color(.10*k,.15*k,.07*k,1)
+	return Color(.30*k,.27*k,.10*k,1)
+
+func barra(p: Vector2, r: float) -> void:
+	obst.append([p, r])
+
+func pista(ch: String, d: int) -> Mundo: # estrada rural: acampamento atrás da largada, racha para a frente
 	chave = ch
 	dist = d
 	amb = AMB[ch]
@@ -168,87 +188,170 @@ func pista(ch: String, d: int) -> Mundo:
 	prepara_luz()
 	var R := rnd
 	var fim := 900.0
-	plano(Vector2(190, 1200), Vector3(0,0,440))
-	var z := -114.0
-	var i := 0
+	plano(Vector2(260, 150), Vector3(0,0,-91))
+	plano(Vector2(260, 1100), Vector3(0,0,534))
+	var z := -12.0
 	while z < fim:
 		for s in [-1,1]:
-			poe("mureta", Vector3(s*6.35,0,z))
-		z += 3.06
-		i += 1
-	for q in range(-4, int(fim/amb.ls)):
-		poe("poste", Vector3(amb.lx,0,q*amb.ls))
-		poe("poste", Vector3(-amb.lx,0,q*amb.ls), PI)
-	if ch != "porto":
-		for q in 18:
-			poe("fiacao", Vector3(11.4,0,-100+q*34))
-	var cores := [Color(.62,.24,.18),Color(.16,.34,.56),Color(.2,.46,.4),Color(.72,.5,.16),Color(.55,.55,.53),Color(.42,.2,.3)]
-	var tons := [Color(.42,.24,.17),Color(.34,.34,.34),Color(.46,.38,.25),Color(.2,.27,.31),Color(.48,.45,.4),Color(.32,.18,.15),Color(.2,.26,.21)]
-	for s in [-1.0, 1.0]:
-		z = -112.0
-		while z < fim-70:
-			var largada: bool = z > -48 and z < 28
-			if ch == "porto":
-				if largada:
-					z += 12.6
-					continue
-				var n := R.randi_range(1,4)
-				for r in 2:
-					for h in n+r:
-						poe("container", Vector3(s*(12.6+r*3.1),h*2.6,z+6.1+R.randf_range(-.15,.15)), 0.0 if R.randf() < .5 else PI, cores.pick_random() if false else cores[R.randi()%6])
-				z += 12.3+(7.0 if R.randf() < .2 else .5)
-			else:
-				var k: int = [1,2,4,2,6,1,3][R.randi()%7] if ch == "distrito" else [3,5,2,6,3,5,1][R.randi()%7]
-				var w: float = [14,18,12,20,16,15][k-1]
-				var x: float = s*(13.6+R.randf()*1.6+(6.5 if largada else 0.0))
-				var t: Color = tons[R.randi()%7]
-				poe("predio%d" % k, Vector3(x,0,z+w/2), 0.0 if s > 0 else PI, Color(t.r,t.g,t.b,R.randf()))
-				if R.randf() < .62:
-					var q: Array = NEON[R.randi()%7]
-					neon(q[0], q[1], Vector3(x-s*.5, 4.35+R.randf()*.8, z+w/2), -PI/2*s, R.randf_range(.9,1.35))
-				z += w+(6.0 if R.randf() < .22 else .5)
-	for q in 70:
-		var a := (q/70.0-.5)*2.6
-		var r := 560+R.randf()*260
-		var t := tons[R.randi()%7] as Color
-		poe("predio%d" % [3,5,5,6][R.randi()%4], Vector3(sin(a)*r,-4,cos(a)*r+80), a+PI/2, Color(t.r,t.g,t.b,R.randf()), Vector3(1.6,1.6+R.randf()*2.2,1.6), 2000.0)
-	if ch == "porto":
-		for q in [95.0,300.0,520.0]:
+			poe("defensa", Vector3(s*6.25,0,z), 0.0 if s > 0 else PI)
+		z += 4.0
+	for q in 22:
+		poe("fiacao", Vector3(25.5,0,-150+q*34))
+	poe("placa_r", Vector3(7.6,0,-13), PI)
+	neon(amb.nome.to_upper(), Color(.9,.95,.9), Vector3(7.6,2.5,-13.09), PI, .21)
+	z = -140.0
+	while z < fim-60: # mato, cerca e paisagem dos dois lados
+		var perto: bool = z < -14
+		for s in [-1.0,1.0]:
+			var b: float = 24.0 if perto else 9.5
+			if R.randf() < (.9 if z < 260 else .5):
+				for q in 3:
+					var e := R.randf_range(.8,1.7)
+					poe("capim", Vector3(s*(b+R.randf()*6-1.5),0,z+R.randf()*5), R.randf()*6, verde(R), Vector3(e,e,e))
+			match ch:
+				"canavial":
+					if z < 420:
+						for l in 3:
+							for q in 3:
+								poe("cana", Vector3(s*(b+1.6+l*1.5+R.randf()*.4),0,z+q*1.55+R.randf()*.5), R.randf()*6, verde(R), Vector3.ONE*R.randf_range(.95,1.3))
+				"pedreira":
+					if R.randf() < .42:
+						var e := R.randf_range(3.5,10.0)
+						poe("rocha%d" % R.randi_range(1,2), Vector3(s*(b+e*1.1+3+R.randf()*9),-e*.15,z), R.randf()*6, Color(.44,.40,.36,1).darkened(R.randf()*.3), Vector3(e,e*R.randf_range(.8,1.7),e))
+					if R.randf() < .3:
+						var e := R.randf_range(.4,1.1)
+						poe("rocha2", Vector3(s*(b+R.randf()*3),0,z), R.randf()*6, Color(.42,.38,.35,1), Vector3(e,e,e))
+				"cerrado":
+					if R.randf() < .26:
+						var e := R.randf_range(.75,1.35)
+						poe("arvore%d" % R.randi_range(1,2), Vector3(s*(b+3+R.randf()*32),0,z+R.randf()*4), R.randf()*6, verde(R).lightened(.03), Vector3(e,e,e))
+					if R.randf() < .22:
+						var e := R.randf_range(.35,.8)
+						poe("rocha1", Vector3(s*(b+1+R.randf()*22),0,z), R.randf()*6, Color(.62,.33,.2,1), Vector3(e*.7,e*1.5,e*.7))
+		z += 4.8
+	if ch == "canavial": # fundo fechado do canavial
+		var m := StandardMaterial3D.new()
+		m.albedo_color = Color(.05,.075,.03)
+		m.roughness = 1
+		for s in [-1,1]:
+			caixa(Vector3(s*59,1.35,-77), Vector3(30,1.35,64), m)
+			caixa(Vector3(s*59,1.35,440), Vector3(45,1.35,453), m)
+	if ch == "cerrado":
+		z = -140.0
+		while z < 500:
 			for s in [-1,1]:
-				poe("guindaste", Vector3(0,0,q+s*12), 0.0 if s > 0 else PI)
-	else:
-		var q := 260.0 if ch == "marginal" else 118.0
-		poe("viaduto", Vector3(0,0,q))
-		neon("A LISTA", Color(1,1,1), Vector3(0,10.05,q-6.86), PI, 1.5)
-		neon("DIGA O SEU NOME", Color(.9,.9,.9), Vector3(0,8.95,q-6.86), PI, .55)
-	for q in 130:
-		# plateia
+				poe("cerca", Vector3(s*(25.5 if z < -16 else 12.5),0,z+5))
+			z += 10.0
+	for q in 46: # morros em volta
+		var a := q/46.0*TAU
+		var r := R.randf_range(480,820)
+		var c: Color = {"canavial":Color(.10,.13,.07,1),"pedreira":Color(.2,.22,.18,1),"cerrado":Color(.5,.42,.2,1)}[ch]
+		poe("morro", Vector3(sin(a)*(r*.7+40),-3,cos(a)*(r*.25+800)+390), R.randf()*6, c, Vector3(1.5,R.randf_range(.9,2.4),1.5), 4000.0)
+	if ch == "pedreira":
+		for q in [150.0, 420.0]:
+			poe("guindaste", Vector3(34,0,q), PI/2)
+	acampa(R)
+	for q in 84: # plateia da largada e da chegada
 		var s := 1 if q % 2 else -1
-		var p := Vector3(s*(7.2+R.randf()*R.randf()*3.8), 0, -26+R.randf()*56)
-		poe("gente%d" % R.randi_range(1,8), p, -s*PI/2+R.randf_range(-.45,.45)+(atan2(0,1)), Color(R.randf(),R.randf(),R.randf(),1.0 if R.randf() < .5 else .0), Vector3.ONE*R.randf_range(.93,1.06))
-	for q in 30:
-		var s := 1 if q % 2 else -1
-		poe("gente%d" % [3,2,5,3][R.randi()%4], Vector3(s*(7.1+R.randf()*2.2),0,d-8+R.randf()*20), -s*(PI/2+R.randf()*.7), Color(R.randf(),R.randf(),R.randf(),1))
+		var larg := q < 62
+		var p := Vector3(s*(7.3+R.randf()*R.randf()*2.6), 0, R.randf_range(-9,26) if larg else d+R.randf_range(-8,14))
+		poe("gente%d" % R.randi_range(1,8), p, -s*PI/2+R.randf_range(-.5,.5), Color(R.randf(),R.randf(),R.randf(),1.0 if R.randf() < .5 else .0), Vector3.ONE*R.randf_range(.93,1.06))
 	for s in [-1,1]:
-		poe("refletor", Vector3(s*9.2,0,-3), -s*1.9)
-		poe("refletor", Vector3(s*9.0,0,d+5), -s*2.4)
-		poe("pneus", Vector3(s*5.9,0,d+1))
-		poe("pneus", Vector3(s*7.3,0,-29))
+		for q in [0.0, float(d)]:
+			poe("refletor", Vector3(s*9.4,0,q+1), -s*PI/2)
+			poe("gerador", Vector3(s*11,0,q+2.2), R.randf()*6)
+		poe("pneus", Vector3(s*5.75,0,d+2))
 		for q in 5:
-			poe("cone", Vector3(s*5.65,0,d+3+q*2.2))
-			poe("cone", Vector3(s*5.65,0,-16-q*2.2))
-		for q in 3:
-			poe("tambor", Vector3(s*(7.6+q*.7),0,31+q*.4), R.randf()*6)
+			poe("cone", Vector3(s*5.5,0,d+4+q*2.4))
 	fecha()
-	var ks := ["caixote","trovao","bravo","carcara","ronin"]
-	for q in 10:
-		var s := 1 if q % 2 else -1
-		var c := Carro.new().monta(ks[R.randi()%5], Dados.CORES[R.randi()%11])
-		add_child(c)
-		c.position = Vector3(s*(12.4+R.randf()),0,-27+(q>>1)*9.2+R.randf()*2)
-		c.rotation.y = -s*(PI/2+R.randf_range(-.3,.3))
-		parados.append([c, R.randf() < .6])
 	return self
+
+func acampa(R: RandomNumberGenerator) -> void: # carretas e tendas dos dois lados, atrás da largada
+	var cores := [Color(.82,.82,.8),Color(.12,.12,.13),Color(.55,.07,.06),Color(.10,.2,.42),Color(.78,.78,.76),Color(.72,.42,.05)]
+	var lonas := [Color(.55,.08,.07),Color(.08,.2,.5),Color(.08,.08,.09),Color(.75,.5,.06),Color(.1,.35,.2),Color(.7,.7,.68)]
+	var ks := ["trovao","bravo","carcara","ronin","caixote"]
+	for i in 8:
+		var s := 1.0 if i % 2 == 0 else -1.0
+		var z := -27.0-(i>>1)*15.5
+		if i == 5:
+			lanchonete(s, z)
+			continue
+		var fundo := Vector3(s*17.5,0,z-2.5)
+		var aberta := i in [3,6]
+		poe("reboque" if aberta else "carreta", fundo, s*(PI/2+.14), cores[R.randi()%6]) # traseira virada para a estrada
+		for k in [-2.6,0.0,2.6]:
+			barra(Vector2(fundo.x+k,fundo.z+k*.14), 1.75)
+		var tt := Vector3(s*12.5,0,z+4.8)
+		poe("tenda", tt, R.randf_range(-.15,.15), lonas[R.randi()%6])
+		poe("mesa", tt+Vector3(s*.7,0,.5), PI/2+R.randf_range(-.3,.3))
+		barra(Vector2(tt.x+s*.7,tt.z+.5), .85)
+		for q in 3:
+			poe("cadeira", tt+Vector3(R.randf_range(-1.3,.2)*s,0,R.randf_range(-1.2,1.4)), R.randf()*6, lonas[R.randi()%6])
+		poe("gerador", fundo+Vector3(-s*1.5,0,3.2), R.randf()*6)
+		poe("pneus", fundo+Vector3(-s*4.8,0,2.2), 0)
+		barra(Vector2(fundo.x-s*4.8,fundo.z+2.2), .5)
+		poe("ferramentas", fundo+Vector3(-s*5.4,0,1.4), -s*PI/2)
+		if R.randf() < .5:
+			poe("churras", tt+Vector3(-s*2.3,0,-.6), R.randf()*6)
+			barra(Vector2(tt.x-s*2.3,tt.z-.6), .5)
+		var l := OmniLight3D.new()
+		l.position = tt+Vector3(-s*.3,2.05,-1.2)
+		l.light_color = Color(1,.86,.66) if i % 3 else Color(.8,.92,1)
+		l.light_energy = 3.4 if amb.dia < .5 else .8
+		l.omni_range = 13
+		l.omni_attenuation = 1.1
+		l.distance_fade_enabled = true
+		l.distance_fade_begin = 55
+		add_child(l)
+		luzes.append(l.position)
+		var carro := Vector3(s*10.0,0,z-2.4)
+		vagas.append({"p":carro,"s":s,"yaw":-s*(PI/2+.14),"tenda":tt,"i":i})
+		barra(Vector2(carro.x,carro.z), 1.35)
+		barra(Vector2(carro.x-s*1.5,carro.z), 1.1)
+		barra(Vector2(carro.x+s*1.5,carro.z), 1.1)
+		if i > 1: # vagas 0 e 1 ficam para você e o rival
+			var c := Carro.new().monta(ks[i % 5], Dados.CORES[R.randi()%11])
+			add_child(c)
+			c.position = carro
+			c.rotation.y = vagas[-1].yaw
+			parados.append([c, i == 4])
+		for q in R.randi_range(3,5): # rodinha de gente
+			var a := R.randf()*TAU
+			var p := tt+Vector3(-s*3.4+cos(a)*1.0,0,2.9+sin(a)*1.0)
+			poe("gente%d" % [1,4,6,7,8,2,1][R.randi()%7], p, atan2(-cos(a),-sin(a)), Color(R.randf(),R.randf(),R.randf(),0))
+			barra(Vector2(p.x,p.z), .32)
+	fogo = Vector3(-10.5,0,-81)
+	poe("latao", fogo)
+	barra(Vector2(fogo.x,fogo.z), .45)
+	for q in 6:
+		var a := q/6.0*TAU+.3
+		var p := fogo+Vector3(cos(a)*1.9,0,sin(a)*1.9)
+		if q % 2:
+			poe("cadeira", p, atan2(-cos(a),-sin(a)), lonas[q])
+		else:
+			poe("gente%d" % [1,4,7][q/2], p, atan2(-cos(a),-sin(a)), Color(R.randf(),R.randf(),R.randf(),0))
+		barra(Vector2(p.x,p.z), .35)
+	var l := OmniLight3D.new()
+	l.position = fogo+Vector3(0,1.3,0)
+	l.light_color = Color(1,.5,.18)
+	l.light_energy = 3.0
+	l.omni_range = 9
+	add_child(l)
+
+func lanchonete(s: float, z: float) -> void:
+	var p := Vector3(s*13.5,0,z)
+	poe("lanche", p, PI if s > 0 else 0.0, Color(.82,.2,.12))
+	for k in [-1.6,0.0,1.6]:
+		barra(Vector2(p.x,p.z+k), 1.3)
+	neon("LANCHE DA NEIDE", Color(1,.83,.25), p+Vector3(-s*1.12,3.05,0), -s*PI/2, .42)
+	vagas.append({"p":p,"s":s,"yaw":0.0,"tenda":p,"i":5,"lanche":true})
+	var l := OmniLight3D.new()
+	l.position = p+Vector3(-s*1.6,2.3,0)
+	l.light_color = Color(1,.8,.5)
+	l.light_energy = 3.2
+	l.omni_range = 10
+	add_child(l)
+	luzes.append(l.position)
 
 func garagem() -> Mundo:
 	chave = "garagem"

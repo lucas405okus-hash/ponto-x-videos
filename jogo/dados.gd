@@ -3,16 +3,16 @@ class_name Dados
 const PECAS := [["motor","Motor"],["turbo","Turbo"],["nitro","Nitro"],["pneu","Pneus"],["cambio","Câmbio"],["peso","Alívio de peso"]]
 const LOJA := [{"k":"caixote","nome":"Caixote 88","preco":0,"hp":300.0,"kg":1060.0,"mu":1.0},{"k":"trovao","nome":"Trovão 71","preco":9000,"hp":400.0,"kg":1390.0,"mu":1.09},{"k":"bravo","nome":"Bravo 69","preco":22000,"hp":500.0,"kg":1360.0,"mu":1.16},{"k":"carcara","nome":"Carcará V8","preco":42000,"hp":640.0,"kg":1480.0,"mu":1.25},{"k":"ronin","nome":"Ronin R","preco":80000,"hp":740.0,"kg":1240.0,"mu":1.27}]
 const LISTA := [
- {"nome":"O Coronel","k":"trovao","cor":Color(.11,.11,.12),"cor2":Color(.7,.1,.1),"faixa":1,"et":5.85,"aposta":60000,"pista":"marginal","dist":402,"fala":"Essa rua é minha faz onze anos. Traz o guincho, que você vai precisar."},
- {"nome":"Irmãos Faísca","k":"ronin","cor":Color(.86,.33,.05),"faixa":0,"et":6.0,"aposta":38000,"pista":"porto","dist":201,"fala":"Um dirige, o outro reza. Hoje quem reza é você."},
- {"nome":"Viúva","k":"bravo","cor":Color(.41,.08,.44),"cor2":Color(.8,.8,.81),"faixa":1,"et":6.2,"aposta":26000,"pista":"marginal","dist":201,"fala":"O carro era do meu marido. O pé sempre foi meu."},
- {"nome":"Doutor Torque","k":"carcara","cor":Color(.77,.77,.75),"cor2":Color(.15,.24,.48),"faixa":2,"et":6.35,"aposta":18000,"pista":"distrito","dist":402,"fala":"O diagnóstico é simples: falta motor aí."},
- {"nome":"Pardal","k":"caixote","cor":Color(.1,.56,.54),"faixa":0,"et":6.5,"aposta":12000,"pista":"porto","dist":201,"fala":"Todo mundo ri do meu carrinho até a lanterna acender."},
- {"nome":"Baiana Veloz","k":"trovao","cor":Color(.88,.61,.06),"cor2":Color(.1,.1,.1),"faixa":1,"et":6.7,"aposta":8000,"pista":"distrito","dist":201,"fala":"Vim de longe pra ganhar de perto."},
- {"nome":"Caipira","k":"carcara","cor":Color(.19,.38,.25),"cor2":Color(.8,.77,.68),"faixa":2,"et":6.95,"aposta":5500,"pista":"marginal","dist":201,"fala":"Na roça isso aí a gente usa pra puxar arado."},
- {"nome":"Magrão da Solda","k":"bravo","cor":Color(.14,.33,.6),"cor2":Color(.85,.85,.85),"faixa":1,"et":7.2,"aposta":3500,"pista":"porto","dist":201,"fala":"Fiz esse carro inteiro na garagem de casa. E você?"},
- {"nome":"Dona Turbina","k":"ronin","cor":Color(.73,.08,.24),"faixa":0,"et":7.55,"aposta":2200,"pista":"distrito","dist":201,"fala":"Meu turbo enche antes de você soltar a embreagem."},
- {"nome":"Zé Fumaça","k":"trovao","cor":Color(.5,.52,.55),"cor2":Color(.1,.1,.1),"faixa":1,"et":7.95,"aposta":1200,"pista":"distrito","dist":201,"fala":"Gasto mais pneu no aquecimento que você na vida."}]
+ {"nome":"O Coronel","k":"trovao","cor":Color(.11,.11,.12),"cor2":Color(.7,.1,.1),"faixa":1,"et":5.85,"aposta":60000,"pista":"cerrado","dist":402,"fala":"Essa rua é minha faz onze anos. Traz o guincho, que você vai precisar."},
+ {"nome":"Irmãos Faísca","k":"ronin","cor":Color(.86,.33,.05),"faixa":0,"et":6.0,"aposta":38000,"pista":"pedreira","dist":201,"fala":"Um dirige, o outro reza. Hoje quem reza é você."},
+ {"nome":"Viúva","k":"bravo","cor":Color(.41,.08,.44),"cor2":Color(.8,.8,.81),"faixa":1,"et":6.2,"aposta":26000,"pista":"cerrado","dist":201,"fala":"O carro era do meu marido. O pé sempre foi meu."},
+ {"nome":"Doutor Torque","k":"carcara","cor":Color(.77,.77,.75),"cor2":Color(.15,.24,.48),"faixa":2,"et":6.35,"aposta":18000,"pista":"canavial","dist":402,"fala":"O diagnóstico é simples: falta motor aí."},
+ {"nome":"Pardal","k":"caixote","cor":Color(.1,.56,.54),"faixa":0,"et":6.5,"aposta":12000,"pista":"pedreira","dist":201,"fala":"Todo mundo ri do meu carrinho até a lanterna acender."},
+ {"nome":"Baiana Veloz","k":"trovao","cor":Color(.88,.61,.06),"cor2":Color(.1,.1,.1),"faixa":1,"et":6.7,"aposta":8000,"pista":"canavial","dist":201,"fala":"Vim de longe pra ganhar de perto."},
+ {"nome":"Caipira","k":"carcara","cor":Color(.19,.38,.25),"cor2":Color(.8,.77,.68),"faixa":2,"et":6.95,"aposta":5500,"pista":"cerrado","dist":201,"fala":"Na roça isso aí a gente usa pra puxar arado."},
+ {"nome":"Magrão da Solda","k":"bravo","cor":Color(.14,.33,.6),"cor2":Color(.85,.85,.85),"faixa":1,"et":7.2,"aposta":3500,"pista":"pedreira","dist":201,"fala":"Fiz esse carro inteiro na garagem de casa. E você?"},
+ {"nome":"Dona Turbina","k":"ronin","cor":Color(.73,.08,.24),"faixa":0,"et":7.55,"aposta":2200,"pista":"canavial","dist":201,"fala":"Meu turbo enche antes de você soltar a embreagem."},
+ {"nome":"Zé Fumaça","k":"trovao","cor":Color(.5,.52,.55),"cor2":Color(.1,.1,.1),"faixa":1,"et":7.95,"aposta":1200,"pista":"canavial","dist":201,"fala":"Gasto mais pneu no aquecimento que você na vida."}]
 const CORES := [Color(.76,.1,.08),Color(.92,.52,.07),Color(.87,.79,.14),Color(.17,.58,.22),Color(.09,.6,.62),Color(.12,.28,.7),Color(.47,.14,.62),Color(.85,.22,.58),Color(.88,.88,.89),Color(.4,.42,.44),Color(.08,.08,.09)]
 const ACORDOS := [["Largada igual",1.0,0.0],["Pedir 1 carro",.6,.16],["Dar 1 carro",1.6,-.16]]
 const RED := 7200.0

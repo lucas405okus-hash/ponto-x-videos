@@ -2,7 +2,7 @@ class_name Som extends Node
 var p := {}
 
 func _ready() -> void:
-	for n in ["motor_lento","motor_meio","motor_alto","o_lento","o_alto","pneu","nitro","povo","vento","turbo","trilha"]:
+	for n in ["motor_lento","motor_meio","motor_alto","o_lento","o_alto","pneu","nitro","povo","vento","turbo","trilha","grilo","chuva","sirene"]:
 		var a := AudioStreamPlayer.new()
 		var s: AudioStreamWAV = load("res://sons/%s.wav" % {"o_lento":"motor_meio","o_alto":"motor_alto"}.get(n, n)).duplicate()
 		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
@@ -11,7 +11,7 @@ func _ready() -> void:
 		a.volume_db = -80
 		add_child(a)
 		p[n] = a
-	for n in ["troca","alivio","batida","clique","peca"]:
+	for n in ["troca","alivio","batida","clique","peca","passo"]:
 		var a := AudioStreamPlayer.new()
 		a.stream = load("res://sons/%s.wav" % n)
 		a.max_polyphony = 3
@@ -46,5 +46,5 @@ func outro(rpm: float, v: float) -> void:
 	vol("o_alto", v*c, rpm/6000*.94)
 
 func cala() -> void:
-	for n in ["motor_lento","motor_meio","motor_alto","o_lento","o_alto","pneu","nitro","povo","vento","turbo"]:
+	for n in ["motor_lento","motor_meio","motor_alto","o_lento","o_alto","pneu","nitro","povo","vento","turbo","grilo","chuva","sirene"]:
 		vol(n, 0)
