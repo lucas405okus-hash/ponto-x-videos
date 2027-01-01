@@ -296,6 +296,7 @@ func cliques() -> void:
 		await foto("00_piloto")
 	if quer.call("menu"):
 		j.T = 0.0
+		j.ir("ini")
 		await foto("01_inicio")
 		j.ir("gar")
 		await foto("02_garagem")

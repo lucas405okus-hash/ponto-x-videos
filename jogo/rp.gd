@@ -40,6 +40,7 @@ func veste_eu(p: Pessoa) -> void:
 		for i in o.get_surface_override_material_count():
 			var m: Material = o.get_surface_override_material(i)
 			if m and m.resource_name.begins_with("roupa"):
+				m.set_shader_parameter("eu", 1.0)
 				m.set_shader_parameter("camisa", j.CAMISAS[clampi(int(j.G.pers.c), 0, j.CAMISAS.size()-1)])
 
 func chama(n: String, papel: String, pos: Vector3, yaw: float, r = null) -> void:
@@ -627,7 +628,7 @@ class Painel extends Control:
 		var w := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
 		p.y += tam*.34
 		p.x -= w*onde*.5
-		draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 5, Color(0,0,0,.45))
+		draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 8, Color(0,0,0,.62*c.a))
 		draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, c)
 		return w
 	func bl(r: Rect2, c: Color) -> void:

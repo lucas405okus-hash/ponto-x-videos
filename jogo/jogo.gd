@@ -291,7 +291,7 @@ func base(topo: Array, baixo: Array, escuro := 0.0) -> void:
 		ui.add_child(f)
 	for h in [0,1]: # escurece as bordas para o texto respirar
 		var gr := Gradient.new()
-		gr.colors = PackedColorArray([Color(.01,.012,.016,.72),Color(0,0,0,0)])
+		gr.colors = PackedColorArray([Color(.01,.012,.016,.75 if tela in ["ini","lista"] else .0 if h == 0 else .5),Color(0,0,0,0)])
 		var tx := GradientTexture2D.new()
 		tx.gradient = gr
 		tx.fill_to = Vector2(1-h,h)
@@ -517,9 +517,9 @@ func ui_lista() -> void:
 			for e in ["normal","hover","pressed"]:
 				b.add_theme_stylebox_override(e, caixa_cor(CLARO))
 		if not eu and r.nome == px.nome:
-			var s := caixa_cor(Color(.14,.17,.18,.95))
-			s.set_border_width_all(4)
-			s.border_color = Color(1,.25,.2)
+			var s := caixa_cor(Color(.02,.025,.03,.6))
+			s.border_width_left = 5
+			s.border_color = SINAL
 			b.add_theme_stylebox_override("normal", s)
 			foco = b
 		var h := HBoxContainer.new()
@@ -543,7 +543,14 @@ func ui_lista() -> void:
 	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	s.add_child(v)
-	base([lab("Quem manda na rua", 58, F), s, lin([bot("Voltar", func(): ir("gar")), bot("Desafiar "+px.nome, func(): ir("rp"), true)])], [], .55)
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var esp := Control.new()
+	esp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	esp.size_flags_stretch_ratio = .95
+	esp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var li := lin([s, esp])
+	li.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	base([lab("Quem manda na rua", 58, F), li, lin([bot("Voltar", func(): ir("gar")), bot("Desafiar "+px.nome, func(): ir("rp"), true)])], [])
 	await get_tree().process_frame
 	if is_instance_valid(foco) and is_instance_valid(s):
 		s.ensure_control_visible(foco)
@@ -559,7 +566,7 @@ func visual(c: Carro, k: String, r = null) -> void:
 
 func cena_menu() -> void:
 	limpa_soltas()
-	avatar.visible = tela in ["pers","gar","ini"]
+	avatar.visible = tela in ["pers","lista","ini"]
 	fum.clear()
 	R = null
 	rival.visible = false
@@ -578,7 +585,7 @@ func cena_menu() -> void:
 		meu.pose(0,0,0,0,.3)
 		meu.luz(true)
 		rp.veste_eu(avatar)
-		avatar.position = Vector3(-3.0,0,-39.2)
+		avatar.position = Vector3(-2.55,0,-39.7)
 		avatar.rotation.y = PI+.25
 		avatar.anima(0, 0)
 		return
@@ -589,6 +596,14 @@ func cena_menu() -> void:
 	meu.pose(0,0,0,0,.35)
 	meu.freio(.9)
 	meu.luz(false)
+	if tela == "lista": # quem você vai desafiar, ao lado do carro dele
+		avatar.monta(RP.MODELO.get(proximo().nome, "p_eu_h"))
+		avatar.position = Vector3(.55,0,3.1)
+		avatar.rotation.y = .1
+		avatar.anima(0, 0)
+		meu.position = Vector3(2.3,0,0)
+		meu.rotation.y = -.45
+		return
 	rp.veste_eu(avatar)
 	avatar.position = Vector3(0,0,3.6) if tela == "pers" else Vector3(2.1,0,.9)
 	avatar.rotation.y = 0.0 if tela == "pers" else .8
@@ -1024,7 +1039,11 @@ func camera() -> void:
 		e = Vector3(-.5+.35*sin(T*.13),.95+.1*sin(T*.1),-45.2)
 		a = Vector3(1.5,1.25,-38)
 		f = 42.0
-	elif tela in ["gar","lista"]:
+	elif tela == "lista":
+		e = Vector3(.1+.25*sin(T*.15),1.3,7.0)
+		a = Vector3(-.75,1.0,2.5)
+		f = 40.0
+	elif tela == "gar":
 		var g := T*.16+.6
 		var d := 8.2 if ret else 6.6
 		e = Vector3(clampf(sin(g)*d*.9,-6.3,6.3),1.35+.3*sin(T*.11),cos(g)*d)
@@ -1149,7 +1168,7 @@ func brilhos() -> void:
 				sp(Vector3(s*(a.lx-1.78),a.lh-.1,z), 1.5, L*q)
 				if a.dia < .5:
 					sp(Vector3(s*(a.lx-1.78),a.lh*.5,z), 3.1, L*(.07*q), 2, 0, a.lh*.5/3.1)
-		for c in ([] if tela == "rp" else [rival] if R and R.bat else [meu, rival]):
+		for c in ([] if tela == "rp" else [rival] if R and R.bat else [meu, rival] if rival.visible else [meu]):
 			for s in [-1,1]:
 				var x: float = s*c.m.wF*.76
 				sp(c.giro.to_global(Vector3(x,c.m.yFarol,c.m.F+.2)-c.giro.position), .36, Color(.8,.74,.62,0)*(.9 if tela == "hud" else .6))
@@ -1218,9 +1237,10 @@ func brilhos() -> void:
 		fum = fum.slice(fum.size()-260)
 	if a.get("chuva"):
 		var d := (mira-olho).normalized()
-		for i in 170:
+		var lado := Vector3(-d.z,0,d.x).normalized()
+		for i in 230:
 			var h := func(n: float) -> float: return fposmod(sin(i*n)*43758.5, 1.0)
-			sp(olho+d*(1.5+h.call(12.9)*24)+Vector3((h.call(39.4)-.5)*18, fposmod(h.call(78.2)*9-T*13,9.0)-3-d.y*8, 0), .012+h.call(5.1)*.006, Color(.25,.31,.35,0), 3, 0, 24)
+			sp(olho+d*(3.5+h.call(12.9)*22)+lado*(h.call(39.4)-.5)*22+Vector3(0, fposmod(h.call(78.2)*9-T*13,9.0)-3-d.y*8, 0), .012+h.call(5.1)*.006, Color(.17,.20,.22,0), 3, 0, 20)
 	var b := PackedFloat32Array()
 	b.resize(800*20)
 	var o := 0
