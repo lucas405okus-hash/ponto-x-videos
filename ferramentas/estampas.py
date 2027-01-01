@@ -15,7 +15,8 @@ E = {'p_eu_h': ('male_casualsuit04', (215,213,208), (150,148,144), ['FORA','DA C
 for nome, (peca, cor, deb, txt, ct) in E.items():
     im = Image.open(glob.glob(f'{D}/clothes/{peca}/*diffuse*.png')[0]).convert('RGBA'); a = np.asarray(im).astype(np.float32).copy(); h, w = a.shape[:2]; f, c, dx, rot = REG[peca]; yy, xx = np.mgrid[0:h, 0:w]; r = f(xx/w, yy/h)
     if txt or nome in ('p_turbina','p_cida'): # apaga o logotipo copiando o tecido das costas
-        if 'sport' not in peca: x0, x1, y0, y1 = int((c[0]-.075)*w), int((c[0]+.075)*w), int((c[1]-.085)*h), int((c[1]+.085)*h); s = int(dx*w); a[y0:y1, x0:x1] = a[y0:y1, x0-s:x1-s]
+        cx = .79 if rot else c[0]
+        if 'sport' not in peca: x0, x1, y0, y1 = int((cx-.075)*w), int((cx+.075)*w), int((c[1]-.085)*h), int((c[1]+.085)*h); s = int(dx*w); a[y0:y1, x0:x1] = a[y0:y1, x0-s:x1-s]
     R, G, B = a[...,0], a[...,1], a[...,2]; mx, mn = a[...,:3].max(-1), a[...,:3].min(-1); sat = (mx-mn)/np.maximum(mx, 1)
     azul = r & (B > R*1.5) & (sat > .5); lar = r & (R > B*1.6) & (sat > .5); mar = azul & (B < 118) & (R < 45)
     lum = a[...,:3].mean(-1); m = lum[azul & ~mar].mean(); k = np.clip((lum/m-1)*1.5+1, .5, 1.4)
