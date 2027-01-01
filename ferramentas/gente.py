@@ -14,7 +14,7 @@ def img(p, tam, dados=False):
     if not i:
         i = bpy.data.images.load(p); i.name = k
         if max(i.size) > tam: f = tam/max(i.size); i.scale(max(4, int(i.size[0]*f)), max(4, int(i.size[1]*f)))
-        i.pack()
+        i.use_fake_user = True; i.pack()
     if dados: i.colorspace_settings.name = 'Non-Color'
     return i
 def le(mhmat):
@@ -26,7 +26,7 @@ def le(mhmat):
 def mate(nome, mhmat, tam, alfa=False, rug=.8, cor=None):
     m = bpy.data.materials.get(nome)
     if m: return m
-    d = le(mhmat); pa = os.path.dirname(mhmat); m = bpy.data.materials.new(nome); m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = rug; b.inputs['Specular IOR Level'].default_value = .35
+    d = le(mhmat); pa = os.path.dirname(mhmat); m = bpy.data.materials.new(nome); m.use_fake_user = True; m.use_nodes = True; t = m.node_tree; b = t.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = rug; b.inputs['Specular IOR Level'].default_value = .35
     a = d.get('diffuseTexture')
     if a and os.path.exists(f'{pa}/{a}'):
         n = t.nodes.new('ShaderNodeTexImage'); n.image = img(f'{pa}/{a}', tam); t.links.new(n.outputs[0], b.inputs['Base Color'])
