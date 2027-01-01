@@ -14,6 +14,7 @@ def material(n):
         m.use_backface_culling = False
     return m
 def limpa(): bpy.ops.wm.read_factory_settings(use_empty=True)
+limpa()
 class Malha:
     def __init__(s): s.v, s.f, s.m, s.uv, s.mats = [], [], [], [], []
     def mat(s, n):

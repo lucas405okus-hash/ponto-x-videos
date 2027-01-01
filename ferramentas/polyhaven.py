@@ -18,3 +18,5 @@ if quem == 'cenario':
     tenta(ceu, 'porto', ['shanghai_bund', 'moonless_golf'], ['night']); tenta(ceu, 'tarde', ['venice_sunset', 'the_sky_is_on_fire'], ['sunset']); tenta(ceu, 'oficina', ['autoshop_01', 'machine_shop_02', 'garage'], ['garage', 'workshop'])
     for a in (('asfalto', ['asphalt_02', 'asphalt_04'], ['asphalt']), ('concreto', ['concrete_wall_006', 'concrete_wall_008'], ['concrete_wall']), ('tijolo', ['red_brick_03', 'brick_wall_006'], ['brick']), ('reboco', ['plastered_wall_02', 'beige_wall_001', 'painted_plaster_wall'], ['plaster']), ('piso', ['garage_floor', 'concrete_floor_02'], ['concrete_floor']), ('chapa', ['corrugated_iron_02', 'rusty_metal_02'], ['metal'])): tenta(mat, *a)
     for a in (('tambor', ['Barrel_01', 'barrel_03'], ['barrel']), ('ferramentas', ['metal_tool_chest'], ['tool_chest']), ('caixas', ['cardboard_box_01', 'wooden_crate_02'], ['crate', 'box'])): tenta(obj, *a)
+    def fonte(n): salva(f"https://raw.githubusercontent.com/google/fonts/main/ofl/{n.split('-')[0].lower()}/{n}.ttf", f'{dst}/{n}.ttf')
+    for n in ('BarlowCondensed-ExtraBoldItalic', 'BarlowCondensed-Bold', 'Barlow-SemiBold'): tenta(fonte, n)
