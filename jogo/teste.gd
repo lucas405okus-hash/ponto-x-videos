@@ -291,4 +291,4 @@ func cliques() -> void:
 			v.disable_3d = true
 			j.espelho.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	print("RESULTADO falhas=", falhas)
-	get_tree().quit()
+	OS.kill(OS.get_process_id())

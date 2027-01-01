@@ -47,8 +47,8 @@ jobs:
         run: |
           cd jogo; mkdir -p /tmp/f/1000x450; rm -f ~/.local/share/godot/app_userdata/*/*.png
           set +e; for c in ${CENAS:-rp canavial}; do for t in 1; do
-            timeout 400 xvfb-run -a -s "-screen 0 1000x1000x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 1000x450 --audio-driver Dummy --fixed-fps 60 -- --fotos so=$c > /tmp/fotos_$c$t.txt 2>&1; S=$?
-            cp ~/.local/share/godot/app_userdata/*/*.png /tmp/f/1000x450/ 2>/dev/null || true; echo "$c tentativa $t saida $S fotos $(ls /tmp/f/1000x450 | wc -l)" | tee -a /tmp/tentativas.txt; [ $S != 124 ] && break; done; done; true
+            timeout 450 xvfb-run -a -s "-screen 0 1000x1000x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution 1000x450 --audio-driver Dummy --fixed-fps 60 -- --fotos so=$c > /tmp/fotos_$c$t.txt 2>&1; S=$?
+            cp ~/.local/share/godot/app_userdata/*/*.png /tmp/f/1000x450/ 2>/dev/null || true; echo "$c tentativa $t saida $S fotos $(ls /tmp/f/1000x450 | wc -l)" | tee -a /tmp/tentativas.txt; done; done; true
       - name: Publicar fotos e registros
         if: always()
         run: mkdir -p /tmp/f; cp /tmp/*.txt /tmp/f/ || true; cd /tmp/f && git init -q -b racha-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Fotos do jogo" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" racha-fotos

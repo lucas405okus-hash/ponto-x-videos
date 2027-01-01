@@ -15,6 +15,8 @@ var dir := [Vector3.DOWN, Vector3.DOWN]
 
 func monta(modelo: String, roupa: Vector4) -> Pessoa:
 	for c in get_children():
+		if c is Light3D:
+			continue
 		remove_child(c)
 		c.queue_free()
 	base.clear()

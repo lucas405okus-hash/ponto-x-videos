@@ -15,6 +15,7 @@ var viatura: Carro
 var aviso := ""
 var aviso_t := 0.0
 var provocou := false
+var luz := OmniLight3D.new()
 const MULHER := ["Viúva","Dona Turbina","Baiana Veloz"]
 const PAPOS := {
 	"Zé Fumaça":"Se não levantar fumaça, nem conta como racha.","Dona Turbina":"Turbo grande demora, mas quando vem, vem com juros.","Magrão da Solda":"Aquele escapamento ali fui eu que soldei. E o dele. E o daquele também.",
@@ -25,6 +26,9 @@ func _init(j_) -> void:
 	j = j_
 	add_child(eu)
 	painel.rp = self
+	add_child(luz)
+	luz.light_color = Color(1,.9,.78)
+	luz.omni_range = 7.5
 
 func cor_de(n: String) -> Vector4:
 	var h := absi(hash(n))
@@ -103,7 +107,7 @@ func entra(policia := false) -> void:
 	pol = -1.0
 	if viatura:
 		viatura.visible = false
-	avisa("Tião no zap: hoje é lá: %s. %s. Chega sem farol alto." % [j.pista.amb.nome, j.pista.amb.lugar], 7)
+	avisa("Tião no zap: encontro hoje na beira da estrada. %s, %s." % [j.pista.amb.nome, j.pista.amb.lugar], 7)
 	if policia:
 		alarme()
 
@@ -132,6 +136,9 @@ func alvo_pos() -> Vector3:
 
 func tick(dt: float) -> void:
 	aviso_t -= dt
+	var noite: bool = j.pista.amb.dia < .5
+	luz.position = j.olho+Vector3(0,.7,0)
+	luz.light_energy = (1.7 if conversa else .9) if noite else .35
 	var v := Vector3.ZERO
 	if not conversa:
 		var k: Vector2 = joy+Vector2(float(Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_A)), float(Input.is_key_pressed(KEY_S))-float(Input.is_key_pressed(KEY_W)))

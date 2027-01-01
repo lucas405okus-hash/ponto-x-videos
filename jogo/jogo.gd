@@ -82,6 +82,12 @@ func _ready() -> void:
 	lanterneiro.rotation.y = PI
 	lanterneiro.set_instance_shader_parameter("quem", Vector4(.55,.9,.2,0))
 	add_child(avatar)
+	var la := OmniLight3D.new() # luz de retrato do piloto
+	avatar.add_child(la)
+	la.position = Vector3(1.3,2.1,2.4)
+	la.light_color = Color(1,.93,.85)
+	la.light_energy = 2.0
+	la.omni_range = 5
 	rp = RP.new(self)
 	add_child(rp)
 	for l in [luz_lant, luz_nit]:
@@ -1210,6 +1216,7 @@ func _notification(w: int) -> void:
 		if tela in ["lista","rp","res"]:
 			ir("gar")
 		elif tela in ["ini","gar"]:
-			get_tree().quit()
+			salvar()
+			OS.kill(OS.get_process_id()) if OS.get_name() == "Android" else get_tree().quit() # a saída normal pode travar o Vulkan
 	if w == NOTIFICATION_APPLICATION_PAUSED:
 		salvar()
