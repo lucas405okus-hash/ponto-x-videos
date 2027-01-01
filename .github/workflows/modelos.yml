@@ -1,6 +1,6 @@
 name: Racha, modelos (Blender)
 on:
-  push: { branches: [racha], paths: ['ferramentas/**', '.github/workflows/modelos.yml'] }
+  push: { branches: [racha], paths: ['ferramentas/carros.py', 'ferramentas/cenario.py', 'ferramentas/base.py', 'ferramentas/polyhaven.py', '.github/workflows/modelos.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: racha-modelos, cancel-in-progress: true }
