@@ -1,0 +1,6 @@
+.godot/
+jogo/modelos/
+jogo/texturas/
+jogo/fontes/
+*.uid
+*.import

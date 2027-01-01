@@ -1,0 +1,54 @@
+name: Racha (Godot)
+on:
+  push: { branches: [racha], paths: ['jogo/**', '.github/workflows/jogo.yml', 'ferramentas/export_presets.cfg'] }
+  workflow_run: { workflows: ['Racha, modelos (Blender)'], types: [completed] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: racha-jogo, cancel-in-progress: true }
+env: { V: 4.7.2 }
+jobs:
+  jogo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: racha }
+      - name: Preparar
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq xvfb mesa-vulkan-drivers libxcursor1 libxinerama1 libxi6 libxrandr2 libxkbcommon0 >/dev/null
+          mkdir -p /tmp/g jogo/modelos jogo/texturas jogo/fontes
+          curl -fsSL -o g.zip "https://github.com/godotengine/godot/releases/download/$V-stable/Godot_v$V-stable_linux.x86_64.zip" && unzip -q g.zip -d /tmp/g && rm g.zip && mv /tmp/g/Godot_v* /tmp/g/godot
+          git clone -q --depth 1 -b racha-modelos "https://github.com/$GITHUB_REPOSITORY" /tmp/m && cd /tmp/m && cp *.glb "$GITHUB_WORKSPACE/jogo/modelos/" && cp trovao.json bravo.json caixote.json carcara.json ronin.json "$GITHUB_WORKSPACE/jogo/modelos/" && cp *.jpg *.hdr "$GITHUB_WORKSPACE/jogo/texturas/" && cp *.ttf "$GITHUB_WORKSPACE/jogo/fontes/"
+      - name: Importar
+        run: cd jogo && (timeout 900 /tmp/g/godot --headless --import . > /tmp/importa.txt 2>&1 || true); timeout 600 /tmp/g/godot --headless --import . 2>&1 | grep -E "SCRIPT ERROR|SHADER ERROR" -A3 | head -40 || true
+      - name: Testar as regras
+        run: |
+          cd jogo; timeout 600 /tmp/g/godot --headless --path . --audio-driver Dummy --fixed-fps 60 -- --teste > /tmp/teste.txt 2>&1 || true
+          grep -E "^OK|FALHA|CORRIDA|RESULTADO|SCRIPT ERROR" /tmp/teste.txt; grep -q "RESULTADO falhas=0" /tmp/teste.txt; ! grep -q "SCRIPT ERROR" /tmp/teste.txt
+      - name: Gerar o APK
+        run: |
+          D=~/.local/share/godot/export_templates/$V.stable; mkdir -p $D ~/.config/godot /tmp/apk
+          curl -fsSL -o /tmp/t.tpz "https://github.com/godotengine/godot/releases/download/$V-stable/Godot_v$V-stable_export_templates.tpz"; unzip -q -j /tmp/t.tpz 'templates/android_*' 'templates/version.txt' -d $D && rm /tmp/t.tpz
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME_17_X64" "$ANDROID_HOME" > ~/.config/godot/editor_settings-4.7.tres
+          git fetch -q --depth 1 origin fps-godot && git show FETCH_HEAD:ferramentas/chave_teste.p12 > /tmp/chave.p12
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=/tmp/chave.p12 GODOT_ANDROID_KEYSTORE_RELEASE_USER=nucleozero GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=nucleozero
+          sed "s/@CODIGO@/$GITHUB_RUN_NUMBER/g" ferramentas/export_presets.cfg > jogo/export_presets.cfg
+          cd jogo && /tmp/g/godot --headless --path . --export-release Android /tmp/apk/ALista.apk > /tmp/exporta.txt 2>&1 || true; grep -iE "error" -A2 /tmp/exporta.txt | head -30 || true
+          ls -la /tmp/apk; B=$(ls -d $ANDROID_HOME/build-tools/*/ | tail -1); ${B}apksigner verify --print-certs /tmp/apk/ALista.apk | head -2; ${B}aapt dump badging /tmp/apk/ALista.apk | head -6
+      - name: Testar o que está dentro do APK
+        run: |
+          mkdir /tmp/d && cd /tmp/d && unzip -q /tmp/apk/ALista.apk 'assets/*' && cd assets; timeout 600 /tmp/g/godot --headless --path . --audio-driver Dummy --fixed-fps 60 -- --teste > /tmp/dentro.txt 2>&1 || true
+          grep -E "FALHA|RESULTADO|SCRIPT ERROR|Failed to load" -A2 /tmp/dentro.txt | head -20; grep -q "RESULTADO falhas=0" /tmp/dentro.txt
+      - name: Publicar o APK
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view a-lista >/dev/null 2>&1 || gh release create a-lista --prerelease --target racha --title "A Lista (teste)" --notes "Arrancada de rua em Godot, modelos feitos no Blender. Versão de teste para Android. Texturas: Poly Haven, CC0."
+          gh release upload a-lista /tmp/apk/ALista.apk --clobber
+      - name: Fotografar
+        run: |
+          cd jogo; for r in 432x900 900x432; do [ $r = 900x432 ] && X="so=menu,distrito" || X=""; rm -f ~/.local/share/godot/app_userdata/*/*.png
+          timeout 900 xvfb-run -a -s "-screen 0 1000x1000x24" /tmp/g/godot --path . --rendering-method mobile --rendering-driver vulkan --resolution $r --audio-driver Dummy --fixed-fps 60 -- --fotos $X > /tmp/fotos_$r.txt 2>&1 || true
+          mkdir -p /tmp/f/$r; cp ~/.local/share/godot/app_userdata/*/*.png /tmp/f/$r/ || true; grep -E "FOTO|ERROR|Vulkan|RESULT" /tmp/fotos_$r.txt | head -30; done
+      - name: Publicar fotos e registros
+        if: always()
+        run: mkdir -p /tmp/f; cp /tmp/*.txt /tmp/f/ || true; cd /tmp/f && git init -q -b racha-fotos && git add -A && git -c user.name=robo -c user.email=robo@users.noreply.github.com commit -qm "Fotos do jogo" && git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" racha-fotos

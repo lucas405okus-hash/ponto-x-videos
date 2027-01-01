@@ -1,0 +1,1046 @@
+extends Node3D
+# Fluxo: garagem -> lista -> acordo -> corrida -> resultado
+var G := {}
+var tela := "ini"
+var vit := "caixote"
+var alvo := {}
+var acordo := 0
+var R = null
+var T := 0.0
+var dt := 0.0
+var F: Font
+var FB: Font
+var som := Som.new()
+var ui := Control.new()
+var hud := Hud.new()
+var mundo: Mundo
+var oficina: Mundo
+var pista: Mundo
+var meu := Carro.new()
+var rival := Carro.new()
+var lanterneiro := MeshInstance3D.new()
+var cam := Camera3D.new()
+var we := WorldEnvironment.new()
+var espelho := SubViewport.new()
+var cam2 := Camera3D.new()
+var piso := ShaderMaterial.new()
+var tela_fx := ColorRect.new()
+var parts := MultiMesh.new()
+var spr: Array = []
+var fum: Array = []
+var olho := Vector3(4,1.5,5)
+var mira := Vector3.ZERO
+var fov := 50.0
+var corte_cam := ""
+var treme := 0.0
+var luz_lant := OmniLight3D.new()
+var luz_nit := OmniLight3D.new()
+var media := 16.0
+var nq := 0
+var teste := false
+var arquivo := "user://alista.json"
+
+func _ready() -> void:
+	F = load("res://fontes/BarlowCondensed-ExtraBoldItalic.ttf") if ResourceLoader.exists("res://fontes/BarlowCondensed-ExtraBoldItalic.ttf") else ThemeDB.fallback_font
+	FB = load("res://fontes/Barlow-SemiBold.ttf") if ResourceLoader.exists("res://fontes/Barlow-SemiBold.ttf") else ThemeDB.fallback_font
+	teste = "--fotos" in OS.get_cmdline_user_args() or "--teste" in OS.get_cmdline_user_args()
+	G = {"din":1500.0,"pos":11,"car":"caixote","corte":85.0,"cars":{"caixote":{"cor":0,"up":Dados.zerado()}},"rec":{}}
+	if not teste and FileAccess.file_exists(arquivo):
+		var s = JSON.parse_string(FileAccess.get_file_as_string(arquivo))
+		if s is Dictionary and s.has("cars") and s.cars.has(s.get("car","")):
+			G.merge(s, true)
+	vit = G.car
+	add_child(som)
+	piso.shader = load("res://sombra/asfalto.gdshader")
+	for p in [["cor","asfalto_cor"],["nor","asfalto_nor"],["rug","asfalto_rug"],["piso","piso_cor"]]:
+		if Pecas.tex(p[1]):
+			piso.set_shader_parameter(p[0], Pecas.tex(p[1]))
+	espelho.size = Vector2i(256,256)
+	espelho.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	espelho.use_hdr_2d = true
+	espelho.msaa_3d = Viewport.MSAA_DISABLED
+	espelho.positional_shadow_atlas_size = 0
+	add_child(espelho)
+	espelho.add_child(cam2)
+	cam2.cull_mask = 1
+	cam2.far = 260
+	piso.set_shader_parameter("reflexo", espelho.get_texture())
+	add_child(we)
+	add_child(cam)
+	cam.far = 1500
+	cam.near = .08
+	cam.current = true
+	for c in [meu, rival]:
+		add_child(c)
+	lanterneiro.mesh = Pecas.peca("lanterneiro")
+	add_child(lanterneiro)
+	lanterneiro.position = Vector3(0,0,6.5)
+	lanterneiro.rotation.y = PI
+	for l in [luz_lant, luz_nit]:
+		add_child(l)
+		l.omni_range = 11
+		l.visible = false
+	luz_lant.light_color = Color(.8,1,.5)
+	luz_lant.light_energy = 5
+	luz_nit.light_color = Color(.4,.65,1)
+	var q := QuadMesh.new()
+	q.size = Vector2(2,2)
+	var pm := ShaderMaterial.new()
+	pm.shader = load("res://sombra/particula.gdshader")
+	q.material = pm
+	parts.transform_format = MultiMesh.TRANSFORM_3D
+	parts.use_colors = true
+	parts.use_custom_data = true
+	parts.mesh = q
+	parts.instance_count = 800
+	parts.visible_instance_count = 0
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = parts
+	mi.custom_aabb = AABB(Vector3(-900,-50,-900), Vector3(1800,200,2400))
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	var cl := CanvasLayer.new()
+	cl.layer = 1
+	add_child(cl)
+	tela_fx.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var tm := ShaderMaterial.new()
+	tm.shader = load("res://sombra/tela.gdshader")
+	tela_fx.material = tm
+	tela_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cl.add_child(tela_fx)
+	var c2 := CanvasLayer.new()
+	c2.layer = 2
+	add_child(c2)
+	ui.set_anchors_preset(Control.PRESET_FULL_RECT)
+	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.theme = tema()
+	c2.add_child(ui)
+	hud.j = self
+	hud.F = F
+	hud.FB = FB
+	hud.visible = false
+	c2.add_child(hud)
+	hud.acao.connect(botao)
+	oficina = Mundo.new(F, piso).garagem()
+	get_viewport().size_changed.connect(func(): if tela != "hud": ir(tela))
+	ir("ini")
+	if teste:
+		var t = load("res://teste.gd").new()
+		t.j = self
+		add_child(t)
+
+func salvar() -> void:
+	if not teste:
+		var a := FileAccess.open(arquivo, FileAccess.WRITE)
+		if a:
+			a.store_string(JSON.stringify(G))
+
+func area() -> Rect2:
+	var v := get_viewport().get_visible_rect().size
+	var w := Vector2(DisplayServer.window_get_size())
+	var s := Rect2(DisplayServer.get_display_safe_area())
+	if s.size.x < 10 or OS.get_name() != "Android":
+		return Rect2(Vector2.ZERO, v)
+	var k := v/w
+	return Rect2(s.position*k, s.size*k).intersection(Rect2(Vector2.ZERO, v))
+
+func troca_mundo(m: Mundo) -> void:
+	if mundo == m:
+		return
+	if mundo:
+		remove_child(mundo)
+	mundo = m
+	add_child(m)
+	we.environment = m.ambiente
+	m.aplica()
+	var e: Environment = m.ambiente.duplicate()
+	e.glow_enabled = false
+	e.adjustment_enabled = false
+	e.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	e.tonemap_exposure = 1.0
+	cam2.environment = e
+# ---------- telas ----------
+
+func caixa_cor(c: Color, m := 16) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = c
+	s.set_corner_radius_all(9)
+	s.content_margin_left = m
+	s.content_margin_right = m
+	s.content_margin_top = 9
+	s.content_margin_bottom = 9
+	return s
+
+func tema() -> Theme:
+	var t := Theme.new()
+	t.default_font = FB
+	t.default_font_size = 27
+	var n := Color(.115,.15,.16,.96)
+	for e in [["normal",n],["hover",n.lightened(.05)],["pressed",n.lightened(.18)],["disabled",Color(.1,.12,.13,.6)]]:
+		t.set_stylebox(e[0], "Button", caixa_cor(e[1]))
+	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	t.set_font("font", "Button", F)
+	t.set_font_size("font_size", "Button", 36)
+	t.set_color("font_disabled_color", "Button", Color(1,1,1,.35))
+	t.set_color("font_outline_color", "Label", Color(0,0,0,.6))
+	t.set_constant("outline_size", "Label", 7)
+	return t
+
+func lab(t: String, tam := 27, f: Font = null, cor := Color(.95,.96,.94)) -> Label:
+	var l := Label.new()
+	l.text = t
+	l.add_theme_font_size_override("font_size", tam)
+	l.add_theme_font_override("font", f if f else FB)
+	l.add_theme_color_override("font_color", cor)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return l
+
+func bot(t: String, f: Callable, forte := false, alt := 84) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.custom_minimum_size.y = alt
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.clip_text = true
+	b.pressed.connect(func(): som.toca("clique", .5); f.call())
+	if forte:
+		for e in ["normal","hover","pressed","disabled"]:
+			b.add_theme_stylebox_override(e, caixa_cor(Color(.79,1,.24,.35 if e == "disabled" else 1.0)))
+		for e in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+			b.add_theme_color_override(e, Color(.05,.07,.02))
+		b.add_theme_font_size_override("font_size", 46)
+		b.size_flags_stretch_ratio = 2
+	return b
+
+func lin(ns: Array) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	for n in ns:
+		h.add_child(n)
+	return h
+
+func dinheiro(v: float) -> String:
+	var s := str(roundi(absf(v)))
+	var o := ""
+	for i in s.length():
+		o += s[i]
+		if (s.length()-i-1) % 3 == 0 and i < s.length()-1:
+			o += "."
+	return ("-" if v < 0 else "")+"R$ "+o
+
+func vg(v: float, d := 2) -> String:
+	return (("%."+str(d)+"f") % v).replace(".", ",")
+
+func ordem() -> Array:
+	var o := []
+	var i := 0
+	for p in range(1,12):
+		if p == int(G.pos):
+			o.append(null)
+		else:
+			o.append(Dados.LISTA[i])
+			i += 1
+	return o
+
+func proximo() -> Dictionary:
+	return ordem()[1 if int(G.pos) == 1 else int(G.pos)-2]
+
+func base(topo: Array, baixo: Array, escuro := 0.0) -> void:
+	for c in ui.get_children():
+		c.queue_free()
+	if escuro:
+		var f := ColorRect.new()
+		f.color = Color(.027,.035,.04,escuro)
+		f.set_anchors_preset(Control.PRESET_FULL_RECT)
+		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ui.add_child(f)
+	var v := get_viewport().get_visible_rect().size
+	var a := area()
+	var pai := MarginContainer.new()
+	pai.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pai.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(pai)
+	for m in [["left",a.position.x+24],["top",a.position.y+20],["right",v.x-a.end.x+24],["bottom",v.y-a.end.y+24]]:
+		pai.add_theme_constant_override("margin_"+m[0], int(m[1]))
+	var deit := v.x > v.y
+	var c := VBoxContainer.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.add_theme_constant_override("separation", 12)
+	pai.add_child(c)
+	for n in topo:
+		c.add_child(n)
+	if baixo:
+		var e := Control.new()
+		e.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		e.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		c.add_child(e)
+		var p := PanelContainer.new()
+		var s := caixa_cor(Color(.027,.035,.04,.80), 18)
+		s.content_margin_top = 16
+		s.content_margin_bottom = 16
+		s.set_corner_radius_all(14)
+		p.add_theme_stylebox_override("panel", s)
+		c.add_child(p)
+		if deit:
+			p.size_flags_horizontal = Control.SIZE_SHRINK_END
+			p.custom_minimum_size.x = minf(v.x*.5, 700)
+		var q := VBoxContainer.new()
+		q.add_theme_constant_override("separation", 12)
+		p.add_child(q)
+		for n in baixo:
+			q.add_child(n)
+
+func num(a: Array) -> HBoxContainer:
+	return lin(a.map(func(x): var q := VBoxContainer.new(); q.size_flags_horizontal = Control.SIZE_EXPAND_FILL; q.add_theme_constant_override("separation", -6); q.add_child(lab(x[0], 42, F)); q.add_child(lab(x[1], 21, FB, Color(.66,.7,.71))); return q))
+
+func ir(t: String) -> void:
+	tela = t
+	hud.visible = t == "hud"
+	ui.visible = t != "hud"
+	if t != "hud":
+		som.cala()
+		hud.dedos.clear()
+	som.vol("trilha", .30 if t in ["ini","gar","lista"] else 0.0)
+	match t:
+		"ini":
+			base([lab("A Lista", 130, F), lab("Dez nomes mandam na rua. Você é o décimo primeiro.", 32)], [])
+			var e := Control.new()
+			e.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			var c := ui.get_child(ui.get_child_count()-1).get_child(0)
+			c.add_child(e)
+			c.add_child(bot("Entrar na garagem", func(): ir("gar"), true, 100))
+		"gar":
+			ui_gar()
+		"lista":
+			ui_lista()
+		"neg":
+			ui_neg()
+	cena_menu()
+
+func ui_gar() -> void:
+	var l := Dados.carro(vit)
+	var c = G.cars.get(vit)
+	var f := Dados.ficha(l, c.up if c else Dados.zerado())
+	var fat: float = 1+Dados.LOJA.find(l)*.9
+	var d := lab(dinheiro(G.din), 42, F, Color(.79,1,.24))
+	d.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	var ns := [num([[str(roundi(f.hp)),"cavalos"],[str(roundi(f.kg)),"quilos"],[vg(f.mu),"aderência"],[vg(G.rec[vit]) if G.rec.has(vit) else "–","recorde (s)"]])]
+	if c:
+		var cs := []
+		for i in 11:
+			var b := Button.new()
+			var s := caixa_cor(Dados.CORES[i], 2)
+			s.set_corner_radius_all(30)
+			if int(c.cor) == i:
+				s.set_border_width_all(6)
+				s.border_color = Color(.79,1,.24)
+			for e in ["normal","hover","pressed"]:
+				b.add_theme_stylebox_override(e, s)
+			b.custom_minimum_size = Vector2(0,54)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.pressed.connect(func(): c.cor = i; salvar(); ir("gar"))
+			cs.append(b)
+		var h := lin(cs)
+		h.add_theme_constant_override("separation", 6)
+		ns.append(h)
+		var g := GridContainer.new()
+		g.columns = 3
+		g.add_theme_constant_override("h_separation", 10)
+		g.add_theme_constant_override("v_separation", 10)
+		for p in Dados.PECAS:
+			var n := int(c.up[p[0]])
+			var pr: float = roundf(450*(n+1)*(1+n*.35)*fat/50)*50
+			var b := bot("", func(): G.din -= pr; c.up[p[0]] = n+1; som.toca("peca"); salvar(); ir("gar"), false, 112)
+			b.disabled = n > 4 or G.din < pr
+			var q := VBoxContainer.new()
+			q.set_anchors_preset(Control.PRESET_FULL_RECT)
+			q.offset_left = 14
+			q.offset_right = -14
+			q.offset_top = 8
+			q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			q.add_theme_constant_override("separation", 3)
+			var t := lab(p[1], 29, F)
+			t.autowrap_mode = TextServer.AUTOWRAP_OFF
+			t.clip_text = true
+			q.add_child(t)
+			var ba := []
+			for i in 5:
+				var r := ColorRect.new()
+				r.color = Color(.79,1,.24) if i < n else Color(1,1,1,.16)
+				r.custom_minimum_size.y = 8
+				r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				ba.append(r)
+			var hb := lin(ba)
+			hb.add_theme_constant_override("separation", 4)
+			hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			q.add_child(hb)
+			q.add_child(lab("no máximo" if n > 4 else dinheiro(pr), 23, FB, Color(.7,.74,.75) if G.din >= pr else Color(.9,.5,.42)))
+			b.add_child(q)
+			g.add_child(b)
+		ns.append(g)
+	var gira := func(k):
+		vit = Dados.LOJA[(Dados.LOJA.find(l)+k+5) % 5].k
+		ir("gar")
+	var b := bot(("Este é o seu carro" if vit == G.car else "Usar este carro") if c else "Comprar por "+dinheiro(l.preco), usa_carro.bind(c, l))
+	b.disabled = vit == G.car if c else G.din < l.preco
+	b.size_flags_stretch_ratio = 4
+	var tr := bot("Treino", treino)
+	var li := bot("Defender o topo" if G.pos == 1 else "Ver a lista", func(): ir("lista"), true)
+	tr.disabled = vit != G.car
+	li.disabled = vit != G.car
+	ns.append_array([lin([bot("<", gira.bind(-1)), b, bot(">", gira.bind(1))]), lin([tr, li])])
+	base([lin([lab(l.nome, 58, F), d])], ns)
+
+func usa_carro(c, l: Dictionary) -> void:
+	if not c:
+		G.din -= l.preco
+		G.cars[vit] = {"cor":Dados.LOJA.find(l)*2,"up":Dados.zerado()}
+		som.toca("peca")
+	G.car = vit
+	salvar()
+	ir("gar")
+
+func treino() -> void:
+	var f := Dados.ficha(Dados.carro(G.car), G.cars[G.car].up)
+	alvo = Dados.LISTA.pick_random().duplicate()
+	alvo.merge({"nome":"Racha de treino","treino":true,"et":maxf(5.8, 8.7-log(f.hp/f.kg*f.mu/.283)*1.75),"aposta":0,"dist":201,"pista":["distrito","porto","marginal"].pick_random(),"fala":"Aqui não vale posição. Só pra esquentar, e quem ganha leva um troco."}, true)
+	ir("neg")
+
+func ui_lista() -> void:
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 7)
+	var o := ordem()
+	var px := proximo()
+	var foco: Control
+	for i in 11:
+		var r = o[i]
+		var eu := r == null
+		var b := bot("", func(): if r and r.nome == px.nome: alvo = r; ir("neg"), false, 86)
+		b.disabled = not eu and r.nome != px.nome
+		var cr := Color(.05,.07,.02) if eu else Color(.95,.96,.94, 1.0 if not b.disabled else .6)
+		if eu:
+			for e in ["normal","hover","pressed"]:
+				b.add_theme_stylebox_override(e, caixa_cor(Color(.79,1,.24)))
+		if not eu and r.nome == px.nome:
+			var s := caixa_cor(Color(.14,.17,.18,.95))
+			s.set_border_width_all(4)
+			s.border_color = Color(1,.25,.2)
+			b.add_theme_stylebox_override("normal", s)
+			foco = b
+		var h := HBoxContainer.new()
+		h.set_anchors_preset(Control.PRESET_FULL_RECT)
+		h.offset_left = 18
+		h.offset_right = -18
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var ls := [lab(str(i+1), 50, F, cr), lab("Você" if eu else r.nome, 40, F, cr), lab(Dados.carro(G.car if eu else r.k).nome if eu else dinheiro(r.aposta), 25, FB, cr)]
+		ls[0].custom_minimum_size.x = 70
+		ls[0].size_flags_horizontal = 0
+		ls[2].size_flags_horizontal = Control.SIZE_SHRINK_END
+		ls[2].autowrap_mode = TextServer.AUTOWRAP_OFF
+		ls[1].autowrap_mode = TextServer.AUTOWRAP_OFF
+		for l in ls:
+			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			l.add_theme_constant_override("outline_size", 0)
+			h.add_child(l)
+		b.add_child(h)
+		v.add_child(b)
+	var s := ScrollContainer.new()
+	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	s.add_child(v)
+	base([lab("Quem manda na rua", 58, F), s, lin([bot("Voltar", func(): ir("gar")), bot("Desafiar "+px.nome, func(): alvo = px; ir("neg"), true)])], [], .55)
+	await get_tree().process_frame
+	if is_instance_valid(foco) and is_instance_valid(s):
+		s.ensure_control_visible(foco)
+
+func ui_neg() -> void:
+	if not pista or pista.chave != alvo.pista or pista.dist != alvo.dist:
+		if pista and pista != mundo:
+			pista.queue_free()
+		elif pista:
+			troca_mundo(oficina)
+			pista.queue_free()
+		pista = Mundo.new(F, piso).pista(alvo.pista, alvo.dist)
+	var h := []
+	for i in 3:
+		var b := bot(Dados.ACORDOS[i][0]+"\nprêmio ×"+str(Dados.ACORDOS[i][1]).replace(".0","").replace(".",","), func(): acordo = i; ir("neg"), false, 104)
+		b.add_theme_font_size_override("font_size", 28)
+		if i == acordo:
+			for e in ["normal","hover"]:
+				b.add_theme_stylebox_override(e, caixa_cor(Color(.79,1,.24), 6))
+				b.add_theme_color_override("font_color", Color(.05,.07,.02))
+				b.add_theme_color_override("font_hover_color", Color(.05,.07,.02))
+		h.append(b)
+	var l := lab("Força na largada: %d%%" % G.corte, 25)
+	var s := HSlider.new()
+	s.min_value = 55
+	s.max_value = 100
+	s.step = 5
+	s.value = G.corte
+	s.custom_minimum_size.y = 56
+	s.value_changed.connect(func(v): G.corte = v; l.text = "Força na largada: %d%%" % v; salvar())
+	base([lab(alvo.nome, 72, F), lab("“"+alvo.fala+"”", 30)], [lab("%s, %d metros. %s" % [Mundo.AMB[alvo.pista].nome, alvo.dist, "Vale R$ 600" if alvo.get("treino") else "Aposta de "+dinheiro(minf(alvo.aposta, G.din))], 27), lin(h), l, s, lin([bot("Voltar", func(): ir("gar" if alvo.get("treino") else "lista")), bot("Fechado, vamos", iniciar, true)])])
+
+func visual(c: Carro, k: String, r = null) -> void:
+	if r:
+		c.monta(r.k, r.cor, r.get("cor2", Color.WHITE), r.faixa)
+	else:
+		var g = G.cars.get(k)
+		c.monta(k, Dados.CORES[int(g.cor) if g else [0,2,5,7,9][Dados.LOJA.find(Dados.carro(k))]], Color(.9,.9,.9), 1 if k in ["bravo","trovao"] else 0)
+
+func cena_menu() -> void:
+	if tela in ["ini","gar","lista"]:
+		troca_mundo(oficina)
+		var r = proximo() if tela == "lista" else null
+		visual(meu, vit, r)
+		meu.position = Vector3.ZERO
+		meu.rotation = Vector3.ZERO
+		meu.pose(0,0,0,0,.35)
+		meu.freio(.9)
+		meu.luz(false)
+		rival.visible = false
+		lanterneiro.visible = false
+		fum.clear()
+		R = null
+	elif tela == "neg":
+		troca_mundo(pista)
+		visual(meu, G.car)
+		visual(rival, "", alvo)
+		rival.visible = true
+		lanterneiro.visible = false
+		fum.clear()
+		R = null
+		var i := 0
+		for c in [meu, rival]:
+			var s := -1.0 if i == 0 else 1.0
+			c.position = Vector3(s*1.55,0,0)
+			c.rotation = Vector3(0,s*.32,0)
+			c.pose(0,0,0,0,-s*.3)
+			c.luz(false)
+			c.freio(.6)
+			i += 1
+# ---------- corrida ----------
+
+func msg(a: String, b := "", t := 0.0) -> void:
+	hud.titulo = a
+	hud.sub = b
+	if R:
+		R.tm = t
+
+func iniciar() -> void:
+	var f := Dados.ficha(Dados.carro(G.car), G.cars[G.car].up, alvo.dist)
+	ir("hud")
+	visual(meu, G.car)
+	visual(rival, "", alvo)
+	rival.visible = true
+	lanterneiro.visible = true
+	meu.luz(true)
+	rival.luz(true)
+	fum.clear()
+	R = {"f":f,"c":Dados.Motor.new(f, G.corte/100.0),"aposta":minf(alvo.aposta, G.din),"fase":"intro","t":0.0,"zc":-13.0,"x":-2.4,"yaw":0.0,"vl":0.0,"gd":0.0,"gt":0.0,"emp":0.0,"bs":0.0,"luz":false,"tl":0.0,"arma":0.0,"D":float(alvo.dist),"tv":0.0,"tm":0.0,"bat":false,"queimou":false,"reac":-1.0,"venci":false,"et":0.0,"vf":0.0,"dif":0.0,"ruido":randf()*99,"zs":-13.0,
+		"oz":-13.0,"ox":2.4,"ov":0.0,"ogd":0.0,"ogt":0.0,"orpm":1200.0,"obs":0.0,"oemp":0.0,"oet":Dados.et_de(alvo)*(1+randf_range(-.009,.009)),"ore":.12+randf()*.16,"osai":-1.0,"ofim":-1.0}
+	R.c.temp = .25
+	hud.bs = "Pular"
+	hud.bs_ok = false
+	msg("", "")
+
+func fase(f: String) -> void:
+	R.fase = f
+	R.t = 0.0
+
+func botao() -> void:
+	if tela != "hud" or not R:
+		return
+	var c: Dados.Motor = R.c
+	match R.fase:
+		"intro":
+			fase("burn")
+		"burn":
+			if c.temp > .45:
+				fase("rola")
+		"alinha":
+			if c.rpm > 2200:
+				largada()
+		"vai":
+			var era := c.rpm
+			var q := c.trocar()
+			if q >= 0:
+				treme = maxf(treme, .5)
+				som.toca("troca", .8)
+				if R.f.turbo > 0:
+					som.toca("alivio", .22)
+					Input.vibrate_handheld(25)
+			if q >= 0:
+				msg("Troca perfeita" if q > .8 else "Boa" if q > .45 else "Tarde" if era > Dados.RED*.95 else "Cedo", "", .7)
+
+func largada() -> void:
+	R.c.largar()
+	R.fase = "vai"
+	R.tv = 0.0
+	hud.bs = "Troca"
+	hud.bs_ok = false
+	treme = .8
+	som.toca("troca", .9, .8)
+	Input.vibrate_handheld(40)
+	if not R.luz:
+		R.queimou = true
+		msg("Queimou a largada!", "", 2)
+		if R.osai < 0:
+			R.osai = T+.3
+	else:
+		R.reac = T-R.tl
+		msg("Reação de rei" if R.reac < .2 else "Boa saída" if R.reac < .35 else "Dormiu na lanterna", vg(R.reac,3)+" s", 1.1)
+
+func corre(gas: bool, nitro: bool, vol: float) -> void:
+	var c: Dados.Motor = R.c
+	R.t += dt
+	if R.tm > 0:
+		R.tm -= dt
+		if R.tm <= 0:
+			msg("")
+	match R.fase:
+		"intro":
+			msg(alvo.nome, "%s, %d metros" % [Mundo.AMB[alvo.pista].nome, alvo.dist])
+			c.rpm = 1100+sin(T*9)*70
+			if R.t > 5.2:
+				fase("burn")
+		"burn":
+			hud.bs = "Alinhar"
+			hud.bs_ok = c.temp > .75
+			c.rpm += ((6300.0 if gas else 1100.0)+sin(T*31)*160-c.rpm)*dt*5
+			var k := clampf((c.rpm-2500)/3500,0,1)
+			c.temp = clampf(c.temp+(dt*.24*k if gas else -dt*.015),0,1.5)
+			R.gt += k*70*dt
+			R.bs = k
+			if c.temp < .75:
+				msg("Aqueça os pneus", "Segure Acelera até a faixa verde")
+			elif c.temp < 1.02:
+				msg("No ponto!", "Toque em Alinhar")
+			else:
+				msg("Pneu passando do ponto", "Toque em Alinhar")
+			if c.temp > 1.4:
+				fase("rola")
+		"rola":
+			msg("Alinhando")
+			var z := lerpf(-13,0,smoothstep(0,1.9,R.t))
+			R.gd += (z-R.zc)/.315
+			R.gt += (z-R.zc)/.36
+			R.zc = z
+			c.rpm = 1700+500*sin(R.t*3)
+			R.bs = 0.0
+			if R.t > 2:
+				fase("alinha")
+				hud.bs = "Largar"
+				hud.bs_ok = false
+				c.rpm = 1500
+		"alinha":
+			c.passo(dt, gas, false)
+			var bom := c.rpm > Dados.FAIXA[0] and c.rpm < Dados.FAIXA[1]
+			if R.arma == 0 and c.rpm > 2600:
+				R.arma = T+1.5+randf()*2.1
+			if not R.luz:
+				if c.rpm < 2600:
+					msg("Suba o giro", "Segure Acelera e mantenha no verde")
+				else:
+					msg("Espere a lanterna", "Giro bom" if bom else "Giro alto: vai patinar" if c.rpm > Dados.FAIXA[1] else "Giro baixo: vai morrer na saída")
+				if R.arma > 0 and T > R.arma:
+					R.luz = true
+					R.tl = T
+					var ad: float = Dados.ACORDOS[acordo][2]
+					R.osai = T+maxf(.02, R.ore+ad)
+					msg("Vai!")
+					hud.bs_ok = true
+					Input.vibrate_handheld(30)
+			elif T-R.tl > 3:
+				largada()
+	if R.fase == "vai":
+		R.tv += dt
+		c.passo(dt, gas, nitro)
+		R.bs = clampf((c.slip-.28)*1.1,0,1)
+		var tr: float = R.bs
+		var n: float = sin(T*2.1+R.ruido)+.7*sin(T*4.7+R.ruido*2)
+		var r0 := minf(1, c.v/8)
+		R.vl += ((-vol*3.3+n*tr*2.1-(R.x+2.4)*(1-tr)*.4)*r0-R.vl)*minf(1, dt*4)
+		R.x += R.vl*dt
+		R.yaw += (clampf(R.vl/maxf(c.v,11)*1.1+n*tr*.07*r0,-.3,.3)-R.yaw)*minf(1,dt*7)
+		if not R.bat and (R.x < -5.15 or R.x > 5.15 or (R.x > -.75 and absf(R.x-R.ox) < 1.95 and absf(c.x-R.oz) < 4.6)):
+			R.bat = true
+			treme = 2.5
+			som.toca("batida")
+			Input.vibrate_handheld(250)
+			msg("Bateu!", "", 9)
+			for i in 46:
+				faisca(Vector3(R.x-.8,.4,c.x), 5)
+		if R.bat:
+			c.v = maxf(0, c.v-26*dt)
+			c.w = c.v
+			R.yaw *= 1-dt*2
+			R.x = clampf(R.x,-5.15, 5.15 if R.x > 0 else -.4)
+			if randf() < .5:
+				faisca(Vector3(R.x-.9,.3,c.x), 3)
+		R.gd += c.v/.315*dt
+		R.gt += c.w/.36*dt
+		R.emp += ((clampf((c.a-9.2)*.028,0,.16) if c.v < 34 else 0.0)+c.a*.0022-R.emp)*dt*5
+		R.zc = c.x
+		hud.bs_ok = c.g < 4 and c.rpm > Dados.RED*.9
+	# adversário
+	if R.fase in ["intro","burn"]:
+		var k := 1.0 if R.fase == "burn" and R.t < 4.5 else 0.0
+		R.ogt += k*60*dt
+		R.obs = k
+		R.orpm += ((6000.0 if k else 1200.0)-R.orpm)*dt*4
+	elif R.osai < 0:
+		R.obs = 0.0
+		var z := lerpf(-13,0,smoothstep(.3,2.1,R.t if R.fase == "rola" else 9.0))
+		R.ogd += (z-R.oz)/.315
+		R.ogt += (z-R.oz)/.36
+		R.oz = z
+		R.orpm += ((1900.0 if R.fase == "rola" else 4900+300*sin(T*8))-R.orpm)*dt*4
+	elif R.ofim < 0:
+		var t: float = T-R.osai
+		if t > 0:
+			var vm := Dados.curva_v(R.oet, R.oet, R.D)
+			R.ov = Dados.curva_v(t, R.oet, R.D)
+			R.oz = Dados.curva_x(t, R.oet, R.D)
+			R.obs = clampf(1.1-t*.75,0,1)
+			R.ogd += R.ov/.315*dt
+			R.ogt += (R.ov+R.obs*14)/.36*dt
+			var q: float = R.ov/vm
+			var gv := [0.0,.2,.42,.62,.82,1.1]
+			var g := 0
+			while g < 4 and q > gv[g+1]:
+				g += 1
+			R.orpm = lerpf(4300,7100,clampf((q-gv[g])/(gv[g+1]-gv[g]),0,1))
+			R.oemp += ((.05 if t < 1.3 else .012)-R.oemp)*dt*4
+			R.ox = 2.4+sin(t*1.3+R.ruido)*.16*minf(1,t)
+			if R.oz >= R.D:
+				R.ofim = T
+	else:
+		R.ov = maxf(0, R.ov-15*dt)
+		R.oz += R.ov*dt
+		R.ogd += R.ov/.315*dt
+		R.ogt += R.ov/.36*dt
+		R.orpm += (1500-R.orpm)*dt
+		R.oemp *= .95
+		R.obs = 0.0
+	if R.fase == "vai" and (c.x >= R.D or (R.bat and c.v < 1) or (R.ofim > 0 and T-R.ofim > 4)):
+		var ch: bool = c.x >= R.D
+		R.venci = ch and not R.queimou and not R.bat and R.ofim < 0
+		R.et = R.tv-(c.x-R.D)/maxf(c.v,1) if ch else 0.0
+		R.vf = c.v
+		R.dif = T-R.ofim if R.ofim > 0 else (R.D-R.oz)/maxf(R.ov,8)
+		fase("fim")
+		hud.bs_ok = false
+		msg("Ganhou!" if R.venci else "Largada queimada" if R.queimou else "Bateu!" if R.bat else "Perdeu")
+	if R.fase == "fim":
+		c.v = maxf(0, c.v-13*dt)
+		c.w = c.v
+		c.x += c.v*dt
+		R.zc = c.x
+		R.x += (-2.4-R.x)*dt*.8
+		R.yaw *= 1-minf(1,dt*3)
+		R.gd += c.v/.315*dt
+		R.gt += c.v/.36*dt
+		R.bs = 0.0
+		R.emp += (-.012-R.emp)*dt*4
+		c.rpm += (1500-c.rpm)*dt*1.5
+		if R.t > 3.2:
+			resultado()
+			return
+	for q in [[R.x,R.zc+meu.m.zr,R.bs,c.v],[R.ox,R.oz+rival.m.zr,R.obs,R.ov]]:
+		if q[2] > .05:
+			for s in [-1,1]:
+				if randf() < q[2]*dt*38:
+					fum.append({"p":Vector3(q[0]+s*.7,.22,q[1]),"v":Vector3(randf_range(-.7,.7)+s*.7,.5+randf()*.9,-2.2-randf()*2+q[3]*.25),"r":.35,"g":1.5+randf(),"t":0.0,"d":2+randf()*1.4,"k":0,"s":randf()*6})
+	som.motor(c.rpm, (1.0 if gas else .1) if c.solto or R.fase == "burn" else .7 if gas else 0.0, .45 if R.fase == "intro" else .9)
+	var di := absf(R.oz-R.zc)
+	som.outro(R.orpm, (.8 if R.osai > 0 and R.ofim < 0 else .3)*.5/(1+di*.07))
+	som.vol("pneu", clampf(R.bs*.9,0,1)*.45, .9+R.bs*.25)
+	som.vol("nitro", .5 if c.nit else 0.0)
+	som.vol("povo", .7 if R.fase == "fim" else .45*smoothstep(60,0,minf(absf(R.zc),absf(R.zc-R.D))))
+	som.vol("vento", clampf(c.v/90,0,1)*.5)
+	som.vol("turbo", c.turbo*minf(1,R.f.turbo*.35)*.07, .8+c.turbo*2.0)
+	var j_: float = sin(T*90)*.004*R.bs
+	meu.position = Vector3(R.x,absf(j_),R.zc)
+	meu.rotation.y = R.yaw
+	meu.pose(R.emp, clampf(-R.vl*.012,-.05,.05)+j_, R.gd, R.gt, clampf(-R.yaw*1.1-vol*.12,-.4,.4))
+	rival.position = Vector3(R.ox,0,R.oz)
+	rival.pose(R.oemp,0,R.ogd,R.ogt,0)
+	meu.freio(3.2 if R.fase == "fim" else .7 if R.fase == "vai" else 2.0)
+	rival.freio(3.2 if R.ofim > 0 else .7)
+
+func faisca(p: Vector3, f: float) -> void:
+	fum.append({"p":p,"v":Vector3(randf_range(-.3,.7)*f,randf()*f*.8,randf_range(-.2,.8)*f*2.5),"r":.05,"g":0.0,"t":0.0,"d":.5+randf()*.4,"k":1,"s":0.0})
+
+func resultado() -> void:
+	var pr := 0.0
+	var tx := ""
+	var n: String = alvo.nome
+	var vp: float = Dados.ACORDOS[acordo][1]
+	if alvo.get("treino"):
+		pr = 600*vp if R.venci else 200.0
+		tx = "Treino pago. Dá pra comprar peça." if R.venci else "Perdeu, mas a galera passou o chapéu pra você."
+	elif R.venci:
+		pr = alvo.aposta*vp
+		if int(G.pos) > 1:
+			G.pos = int(G.pos)-1
+			tx = n+" caiu. A rua é sua: você é o número 1 da lista!" if G.pos == 1 else "%s caiu. Você agora é o número %d da lista." % [n, G.pos]
+		else:
+			tx = n+" veio buscar o topo e voltou sem nada."
+	else:
+		pr = -R.aposta
+		tx = "Você saiu antes da lanterna. Na rua isso é derrota." if R.queimou else "Carro na mureta. Com a traseira solta, alivie o pé e corrija no volante." if R.bat else "%s chegou %s s na frente." % [n, vg(R.dif)]
+		if int(G.pos) == 1:
+			G.pos = 2
+			tx += " Você caiu para a posição 2."
+	G.din = maxf(0, G.din+pr)
+	if R.et > 0 and not R.queimou and not R.bat and R.D == 201 and R.et < G.rec.get(G.car, 99.0):
+		G.rec[G.car] = R.et
+		tx += " Novo recorde do carro!"
+	salvar()
+	var v: bool = R.venci
+	tela = "res"
+	hud.visible = false
+	ui.visible = true
+	som.cala()
+	base([lab("Vitória" if v else "Derrota", 120, F), lab(tx, 31)], [num([[vg(R.et) if R.et > 0 else "–","tempo (s)"],[vg(R.reac,3) if R.reac >= 0 else "queimou","reação (s)"],[str(roundi(R.vf*3.6)),"km/h no fim"],[("+" if pr >= 0 else "−")+dinheiro(absf(pr)).substr(3),"reais"]]), lin([bot("Próximo" if v and not alvo.get("treino") else "Revanche", func(): ir("lista" if v and not alvo.get("treino") else "neg")), bot("Garagem", func(): vit = G.car; ir("gar"), true)])])
+# ---------- câmera, partículas e reflexo ----------
+
+func longe() -> bool:
+	return R.zc > R.D+9 or R.zc < R.D-25
+
+func camera() -> void:
+	var v := get_viewport().get_visible_rect().size
+	var ret := v.y > v.x
+	var e := Vector3.ZERO
+	var a := Vector3.ZERO
+	var f := 57.0 if ret else 41.0
+	var k := 9.0
+	var ch := tela
+	if tela in ["ini","gar","lista"]:
+		var g := T*.16+.6
+		var d := 8.2 if ret else 6.6
+		e = Vector3(clampf(sin(g)*d*.9,-6.3,6.3),1.35+.3*sin(T*.11),cos(g)*d)
+		a = Vector3(0,(-.75 if tela == "gar" else .5)+(.1 if ret else .3),0)
+		f = 57+21*absf(sin(g)) if ret else 42.0
+		if not ret:
+			a += Vector3(cos(g),0,-sin(g))*1.5
+	elif tela == "neg":
+		var g := sin(T*.25)*.35-.15
+		var d := 11.0 if ret else 8.2
+		e = Vector3(sin(g)*d,1.05,cos(g)*d)
+		a = Vector3(0,.1,0) if ret else Vector3(1.6,.3,0)
+		f = 57.0 if ret else 40.0
+	elif R:
+		var z: float = R.zc
+		var x: float = R.x
+		if R.fase == "intro":
+			var s: float = R.t
+			k = 99
+			f *= .85
+			if s < 1.8:
+				ch += "a"
+				e = Vector3(x-2.6+s*.4,.55,z+5.4-s*.5)
+				a = Vector3(x,.6,z+1)
+			elif s < 3.5:
+				ch += "b"
+				e = Vector3(R.ox+2.5,.6+(s-1.8)*.2,R.oz+5.2)
+				a = Vector3(R.ox,.6,R.oz+.5)
+			else:
+				ch += "c"
+				e = Vector3(0,3.4-(s-3.5)*.5,z-13+(s-3.5)*1.5)
+				a = Vector3(0,1,z+9)
+		elif R.fase == "burn":
+			ch += "d"
+			e = Vector3(x-2.7+sin(T*.4)*.3,1.0,z+(6.8 if ret else 5.2))
+			a = Vector3(x+.45,.65,z-1.2)
+			k = 99
+		elif R.fase == "fim" or tela == "res":
+			var s: float = R.t
+			k = 99
+			if longe():
+				ch += "e"
+				e = Vector3(x+2.6,1,z+7.5)
+				a = Vector3(x,.6,z)
+			else:
+				ch += "f"
+				e = Vector3(-5.6,.8+s*.1,R.D+13+s*4)
+				a = Vector3(-1.2,.7,maxf(z,R.D-4))
+				f *= .85
+		else:
+			var p := clampf(R.c.v/75,0,1)
+			var st := 1.0 if R.fase == "vai" else 0.0
+			e = Vector3(x*.86-.1,1.68-.28*p,z-(6.6 if ret else 5.9)-1.1*st*p-clampf(R.c.a,-5,15)*.06*st)
+			a = Vector3(x*.62+R.yaw*3,.95,z+9)
+			f *= 1+.34*p+(.1 if R.c.nit else 0.0)
+			k = 14
+	var novo := ch != corte_cam
+	corte_cam = ch
+	var q := 1.0 if novo else 1-exp(-dt*k)
+	olho = olho.lerp(e, q)
+	mira = mira.lerp(a, q)
+	fov = lerpf(fov, f, 1.0 if novo else 1-exp(-dt*6))
+	if R and R.fase == "vai":
+		olho.z = e.z
+	treme *= exp(-dt*3.5)
+	var s := 0.0
+	var rola := 0.0
+	if tela == "hud" and R:
+		s = treme*.05+(R.c.v*.00016+(.008 if R.c.nit else 0.0) if R.fase == "vai" else R.bs*.006)
+		rola = R.yaw*.12
+	var j := func(n: float) -> float: return (sin(T*n)+sin(T*n*1.7+2))*s
+	cam.look_at_from_position(olho+Vector3(j.call(47),absf(j.call(53))*.7,0), mira+Vector3(j.call(41)*1.5,j.call(59)*1.5,0), Vector3(sin(rola),cos(rola),0))
+	cam.fov = clampf(fov,20,110)
+	var b := cam.global_transform
+	var m := func(p: Vector3) -> Vector3: return Vector3(p.x,-p.y,p.z)
+	cam2.global_transform = Transform3D(Basis(-m.call(b.basis.x), m.call(b.basis.y), m.call(b.basis.z)), m.call(b.origin))
+	cam2.fov = cam.fov
+	var w := Vector2(get_viewport().size)*(.42 if get_viewport().scaling_3d_scale > .7 else .3)
+	var t := Vector2i(maxi(64,int(w.x)),maxi(64,int(w.y)))
+	if (espelho.size-t).length() > 8:
+		espelho.size = t
+	(tela_fx.material as ShaderMaterial).set_shader_parameter("borrao", clampf((R.c.v-22)/75,0,1)*.09+(.035 if R.c.nit else 0.0) if R and tela == "hud" else 0.0)
+
+func sp(p: Vector3, tam: float, c: Color, tipo := 1.0, rot := 0.0, ex := 1.0) -> void:
+	if spr.size() < 800:
+		spr.append([p,tam,c,tipo,rot,ex])
+
+func brilhos() -> void:
+	spr.clear()
+	var a := mundo.amb
+	var L := Color(a.lampc.x,a.lampc.y,a.lampc.z,0)
+	var ez := olho.z
+	if mundo != oficina:
+		var c0 := roundi(ez/a.ls)
+		for i in range(-1,9):
+			for s in [-1,1]:
+				var z: float = (c0+i)*a.ls
+				var q: float = (.5 if a.dia < .5 else .22)/(1+maxf(0,z-ez)*.03)
+				sp(Vector3(s*(a.lx-1.78),a.lh-.1,z), 1.5, L*q)
+				if a.dia < .5:
+					sp(Vector3(s*(a.lx-1.78),a.lh*.5,z), 3.1, L*(.07*q), 2, 0, a.lh*.5/3.1)
+		for c in [meu, rival]:
+			for s in [-1,1]:
+				var x: float = s*c.m.wF*.76
+				sp(c.to_global(Vector3(x,c.m.yFarol,c.m.F+.2)), .36, Color(.8,.74,.62,0)*(.9 if tela == "hud" else .6))
+				sp(c.to_global(Vector3(s*c.m.wB*.7,c.m.yLant,c.m.B-.2)), .34, Color(.35,.02,.01,0)*(2.5 if R and R.fase != "vai" else .8))
+		for p in mundo.parados:
+			if p[1] and absf(p[0].position.z-ez) < 70:
+				for s in [-1,1]:
+					sp(p[0].to_global(Vector3(s*.62,p[0].m.yFarol,p[0].m.F+.2)), .5, Color(.7,.62,.5,0))
+		for z in [-3.0, mundo.dist+5.0]:
+			for s in [-1,1]:
+				sp(Vector3(s*9.0,5.35,z), 1.5, Color(.8,.78,.7,0)*(.7 if a.dia < .5 else .25))
+	luz_lant.visible = false
+	luz_nit.visible = false
+	if R and tela == "hud":
+		var p := Vector3(-.26,2.0,6.36)
+		lanterneiro.visible = R.zc < 3.2
+		if lanterneiro.visible:
+			if R.luz:
+				sp(p, 1.0, Color(1.3,2,.6,0))
+				luz_lant.visible = true
+				luz_lant.position = p
+			else:
+				sp(p, .22, Color(1.4,.1,.05,0))
+		if R.c.nit:
+			luz_nit.visible = true
+			luz_nit.position = Vector3(R.x,.35,R.zc+meu.m.B-.4)
+			luz_nit.light_energy = 5+randf()*3
+			for s in [-1,1]:
+				for i in 5:
+					sp(Vector3(R.x+s*.44,.36,R.zc+meu.m.B-.15-i*.17), .3-i*.04, Color(.9,1.5,2.6,0) if i < 3 else Color(1.6,.8,.35,0))
+		if R.fase == "vai" and R.c.cut > R.f.troca*.5:
+			for s in [-1,1]:
+				sp(Vector3(R.x+s*.44,.36,R.zc+meu.m.B-.25), .42, Color(3,1.4,.4,0))
+	var lum := Color(a.horiz.srgb_to_linear())*1.1+L*.16+Color(.10,.10,.10,0)
+	for p in fum:
+		p.t += dt
+		if p.k:
+			p.v.y -= 9*dt
+		else:
+			p.v *= Vector3(1-dt*1.4,1-dt*.5,1-dt*1.4)
+		p.p += p.v*dt
+		p.r += p.g*dt
+		p.p.y = maxf(p.p.y,.03)
+		var q: float = p.t/p.d
+		if q < 1:
+			if p.k:
+				sp(p.p, p.r, Color(6*(1-q),3*(1-q),1,0))
+			else:
+				sp(p.p, p.r, Color(lum.r,lum.g,lum.b,.26*minf(1,p.t*6)*(1-q)), 0, p.s+p.t*.4, p.s)
+	fum = fum.filter(func(p): return p.t < p.d)
+	if fum.size() > 260:
+		fum = fum.slice(fum.size()-260)
+	if a.get("chuva"):
+		var d := (mira-olho).normalized()
+		for i in 170:
+			var h := func(n: float) -> float: return fposmod(sin(i*n)*43758.5, 1.0)
+			sp(olho+d*(1.5+h.call(12.9)*24)+Vector3((h.call(39.4)-.5)*18, fposmod(h.call(78.2)*9-T*13,9.0)-3-d.y*8, 0), .012+h.call(5.1)*.006, Color(.25,.31,.35,0), 3, 0, 24)
+	var b := PackedFloat32Array()
+	b.resize(800*20)
+	var o := 0
+	for q in spr:
+		var p: Vector3 = q[0]
+		var c: Color = q[2]
+		b[o] = 1
+		b[o+3] = p.x
+		b[o+5] = 1
+		b[o+7] = p.y
+		b[o+10] = 1
+		b[o+11] = p.z
+		b[o+12] = c.r
+		b[o+13] = c.g
+		b[o+14] = c.b
+		b[o+15] = c.a
+		b[o+16] = q[1]
+		b[o+17] = q[3]
+		b[o+18] = q[4]
+		b[o+19] = q[5]
+		o += 20
+	parts.buffer = b
+	parts.visible_instance_count = spr.size()
+	for i in 2:
+		var c: Carro = meu if i == 0 else rival
+		piso.set_shader_parameter("carro%d" % (i+1), Vector4(c.position.x,c.position.z,c.rotation.y,c.m.L/2) if c.visible and not c.m.is_empty() else Vector4(99,99,0,2))
+var piloto = null
+
+func _process(d: float) -> void:
+	dt = minf(d,.05)
+	if R and R.fase == "fim" and R.t < .9:
+		dt *= .4
+	T += dt
+	if tela == "hud" and R:
+		if piloto:
+			piloto.call()
+		if R:
+			corre(hud.aperta("gas"), hud.aperta("nitro"), (1.0 if hud.aperta("dir") else 0.0)-(1.0 if hud.aperta("esq") else 0.0))
+	if DisplayServer.get_name() == "headless":
+		return
+	camera()
+	brilhos()
+	if teste:
+		return
+	media += (d*1000-media)*.05
+	nq += 1
+	if nq > 70:
+		nq = 0
+		var v := get_viewport()
+		if media > 21 and v.scaling_3d_scale > .5:
+			v.scaling_3d_scale = maxf(.5, v.scaling_3d_scale*.87)
+			if v.scaling_3d_scale < .7:
+				v.msaa_3d = Viewport.MSAA_2X
+			elif media < 17.2 and v.scaling_3d_scale < 1:
+				v.scaling_3d_scale = minf(1, v.scaling_3d_scale*1.05)
+				nq = -200
+
+func _notification(w: int) -> void:
+	if w == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if tela in ["lista","neg","res"]:
+			ir("gar")
+		elif tela in ["ini","gar"]:
+			get_tree().quit()
+	if w == NOTIFICATION_APPLICATION_PAUSED:
+		salvar()

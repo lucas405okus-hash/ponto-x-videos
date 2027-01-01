@@ -159,7 +159,7 @@ exporta(f'{SAI}/cenario.glb', todos)
 # foto de conferência
 def por(n, x, z, yaw=0):
     o = bpy.data.objects.get(n)
-    if o: d = o.copy(); bpy.context.collection.objects.link(d); d.location = P((x,0,z)); d.rotation_euler = (0,0,yaw)
+    if o: d = o.copy(); d.hide_render = False; bpy.context.collection.objects.link(d); d.location = P((x,0,z)); d.rotation_euler = (0,0,yaw)
 for i, a in enumerate(['gente1','gente2','gente3','gente4','gente5','gente6','gente7','gente8','lanterneiro']): por(a, -3.6+i*.9, 0)
 for o in todos: o.hide_render = True
 bpy.ops.mesh.primitive_plane_add(size=300); bpy.context.object.data.materials.append(material('concreto')); HDR = arg[2] if len(arg) > 2 and os.path.exists(arg[2]) else None
