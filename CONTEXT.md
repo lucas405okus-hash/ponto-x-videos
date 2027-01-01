@@ -7,3 +7,5 @@
 | APK | .github/workflows/jogo.yml |
 
 Ramos: `racha` (código), `racha-modelos` (GLB, texturas e fotos do Blender), `racha-fotos` (registro e fotos do jogo). Mudança em `ferramentas/` refaz os modelos.
+
+Depois que `modelos.yml` terminar, rode `jogo.yml` com um envio em `jogo/` ou no próprio workflow.
