@@ -115,55 +115,103 @@ for n in ('tambor', 'ferramentas', 'caixas'):
         todos.append(o)
 for im in bpy.data.images:
     if im.size[0] > 512: im.scale(512, 512)
-# --- gente: esqueleto -> Skin -> remalha -> malha leve. Cor: R camisa, G calça, B pele, preto cabelo/sapato ---
-def gente(nome, pose, fem=False, cab=0, larg=1.0, manga=True):
-    J = {'quadril': (0,.95,0), 'cint': (0,1.12,.0), 'peito': (0,1.32,-.01), 'pesc': (0,1.475,-.01), 'cab0': (0,1.56,.01), 'cab1': (0,1.68,.01)}
-    for s, l in ((1,'e'), (-1,'d')):
-        J['co'+l] = (s*.095,.90,0); J['jo'+l] = (s*(.11 if not fem else .09),.49,.03); J['to'+l] = (s*.12,.085,-.02); J['pe'+l] = (s*.14,.035,.15); J['om'+l] = (s*(.185 if not fem else .16)*larg,1.415,-.01)
-        c, m = {'baixo': ((.27,1.14,-.03),(.27,.88,.06)), 'alto': ((.33,1.60,.03),(.26,1.86,.10)), 'celular': ((.23,1.17,.10),(.07,1.43,.31)), 'cruz': ((.25,1.15,.07),(-.02,1.20,.20)), 'bolso': ((.29,1.16,-.07),(.2,.95,.08)), 'boca': ((.27,1.25,.16),(.07,1.56,.16)), 'aponta': ((.28,1.44,.18),(.24,1.47,.46))}[pose[0 if s > 0 else 1]]
-        J['cot'+l] = (s*c[0]*larg,c[1],c[2]); J['ma'+l] = (s*m[0],m[1],m[2]); J['dedo'+l] = tuple(J['ma'+l][k]+(J['ma'+l][k]-J['cot'+l][k])*.28 for k in range(3))
-    R = {'quadril': .135 if not fem else .15, 'cint': .115*larg if not fem else .095, 'peito': .145*larg if not fem else .125, 'pesc': .052, 'cab0': .066, 'cab1': .086}
-    for l in 'ed': R.update({'co'+l: .092, 'jo'+l: .060, 'to'+l: .045, 'pe'+l: .042, 'om'+l: .062*larg, 'cot'+l: .044, 'ma'+l: .034, 'dedo'+l: .032})
-    O = [('quadril','cint','G'),('cint','peito','R'),('peito','pesc','R'),('pesc','cab0','B'),('cab0','cab1','B')]
-    for l in 'ed': O += [('quadril','co'+l,'G'),('co'+l,'jo'+l,'G'),('jo'+l,'to'+l,'G'),('to'+l,'pe'+l,'K'),('peito','om'+l,'R'),('om'+l,'cot'+l,'R'),('cot'+l,'ma'+l,'R' if manga else 'B'),('ma'+l,'dedo'+l,'B')]
-    ns = list(J); me = bpy.data.meshes.new(nome); me.from_pydata([P(J[n]) for n in ns], [(ns.index(a), ns.index(b)) for a, b, _ in O], []); o = bpy.data.objects.new(nome, me); bpy.context.collection.objects.link(o)
-    sk = o.modifiers.new('s', 'SKIN'); sk.branch_smoothing = .6
-    for i, n in enumerate(ns): d = me.skin_vertices[0].data[i]; d.radius = (R[n], R[n]*(.78 if n in ('quadril','cint','peito') else 1)); d.use_root = n == 'quadril'
-    o.modifiers.new('ss', 'SUBSURF').levels = 2; r = o.modifiers.new('r', 'REMESH'); r.mode = 'VOXEL'; r.voxel_size = .014; r.use_smooth_shade = True; q = o.modifiers.new('m', 'SMOOTH'); q.iterations = 3; q.factor = .5; aplica(o)
-    x = Malha(); hy = 1.655 # rosto, cabelo e acessórios
-    x.torno((0,hy,.018), [(-.135,.001),(-.125,.035),(-.10,.062),(-.05,.080),(.0,.088),(.06,.086),(.10,.066),(.122,.03),(.126,.001)], 'gente', 20, 'y'); x.caixa((0,hy-.022,.112), (.013,.024,.016), 'gente', .011); x.caixa((0,hy-.066,.098), (.026,.008,.008), 'gente', .006)
-    for s in (-1, 1): x.caixa((s*.09,hy-.01,.01), (.01,.028,.018), 'gente', .009)
-    nr = len(x.v); x.torno((0,hy+.012,-.004), [(-.07 if cab != 2 else -.20,.086 if cab != 2 else .07),(-.02,.099),(.05,.099),(.10,.078),(.13,.04),(.14,.001)], 'gente', 20, 'y', Matrix.Rotation(-.28, 3, 'X'))
-    if cab == 1: x.caixa((0,hy+.055,.12), (.075,.006,.06), 'gente', .005, rot=(0,.1,0))
-    if cab == 2: x.tubo([(0,hy+.02,-.07),(0,hy-.1,-.105),(0,hy-.28,-.10)], [.075,.08,.045], 'gente')
-    nc = len(x.v)
-    if 'celular' in pose: s = 1 if pose[0] == 'celular' else -1; x.caixa((s*.06,1.49,.335), (.038,.076,.005), 'preto', .004); x.caixa((s*.06,1.49,.328), (.033,.07,.002), 'tela', 0)
-    e = x.objeto('x', 50, False); me = o.data; me.materials.clear(); me.materials.append(material('gente'))
-    alvo = 1700; d = o.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, alvo/max(1, sum(len(p.vertices)-2 for p in me.polygons))); aplica(o); me = o.data
-    COR = {'R': (1,0,0), 'G': (0,1,0), 'B': (0,0,1), 'K': (0,0,0)}; seg = [(P(J[a]), P(J[b]), (R[a]+R[b])/2, k) for a, b, k in O]
-    def reg(v):
-        m = (9, 'K')
-        for a, b, r_, k in seg: t = max(0, min(1, (v-a).dot(b-a)/(b-a).length_squared)); m = min(m, ((v-(a+(b-a)*t)).length-r_*.9, k))
-        return m[1]
-    c = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
-    for i, v in enumerate(me.vertices): c.data[i].color = (*COR[reg(v.co)], 1)
-    c2 = e.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
-    for i in range(len(e.data.vertices)): c2.data[i].color = (0,0,1,1) if i < nr else (0,0,0,1)
-    me.color_attributes.active_color = c; e.data.color_attributes.active_color = c2; ativa(o, e); bpy.ops.object.join(); suaviza(o, 60); o.name = nome; todos.append(o); return o
-CORES['tela'] = (.6,.8,1,0,.3)
-import traceback
-for a in [('gente1',('baixo','bolso')),('gente2',('celular','celular'),True,2,.95,False),('gente3',('alto','alto'),False,1),('gente4',('cruz','cruz'),False,1,1.15),('gente5',('alto','baixo'),True,2,.95,False),('gente6',('bolso','celular'),False,0,1.05,False),('gente7',('boca','boca'),True,0,.95),('gente8',('aponta','bolso'),False,1,1.1,False),('lanterneiro',('alto','alto'),True,2,1,False)]:
-    try: gente(*a)
+# --- peças que se soltam na batida ---
+def painel(m, w, l, arco, mat='pintura'):
+    vs = []; fs = []; n = 8
+    for i in range(n+1):
+        for k in range(n+1): a, b = i/n*2-1, k/n*2-1; vs.append((a*w, arco*(1-a*a*.6-b*b*.4)+.02*math.sin(a*4+b*3)+.05*max(0, b)**3, b*l))
+    fs = [(i*(n+1)+k, i*(n+1)+k+1, (i+1)*(n+1)+k+1, (i+1)*(n+1)+k) for i in range(n) for k in range(n)]; m.soma(vs, fs, mat); m.soma([(x, y-.018, z) for x, y, z in vs], [f[::-1] for f in fs], 'preto')
+peca('solta_capo', lambda m: painel(m, .62, .55, .06)); peca('solta_porta', lambda m: (painel(m, .33, .55, .05), m.caixa((.1,.07,-.4), (.014,.014,.07), 'cromo', .01)))
+peca('solta_choque', lambda m: (m.tubo([(-.85,0,-.16),(-.78,.02,.02),(-.3,0,.06),(.35,.05,.03),(.8,.16,-.05),(.86,.2,-.2)], .055, 'cromo', 10)))
+peca('solta_caco', lambda m: m.caixa((0,0,0), (.09,.008,.14), 'pintura', .006, rot=(.3,.2,.1)))
+# --- gente: corpo humano CC0 do MPFB, posado, com roupa por região. Cor: R camisa, G calça, B pele, preto cabelo/sapato ---
+import importlib, traceback
+from mathutils import noise
+def mp(mod, n):
+    for a in list(sys.modules):
+        if a.endswith(mod): return getattr(importlib.import_module(a), n)
+    raise RuntimeError('sem ' + mod)
+POSES = {'baixo': ((.24,-1,-.05),(.12,-1,.28)), 'alto': ((.5,.85,.15),(-.08,1,.2)), 'celular': ((.28,-.85,.42),(-.42,.55,.8)), 'cruz': ((.3,-.95,.28),(-.95,.16,.5)), 'bolso': ((.42,-.9,-.25),(-.2,-.9,.3)), 'boca': ((.4,-.45,.75),(-.5,.8,-.05)), 'aponta': ((.35,.02,.95),(.08,.1,1)), 'cintura': ((.75,-.75,-.25),(-.75,-.5,.35))}
+def pessoa(nome, pose, fem=0., raca=(.3,.4,.3), peso=.5, musc=.55, alt=.5, idade=.5, cab=0, manga=True, tri=2600):
+    HS, TS = mp('mpfb.services.humanservice', 'HumanService'), mp('mpfb.services.targetservice', 'TargetService')
+    d = TS.get_default_macro_info_dict(); d.update(gender=1.-fem, age=idade, muscle=musc, weight=peso, height=alt, proportions=.6); d['race'] = dict(asian=raca[0], caucasian=raca[1], african=raca[2])
+    o = HS.create_human(macro_detail_dict=d); r = HS.add_builtin_rig(o, 'game_engine'); ativa(o); TS.bake_targets(o); nomes = [g.name for g in o.vertex_groups]; me = o.data
+    def centro(g): k = nomes.index(g); q = [v.co.copy() for v in me.vertices for x in v.groups if x.group == k]; return sum(q, Vector())/len(q)
+    olho = {s: centro(f'joint-{s}-eye') for s in 'lr'}
+    for m in list(o.modifiers):
+        if m.type == 'MASK': bpy.ops.object.modifier_apply(modifier=m.name)
+    me = o.data; pb = r.pose.bones; rb = r.data.bones
+    dom = [max(((x.weight, nomes[x.group]) for x in v.groups if nomes[x.group] in rb), default=(0, 'head'))[1] for v in me.vertices]; rep = [v.co.copy() for v in me.vertices]
+    def mira(osso, dr):
+        bpy.context.view_layer.update(); p = pb[osso]; M = p.matrix.copy(); q = M.col[1].xyz.normalized().rotation_difference(P(dr).normalized()); N = (q.to_matrix() @ M.to_3x3()).to_4x4(); N.translation = M.translation; p.matrix = N
+    for s, l, c in ((1, 'l', pose[0]), (-1, 'r', pose[1])):
+        u, f = POSES[c]; k = .06 if c == 'cruz' and s < 0 else 0; mira('upperarm_'+l, (s*u[0], u[1], u[2]+k)); mira('lowerarm_'+l, (s*f[0], f[1]+k*2, f[2])); c != 'cruz' and mira('hand_'+l, (s*f[0]*.6, f[1], f[2])); mira('thigh_'+l, (s*.11, -1, .03)); mira('calf_'+l, (s*.06, -1, -.05)); mira('foot_'+l, (s*.3, -.62, 1))
+    bpy.context.view_layer.update(); aplica(o); me = o.data; bpy.data.objects.remove(r)
+    ez = (olho['l'].z+olho['r'].z)/2; ey = (olho['l'].y+olho['r'].y)/2; quad = max(rb_z for rb_z in [v.z for v, n in zip(rep, dom) if n == 'pelvis']); nk = [v for v, n in zip(rep, dom) if n.startswith('neck')]; nz = min(v.z for v in nk)
+    ua = {}
+    for s in 'lr': q = [abs(v.x) for v, n in zip(rep, dom) if n == 'upperarm_'+s]; ua[s] = (min(q), max(q))
+    def regiao(i):
+        n, v = dom[i], rep[i]
+        if n.startswith(('foot', 'ball')): return 'K'
+        if n.startswith(('thigh', 'calf')): return 'G'
+        if n == 'pelvis': return 'R' if v.z > quad-.07 else 'G'
+        if n.startswith(('spine', 'clavicle')): return 'B' if v.z > nz+.035 else 'R'
+        if n.startswith('upperarm'): a, b = ua[n[-1]]; return 'R' if manga or (abs(v.x)-a)/(b-a) < .6 else 'B'
+        if n.startswith('lowerarm'): return 'R' if manga else 'B'
+        return 'B'
+    reg = [regiao(i) for i in range(len(rep))]; viz = [[] for _ in rep]
+    for e in me.edges: a, b = e.vertices; viz[a].append(b); viz[b].append(a)
+    co = [v.co.copy() for v in me.vertices]; pano = [i for i, g in enumerate(reg) if g in 'RGK']
+    for it in range(14): # tecido não marca o corpo: alisa e depois afasta
+        nv = {i: co[i].lerp(sum((co[j] for j in viz[i]), Vector())/len(viz[i]), .55) for i in pano if viz[i] and (reg[i] != 'K' or it < 9)}
+        for i, v in nv.items(): co[i] = v
+    for v, c in zip(me.vertices, co): v.co = c
+    me.update(); nn = [v.normal.copy() for v in me.vertices]; cor = []
+    for i, v in enumerate(me.vertices):
+        g, p0 = reg[i], rep[i]; c = {'R': (1,0,0), 'G': (0,1,0), 'B': (0,0,1), 'K': (0,0,0)}[g]
+        if g in 'RG': z = v.co; dobra = noise.noise(Vector((z.x*9, z.y*9, z.z*22)))*.007+noise.noise(z*5)*.008; v.co += nn[i]*((.02 if g == 'R' else .017)+dobra)
+        elif g == 'K': v.co += nn[i]*.014; v.co.z = max(v.co.z, .004)
+        elif dom[i] == 'head':
+            tr = p0.y-ey # para trás é +y
+            if p0.z > ez+.058 or (tr > .075 and p0.z > ez-.035-(.03 if fem > .5 else 0)) or (tr > .05 and p0.z > ez+.02): v.co += nn[i]*((.012 if cab == 1 else .016 if cab == 0 else .024)+.006*noise.noise(p0*60)); c = (1,0,0) if cab == 1 and p0.z > ez+.045 else (0,0,0)
+            elif tr < .03 and any(abs(p0.x-e.x) < .021 and .015 < p0.z-e.z < .025 for e in olho.values()): c = (0,.3,1)
+            elif tr < .02 and abs(p0.x) < .024 and abs(p0.z-(ez-.068)) < .009: c = (.3,0,1)
+        cor.append(c)
+    a = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT')
+    for i, c in enumerate(cor): a.data[i].color = (*c, 1)
+    for x in [x for x in me.color_attributes if x.name != 'Col']: me.color_attributes.remove(x)
+    me.color_attributes.active_color = me.color_attributes['Col']; me.materials.clear(); me.materials.append(material('gente'))
+    for p in me.polygons: p.material_index = 0
+    for k in list(me.attributes):
+        if k.name.startswith('.') or k.name in ('Col', 'position', 'UVMap') or k.is_required: continue
+        if k.data_type not in ('FLOAT2',): me.attributes.remove(k)
+    n = sum(len(p.vertices)-2 for p in me.polygons); q = o.modifiers.new('d', 'DECIMATE'); q.ratio = min(1, tri/n); aplica(o); me = o.data
+    x = Malha(); J = lambda v: (v.x, v.z, -v.y)
+    for e in olho.values():
+        c = J(e); x.torno(c, [(-.0135,.001),(-.008,.011),(0,.0137),(.008,.0110),(.0118,.0062)], 'olho', 12, 'z'); x.torno(c, [(.0116,.0066),(.0134,.001)], 'preto', 10, 'z')
+    t = J((olho['l']+olho['r'])/2)
+    if cab == 1: x.caixa((0,t[1]+.062,t[2]+.055), (.07,.005,.055), 'preto', .005, rot=(0,.16,0))
+    if cab == 2: x.tubo([(0,t[1]+.05,t[2]-.16),(0,t[1]-.02,t[2]-.195),(0,t[1]-.16,t[2]-.19),(0,t[1]-.30,t[2]-.175)], [.045,.055,.05,.015], 'preto', 12)
+    for s, c in ((1, pose[0]), (-1, pose[1])):
+        if c == 'celular':
+            ms = [v.co for v, n in zip(me.vertices, range(10**9)) if v.co.x*s > -.05 and v.co.z > 1.2 and v.co.y < -.28]
+            if ms: h = J(sum(ms, Vector())/len(ms)); x.caixa((h[0],h[1]+.05,h[2]+.03), (.037,.076,.005), 'preto', .004); x.caixa((h[0],h[1]+.05,h[2]+.0235), (.033,.071,.0015), 'tela', 0)
+    e = x.objeto('x', 60, False); e.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); ativa(o, e); bpy.ops.object.join(); suaviza(o, 70); o.name = nome; o.data.name = nome; todos.append(o); print('GENTE', nome, len(o.data.polygons), flush=True)
+CORES['tela'] = (.6,.8,1,0,.3); CORES['olho'] = (.7,.68,.64,0,.2)
+B_, N_, A_, M_ = (.1,.8,.1), (.05,.1,.85), (.9,.05,.05), (.25,.4,.35)
+for a in [dict(nome='gente1', pose=('baixo','bolso'), raca=M_, cab=0), dict(nome='gente2', pose=('celular','baixo'), fem=1., raca=B_, peso=.45, cab=2, manga=False), dict(nome='gente3', pose=('alto','alto'), raca=N_, cab=1, manga=False, musc=.65), dict(nome='gente4', pose=('cruz','cruz'), raca=M_, peso=.72, alt=.6, cab=1, idade=.6), dict(nome='gente5', pose=('alto','cintura'), fem=1., raca=N_, cab=2, manga=False), dict(nome='gente6', pose=('bolso','celular'), raca=A_, alt=.45), dict(nome='gente7', pose=('boca','boca'), fem=1., raca=M_, cab=0), dict(nome='gente8', pose=('aponta','bolso'), raca=B_, peso=.65, cab=1, manga=False, idade=.7),
+          dict(nome='lanterneiro', pose=('alto','alto'), fem=1., raca=M_, peso=.42, musc=.6, cab=2, manga=False, tri=9000), dict(nome='piloto_h', pose=('cruz','cruz'), raca=M_, peso=.6, alt=.6, cab=0, tri=9000), dict(nome='piloto_m', pose=('cintura','cintura'), fem=1., raca=M_, cab=2, tri=9000)]:
+    try: pessoa(**a)
     except Exception: traceback.print_exc()
 exporta(f'{SAI}/cenario.glb', todos)
 # foto de conferência
 def por(n, x, z, yaw=0):
     o = bpy.data.objects.get(n)
     if o: d = o.copy(); d.hide_render = False; bpy.context.collection.objects.link(d); d.location = P((x,0,z)); d.rotation_euler = (0,0,yaw)
-for i, a in enumerate(['gente1','gente2','gente3','gente4','gente5','gente6','gente7','gente8','lanterneiro']): por(a, -3.6+i*.9, 0)
+for i, a in enumerate(['gente1','gente2','gente3','gente4','gente5','gente6','gente7','gente8','lanterneiro','piloto_h','piloto_m']): por(a, -4.5+i*.9, 0)
 for o in todos: o.hide_render = True
 bpy.ops.mesh.primitive_plane_add(size=300); bpy.context.object.data.materials.append(material('concreto')); HDR = arg[2] if len(arg) > 2 and os.path.exists(arg[2]) else None
-foto(f'{SAI}/c_gente.png', (0,1.3,7.5), (0,1.0,0), 42, 40)
+foto(f'{SAI}/c_gente.png', (0,1.3,8.2), (0,1.0,0), 36, 40, res=(1400,560)); foto(f'{SAI}/c_rosto.png', (-4.0,1.6,2.0), (-3.6,1.5,0), 50, 40)
 for i in range(1, 7): por(f'predio{i}', 9, 40+i*17, 0)
 por('poste', -2, 42); por('container', -9, 50); por('mureta', 3, 42); por('fiacao', 6, 44); por('refletor', 0, 44); por('cone', 1, 40); por('pneus', 2, 40); por('tambor', 0, 41.5); por('ferramentas', -1, 41); por('viaduto', 0, 165); por('guindaste', -36, 90)
 foto(f'{SAI}/c_rua.png', (-6,3.5,30), (4,5,70), 24, 40)

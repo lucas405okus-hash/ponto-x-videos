@@ -13,7 +13,7 @@ def material(n):
         if n in ('farol', 'lampada', 'lanterna'): b.inputs['Emission Color'].default_value = (*c[:3], 1); b.inputs['Emission Strength'].default_value = 2
         m.use_backface_culling = False
     return m
-def limpa(): bpy.ops.wm.read_factory_settings(use_empty=True)
+def limpa(): [bpy.data.objects.remove(o) for o in list(bpy.data.objects)] # mantém as extensões ligadas
 limpa()
 class Malha:
     def __init__(s): s.v, s.f, s.m, s.uv, s.mats = [], [], [], [], []
