@@ -6,7 +6,7 @@ varying vec3 P;
 void vertex(){P=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;}
 float sombra(vec4 k){vec2 e=P.xz-k.xy;float c=cos(k.z),s=sin(k.z);e=vec2(e.x*c-e.y*s,e.x*s+e.y*c);vec2 q=max(abs(e)-vec2(.70,k.w-.3),0.);return 1.-.9*exp(-dot(q,q)*9.);}
 void fragment(){vec3 v=normalize(CAMERA_POSITION_WORLD-P);float d=length(CAMERA_POSITION_WORLD-P),det=smoothstep(70.,6.,d);vec2 q=P.xz;float big=fbm(q*.16+3.),mid=fbm(q*1.1);vec3 c,b;float poc,r;
-  if(g_gar>.5){c=texture(piso,q*.22).rgb*.42;b=vec3(0.);vec2 g=abs(fract(q/2.4)-.5);c*=1.-.6*smoothstep(.494,.499,max(g.x,g.y));c*=1.-.5*smoothstep(.5,.68,big);r=.3;poc=.55;}
+  if(g_gar>.5){c=texture(piso,q*.22).rgb*.2;b=vec3(0.);vec2 g=abs(fract(q/2.4)-.5);c*=1.-.6*smoothstep(.494,.499,max(g.x,g.y));c*=1.-.5*smoothstep(.5,.68,big);r=.3;poc=.55;}
   else{vec2 t=q*.28;c=mix(texture(cor,t).rgb,texture(cor,t*.37+.3).rgb,.4)*.62;b=(texture(nor,t).xyz*2.-1.)*det;r=texture(rug,t).r;float ax=abs(P.x);float gasto=.4+.6*smoothstep(.34,.56,fbm(q*2.3));
     c*=.75+.5*big;float rem=step(.72,ns(floor(q/vec2(3.1,7.3))*3.7))*step(ax,5.1);c*=1.-.35*rem;
     if(ax>6.4){c=texture(piso,q*.3).rgb*.5*(1.-.5*smoothstep(.97,1.,fract(P.z/2.)));}

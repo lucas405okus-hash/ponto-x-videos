@@ -11,5 +11,5 @@ vec3 brilho(vec3 P,vec3 R,float mole){ // reflexo das lâmpadas na direção R
 vec3 difusa(vec3 P,vec3 N){vec3 c=vec3(0.);
   for(int i=0;i<4;i++){float s=(i&1)==0?1.:-1.;vec3 L;
     if(g_gar>.5)L=vec3(s*1.7,g_lamp.z,i>1?1.7:-1.7)-P;else L=vec3(s*(g_lamp.x-1.78),g_lamp.z,(floor(P.z/g_lamp.y)+float(i>>1))*g_lamp.y)-P;
-    float d=dot(L,L);L/=sqrt(d);c+=g_lampc*max(dot(N,L)*.85+.15,0.)*pow(max(L.y,0.),1.4)*(g_gar>.5?15.:85.)/(6.+d);}
+    float d=dot(L,L);L/=sqrt(d);c+=g_lampc*max(dot(N,L)*.85+.15,0.)*pow(max(L.y,0.),1.4)*(g_gar>.5?9.:52.)/(6.+d);}
   return c;}

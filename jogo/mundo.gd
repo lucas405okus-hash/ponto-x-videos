@@ -1,10 +1,10 @@
 class_name Mundo extends Node3D
 # Monta pista e garagem com as peças do Blender, em lotes por trecho (MultiMesh)
 const AMB := {
- "garagem":{"lampc":Vector3(.62,.67,.75),"topo":Color(.02,.02,.02),"horiz":Color(.03,.03,.03),"sol":Color(.9,.95,1),"solf":.5,"dir":Vector3(.3,1,-.25),"nev":Color(.01,.01,.012),"nevf":.0,"hdr":"oficina","amb":1.5,"lx":1.7,"ls":10.0,"lh":3.62,"molhado":.5,"dia":0.0,"astro":Vector3(0,1,0),"exp":1.7},
- "distrito":{"nome":"Distrito Industrial","lampc":Vector3(1,.50,.19),"topo":Color(.085,.13,.2),"horiz":Color(.25,.245,.28),"sol":Color(.55,.68,1),"solf":.22,"dir":Vector3(.35,1,-.3),"nev":Color(.25,.215,.205),"nevf":.0052,"hdr":"noite","amb":1.5,"lx":7.6,"ls":26.0,"lh":8.78,"molhado":.62,"dia":0.0,"astro":Vector3(-.35,.5,1),"exp":2.0},
- "porto":{"nome":"Cais do Porto","lampc":Vector3(.55,.85,1),"topo":Color(.08,.14,.165),"horiz":Color(.22,.285,.305),"sol":Color(.6,.8,1),"solf":.2,"dir":Vector3(-.3,1,-.2),"nev":Color(.2,.265,.285),"nevf":.0085,"hdr":"porto","amb":1.5,"lx":7.6,"ls":26.0,"lh":8.78,"molhado":1.0,"dia":0.0,"astro":Vector3(.4,.4,1),"exp":2.0,"chuva":true},
- "marginal":{"nome":"Marginal, fim de tarde","lampc":Vector3(1,.6,.28),"topo":Color(.30,.36,.55),"horiz":Color(.90,.56,.42),"sol":Color(1,.68,.42),"solf":1.5,"dir":Vector3(.42,.42,.8),"nev":Color(.78,.52,.44),"nevf":.0028,"hdr":"tarde","amb":1.1,"lx":7.6,"ls":30.0,"lh":8.78,"molhado":.25,"dia":1.0,"astro":Vector3(.28,.10,1),"exp":1.1}}
+ "garagem":{"lampc":Vector3(.62,.67,.75),"topo":Color(.02,.02,.02),"horiz":Color(.03,.03,.03),"sol":Color(.9,.95,1),"solf":.5,"dir":Vector3(.3,1,-.25),"nev":Color(.01,.01,.012),"nevf":.0,"hdr":"oficina","amb":.75,"lx":1.7,"ls":10.0,"lh":3.62,"molhado":.5,"dia":0.0,"astro":Vector3(0,1,0),"exp":1.25},
+ "distrito":{"nome":"Distrito Industrial","lampc":Vector3(1,.50,.19),"topo":Color(.085,.13,.2),"horiz":Color(.25,.245,.28),"sol":Color(.55,.68,1),"solf":.22,"dir":Vector3(.35,1,-.3),"nev":Color(.25,.215,.205),"nevf":.0040,"hdr":"noite","amb":.75,"lx":7.6,"ls":26.0,"lh":8.78,"molhado":.62,"dia":0.0,"astro":Vector3(-.35,.5,1),"exp":1.45},
+ "porto":{"nome":"Cais do Porto","lampc":Vector3(.55,.85,1),"topo":Color(.08,.14,.165),"horiz":Color(.22,.285,.305),"sol":Color(.6,.8,1),"solf":.2,"dir":Vector3(-.3,1,-.2),"nev":Color(.2,.265,.285),"nevf":.0085,"hdr":"porto","amb":.75,"lx":7.6,"ls":26.0,"lh":8.78,"molhado":1.0,"dia":0.0,"astro":Vector3(.4,.4,1),"exp":1.45,"chuva":true},
+ "marginal":{"nome":"Marginal, fim de tarde","lampc":Vector3(1,.6,.28),"topo":Color(.30,.36,.55),"horiz":Color(.90,.56,.42),"sol":Color(1,.68,.42),"solf":1.5,"dir":Vector3(.42,.42,.8),"nev":Color(.78,.52,.44),"nevf":.0016,"hdr":"tarde","amb":.85,"lx":7.6,"ls":30.0,"lh":8.78,"molhado":.25,"dia":1.0,"astro":Vector3(.28,.10,1),"exp":1.0}}
 const NEON := [["BORRACHARIA",Color(1,.25,.3)],["AUTO PEÇAS",Color(.3,.88,1)],["LANCHE 24H",Color(1,.83,.25)],["OFICINA DO TIÃO",Color(.5,1,.42)],["HOTEL",Color(1,.38,.83)],["RETÍFICA",Color(1,.55,.2)],["BAR DO LELÉ",Color(.38,.55,1)]]
 var chave := ""
 var dist := 0
@@ -105,7 +105,7 @@ func prepara_luz() -> void:
 		sm.set_shader_parameter(p, a[p])
 	sm.set_shader_parameter("luz", Color(a.lampc.x, a.lampc.y, a.lampc.z))
 	sm.set_shader_parameter("gar", 1.0 if chave == "garagem" else 0.0)
-	sm.set_shader_parameter("forca", {"garagem":1.3,"marginal":1.0}.get(chave, 1.6))
+	sm.set_shader_parameter("forca", {"garagem":.8,"marginal":.9}.get(chave, .75))
 	s.sky_material = sm
 	s.radiance_size = Sky.RADIANCE_SIZE_128
 	s.process_mode = Sky.PROCESS_MODE_QUALITY
@@ -132,7 +132,7 @@ func prepara_luz() -> void:
 	e.fog_sky_affect = .0
 	e.fog_light_energy = 1.0
 	e.adjustment_enabled = true
-	e.adjustment_contrast = 1.06
+	e.adjustment_contrast = 1.1
 	e.adjustment_saturation = 1.08
 	sol.light_color = a.sol
 	sol.light_energy = a.solf
@@ -180,7 +180,7 @@ func pista(ch: String, d: int) -> Mundo:
 		for q in 18:
 			poe("fiacao", Vector3(11.4,0,-100+q*34))
 	var cores := [Color(.62,.24,.18),Color(.16,.34,.56),Color(.2,.46,.4),Color(.72,.5,.16),Color(.55,.55,.53),Color(.42,.2,.3)]
-	var tons := [Color(.62,.42,.33),Color(.55,.55,.54),Color(.68,.62,.48),Color(.4,.47,.5),Color(.7,.68,.63),Color(.5,.36,.32),Color(.36,.42,.36)]
+	var tons := [Color(.42,.24,.17),Color(.34,.34,.34),Color(.46,.38,.25),Color(.2,.27,.31),Color(.48,.45,.4),Color(.32,.18,.15),Color(.2,.26,.21)]
 	for s in [-1.0, 1.0]:
 		z = -112.0
 		while z < fim-70:
