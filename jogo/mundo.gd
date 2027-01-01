@@ -153,7 +153,9 @@ func prepara_luz() -> void:
 	sol.shadow_enabled = true
 	sol.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sol.directional_shadow_max_distance = 42
-	sol.shadow_blur = 1.6
+	sol.shadow_blur = 1.2
+	sol.shadow_bias = .03
+	sol.shadow_normal_bias = .5
 	sol.shadow_opacity = .9
 	sol.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 	add_child(sol)

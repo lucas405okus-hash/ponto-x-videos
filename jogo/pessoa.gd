@@ -19,6 +19,26 @@ var raiz: Node3D
 var pes: Array = []
 const DESCE := {"anda":.067,"briga":.060,"corre":.028,"espera":.045,"fala":.092,"parado":.055,"ri":.075,"torce":.080} # a captura deixa o pé acima do chão
 
+static func contato() -> Mesh:
+	if not cenas.has("contato"):
+		var g := Gradient.new()
+		g.colors = PackedColorArray([Color(0,0,0,.82),Color(0,0,0,.5),Color(0,0,0,0)])
+		g.offsets = PackedFloat32Array([0,.45,1])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(.5,.5)
+		t.fill_to = Vector2(1,.5)
+		var m := StandardMaterial3D.new()
+		m.albedo_texture = t
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		var q := PlaneMesh.new()
+		q.size = Vector2(.78,.62)
+		q.material = m
+		cenas["contato"] = q
+	return cenas["contato"]
+
 static func material(o: Material) -> Material: # troca o material importado pelo sombreador do jogo, guardando as texturas
 	var n := o.resource_name
 	if not mats.has(n):
@@ -53,6 +73,12 @@ func monta(m: String) -> Pessoa:
 	tocador = r.find_children("*", "AnimationPlayer", true, false)[0]
 	malhas = r.find_children("*", "MeshInstance3D", true, false)
 	pes = [esq.find_bone("LeftToeBase"), esq.find_bone("RightToeBase")]
+	var ch := MeshInstance3D.new() # sombra de contato
+	ch.mesh = contato()
+	ch.position.y = .014
+	ch.layers = 2
+	ch.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(ch)
 	for o in malhas:
 		for i in o.mesh.get_surface_count():
 			o.set_surface_override_material(i, material(o.mesh.surface_get_material(i)))
