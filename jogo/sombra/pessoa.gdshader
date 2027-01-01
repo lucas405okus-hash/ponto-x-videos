@@ -1,0 +1,10 @@
+shader_type spatial;
+render_mode cull_disabled;
+#include "luz.gdshaderinc"
+uniform sampler2D cor:source_color,filter_linear_mipmap_anisotropic;uniform sampler2D nor:hint_normal,filter_linear_mipmap;uniform float relevo=0.;uniform int tipo=0;uniform vec3 camisa:source_color=vec3(1.); // 0 tecido, 1 pele, 2 cabelo, 3 olho
+varying vec3 P;varying vec3 N;
+void vertex(){P=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;N=normalize((MODEL_MATRIX*vec4(NORMAL,0.)).xyz);}
+void fragment(){vec4 t=texture(cor,UV);if((tipo==2&&t.a<.45)||(tipo==0&&t.a<.35)||(tipo==3&&t.a<.2))discard;vec3 c=t.rgb;if(tipo==0&&t.a>.5&&t.a<.75)c*=camisa;if(relevo>.5)NORMAL_MAP=texture(nor,UV).xyz;
+  vec3 n=normalize(N)*(FRONT_FACING?1.:-1.);vec3 v=normalize(CAMERA_POSITION_WORLD-P);float b=pow(1.-max(dot(n,v),0.),3.);
+  ROUGHNESS=tipo==1?.52:tipo==2?.55:tipo==3?.06:.9;SPECULAR=tipo==3?.6:tipo==1?.4:.22;ALBEDO=c;if(tipo==1)BACKLIGHT=vec3(.10,.03,.02)*c;if(tipo==0){RIM=.25;RIM_TINT=.8;}
+  EMISSION=c*difusa(P,n)*.34+c*(.02+.10*b)*(.5+.5*n.y);}

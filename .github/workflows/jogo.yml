@@ -18,6 +18,7 @@ jobs:
           mkdir -p /tmp/g jogo/modelos jogo/texturas jogo/fontes
           curl -fsSL -o g.zip "https://github.com/godotengine/godot/releases/download/$V-stable/Godot_v$V-stable_linux.x86_64.zip" && unzip -q g.zip -d /tmp/g && rm g.zip && mv /tmp/g/Godot_v* /tmp/g/godot
           git clone -q --depth 1 -b racha-modelos "https://github.com/$GITHUB_REPOSITORY" /tmp/m && cd /tmp/m && cp *.glb "$GITHUB_WORKSPACE/jogo/modelos/" && cp trovao.json bravo.json caixote.json carcara.json ronin.json "$GITHUB_WORKSPACE/jogo/modelos/" && cp *.jpg *.hdr "$GITHUB_WORKSPACE/jogo/texturas/" && cp *.ttf "$GITHUB_WORKSPACE/jogo/fontes/"
+          git clone -q --depth 1 -b racha-gente "https://github.com/$GITHUB_REPOSITORY" /tmp/n && mkdir -p "$GITHUB_WORKSPACE/jogo/gente" && cp /tmp/n/*.glb /tmp/n/*.json "$GITHUB_WORKSPACE/jogo/gente/"
       - name: Importar
         run: cd jogo && (timeout 900 /tmp/g/godot --headless --import . > /tmp/importa.txt 2>&1 || true); timeout 600 /tmp/g/godot --headless --import . 2>&1 | grep -E "SCRIPT ERROR|SHADER ERROR" -A3 | head -40 || true
       - name: Testar as regras

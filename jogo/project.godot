@@ -47,3 +47,10 @@ g_lamp={"type": "vec3", "value": Vector3(7.6, 26, 8.78)}
 g_gar={"type": "float", "value": 0.0}
 g_rural={"type": "float", "value": 0.0}
 g_molhado={"type": "float", "value": 0.5}
+
+[importer_defaults]
+
+scene={
+"gltf/embedded_image_handling": 2,
+"meshes/generate_lods": true
+}

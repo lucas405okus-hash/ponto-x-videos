@@ -10,6 +10,7 @@ var T := 0.0
 var dt := 0.0
 var F: Font
 var FB: Font
+var FC: Font
 var som := Som.new()
 var ui := Control.new()
 var hud := Hud.new()
@@ -18,11 +19,12 @@ var oficina: Mundo
 var pista: Mundo
 var meu := Carro.new()
 var rival := Carro.new()
-var lanterneiro := MeshInstance3D.new()
+var lanterneiro := Pessoa.new()
 var rp: RP
 var avatar := Pessoa.new()
 var soltas: Array = []
 var pegos := false
+var antes_res := false
 var cam := Camera3D.new()
 var we := WorldEnvironment.new()
 var espelho := SubViewport.new()
@@ -47,11 +49,14 @@ var arquivo := "user://alista.json"
 func _ready() -> void:
 	F = load("res://fontes/BarlowCondensed-ExtraBoldItalic.ttf") if ResourceLoader.exists("res://fontes/BarlowCondensed-ExtraBoldItalic.ttf") else ThemeDB.fallback_font
 	FB = load("res://fontes/Barlow-SemiBold.ttf") if ResourceLoader.exists("res://fontes/Barlow-SemiBold.ttf") else ThemeDB.fallback_font
+	FC = load("res://fontes/BarlowCondensed-Bold.ttf") if ResourceLoader.exists("res://fontes/BarlowCondensed-Bold.ttf") else FB
 	teste = "--fotos" in OS.get_cmdline_user_args() or "--teste" in OS.get_cmdline_user_args()
-	G = {"din":1500.0,"pos":11,"car":"caixote","corte":85.0,"cars":{"caixote":{"cor":0,"up":Dados.zerado()}},"rec":{},"rep":0,"lanche":false,"pers":{"novo":true,"m":"jogador_h","c":[.05,.1,.65]}}
+	G = {"din":1500.0,"pos":11,"car":"caixote","corte":85.0,"cars":{"caixote":{"cor":0,"up":Dados.zerado()}},"rec":{},"rep":0,"lanche":false,"pers":{"novo":true,"m":"p_eu_h","c":0}}
 	if not teste and FileAccess.file_exists(arquivo):
 		var s = JSON.parse_string(FileAccess.get_file_as_string(arquivo))
 		if s is Dictionary and s.has("cars") and s.cars.has(s.get("car","")):
+			if not s.get("pers",{}).get("m","").begins_with("p_"): # personagem da versão antiga
+				s.erase("pers")
 			G.merge(s, true)
 	vit = G.car
 	add_child(som)
@@ -76,11 +81,11 @@ func _ready() -> void:
 	cam.current = true
 	for c in [meu, rival]:
 		add_child(c)
-	lanterneiro.mesh = Pecas.peca("lanterneiro")
 	add_child(lanterneiro)
+	lanterneiro.monta("p_cida")
+	lanterneiro.toca("torce", 0)
 	lanterneiro.position = Vector3(0,0,6.5)
 	lanterneiro.rotation.y = PI
-	lanterneiro.set_instance_shader_parameter("quem", Vector4(.55,.9,.2,0))
 	add_child(avatar)
 	var la := OmniLight3D.new() # luz de retrato do piloto
 	avatar.add_child(la)
@@ -181,29 +186,39 @@ func troca_mundo(m: Mundo) -> void:
 	cam2.environment = e
 # ---------- telas ----------
 
+const CLARO := Color(.93,.91,.86)
+const SINAL := Color(.89,.23,.17)
+
 func caixa_cor(c: Color, m := 16) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = c
-	s.set_corner_radius_all(9)
-	s.content_margin_left = m
-	s.content_margin_right = m
-	s.content_margin_top = 9
-	s.content_margin_bottom = 9
-	return s
+	var b := StyleBoxFlat.new()
+	b.bg_color = c
+	b.set_corner_radius_all(3)
+	b.content_margin_left = m
+	b.content_margin_right = m
+	b.content_margin_top = 8
+	b.content_margin_bottom = 8
+	return b
+
+func risco(a: float, fundo := .30) -> StyleBoxFlat: # botão discreto: fundo fumê e um traço embaixo
+	var b := caixa_cor(Color(.02,.025,.03,fundo), 18)
+	b.border_width_bottom = 2
+	b.border_color = Color(CLARO, a)
+	return b
 
 func tema() -> Theme:
 	var t := Theme.new()
 	t.default_font = FB
-	t.default_font_size = 27
-	var n := Color(.115,.15,.16,.96)
-	for e in [["normal",n],["hover",n.lightened(.05)],["pressed",n.lightened(.18)],["disabled",Color(.1,.12,.13,.6)]]:
-		t.set_stylebox(e[0], "Button", caixa_cor(e[1]))
+	t.default_font_size = 26
+	for e in [["normal",risco(.35)],["hover",risco(.6)],["pressed",risco(1,.6)],["disabled",risco(.1,.15)]]:
+		t.set_stylebox(e[0], "Button", e[1])
 	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
-	t.set_font("font", "Button", F)
-	t.set_font_size("font_size", "Button", 36)
-	t.set_color("font_disabled_color", "Button", Color(1,1,1,.35))
-	t.set_color("font_outline_color", "Label", Color(0,0,0,.6))
-	t.set_constant("outline_size", "Label", 7)
+	t.set_font("font", "Button", FC)
+	t.set_font_size("font_size", "Button", 31)
+	for e in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+		t.set_color(e, "Button", CLARO)
+	t.set_color("font_disabled_color", "Button", Color(CLARO,.32))
+	t.set_color("font_outline_color", "Label", Color(0,0,0,.5))
+	t.set_constant("outline_size", "Label", 5)
 	return t
 
 func lab(t: String, tam := 27, f: Font = null, cor := Color(.95,.96,.94)) -> Label:
@@ -225,10 +240,10 @@ func bot(t: String, f: Callable, forte := false, alt := 84) -> Button:
 	b.pressed.connect(func(): som.toca("clique", .5); f.call())
 	if forte:
 		for e in ["normal","hover","pressed","disabled"]:
-			b.add_theme_stylebox_override(e, caixa_cor(Color(.79,1,.24,.35 if e == "disabled" else 1.0)))
+			b.add_theme_stylebox_override(e, caixa_cor(Color(CLARO, .25 if e == "disabled" else 1.0) if e != "pressed" else SINAL))
 		for e in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
-			b.add_theme_color_override(e, Color(.05,.07,.02))
-		b.add_theme_font_size_override("font_size", 46)
+			b.add_theme_color_override(e, Color(.06,.06,.065))
+		b.add_theme_font_size_override("font_size", 37)
 		b.size_flags_stretch_ratio = 2
 	return b
 
@@ -295,10 +310,10 @@ func base(topo: Array, baixo: Array, escuro := 0.0) -> void:
 		e.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		c.add_child(e)
 		var p := PanelContainer.new()
-		var s := caixa_cor(Color(.027,.035,.04,.80), 18)
+		var s := caixa_cor(Color(.02,.024,.028,.66), 22)
 		s.content_margin_top = 16
 		s.content_margin_bottom = 16
-		s.set_corner_radius_all(14)
+		s.set_corner_radius_all(2)
 		p.add_theme_stylebox_override("panel", s)
 		c.add_child(p)
 		if deit:
@@ -314,6 +329,7 @@ func num(a: Array) -> HBoxContainer:
 	return lin(a.map(func(x): var q := VBoxContainer.new(); q.size_flags_horizontal = Control.SIZE_EXPAND_FILL; q.add_theme_constant_override("separation", -6); q.add_child(lab(x[0], 42, F)); q.add_child(lab(x[1], 21, FB, Color(.66,.7,.71))); return q))
 
 func ir(t: String) -> void:
+	antes_res = tela == "res"
 	tela = t
 	hud.visible = t == "hud"
 	ui.visible = not t in ["hud","rp"]
@@ -344,7 +360,7 @@ func ui_gar() -> void:
 	var c = G.cars.get(vit)
 	var f := Dados.ficha(l, c.up if c else Dados.zerado())
 	var fat: float = 1+Dados.LOJA.find(l)*.9
-	var d := lab(dinheiro(G.din), 42, F, Color(.79,1,.24))
+	var d := lab(dinheiro(G.din), 42, F, CLARO)
 	d.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var ns := [num([[str(roundi(f.hp)),"cavalos"],[str(roundi(f.kg)),"quilos"],[vg(f.mu),"aderência"],[vg(G.rec[vit]) if G.rec.has(vit) else "–","recorde (s)"]])]
 	if c:
@@ -355,7 +371,7 @@ func ui_gar() -> void:
 			s.set_corner_radius_all(30)
 			if int(c.cor) == i:
 				s.set_border_width_all(6)
-				s.border_color = Color(.79,1,.24)
+				s.border_color = CLARO
 			for e in ["normal","hover","pressed"]:
 				b.add_theme_stylebox_override(e, s)
 			b.custom_minimum_size = Vector2(0,54)
@@ -388,7 +404,7 @@ func ui_gar() -> void:
 			var ba := []
 			for i in 5:
 				var r := ColorRect.new()
-				r.color = Color(.79,1,.24) if i < n else Color(1,1,1,.16)
+				r.color = CLARO if i < n else Color(1,1,1,.16)
 				r.custom_minimum_size.y = 8
 				r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				r.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -438,16 +454,30 @@ func prepara_pista() -> void:
 		pista.queue_free()
 	pista = Mundo.new(F, piso).pista(alvo.pista, alvo.dist)
 
+const CAMISAS := [Color(.16,.17,.19),Color(.93,.92,.88),Color(.45,.16,.13),Color(.20,.28,.38),Color(.32,.34,.24),Color(.62,.46,.22)]
+
 func ui_pers() -> void:
 	var p: Dictionary = G.pers
-	var muda := func(i: int, n: int): p.c[i] = fposmod(p.c[i]+1.0/n, 1.0); ir("pers")
 	var ms := []
-	for m in [["jogador_h","Magro"],["jogador_b","Forte"],["jogador_m","Mulher"]]:
+	for m in [["p_eu_h","Rafa"],["p_eu_n","Dudu"],["p_eu_m","Lia"]]:
 		var b := bot(m[1], func(): p.m = m[0]; ir("pers"))
 		if p.m == m[0]:
-			b.add_theme_stylebox_override("normal", caixa_cor(Color(.3,.4,.1)))
+			b.add_theme_stylebox_override("normal", risco(1,.7))
 		ms.append(b)
-	base([lab("Quem é você na estrada?", 56, F)], [lin(ms), lin([bot("Trocar camisa", muda.bind(0, 10)), bot("Trocar calça", muda.bind(1, 5))]), bot("Trocar tom de pele", muda.bind(2, 5)), bot("Esse sou eu", func(): p.erase("novo"); salvar(); ir("gar"), true)])
+	var cs := []
+	for i in CAMISAS.size():
+		var b := Button.new()
+		var e := caixa_cor(CAMISAS[i], 2)
+		if int(p.c) == i:
+			e.set_border_width_all(4)
+			e.border_color = CLARO
+		for q in ["normal","hover","pressed"]:
+			b.add_theme_stylebox_override(q, e)
+		b.custom_minimum_size.y = 62
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.pressed.connect(func(): p.c = i; ir("pers"))
+		cs.append(b)
+	base([lab("Quem chega na estrada?", 54, F)], [lin(ms), lab("Camisa", 24, FB, Color(CLARO,.7)), lin(cs), bot("É esse", func(): p.erase("novo"); salvar(); ir("gar"), true)])
 
 func ui_lista() -> void:
 	var v := VBoxContainer.new()
@@ -464,7 +494,7 @@ func ui_lista() -> void:
 		var cr := Color(.05,.07,.02) if eu else Color(.95,.96,.94, 1.0 if not b.disabled else .6)
 		if eu:
 			for e in ["normal","hover","pressed"]:
-				b.add_theme_stylebox_override(e, caixa_cor(Color(.79,1,.24)))
+				b.add_theme_stylebox_override(e, caixa_cor(CLARO))
 		if not eu and r.nome == px.nome:
 			var s := caixa_cor(Color(.14,.17,.18,.95))
 			s.set_border_width_all(4)
@@ -514,7 +544,7 @@ func cena_menu() -> void:
 	rival.visible = false
 	lanterneiro.visible = false
 	if tela == "rp":
-		rp.entra(pegos)
+		rp.entra(pegos, antes_res)
 		pegos = false
 		return
 	troca_mundo(oficina)
@@ -527,6 +557,7 @@ func cena_menu() -> void:
 	rp.veste_eu(avatar)
 	avatar.position = Vector3(0,0,3.6) if tela == "pers" else Vector3(2.1,0,.9)
 	avatar.rotation.y = 0.0 if tela == "pers" else .8
+	avatar.anima(0, 0)
 # ---------- corrida ----------
 
 func msg(a: String, b := "", t := 0.0) -> void:
@@ -1104,7 +1135,7 @@ func brilhos() -> void:
 			for i in 3:
 				sp(mo+Vector3(randf_range(-.3,.3),randf()*.45,randf_range(-.3,.3)), randf_range(.25,.5), Color(2.4,.9,.18,0))
 	if R and tela == "hud":
-		var p := Vector3(-.26,2.0,6.36)
+		var p: Vector3 = lanterneiro.esq.global_transform*lanterneiro.esq.get_bone_global_pose(lanterneiro.esq.find_bone("RightHand")).origin
 		lanterneiro.visible = R.zc < 3.2
 		if lanterneiro.visible:
 			if R.luz:
@@ -1139,6 +1170,8 @@ func brilhos() -> void:
 				sp(p.p, p.r, Color(6*(1-q),3*(1-q),1,0))
 			elif p.k == 2:
 				sp(p.p, p.r, Color(.03,.03,.032,.4*minf(1,p.t*5)*(1-q)), 0, p.s+p.t*.5, p.s)
+			elif p.k == 3:
+				sp(p.p, p.r, Color(lum.r*1.5+.05,lum.g*1.1+.03,lum.b*.9+.02,.20*minf(1,p.t*5)*(1-q)), 0, p.s+p.t*.3, p.s)
 			else:
 				sp(p.p, p.r, Color(lum.r,lum.g,lum.b,.26*minf(1,p.t*6)*(1-q)), 0, p.s+p.t*.4, p.s)
 	fum = fum.filter(func(p): return p.t < p.d)

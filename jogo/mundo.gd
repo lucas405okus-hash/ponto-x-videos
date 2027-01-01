@@ -2,14 +2,16 @@ class_name Mundo extends Node3D
 # Monta pista e garagem com as peças do Blender, em lotes por trecho (MultiMesh)
 const AMB := {
  "garagem":{"lampc":Vector3(.62,.67,.75),"topo":Color(.02,.02,.02),"horiz":Color(.03,.03,.03),"sol":Color(.9,.95,1),"solf":.5,"dir":Vector3(.3,1,-.25),"nev":Color(.01,.01,.012),"nevf":.0,"hdr":"oficina","amb":.75,"lx":1.7,"ls":10.0,"lh":3.62,"molhado":.5,"dia":0.0,"astro":Vector3(0,1,0),"exp":1.25},
- "canavial":{"nome":"Estrada do Canavial","lugar":"Km 42, depois da usina","lampc":Vector3(1.5,1.32,1.05),"topo":Color(.07,.10,.19),"horiz":Color(.17,.19,.27),"sol":Color(.58,.70,1),"solf":.62,"dir":Vector3(-.35,.8,.5),"nev":Color(.13,.15,.2),"nevf":.0048,"hdr":"campo","amb":.95,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.3,"dia":0.0,"astro":Vector3(-.35,.5,1),"exp":1.6,"rural":true,"tomt":Color(.86,.62,.47),"tomg":Color(.62,.72,.42)},
+ "canavial":{"nome":"Estrada do Canavial","lugar":"Km 42, depois da usina","lampc":Vector3(1.5,1.32,1.05),"topo":Color(.07,.10,.19),"horiz":Color(.17,.19,.27),"sol":Color(.58,.70,1),"solf":.62,"dir":Vector3(-.35,.8,.5),"nev":Color(.13,.15,.2),"nevf":.0048,"hdr":"campo","amb":.95,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.3,"dia":0.0,"astro":Vector3(-.35,.5,1),"exp":1.6,"rural":true,"tomt":Color(.80,.72,.64),"tomg":Color(.60,.62,.42)},
  "pedreira":{"nome":"Estrada da Pedreira","lugar":"Acesso velho da pedreira, chovendo","lampc":Vector3(1.15,1.4,1.55),"topo":Color(.07,.11,.135),"horiz":Color(.19,.235,.26),"sol":Color(.6,.78,1),"solf":.5,"dir":Vector3(.4,1,-.3),"nev":Color(.17,.21,.235),"nevf":.0085,"hdr":"porto","amb":.95,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":1.0,"dia":0.0,"astro":Vector3(.4,.4,1),"exp":1.6,"chuva":true,"rural":true,"tomt":Color(.7,.62,.55),"tomg":Color(.5,.55,.45)},
- "cerrado":{"nome":"Retão do Cerrado","lugar":"Estrada sem saída, fim de tarde","lampc":Vector3(.9,.7,.45),"topo":Color(.30,.38,.58),"horiz":Color(.93,.58,.40),"sol":Color(1,.66,.38),"solf":1.7,"dir":Vector3(.42,.34,.8),"nev":Color(.82,.55,.43),"nevf":.0022,"hdr":"tarde","amb":.85,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.12,"dia":1.0,"astro":Vector3(.28,.10,1),"exp":1.0,"rural":true,"tomt":Color(1,.68,.5),"tomg":Color(1,.86,.5)}}
+ "cerrado":{"nome":"Retão do Cerrado","lugar":"Estrada sem saída, fim de tarde","lampc":Vector3(.9,.7,.45),"topo":Color(.30,.38,.58),"horiz":Color(.93,.58,.40),"sol":Color(1,.66,.38),"solf":1.7,"dir":Vector3(.42,.34,.8),"nev":Color(.82,.55,.43),"nevf":.0022,"hdr":"tarde","amb":.85,"lx":10.4,"ls":201.0,"lh":5.4,"molhado":.12,"dia":1.0,"astro":Vector3(.28,.10,1),"exp":1.0,"rural":true,"tomt":Color(.98,.86,.74),"tomg":Color(1,.86,.5)}}
 const NEON := [["BORRACHARIA",Color(1,.25,.3)],["AUTO PEÇAS",Color(.3,.88,1)],["LANCHE 24H",Color(1,.83,.25)],["OFICINA DO TIÃO",Color(.5,1,.42)],["HOTEL",Color(1,.38,.83)],["RETÍFICA",Color(1,.55,.2)],["BAR DO LELÉ",Color(.38,.55,1)]]
 var obst: Array = [] # [centro xz, raio] para o personagem não atravessar
 var vagas: Array = []
 var luzes: Array = []
 var fogo := Vector3.ZERO
+var vivos: Array = []
+var tv := 0
 var chave := ""
 var dist := 0
 var amb := {}
@@ -33,7 +35,7 @@ func poe(n: String, p: Vector3, yaw := 0.0, cor := Color(0,0,0,0), esc := Vector
 
 func fecha() -> void:
 	for c in lotes:
-		var me := Pecas.peca(c[0])
+		var me: Mesh = Pessoa.estatua(c[0].get_slice("|",1), c[0].get_slice("|",2), float(c[0].get_slice("|",3))) if c[0].begins_with("gente|") else Pecas.peca(c[0])
 		if not me:
 			continue
 		var mm := MultiMesh.new()
@@ -48,9 +50,9 @@ func fecha() -> void:
 		var o := MultiMeshInstance3D.new()
 		o.multimesh = mm
 		add_child(o)
-		var perto: bool = c[0] in ["mureta","cone","pneus","tambor","ferramentas","caixas"] or c[0].begins_with("gente")
+		var perto: bool = c[0] in ["mureta","cone","pneus","tambor","ferramentas","caixas"] or c[0].begins_with("gente|")
 		o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if perto or c[0] in ["refletor","carreta","tenda","lanche","reboque","mesa","cadeira","arvore1","arvore2"] else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if c[0].begins_with("gente"):
+		if c[0].begins_with("gente|"):
 			o.layers = 2
 			o.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if c[0] in ["cana","capim","arvore1","arvore2","rocha1","rocha2","morro","cerca","fiacao"]:
@@ -143,8 +145,8 @@ func prepara_luz() -> void:
 	e.fog_sky_affect = .0
 	e.fog_light_energy = 1.0
 	e.adjustment_enabled = true
-	e.adjustment_contrast = 1.1
-	e.adjustment_saturation = 1.08
+	e.adjustment_contrast = 1.12
+	e.adjustment_saturation = .9
 	sol.light_color = a.sol
 	sol.light_energy = a.solf
 	sol.look_at_from_position(a.dir.normalized()*10, Vector3.ZERO)
@@ -178,6 +180,32 @@ func verde(R: RandomNumberGenerator) -> Color:
 		"pedreira": return Color(.10*k,.15*k,.07*k,1)
 	return Color(.30*k,.27*k,.10*k,1)
 
+func povo(p: Vector3, yaw: float, vivo: bool, clipes: Array) -> void:
+	var m := "g%d" % rnd.randi_range(1,8)
+	var c: String = clipes[rnd.randi() % clipes.size()]
+	if not vivo:
+		poe("gente|%s|%s|%.1f" % [m, c, rnd.randi_range(0,2)*.9+.2], p, yaw, Color(0,0,0,0), Vector3.ONE*rnd.randf_range(.95,1.05))
+		return
+	var q := Pessoa.new()
+	add_child(q)
+	q.monta(m)
+	q.position = p
+	q.rotation.y = yaw
+	q.scale = Vector3.ONE*rnd.randf_range(.95,1.05)
+	q.toca(c, 0, rnd.randf_range(.85,1.1))
+	q.tocador.seek(rnd.randf()*3)
+	vivos.append(q)
+
+func _process(_d: float) -> void: # só anima quem está perto da câmera
+	tv += 1
+	var c := get_viewport().get_camera_3d()
+	if tv % 15 or not c:
+		return
+	for q in vivos:
+		var d: float = q.global_position.distance_to(c.global_position)
+		q.tocador.active = d < 48
+		q.visible = d < 120
+
 func barra(p: Vector2, r: float) -> void:
 	obst.append([p, r])
 
@@ -189,20 +217,20 @@ func pista(ch: String, d: int) -> Mundo: # estrada rural: acampamento atrás da 
 	prepara_luz()
 	var R := rnd
 	var fim := 900.0
-	plano(Vector2(260, 150), Vector3(0,0,-91))
+	plano(Vector2(260, 320), Vector3(0,0,-176))
 	plano(Vector2(260, 1100), Vector3(0,0,534))
 	var z := -12.0
 	while z < fim:
 		for s in [-1,1]:
 			poe("defensa", Vector3(s*6.25,0,z), 0.0 if s > 0 else PI)
 		z += 4.0
-	for q in 22:
-		poe("fiacao", Vector3(25.5,0,-150+q*34))
+	for q in 28:
+		poe("fiacao", Vector3(25.5,0,-330+q*34))
 	poe("placa_r", Vector3(7.6,0,-13), PI)
 	neon(amb.nome.to_upper(), Color(.9,.95,.9), Vector3(7.6,2.5,-13.09), PI, .21)
-	z = -140.0
+	z = -330.0
 	while z < fim-60: # mato, cerca e paisagem dos dois lados
-		var perto: bool = z < -14
+		var perto: bool = z < -14 and z > -118
 		for s in [-1.0,1.0]:
 			var b: float = 24.0 if perto else 9.5
 			if R.randf() < (.9 if z < 260 else .5):
@@ -236,12 +264,13 @@ func pista(ch: String, d: int) -> Mundo: # estrada rural: acampamento atrás da 
 		m.roughness = 1
 		for s in [-1,1]:
 			caixa(Vector3(s*59,1.35,-77), Vector3(30,1.35,64), m)
+			caixa(Vector3(s*59,1.35,-236), Vector3(45,1.35,95), m)
 			caixa(Vector3(s*59,1.35,440), Vector3(45,1.35,453), m)
 	if ch == "cerrado":
-		z = -140.0
+		z = -330.0
 		while z < 500:
 			for s in [-1,1]:
-				poe("cerca", Vector3(s*(25.5 if z < -16 else 12.5),0,z+5))
+				poe("cerca", Vector3(s*(25.5 if z < -16 and z > -120 else 12.5),0,z+5))
 			z += 10.0
 	for q in 46: # morros em volta
 		var a := q/46.0*TAU
@@ -256,7 +285,7 @@ func pista(ch: String, d: int) -> Mundo: # estrada rural: acampamento atrás da 
 		var s := 1 if q % 2 else -1
 		var larg := q < 62
 		var p := Vector3(s*(7.3+R.randf()*R.randf()*2.6), 0, R.randf_range(-9,26) if larg else d+R.randf_range(-8,14))
-		poe("gente%d" % R.randi_range(1,8), p, -s*PI/2+R.randf_range(-.5,.5), Color(R.randf(),R.randf(),R.randf(),1.0 if R.randf() < .5 else .0), Vector3.ONE*R.randf_range(.93,1.06))
+		povo(p, -s*PI/2+R.randf_range(-.5,.5), larg and q % 4 == 0, ["torce","ri","espera","torce"])
 	for s in [-1,1]:
 		for q in [0.0, float(d)]:
 			poe("refletor", Vector3(s*9.4,0,q+1), -s*PI/2)
@@ -283,6 +312,22 @@ func acampa(R: RandomNumberGenerator) -> void: # carretas e tendas dos dois lado
 		for k in [-2.6,0.0,2.6]:
 			barra(Vector2(fundo.x+k,fundo.z+k*.14), 1.75)
 		var tt := Vector3(s*12.5,0,z+4.8)
+		if not aberta: # nome da equipe na lateral da carreta
+			for ld in [-1,1]:
+				var e := Label3D.new()
+				e.text = ["RETÍFICA MORAES","EQUIPE V8","TRANSPORTE SERRA","OFICINA DO TIÃO","TURBO & CIA","DIESEL POWER"][(i*3+R.randi()) % 6]
+				e.font = fonte
+				e.font_size = 110
+				e.pixel_size = .0052
+				e.outline_size = 0
+				e.shaded = true
+				e.double_sided = false
+				e.modulate = Color(.75,.72,.66) if i % 2 else Color(.62,.12,.09)
+				var yw := s*(PI/2+.14)
+				e.position = fundo+Basis(Vector3.UP,yw)*Vector3(ld*1.245,1.95,-.4)
+				e.rotation.y = yw+ld*PI/2
+				e.visibility_range_end = 60
+				add_child(e)
 		poe("tenda", tt, R.randf_range(-.15,.15), lonas[R.randi()%6])
 		poe("mesa", tt+Vector3(s*.7,0,.5), PI/2+R.randf_range(-.3,.3))
 		barra(Vector2(tt.x+s*.7,tt.z+.5), .85)
@@ -307,9 +352,9 @@ func acampa(R: RandomNumberGenerator) -> void: # carretas e tendas dos dois lado
 		luzes.append(l.position)
 		var carro := Vector3(s*10.0,0,z-2.4)
 		vagas.append({"p":carro,"s":s,"yaw":-s*(PI/2+.14),"tenda":tt,"i":i})
-		barra(Vector2(carro.x,carro.z), 1.35)
-		barra(Vector2(carro.x-s*1.5,carro.z), 1.1)
-		barra(Vector2(carro.x+s*1.5,carro.z), 1.1)
+		if i > 0: # a sua vaga fica livre
+			for k in [-1.5,0.0,1.5]:
+				barra(Vector2(carro.x+k,carro.z), 1.2)
 		if i > 1: # vagas 0 e 1 ficam para você e o rival
 			var c := Carro.new().monta(ks[i % 5], Dados.CORES[R.randi()%11])
 			add_child(c)
@@ -319,7 +364,7 @@ func acampa(R: RandomNumberGenerator) -> void: # carretas e tendas dos dois lado
 		for q in R.randi_range(3,5): # rodinha de gente
 			var a := R.randf()*TAU
 			var p := tt+Vector3(-s*3.4+cos(a)*1.0,0,2.9+sin(a)*1.0)
-			poe("gente%d" % [1,4,6,7,8,2,1][R.randi()%7], p, atan2(-cos(a),-sin(a)), Color(R.randf(),R.randf(),R.randf(),0))
+			povo(p, atan2(-cos(a),-sin(a)), true, ["fala","parado","ri","espera"])
 			barra(Vector2(p.x,p.z), .32)
 	fogo = Vector3(-10.5,0,-81)
 	poe("latao", fogo)
@@ -330,7 +375,7 @@ func acampa(R: RandomNumberGenerator) -> void: # carretas e tendas dos dois lado
 		if q % 2:
 			poe("cadeira", p, atan2(-cos(a),-sin(a)), lonas[q])
 		else:
-			poe("gente%d" % [1,4,7][q/2], p, atan2(-cos(a),-sin(a)), Color(R.randf(),R.randf(),R.randf(),0))
+			povo(p, atan2(-cos(a),-sin(a)), true, ["fala","espera","parado"])
 		barra(Vector2(p.x,p.z), .35)
 	var l := OmniLight3D.new()
 	l.position = fogo+Vector3(0,1.3,0)
@@ -395,7 +440,8 @@ func garagem() -> Mundo:
 			for u in 7:
 				caixa(Vector3(s*7.75,2.03+rnd.randf()*.03,-4.3+q*4.6+u*.3), Vector3(.08,.11+rnd.randf()*.05,.09), [Pecas.mat("vermelho"),Pecas.mat("laranja"),Pecas.mat("branco"),Pecas.mat("caixadagua")][rnd.randi()%4])
 		for q in 2:
-			poe("gente%d" % (4+q*2), Vector3(-5.6+q*11, 0, s*6.9), 0.0 if s < 0 else PI, Color(rnd.randf(),rnd.randf(),rnd.randf(),0))
+			if s > 0:
+				povo(Vector3(-5.6+q*11, 0, -6.9), .3-q*.6, true, ["parado","espera"])
 	for z in [7.0,-7.0]:
 		var l := OmniLight3D.new()
 		l.position = Vector3(0,2.9,z)

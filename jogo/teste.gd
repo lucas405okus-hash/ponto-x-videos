@@ -84,7 +84,7 @@ func _ready() -> void:
 	for k in ["trovao","bravo","caixote","carcara","ronin"]:
 		var m := Pecas.malhas(k)
 		ok(m.has("corpo") and m.has("roda_d") and m.has("roda_t"), "modelo "+k)
-	for n in ["mureta","poste","container","predio1","predio6","gente1","gente8","lanterneiro","solta_capo","solta_caco","carreta","reboque","tenda","lanche","cana","capim","arvore1","cerca","defensa","rocha1","morro","guindaste","tambor"]:
+	for n in ["mureta","poste","container","predio1","predio6","solta_capo","solta_caco","carreta","reboque","tenda","lanche","cana","capim","arvore1","cerca","defensa","rocha1","morro","guindaste","tambor"]:
 		ok(Pecas.peca(n) != null, "peça "+n)
 	if fotos:
 		await cliques()
@@ -131,9 +131,39 @@ func _ready() -> void:
 func rp_regras() -> void:
 	j.G.pos = 11
 	j.G.din = 3000.0
+	j.pegos = false
+	j.ir("gar")
 	j.ir("rp")
 	var rp: RP = j.rp
 	ok(rp.gente.size() == 7, "acampamento com 7 personagens (%d)" % rp.gente.size())
+	ok(rp.dir != null and rp.dir.modo == "chega", "chega dirigindo")
+	rp.gas = 1
+	await espera(func(): return rp.dir == null or rp.dir.p.z > -70, 2400)
+	ok(rp.dir != null and rp.dir.p.z > -72, "estrada até o encontro (z %.0f)" % rp.dir.p.z)
+	rp.gas = 0
+	rp.freia = 1
+	await espera(func(): return rp.dir.v < 4, 600)
+	rp.freia = 0
+	ok(rp.dir.v < 4.1, "freia")
+	var preso_em := 0
+	for q in 900: # dirige a esmo sem entrar em nada
+		rp.joy = Vector2(randf_range(-1,1),0)
+		rp.gas = 1.0 if randf() < .7 else 0.0
+		rp.freia = 1.0 if randf() < .25 else 0.0
+		rp.tick(.03)
+		for o in j.pista.obst:
+			if Vector2(rp.dir.p.x, rp.dir.p.z).distance_to(o[0]) < o[1]*.8:
+				preso_em += 1
+	ok(preso_em < 12, "carro não atravessa obstáculos (%d)" % preso_em)
+	rp.joy = Vector2.ZERO
+	rp.gas = 0
+	rp.freia = 0
+	rp.dir.v = 0.0
+	rp.dir.p = j.pista.vagas[0].p+Vector3(-3,0,0)
+	rp.tick(.016)
+	ok(rp.perto != null and rp.perto.papel == "vaga", "vaga para estacionar")
+	rp.age()
+	ok(rp.dir == null and rp.eu.visible, "desce do carro")
 	var z0: float = rp.eu.position.z
 	rp.joy = Vector2(0, -1)
 	await espera(func(): return false, 60)
@@ -172,9 +202,27 @@ func rp_regras() -> void:
 	rp.eu.position = j.meu.position+Vector3(-3,0,2)
 	rp.tick(.016)
 	rp.age()
-	ok(rp.pol < 0 and rp.conversa != null, "foge da polícia")
-	rp.alarme()
+	ok(rp.dir != null and rp.dir.modo == "foge", "fuga no volante")
 	var din: float = j.G.din
+	await espera(func(): return rp.conversa != null, 3000)
+	ok(rp.conversa != null and j.G.din < din, "parado, a viatura pega")
+	rp.entra(true)
+	rp.eu.position = j.meu.position+Vector3(-3,0,2)
+	rp.tick(.016)
+	rp.age()
+	din = j.G.din
+	rp.gas = 1
+	var n := 0
+	while rp.conversa == null and n < 6000:
+		var q: Dictionary = rp.dir
+		var mira := atan2(0.0-q.p.x, 14.0)
+		rp.joy = Vector2(clampf(-angle_difference(q.yaw, mira)*2.5,-1,1), 0)
+		await espera(func(): return false, 1)
+		n += 1
+	ok(j.G.din == din, "dirigindo bem escapa da viatura em %.0f s" % (n/60.0))
+	rp.fecha()
+	rp.alarme()
+	din = j.G.din
 	await espera(func(): return rp.pol < 0, 2000)
 	ok(j.G.din < din, "ser pego custa multa")
 	rp.fecha()
@@ -191,8 +239,16 @@ func cliques() -> void:
 			j.pegos = false
 			j.ir("rp")
 			var rp: RP = j.rp
+			rp.dir.p.z = -150.0
+			rp.dir.v = 20.0
+			for q in 12:
+				rp.tick(.016)
+			j.corte_cam = ""
+			await foto("rp_"+c[0]+"_0dir", 3)
+			rp.estaciona()
 			for q in 30:
 				rp.tick(.016)
+			j.corte_cam = ""
 			await foto("rp_"+c[0]+"_1", 3)
 			rp.eu.position = Vector3(1,0,-56)
 			rp.giro = PI+.5
@@ -213,6 +269,19 @@ func cliques() -> void:
 				rp.giro = PI
 				j.corte_cam = ""
 				await foto("rp_policia", 2)
+				rp.foge()
+				rp.dir.p = Vector3(-1.5,0,40)
+				rp.dir.yaw = 0.0
+				rp.dir.cam = 0.0
+				rp.dir.v = 28.0
+				rp.viatura.position = Vector3(1.5,0,26)
+				for q in 10:
+					rp.tick(.016)
+				j.corte_cam = ""
+				await foto("rp_fuga", 3)
+				rp.sai_volante()
+				j.meu.position = j.pista.vagas[0].p
+				j.rival.position = j.pista.vagas[1].p
 				rp.pol = -1.0
 				rp.viatura.visible = false
 			rp.eu.position = rp.gente[0].p.position+Vector3(1.9,0,.3)

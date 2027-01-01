@@ -1,76 +1,103 @@
 class_name Pessoa extends Node3D
-# Gente com esqueleto do Blender, animada por conta: andar, correr, parado, conversar, braços cruzados
+# Gente do MakeHuman com captura de movimento. anima() escolhe e mistura os movimentos
+static var cenas := {}
+static var mats := {}
+static var info := {}
 var esq: Skeleton3D
-var malha: MeshInstance3D
-var base := {}
-var passo := 0.0
-var anda := 0.0
+var malhas: Array = []
+var tocador: AnimationPlayer
+var modelo := ""
 var fala := 0.0
 var cruza := 0.0
-var t := randf()*50
 var nome := ""
 var pisou := false
-var bracos := [0.62, 0.62]
-var dir := [Vector3.DOWN, Vector3.DOWN]
+var ocioso := "parado"
+var gesto := "fala"
+var atual := ""
+var lado := 0
 
-func monta(modelo: String, roupa: Vector4) -> Pessoa:
+static func material(o: Material) -> Material: # troca o material importado pelo sombreador do jogo, guardando as texturas
+	var n := o.resource_name
+	if not mats.has(n):
+		var s := ShaderMaterial.new()
+		s.resource_name = n
+		s.shader = load("res://sombra/pessoa.gdshader")
+		var b := o as BaseMaterial3D
+		if b:
+			s.set_shader_parameter("cor", b.albedo_texture)
+			if b.normal_texture:
+				s.set_shader_parameter("nor", b.normal_texture)
+				s.set_shader_parameter("relevo", 1.0)
+		s.set_shader_parameter("tipo", {"pele":1,"cabelo":2,"olho":3}.get(n.get_slice("_",0), 0))
+		mats[n] = s
+	return mats[n]
+
+func monta(m: String) -> Pessoa:
+	if m == modelo:
+		return self
+	modelo = m
 	for c in get_children():
-		if c is Light3D:
-			continue
-		remove_child(c)
-		c.queue_free()
-	base.clear()
-	var r: Node = load("res://modelos/%s.glb" % modelo).instantiate()
+		if not c is Light3D:
+			remove_child(c)
+			c.queue_free()
+	if not cenas.has(m):
+		cenas[m] = load("res://gente/%s.glb" % m)
+		info[m] = JSON.parse_string(FileAccess.get_file_as_string("res://gente/%s.json" % m))
+	var r: Node = cenas[m].instantiate()
 	add_child(r)
 	esq = r.find_children("*", "Skeleton3D", true, false)[0]
-	malha = r.find_children("*", "MeshInstance3D", true, false)[0]
-	Pecas.veste(malha.mesh)
-	malha.layers = 2
-	malha.extra_cull_margin = 1.0
-	malha.set_instance_shader_parameter("quem", roupa)
-	for i in esq.get_bone_count():
-		base[esq.get_bone_name(i)] = [i, esq.get_bone_rest(i).basis.get_rotation_quaternion(), esq.get_bone_global_rest(i).basis.get_rotation_quaternion()]
-	for k in 2:
-		var l: String = ["_l","_r"][k]
-		var d: Vector3 = esq.get_bone_global_rest(base["lowerarm"+l][0]).origin-esq.get_bone_global_rest(base["upperarm"+l][0]).origin
-		dir[k] = d.normalized()
-		bracos[k] = atan2(absf(d.x), -d.y)-.13
+	tocador = r.find_children("*", "AnimationPlayer", true, false)[0]
+	malhas = r.find_children("*", "MeshInstance3D", true, false)
+	for o in malhas:
+		for i in o.mesh.get_surface_count():
+			o.set_surface_override_material(i, material(o.mesh.surface_get_material(i)))
+		o.layers = 2
+		o.extra_cull_margin = .6
+	for a in tocador.get_animation_list():
+		tocador.get_animation(a).loop_mode = Animation.LOOP_LINEAR
+	ocioso = ["parado","espera"][absi(hash(m+nome)) % 2]
+	atual = ""
+	toca(ocioso, 0)
+	tocador.seek(randf()*3, true)
 	return self
 
-func gira(osso: String, q: Quaternion) -> void: # rotação nos eixos do corpo, a partir do repouso
-	if base.has(osso):
-		var b: Array = base[osso]
-		esq.set_bone_pose_rotation(b[0], b[1]*(b[2].inverse()*q*b[2]))
+func toca(a: String, mistura := .3, v := 1.0) -> void:
+	if not tocador.has_animation(a):
+		a = tocador.get_animation_list()[0]
+	tocador.speed_scale = v
+	if a != atual:
+		atual = a
+		tocador.play(a, mistura)
 
-func anima(dt: float, vel: float) -> void:
-	t += dt
-	anda = lerpf(anda, clampf(vel/1.6, 0, 1), minf(1, dt*8))
-	var corre := clampf((vel-2)/2.6, 0, 1)
-	var antes := sin(passo)
-	passo += dt*(vel*2.9 if vel < 2 else 5.8+(vel-2)*1.7)
-	pisou = anda > .3 and signf(antes) != signf(sin(passo))
-	var amp := anda*lerpf(.42, .78, corre)
-	var X := Vector3.RIGHT
-	for k in 2:
-		var l: String = ["_l","_r"][k]
-		var s := 1.0 if k == 0 else -1.0
-		var p := passo+(0.0 if k == 0 else PI)
-		var f := amp*sin(p)
-		var joelho := anda*.12+1.15*amp*maxf(0, cos(p))
-		gira("thigh"+l, Quaternion(X, -f-corre*.14*anda))
-		gira("calf"+l, Quaternion(X, joelho+.03))
-		gira("foot"+l, Quaternion(X, clampf(f-joelho*.45, -.5, .35)))
-		var resp := sin(t*1.5)*.02
-		var g := fala*(.5+.5*sin(t*(2.1+k*.7)+k*2.0))
-		var ab: float = bracos[k]
-		var cot := .22+.9*corre*anda+.25*anda+g*1.15+cruza*1.5
-		gira("upperarm"+l, Quaternion(X, f*.75*(1-cruza)-g*.3-cruza*.38)*Quaternion(Vector3.BACK, -s*(ab+resp))*Quaternion(dir[k], s*(.3+g*.25+cruza*1.15)))
-		gira("lowerarm"+l, Quaternion(dir[k].cross(Vector3.BACK).normalized(), cot))
-	gira("spine_01", Quaternion(X, .05*anda+.16*corre))
-	gira("spine_02", Quaternion(Vector3.UP, amp*.22*sin(passo))*Quaternion(X, sin(t*1.5)*.012))
-	gira("neck_01", Quaternion(Vector3.UP, sin(t*.37)*.22*(1-anda)*(1-fala))*Quaternion(X, sin(t*2.3)*.05*fala-.1*corre))
-	esq.position.y = -absf(sin(passo))*amp*.07
+func anima(_dt: float, vel: float) -> void:
+	pisou = false
+	if vel > .15:
+		var a := "corre" if vel > 2.3 else "anda"
+		var i: Dictionary = info[modelo].get(a, {"vel":1.5})
+		toca(a, .22, clampf(vel/maxf(i.vel,.5), .6, 1.7))
+		var f := tocador.current_animation_position/maxf(tocador.current_animation_length,.01)
+		var l := int(f*2+.2) % 2
+		pisou = l != lado
+		lado = l
+	else:
+		toca(gesto if fala > .5 else ocioso, .45)
 
 func olha(p: Vector3, dt: float) -> void:
 	var d := p-global_position
 	rotation.y = lerp_angle(rotation.y, atan2(d.x, d.z), minf(1, dt*5))
+
+static func estatua(m: String, clipe: String, t: float) -> Mesh: # congela uma pose para a plateia distante
+	var k := "%s_%s_%.1f" % [m, clipe, t]
+	if not cenas.has(k):
+		var p := Pessoa.new()
+		(Engine.get_main_loop() as SceneTree).root.get_child(-1).add_child(p)
+		p.monta(m)
+		p.toca(clipe, 0)
+		p.tocador.seek(t, true)
+		p.esq.force_update_all_bone_transforms()
+		var me: Mesh = p.malhas[0].mesh.duplicate() if DisplayServer.get_name() == "headless" else p.malhas[0].bake_mesh_from_current_skeleton_pose()
+		for i in me.get_surface_count():
+			me.surface_set_material(i, p.malhas[0].get_surface_override_material(i))
+		cenas[k] = me
+		p.free()
+	return cenas[k]

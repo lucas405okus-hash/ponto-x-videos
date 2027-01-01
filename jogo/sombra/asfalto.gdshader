@@ -15,7 +15,7 @@ void fragment(){vec3 v=normalize(CAMERA_POSITION_WORLD-P);float d=length(CAMERA_
     if(ax<5.2){float s=step(abs(P.z-2.45),.09);s=max(s,step(abs(P.z-chegada),.5)*step(.5,fract((floor(P.x/.5)+floor((P.z-chegada)/.5))*.5)));c=mix(c,vec3(.6),s*(.45+.55*gasto));}
     poc=mix(.06,.34,g_molhado)+g_molhado*.62*smoothstep(.50,.60,big+.1*(mid-.5))-.12*tm;poc*=ax>6.4?.5:1.;
     if(g_rural>.5){float beira=ax-5.75-.5*(mid-.5)-.35*(ns(q*3.)-.5);float pt=P.z<-15.?smoothstep(23.,19.,ax+3.*(big-.5)):smoothstep(9.8,7.6,ax+2.5*(big-.5));
-      vec3 tt=mix(texture(terra,q*.21).rgb,texture(terra,q*.073+.4).rgb,.45)*tomt;float trilha=smoothstep(.5,.2,abs(abs(ax-9.2)-.8))*step(P.z,-14.);tt*=.75+.5*big-.25*trilha;
+      vec3 tt=mix(texture(terra,q*.21).rgb,texture(terra,q*.073+.4).rgb,.45)*tomt;tt=mix(vec3(dot(tt,vec3(.3,.6,.1))),tt,.58);float trilha=smoothstep(.5,.2,abs(abs(ax-9.2)-.8))*step(P.z,-14.);tt*=.75+.5*big-.25*trilha;
       vec3 gg=mix(texture(grama,q*.31).rgb,texture(grama,q*.09).rgb,.4)*tomg*(.6+.8*mid);vec3 ch=mix(gg,tt,clamp(pt+.25*(mid-.5),0.,1.));float k=smoothstep(-.06,.10,beira);c=mix(c*mix(1.,.6,smoothstep(-.6,.0,beira)),ch,k);
       b=mix(b,(texture(terran,q*.21).xyz*2.-1.)*det*1.3,k);r=mix(r,.95,k);poc=mix(poc,clamp(smoothstep(.56,.66,big+.12*(mid-.5))*g_molhado*1.1-.15,0.,1.)*pt,k);c*=mix(1.,.6,k*poc);}
     c*=mix(1.,.55,clamp(poc*1.6,0.,1.));b.xy*=1.-.85*smoothstep(.4,.8,poc);
